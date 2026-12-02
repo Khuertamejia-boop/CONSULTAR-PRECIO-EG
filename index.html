@@ -667,6 +667,60 @@ header{background:transparent;border:0}
 .pr-img,.vg-primg{border-color:#1d1f2e}
 }
 /* v3.22 · Nota de precios referenciales */
+/* v3.55: Seguro Celular (Insurama) en Telefonía */
+.sg-card{margin:14px 0 0;padding:16px;border-radius:18px;background:#fff;border:1.5px solid #e2e3ec;display:flex;flex-direction:column;gap:12px}
+.sg-hd{display:flex;align-items:center;gap:12px}
+.sg-hd i{flex:none;width:40px;height:40px;border-radius:12px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center}
+.sg-hd b{display:block;font-size:17px;font-weight:800;color:#1a1a2e;letter-spacing:-.2px}
+.sg-hd small{display:block;font-size:12.5px;color:#6c6c80;margin-top:1px}
+.sg-pr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg-pr>div{padding:10px 12px;border-radius:14px;background:#f2f4f8;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sg-pr span{font-size:12.5px;font-weight:700;color:#6c6c80}
+.sg-pr b{font-size:20px;font-weight:800;color:#1a1a2e;letter-spacing:-.3px;white-space:nowrap}
+.sg-pr small{font-size:11.5px;font-weight:700;color:#6c6c80}
+.sg-pr .bi{background:#e3f4f8}
+.sg-pr .bi small{color:#0e7490}
+.sg-nt{margin:0;font-size:12.5px;line-height:1.4;color:#6c6c80}
+.sg-acts{display:flex;gap:8px}
+.sg-acts>*{flex:1;height:44px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer}
+.sg-ver{border:0;background:#0e7490;color:#fff}
+.sg-plat{border:1.5px solid #cfd8e3;background:transparent;color:#0e7490}
+.sg-body .sg-h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.sg-body .sg-sub{margin:-6px 0 0;font-size:14px;color:#6c6c70}
+.sg-body h3{margin:6px 0 0;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#0e7490}
+.sg-box{background:#fff;border-radius:14px;padding:4px 14px}
+.sg-li{display:flex;gap:10px;padding:10px 0;font-size:14.5px;line-height:1.4;border-bottom:.5px solid #d8d8dc}
+.sg-li:last-child{border-bottom:0}
+.sg-li svg{flex:none;margin-top:2px}
+.sg-li .ok{color:#1e7b34}.sg-li .no{color:#c4161c}
+.sg-li b{font-weight:700}
+.sg-q{padding:11px 0;border-bottom:.5px solid #d8d8dc;font-size:14px;line-height:1.45}
+.sg-q:last-child{border-bottom:0}
+.sg-q>b{display:block;font-size:14.5px;margin-bottom:2px}
+.sg-q em{font-style:normal;font-weight:700;font-size:12px;color:#6c6c70;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:2px}
+.sg-gc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#e8f7ec;color:#145c26;font-size:14px;line-height:1.4}
+.sg-gc b{font-size:22px;font-weight:800;flex:none}
+.sg-steps{counter-reset:sg;margin:0;padding:4px 14px;list-style:none;background:#fff;border-radius:14px}
+.sg-steps li{counter-increment:sg;display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:.5px solid #d8d8dc;font-size:14.5px}
+.sg-steps li:last-child{border-bottom:0}
+.sg-steps li::before{content:counter(sg);flex:none;width:24px;height:24px;border-radius:12px;background:#0e7490;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sg-body .sg-acts{margin-top:2px}
+@media(prefers-color-scheme:dark){
+.sg-card{background:#0b0b12;border-color:#26283d}
+.sg-hd b,.sg-pr b{color:#fff}
+.sg-hd small,.sg-pr span,.sg-pr small,.sg-nt{color:#9da1bb}
+.sg-pr>div{background:#16172a}
+.sg-pr .bi{background:rgba(34,211,238,.12)}
+.sg-pr .bi small{color:#22d3ee}
+.sg-plat{border-color:#2f3148;color:#22d3ee}
+.sg-body h3{color:#22d3ee}
+.sg-body .sg-sub{color:#98989f}
+.sg-box,.sg-steps{background:#1c1c1e}
+.sg-li,.sg-q,.sg-steps li{border-color:#38383a}
+.sg-li .ok{color:#30d158}.sg-li .no{color:#ff6961}
+.sg-q em{color:#98989f}
+.sg-gc{background:rgba(48,209,88,.14);color:#5be37f}
+}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1240,7 +1294,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.54.5</div>
+  <div style="margin-top:10px">Versión 3.55.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1379,11 +1433,69 @@ function calcular() {
     });
     html += '</div></div>';
   });
-  html += '</div>' + REF_NOTE;
+  html += '</div>' + (key === 'telefonia' ? sgCard(precio) : '') + REF_NOTE;
   res.innerHTML = html;
   updMini();
 }
 
+// ── v3.55 · Seguro Celular (Daños + Robo) · La Positiva, operado por Insurama ──
+// Prima = valor del equipo × tasa (anual 25 %, bianual 35 %). La tabla de capacitación llega hasta S/ 6,000.
+var SG = { anual: 0.25, bianual: 0.35, max: 6000, url: 'https://distribuidor.insurama.pe' };
+var SG_ICO = '<path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><rect x="9.5" y="8" width="5" height="8.5" rx="1"/><path d="M11.5 14.5h1"/>';
+function sgCard(precio) {
+  var ok = precio <= SG.max, a = precio * SG.anual, b = precio * SG.bianual;
+  return '<div class="sg-card"><div class="sg-hd"><i>' + cliSvg(SG_ICO, 22, 2) + '</i><div><b>Seguro Celular · Daños + Robo</b><small>La Positiva · operado por Insurama</small></div></div>' +
+    (ok ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(a) + '</b><small>25% del equipo</small></div>' +
+      '<div class="bi"><span>Bianual</span><b>' + s(b) + '</b><small>Ahorra ' + s(2 * a - b) + '</small></div></div>'
+      : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La tabla llega hasta S/ 6,000: cotízalo en la plataforma de Insurama.</p>') +
+    '<p class="sg-nt">Solo se contrata al momento de la compra · cliente mayor de 18 años.</p>' +
+    '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button>' +
+    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div></div>';
+}
+function sgAbrir(precio) {
+  var ok = '<svg class="ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var no = '<svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var li = function (ic, t) { return '<div class="sg-li">' + ic + '<span>' + t + '</span></div>'; };
+  var qa = function (q, r, tag) { return '<div class="sg-q">' + (tag ? '<em>' + tag + '</em>' : '') + '<b>' + q + '</b>' + (r || '') + '</div>'; };
+  var h = mcTop('') + '<div class="cli-body egf-body sg-body">' +
+    '<h2 class="sg-h1">Seguro Celular</h2><p class="sg-sub">Daños + Robo · La Positiva · operado por Insurama</p>' +
+    (precio && precio <= SG.max ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(precio * SG.anual) + '</b><small>25% del equipo</small></div><div class="bi"><span>Bianual</span><b>' + s(precio * SG.bianual) + '</b><small>Ahorra ' + s(precio * (2 * SG.anual - SG.bianual)) + '</small></div></div>' : '') +
+    '<h3>Qué cubre</h3><div class="sg-box">' +
+      li(ok, '<b>Robo con violencia y hurto</b>') + li(ok, '<b>Pantalla rota</b>') + li(ok, '<b>Daño por líquidos</b>') + li(ok, '<b>Daño accidental</b>') +
+      li(ok, '<b>Cobertura internacional 90 días</b> desde el inicio del viaje') + '</div>' +
+    '<div class="sg-gc"><b>75%</b><span>Reparación total. En robo o daño irreparable (más del 70% del equipo): <b style="font-size:inherit">Gift Card del 75%</b> del valor pagado, para Telefonía Ripley.</span></div>' +
+    '<h3>No cubre</h3><div class="sg-box">' +
+      li(no, '<b>Pérdida u olvido</b>') + li(no, '<b>Fallas de fábrica</b> (las cubre la garantía del fabricante)') + li(no, '<b>Accesorios</b>: audífonos, cargadores, etc.') +
+      li(no, '<b>Daños estéticos</b> que no afectan el funcionamiento') + li(no, '<b>Daño intencional</b>') + '</div>' +
+    '<h3>Cómo venderlo</h3><div class="sg-box">' +
+      qa('“¿Su celular anterior lo tenía protegido?”', '<span>Si dice <b>sí</b>: “¡Perfecto, entonces ya sabe el valor que tiene. Lo activamos.”<br>Si dice <b>no</b>: “¿Le hubiera ayudado tenerlo?” y empiezas la venta.</span>', 'Pregunta de apertura') + '</div>' +
+    '<div class="sg-box">' +
+      qa('Le robaron o dañó uno antes', '“Entonces sabes lo que es reparar o comprar uno nuevo. Hoy lo protegemos desde el inicio.”') +
+      qa('Indiferente', '“¿Qué pasaría si se lo robaran o se le cae su equipo? Por eso muchos activan el seguro desde el primer día.”') +
+      qa('Es un regalo', '“El mejor regalo incluye protección.”') +
+      qa('Indeciso', '“Solo se puede contratar ahora. Después el equipo ya no puede asegurarse. ¿Lo activamos?”') +
+      qa('Ilusionado con su equipo', '“El celular que acabas de elegir merece esta protección: atención 24 h y cualquier siniestro lo reportas 100% online.”') +
+      qa('Padre o madre', '“Para que no sea tu problema si a tu hijo se le cae el celular.”') + '</div>' +
+    '<h3>Frases de cierre</h3><div class="sg-box">' +
+      ['Lo activamos ahora para que salga protegido.', '¿Lo dejamos activo con el equipo nuevo? Así sale hoy con todo.', 'Es el complemento ideal para el equipo que eligió.',
+       'Salga tranquilo hoy, eso no tiene precio.', 'Es la decisión que toma la mayoría de nuestros clientes.', 'Este es un beneficio exclusivo por comprar en Ripley.']
+        .map(function (t) { return '<div class="sg-q">“' + t + '”</div>'; }).join('') + '</div>' +
+    '<h3>Preguntas frecuentes</h3><div class="sg-box">' +
+      qa('¿Puedo asegurarlo después de salir de la tienda?', 'No. Solo se contrata al momento de la compra del equipo.') +
+      qa('¿Cuántos siniestros puedo declarar?', 'Uno durante la vigencia. Una vez gestionado, la cobertura termina.') +
+      qa('¿Cubre si me lo roban fuera del Perú?', 'Sí, desde el inicio del viaje y hasta 90 días.') +
+      qa('¿Quién atiende un robo o un daño?', 'Insurama se encarga de todo, 24/7, 100% online en cliente.insurama.pe.') +
+      qa('¿Y si quiero devolverlo?', '15 días de desistimiento. Después se devuelve lo proporcional a los meses no usados.') +
+      qa('¿Si cambian mi equipo por garantía?', 'Hay que dar de baja el seguro llamando al 01 705 6337.') + '</div>' +
+    '<h3>En la plataforma</h3><ol class="sg-steps"><li>Ingresa con tu usuario y contraseña</li><li>Clic en “Nueva póliza” → producto “Celular”</li><li>Elige tu tienda y pon el precio del equipo</li>' +
+      '<li>Ingresa los datos del cliente</li><li>Ingresa los datos del equipo (IMEI: *#06#)</li><li>Confirma datos y precio → “Crear póliza”</li></ol>' +
+    '<div class="sg-acts"><a class="sg-ver" href="' + SG.url + '" target="_blank" rel="noopener">Abrir plataforma Insurama ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' +
+    '<h3>Recuerda al cliente</h3><div class="sg-box">' +
+      li(ok, 'Le llega un email con el link de su póliza: <b>debe firmarla en tienda</b>.') + li(ok, '<b>Guardar la boleta</b>: la necesita en caso de siniestro (también la recupera en la web de Ripley).') +
+      li(ok, 'Siniestros: <b>cliente.insurama.pe</b> con los accesos del email o WhatsApp de bienvenida.') + li(ok, 'En robo: denuncia policial + boleta + bloqueo de IMEI.') + '</div>' +
+    REF_NOTE + '</div>';
+  mcSheet(h);
+}
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
   return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -3318,7 +3430,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.54.5';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.55.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
