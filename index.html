@@ -721,6 +721,48 @@ header{background:transparent;border:0}
 .sg-q em{color:#98989f}
 .sg-gc{background:rgba(48,209,88,.14);color:#5be37f}
 }
+/* v3.56: Ver códigos sin ingresar precio */
+.vc-btn{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;height:48px;margin:14px auto 0;padding:0 14px 0 16px;border:0;border-radius:15px;background:#2563eb;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.28);transition:transform .12s}
+.vc-btn[hidden]{display:none}
+.vc-btn:active{transform:scale(.97)}
+.vc-btn span{flex:1;text-align:left}
+.vc-btn .ch{opacity:.8}
+.vc-sub{margin:-6px 0 0;font-size:14px;color:#6c6c70}
+.vc-list{display:flex;flex-direction:column;gap:8px}
+.vc-plan{background:#fff;border-radius:14px;overflow:hidden}
+.vc-hd{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vc-hd .tx{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.vc-hd b{font-size:16px;font-weight:700}
+.vc-hd code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#6c6c70}
+.vc-hd .pc{flex:none;padding:3px 8px;border-radius:8px;background:#eef2fb;color:#1d4fc4;font-size:12.5px;font-weight:800}
+.vc-hd .ar{flex:none;color:#aeaeb2;transition:transform .15s}
+.vc-plan.open .vc-hd .ar{transform:rotate(90deg)}
+.vc-bd{padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.vc-bc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vc-bc .t{align-self:flex-start;font-size:13px;font-weight:700;color:#6c6c70}
+.vc-bc .z{width:100%;padding:8px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #e5e5ea;cursor:zoom-in}
+.vc-bc .z .bc-svg{display:block;width:100%;height:auto}
+.vc-nt{font-size:12.5px;color:#8e8e93;text-align:center;margin-top:-4px}
+.vc-pr{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff2e93 0%,#e0117a 100%);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.vc-pr .n{padding:2px 7px;border-radius:7px;background:#fff;color:#d10f6e;font-size:12.5px}
+.vc-full{position:fixed;inset:0;z-index:400;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.vc-full[hidden]{display:none}
+.vc-full .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;border:0;border-radius:20px;background:#f2f2f7;color:#3c3c43;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vc-full .t{font-size:20px;font-weight:800;text-align:center}
+.vc-full .bc-svg{width:100%;max-width:520px;height:auto}
+.vc-full .nv{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700;color:#6c6c70}
+.vc-full .nv button{width:48px;height:48px;border:0;border-radius:24px;background:#f2f2f7;color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vc-full .nv button:disabled{opacity:.3}
+@media(prefers-color-scheme:dark){
+.vc-btn{box-shadow:none;background:#2f5fe0}
+.vc-sub{color:#98989f}
+.vc-plan{background:#1c1c1e}
+.vc-hd code{color:#98989f}
+.vc-hd .pc{background:#16203a;color:#8fbaff}
+.vc-hd .ar{color:#636366}
+.vc-bc .t{color:#98989f}
+.vc-bc .z{box-shadow:none}
+}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1253,6 +1295,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
       <label for="precio">Ingrese precio todo medio de pago</label>
       <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal"/></div>
     </div>
+    <button type="button" class="vc-btn" id="vcBtn" hidden onclick="vcAbrir()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg><span>Ver códigos de <b id="vcCat"></b></span><svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="tools-row" id="toolsRow">
       <a class="autoconsulta-link" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span class="lbl-full">Consultar Precio</span><span class="lbl-short">Consultar Precio</span></a>
       <a class="autoconsulta-link" id="stockLink" href="#" target="gran_volumen" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Gran Volumen</span></a>
@@ -1294,7 +1337,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.55.1</div>
+  <div style="margin-top:10px">Versión 3.56.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1496,6 +1539,71 @@ function sgAbrir(precio) {
     REF_NOTE + '</div>';
   mcSheet(h);
 }
+// ── v3.56 · Ver códigos de la categoría sin ingresar precio ──
+var _vc = { g: 0, open: 0, flat: [], i: 0 };
+function vcBtnUpd() {
+  var b = document.getElementById('vcBtn'); if (!b) return;
+  var v = parseFloat((document.getElementById('precio').value || '').replace(/,/g, ''));
+  var ok = !!(catActual && cats[catActual]) && !(v > 0);
+  b.hidden = !ok;
+  if (ok) document.getElementById('vcCat').textContent = hvCorto(catActual);
+}
+function vcAbrir(keep) {
+  var k = catActual, cat = cats[k]; if (!cat) return;
+  if (!keep) { _vc.g = 0; _vc.open = 0; }
+  if (_vc.g >= cat.grupos.length) _vc.g = 0;
+  var g = cat.grupos[_vc.g];
+  var seg = cat.grupos.length > 1 ? '<div class="egf-seg" role="tablist" style="grid-template-columns:repeat(' + cat.grupos.length + ',minmax(0,1fr))">' +
+    cat.grupos.map(function (x, i) { var on = i === _vc.g; return '<button type="button" role="tab" class="' + (on ? 'on' : '') + '" aria-selected="' + on + '" onclick="vcGrupo(' + i + ')">' + mcEsc(x.tipo) + '</button>'; }).join('') + '</div>' : '';
+  // todos los códigos del tipo elegido, en orden, para deslizar entre planes en pantalla completa
+  _vc.flat = []; var fidx = [];
+  g.planes.forEach(function (pl, pi) { fidx[pi] = []; (pl.bc || []).forEach(function (c, ci) { fidx[pi].push(_vc.flat.length); _vc.flat.push({ t: (ci ? c.titulo : g.tipo + ' ' + pl.l), cod: c.cod }); }); });
+  var lista = g.planes.map(function (pl, pi) {
+    var bc = pl.bc || [], open = _vc.open === pi, eg = bc[0];
+    var body = '';
+    if (open) {
+      body = '<div class="vc-bd">' + bc.map(function (c, ci) {
+        var fi = fidx[pi][ci];
+        return '<div class="vc-bc"><span class="t">' + mcEsc(c.titulo) + '</span><button type="button" class="z" aria-label="Ver en grande" onclick="vcZoom(' + fi + ')">' + buildBarcode(c.cod) + '</button>' + bcCopyBtn(c.cod) + '</div>';
+      }).join('') + (pl.d > 0 && pl.minCupon ? '<p class="vc-nt">El cupón aplica si el producto cuesta más de ' + s(pl.minCupon) + '.</p>' : '') +
+        (pl.maxEG ? '<p class="vc-nt">EG máxima de este plan: ' + s(pl.maxEG) + '.</p>' : '') + '</div>';
+    }
+    return '<div class="vc-plan' + (open ? ' open' : '') + '"><button type="button" class="vc-hd" aria-expanded="' + open + '" onclick="vcPlan(' + pi + ')">' +
+      '<span class="tx"><b>' + mcEsc(g.tipo) + ' ' + mcEsc(pl.l) + '</b>' + (eg ? '<code>' + eg.cod + '</code>' : '') + '</span>' +
+      '<span class="pc">' + Math.round(pl.t * 100) + '%' + (pl.d > 0 ? ' · cupón ' + Math.round(pl.d * 100) + '%' : '') + '</span>' +
+      '<svg class="ar" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' + body + '</div>';
+  }).join('');
+  var np = promosVigentes(k, 99).length;
+  var h = mcTop('') + '<div class="cli-body egf-body vc-body">' +
+    '<h2 class="egf-h1">Códigos ' + mcEsc(hvCorto(k)) + '</h2><p class="vc-sub">' + mcEsc(cat.n) + ' · toca un código para verlo en grande</p>' +
+    seg + '<div class="vc-list">' + lista + '</div>' +
+    (np ? '<button type="button" class="vc-pr" onclick="vcPromos()">' + PR_GIFT + 'Promocionales de ' + mcEsc(hvCorto(k)) + '<span class="n">' + np + '</span></button>' : '') +
+    REF_NOTE + '</div>';
+  var old = document.querySelector('#mcSheet:not([hidden]) .vc-body'), st = keep && old ? old.scrollTop : 0;
+  var sh = mcSheet(h), body = sh.querySelector('.vc-body'); if (body) body.scrollTop = st;
+}
+function vcGrupo(i) { _vc.g = i; _vc.open = 0; vcAbrir(true); }
+function vcPlan(i) { _vc.open = _vc.open === i ? -1 : i; vcAbrir(true); }
+function vcPromos() { var k = catActual; hvAbrir(); setTimeout(function () { hvIr(k); }, 60); }
+function vcZoom(i) {
+  var f = document.getElementById('vcFull');
+  if (!f) {
+    f = document.createElement('div'); f.id = 'vcFull'; f.className = 'vc-full'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true');
+    document.body.appendChild(f);
+    var x0 = null;
+    f.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    f.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) vcZoom(_vc.i + (dx < 0 ? 1 : -1)); });
+  }
+  var n = _vc.flat.length; if (!n) return;
+  i = Math.max(0, Math.min(n - 1, i)); _vc.i = i;
+  var c = _vc.flat[i], ar = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  f.innerHTML = '<button type="button" class="x" aria-label="Cerrar" onclick="vcZoomX()">' + CLI_ICO.x + '</button>' +
+    '<div class="t">' + mcEsc(c.t) + '</div>' + buildBarcode(c.cod) +
+    (n > 1 ? '<div class="nv"><button type="button" aria-label="Anterior" onclick="vcZoom(' + (i - 1) + ')"' + (i ? '' : ' disabled') + '>' + ar('M15 6l-6 6 6 6') + '</button><span>' + (i + 1) + ' de ' + n + '</span>' +
+      '<button type="button" aria-label="Siguiente" onclick="vcZoom(' + (i + 1) + ')"' + (i < n - 1 ? '' : ' disabled') + '>' + ar('M9 6l6 6-6 6') + '</button></div>' : '');
+  f.hidden = false;
+}
+function vcZoomX() { var f = document.getElementById('vcFull'); if (f) f.hidden = true; }
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
   return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -3317,6 +3425,7 @@ function autoCalc() {
   if (key) safeSet(LAST_KEY, key);
   if (key && !isNaN(precio) && precio > 0) calcular();
   else { document.getElementById('resultados').innerHTML = ''; updMini(); }
+  vcBtnUpd();
 }
 
 // Cerrar teclado: tocando fuera del campo o con Enter/Ir
@@ -3430,7 +3539,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.55.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.56.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
