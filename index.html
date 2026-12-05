@@ -779,6 +779,7 @@ header{background:transparent;border:0}
 .sg-tb td:not(:first-child){font-weight:800}
 .sg-tb tr:last-child td{border-bottom:0}
 .sg-tb tr.on td{background:#0e7490;color:#fff;border-color:#0e7490}
+.sg-tbn{margin:0;padding:9px 12px 11px;font-size:11.5px;line-height:1.4;color:#6c6c80;border-top:1px solid #e2e3ec}
 @media(prefers-color-scheme:dark){
 .sg-tb{border-color:#26283d}
 .sg-tbh{background:#16172a}
@@ -787,6 +788,7 @@ header{background:transparent;border:0}
 .sg-tb th{border-color:#26283d}
 .sg-tb td{color:#e6e7f2;border-color:#1a1b2b}
 .sg-tb tr.on td{background:#0e7490;color:#fff}
+.sg-tbn{color:#9da1bb;border-color:#26283d}
 }
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
@@ -1362,7 +1364,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.57.0</div>
+  <div style="margin-top:10px">Versión 3.57.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1526,10 +1528,10 @@ var SG_TABLA = [[0,100,13,18],[101,200,38,53],[201,300,63,88],[301,400,88,123],[
   [1601,1700,413,578],[1701,1800,438,613],[1801,1900,463,648],[1901,2000,488,683],[2001,3000,625,875],[3001,4000,875,1225],[4001,5000,1125,1575],[5001,6000,1375,1925]];
 function sgTabla(precio) {
   var n = function (v) { return v.toLocaleString('en-US'); };
-  return '<div class="sg-tb"><div class="sg-tbh"><b>Tabla de precios</b><span>Valor del equipo · prima</span></div><table><thead><tr><th>Valor del equipo</th><th>Anual<small>25%</small></th><th>Bianual<small>35%</small></th></tr></thead><tbody>' +
+  return '<div class="sg-tb"><div class="sg-tbh"><b>Tabla de precios</b><span>Ejemplos por rango</span></div><table><thead><tr><th>Valor del equipo</th><th>Anual<small>25%</small></th><th>Bianual<small>35%</small></th></tr></thead><tbody>' +
     SG_TABLA.map(function (r) { var on = precio >= r[0] && precio <= r[1] + 0.99;
       return '<tr' + (on ? ' class="on"' : '') + '><td>S/ ' + n(r[0]) + ' – ' + n(r[1]) + '</td><td>S/ ' + n(r[2]) + '</td><td>S/ ' + n(r[3]) + '</td></tr>'; }).join('') +
-    '</tbody></table></div>';
+    '</tbody></table><p class="sg-tbn">Primas de ejemplo calculadas sobre el valor medio de cada rango. La prima final es la tasa por el valor del equipo (la que sale arriba).</p></div>';
 }
 function sgAbrir(precio) {
   var ok = '<svg class="ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -3575,7 +3577,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.57.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.57.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
