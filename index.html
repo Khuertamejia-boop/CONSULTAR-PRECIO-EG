@@ -767,6 +767,27 @@ header{background:transparent;border:0}
 .vc-bc .t{color:#98989f}
 .vc-bc .z{box-shadow:none}
 }
+.sg-tb{border-radius:14px;overflow:hidden;border:1px solid #e2e3ec}
+.sg-tbh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;background:#f2f4f8}
+.sg-tbh b{font-size:14px;font-weight:800;color:#1a1a2e}
+.sg-tbh span{font-size:12px;color:#6c6c80}
+.sg-tb table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.sg-tb th{padding:8px 12px;font-size:12px;font-weight:700;color:#6c6c80;text-align:right;border-bottom:1px solid #e2e3ec}
+.sg-tb th:first-child,.sg-tb td:first-child{text-align:left}
+.sg-tb th small{display:block;font-size:10.5px;font-weight:600;opacity:.8}
+.sg-tb td{padding:7px 12px;text-align:right;color:#1a1a2e;border-bottom:1px solid #f0f0f5;white-space:nowrap}
+.sg-tb td:not(:first-child){font-weight:800}
+.sg-tb tr:last-child td{border-bottom:0}
+.sg-tb tr.on td{background:#0e7490;color:#fff;border-color:#0e7490}
+@media(prefers-color-scheme:dark){
+.sg-tb{border-color:#26283d}
+.sg-tbh{background:#16172a}
+.sg-tbh b{color:#fff}
+.sg-tbh span,.sg-tb th{color:#9da1bb}
+.sg-tb th{border-color:#26283d}
+.sg-tb td{color:#e6e7f2;border-color:#1a1b2b}
+.sg-tb tr.on td{background:#0e7490;color:#fff}
+}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1341,7 +1362,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.56.5</div>
+  <div style="margin-top:10px">Versión 3.57.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1497,7 +1518,18 @@ function sgCard(precio) {
       : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La tabla llega hasta S/ 6,000: cotízalo en la plataforma de Insurama.</p>') +
     '<p class="sg-nt">Solo se contrata al momento de la compra · cliente mayor de 18 años.</p>' +
     '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button>' +
-    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div></div>';
+    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' + sgTabla(precio) + '</div>';
+}
+// Tabla oficial de primas por rango (capacitación Insurama): [desde, hasta, anual, bianual]
+var SG_TABLA = [[0,100,13,18],[101,200,38,53],[201,300,63,88],[301,400,88,123],[401,500,113,158],[501,600,138,193],[601,700,163,228],[701,800,188,263],
+  [801,900,213,298],[901,1000,238,333],[1001,1100,263,368],[1101,1200,288,403],[1201,1300,313,438],[1301,1400,338,473],[1401,1500,363,508],[1501,1600,388,543],
+  [1601,1700,413,578],[1701,1800,438,613],[1801,1900,463,648],[1901,2000,488,683],[2001,3000,625,875],[3001,4000,875,1225],[4001,5000,1125,1575],[5001,6000,1375,1925]];
+function sgTabla(precio) {
+  var n = function (v) { return v.toLocaleString('en-US'); };
+  return '<div class="sg-tb"><div class="sg-tbh"><b>Tabla de precios</b><span>Valor del equipo · prima</span></div><table><thead><tr><th>Valor del equipo</th><th>Anual<small>25%</small></th><th>Bianual<small>35%</small></th></tr></thead><tbody>' +
+    SG_TABLA.map(function (r) { var on = precio >= r[0] && precio <= r[1] + 0.99;
+      return '<tr' + (on ? ' class="on"' : '') + '><td>S/ ' + n(r[0]) + ' – ' + n(r[1]) + '</td><td>S/ ' + n(r[2]) + '</td><td>S/ ' + n(r[3]) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
 }
 function sgAbrir(precio) {
   var ok = '<svg class="ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -3543,7 +3575,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.56.5';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.57.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
