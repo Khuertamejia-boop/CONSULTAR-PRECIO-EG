@@ -832,7 +832,8 @@ header{background:transparent;border:0}
 .st-q input{background:#000;border-color:#2f3148;color:#fff}
 .st-q input:focus{border-color:#22d3ee}
 .st-list{background:#000;box-shadow:inset 0 0 0 1px #26283d}
-.st-row,.st-n{background:rgba(48,209,88,.16);color:#30d158}
+.st-row{border-color:#26283d}
+.st-n{background:rgba(48,209,88,.16);color:#30d158}
 .st-n.cero{background:#1c1c1e;color:#8e8e93}
 .st-back,.st-ato.cero{background:#3a3a3c}
 .st-msg.err{color:#ff6961}
@@ -851,6 +852,11 @@ header{background:transparent;border:0}
 .st-des .tot span{font-weight:700;color:#000}
 .st-des .ok b{color:#0e7490}
 @media(prefers-color-scheme:dark){.st-des{background:#000;box-shadow:inset 0 0 0 1px #26283d}.st-des div{border-color:#26283d;color:#c7c7cc}.st-des b,.st-des .tot span{color:#fff}.st-des .ok b{color:#22d3ee}}
+.st-tip{margin:-4px 4px 0;font-size:12.5px;line-height:1.4;color:#8e8e93}
+.st-exh{align-self:stretch;padding:10px 14px;border-radius:12px;background:#fff4e0;color:#8a5a00;font-size:13.5px;line-height:1.4;text-align:center}
+.st-rel{align-self:stretch;text-align:left;margin-top:6px}
+.st-rel h4{margin:0 0 6px 4px;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#0e7490}
+@media(prefers-color-scheme:dark){.st-exh{background:rgba(255,159,10,.15);color:#ffb340}.st-rel h4{color:#22d3ee}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1312,6 +1318,10 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .sc-top b{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 14px);line-height:44px;white-space:nowrap;font-size:16px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 .sc-hint{position:absolute;left:16px;right:16px;top:calc(58% + 18px);text-align:center;font-size:15px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .sc-hint small{display:block;margin-top:5px;font-size:12.5px;font-weight:500;color:#d6d9ea}
+.sc-modo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.55);white-space:nowrap}
+.sc-modo button{height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#d6d9ea;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sc-modo button.on{background:#fff;color:#111}
+.sc-cam.num .sc-frame u{display:none}
 .sc-bot{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:flex}
 .sc-bot button{flex:1;height:50px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
 @media(prefers-color-scheme:dark){
@@ -1426,7 +1436,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.62.0</div>
+  <div style="margin-top:10px">Versión 3.63.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1715,7 +1725,13 @@ function stCargar() {
     sc.src = 'stock.js?v=' + APP_VERSION; sc.onload = function () { window.STOCK ? ok(window.STOCK) : ko(); }; sc.onerror = ko;
     document.head.appendChild(sc);
   }).then(function (S) {
-    if (!_st.idx) { _st.idx = {}; S.items.forEach(function (x) { _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + x[0]).replace(/[^A-Z0-9]+/g, ' ') + ' '; }); }
+    if (!_st.idx) {
+      _st.idx = {}; _st.dda = {};
+      S.items.forEach(function (x) {
+        _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + x[0]).replace(/[^A-Z0-9]+/g, ' ') + ' ';
+        var m = /^\s*2DA\s+(\d{6,8})/i.exec(x[1]); if (m) { x.dda = +m[1]; (_st.dda[x.dda] = _st.dda[x.dda] || []).push(x); }
+      });
+    }
     return S;
   });
   stCargar._p.catch(function () { stCargar._p = null; });
@@ -1728,6 +1744,7 @@ function stAbrir(escanear) {
     '<h2 class="egf-h1">Stock referencial</h2><p class="st-sub" id="stSub">Electro · cargando…</p>' +
     '<div class="st-q"><input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" oninput="stBuscar(this.value)">' +
     '<button type="button" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div>' +
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<p class="st-tip">En iPhone también puedes mantener presionado el campo y elegir <b>“Escanear texto”</b>.</p>' : '') +
     '<div id="stRes"><p class="st-msg">Escanea la etiqueta del producto o escribe su SKU, código o modelo.</p></div>' +
     '<p class="st-nt" id="stNt"></p></div>';
   mcSheet(h);
@@ -1748,6 +1765,7 @@ function stBuscar(v) {
   var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
   if (!q) { box.innerHTML = '<p class="st-msg">Escanea la etiqueta del producto o escribe su SKU, código o modelo.</p>'; return; }
   if (/^\d{13}$/.test(q)) return stCodigo(q, true);
+  if (/^\d{8}$/.test(q) && stExhib(q)) return stVer(stExhib(q), '', true, q);
   if (/^\d{8}$/.test(q) && _st.idx[+q]) return stVer(+q, '', true);
   // palabras cortas (1–2 letras) deben empezar palabra: “65 u” no trae “365”
   var tk = q.replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
@@ -1764,13 +1782,14 @@ function stBuscar(v) {
 function stCodigo(c, tecleado) {
   stCargar().then(function () {
     var q = document.getElementById('stQ'); if (q && !tecleado) { q.value = c; _st.q = c; }
-    var sku = parseInt(String(c).slice(4, 12), 10);
+    var skuS = String(c).slice(4, 12), sku = parseInt(skuS, 10), ev = stExhib(skuS);
+    if (ev) return stVer(ev, '', true, c);
     if (_st.idx[sku]) return stVer(sku, c, true);
     var box = document.getElementById('stRes'); if (!box) return;
     box.innerHTML = '<div class="st-det"><div class="st-bc">' + buildBarcode(c) + '</div><p class="st-msg">El SKU <b>' + String(c).slice(4, 12) + '</b> no está en el reporte de stock de Electro al ' + stFecha(STOCK.fecha) + '. Puede no tener stock en Atocongo o ser de otra división.</p></div>';
   });
 }
-function stVer(sku, code, sinVolver) {
+function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
   if (!code) {
     var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
@@ -1778,14 +1797,14 @@ function stVer(sku, code, sinVolver) {
     var armado = true;
   }
   var a = x[5] || 0;
-  box.innerHTML = '<div class="st-det">' + (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
+  box.innerHTML = '<div class="st-det">' + (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') + (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     (code ? '<div class="st-bc">' + buildBarcode(code) + bcCopyBtn(code) + (armado ? '<small>Código armado con el SKU</small>' : '') + '</div>' : '') +
     '<h3>' + mcEsc(x[1]) + '</h3><div class="meta">' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + ' · ' + mcEsc(x[4]) + ' · SKU ' + x[0] + '</div>' +
     '<div class="st-ato' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + ' para venta</span></div>' + stDesglose(x) +
     '<div class="st-acts">' + (code ? '<a class="st-lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
       '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio en el lector</a>' +
       '<small>Se copia el código: en la lupa 🔍 mantén presionado y elige Pegar</small>' : '') +
-      '<button type="button" class="st-eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div></div>';
+      '<button type="button" class="st-eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' + stRelacionados(x) + '</div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
 // v3.62: desglose del stock de Atocongo (total, disponible para venta y lo que no se puede vender)
@@ -1796,6 +1815,53 @@ function stDesglose(x) {
   return '<div class="st-des">' + filas.filter(function (f, i) { return i === 0 || (i > 1 && f[1] > 0); }).map(function (f) {
     return '<div class="' + (f[2] || '') + '"><span>' + f[0] + '</span><b>' + f[1] + '</b></div>';
   }).join('') + '</div>';
+}
+// v3.63 · Productos relacionados: otros colores del mismo modelo, unidades "2DA" y parecidos
+function stExhib(sku) {
+  var m = window.EXHIB_VENTA || {}, v = m[String(sku)] || m[String(+sku)];
+  return v && _st.idx && _st.idx[+v] ? +v : 0;
+}
+var ST_STOP = ' BUNDLE T U TU TV 2DA CON DE Y EL LA PARA NEGRO NEGR BLANC BLANCO BLANCA AZUL AZULO CELES CELESTE ROSAD ROSA ROSADO VERDE GRIS PLATA PLATEADO DORADO DORAD MORAD MORADO ROJO AMARILLO NARANJA BEIGE CREMA VIOLE VIOLETA PLA GRAFITO TITANIO NARAN AZCLA AZOSC NAROS NEW V ';
+function stTok(x) {
+  if (x.tk) return x.tk;
+  x.tk = stNorm(x[1]).replace(/^\s*2DA\s+\d+\s*-?/, ' ').split(/[^A-Z0-9]+/).filter(function (t) { return t.length > 1 && ST_STOP.indexOf(' ' + t + ' ') < 0 && !/^\d{7,}$/.test(t); });
+  return x.tk;
+}
+function stEsModelo(t) { return /[A-Z]/.test(t) && /\d/.test(t) && !/^\d+(GB|TB|MP|W|HZ|P|MAH|KG|L|LT|M|CM|PULG|MM)$/.test(t); }
+function stFila(x, extra) {
+  var a = x[5] || 0;
+  return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')"><span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small></span>' +
+    '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
+}
+function stRelacionados(x) {
+  var ya = {}, h = '', sec = function (t, arr, extra) {
+    if (!arr.length) return '';
+    arr.forEach(function (i) { ya[i[0]] = 1; });
+    return '<div class="st-rel"><h4>' + t + '</h4><div class="st-list">' + arr.map(function (i) { return stFila(i, extra && extra(i)); }).join('') + '</div></div>';
+  };
+  ya[x[0]] = 1;
+  // 1) mismo modelo (el reporte agrupa los colores con un código de modelo)
+  var key = x[12] || x[0];
+  var col = STOCK.items.filter(function (i) { return i[0] !== x[0] && (i[12] || i[0]) === key; }).sort(function (a, b) { return b[5] - a[5]; });
+  h += sec('Otros colores del mismo modelo', col);
+  // 2) unidades "2DA": esta es la 2DA de otro SKU, o este SKU tiene unidades 2DA
+  var dd = [];
+  if (x.dda && _st.idx[x.dda] && !ya[x.dda]) dd.push(_st.idx[x.dda]);
+  (_st.dda[x[0]] || []).forEach(function (i) { if (!ya[i[0]]) dd.push(i); });
+  h += sec(x.dda ? 'Producto original (esta es una unidad 2DA)' : 'Unidades 2DA de este producto', dd);
+  if (x.dda && !_st.idx[x.dda]) h += '<p class="st-msg">Es una unidad 2DA del SKU ' + x.dda + ', que no tiene stock en el reporte.</p>';
+  // 3) parecidos: misma marca y departamento, comparten el modelo y la mayoría de palabras
+  var tx = stTok(x), mx = tx.filter(stEsModelo);
+  if (mx.length) {
+    var par = STOCK.items.filter(function (i) { return !ya[i[0]] && i[2] === x[2] && i[3] === x[3]; }).map(function (i) {
+      var ti = stTok(i), com = ti.filter(function (t) { return tx.indexOf(t) >= 0; });
+      if (!com.some(stEsModelo)) return null;
+      var uni = tx.length + ti.filter(function (t) { return tx.indexOf(t) < 0; }).length;
+      return [i, com.length / uni];
+    }).filter(function (r) { return r && r[1] >= 0.5; }).sort(function (a, b) { return (b[1] - a[1]) || (b[0][5] - a[0][5]); }).slice(0, 4).map(function (r) { return r[0]; });
+    h += sec('Productos parecidos', par);
+  }
+  return h;
 }
 // v3.60: "Vender con EG" → va a la calculadora con la categoría del producto y el precio listo para escribir
 function stVender(sku) {
@@ -2055,9 +2121,10 @@ function scAbrir(modo) {
     '<button type="button" id="scGiro" onclick="scGiro()" aria-label="Cambiar cámara" hidden>' + SC_GIRO + '</button>' +
     '<button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></span></div>' +
     '<div class="sc-hint" id="scHint">Abriendo la cámara…</div>' +
+    '<div class="sc-modo" role="tablist"><button type="button" role="tab" id="scMB" class="on" onclick="scModo(\'barras\')">Código de barras</button><button type="button" role="tab" id="scMN" onclick="scModo(\'numero\')">Número impreso</button></div>' +
     '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ ' + (modo ? 'Ingresar manualmente' : 'Escribir el código') + '</button></div>';
   document.body.appendChild(cam);
-  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo, n: 0 };
+  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo, n: 0, lee: 'barras' };
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { _sc.ac = new AC(); _sc.ac.resume && _sc.ac.resume(); } } catch (e) {}
   var st = _sc;
   cam.addEventListener('click', function (e) { if (!e.target.closest('button')) scFoco(st); });
@@ -2072,8 +2139,8 @@ function scAbrir(modo) {
     if (!stream) return;
     if (!st.vivo) { scParar(stream); return; }
     scUsar(st, stream);
-    document.getElementById('scHint').innerHTML = 'Apunta al código de barras<small>Se lee solo · ' + (SC_ANDROID ? 'Si se ve borroso, aleja un poco el celular o toca la pantalla para enfocar' : 'Si se ve borroso, aleja un poco el celular') + '</small>';
-    scLoop(st);
+    st.listo = true;
+    if (safeGet('eg_sc_lee') === 'numero') scModo('numero'); else { scHintBarras(); scLoop(st); }
     if (SC_ANDROID) scCamaras(st, !guardada);
   }).catch(function (e) {
     var cam = !e || e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'permiso' : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' || e.name === 'NotReadableError' ? 'cam' : 'lib';
@@ -2082,6 +2149,78 @@ function scAbrir(modo) {
       : cam === 'cam' ? 'No se pudo abrir la cámara. Cierra otras apps que la usen y vuelve a intentar.'
       : 'No se pudo cargar el lector. Revisa tu conexión y vuelve a intentar.'), st.modo);
   });
+}
+function scHintBarras() { var h = document.getElementById('scHint'); if (h) h.innerHTML = 'Apunta al código de barras<small>Se lee solo · ' + (SC_ANDROID ? 'Si se ve borroso, aleja un poco el celular o toca la pantalla para enfocar' : 'Si se ve borroso, aleja un poco el celular') + '</small>'; }
+// v3.63 · "Número impreso": lee con la cámara el número de 13 dígitos de etiquetas sin código de barras (OCR, se descarga solo al usarlo)
+function scModo(m) {
+  var st = _sc; if (!st) return;
+  st.lee = m === 'numero' ? 'numero' : 'barras'; safeSet('eg_sc_lee', st.lee); st.hits = {};
+  document.getElementById('scMB').classList.toggle('on', st.lee === 'barras');
+  document.getElementById('scMN').classList.toggle('on', st.lee === 'numero');
+  st.cam.classList.toggle('num', st.lee === 'numero');
+  clearTimeout(st.t);
+  if (!st.listo) return;
+  if (st.lee === 'barras') { scHintBarras(); scLoop(st); return; }
+  var h = document.getElementById('scHint');
+  h.innerHTML = 'Encuadra el número de 13 dígitos<small>' + (scOcr._w ? 'Mantén el celular quieto y con buena luz' : 'Preparando el lector de números… (solo la primera vez, unos segundos)') + '</small>';
+  scOcr().then(function () {
+    if (!st.vivo || st.lee !== 'numero') return;
+    h.innerHTML = 'Encuadra el número de 13 dígitos<small>Mantén el celular quieto y con buena luz</small>';
+    scLoopNum(st);
+  }, function () {
+    if (!st.vivo || st.lee !== 'numero') return;
+    h.innerHTML = 'No se pudo cargar el lector de números<small>Revisa tu conexión o usa “' + (st.modo ? 'Ingresar manualmente' : 'Escribir el código') + '”</small>';
+  });
+}
+function scOcr() {
+  if (scOcr._p) return scOcr._p;
+  scOcr._p = new Promise(function (ok, ko) {
+    var go = function () {
+      Tesseract.createWorker('eng', 1, { workerPath: 'lib/ocr/worker.min.js?v=' + APP_VERSION, corePath: 'lib/ocr/', langPath: 'lib/ocr', gzip: true, cacheMethod: 'write', logger: function () {} })
+        .then(function (w) { return w.setParameters({ tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: '11' }).then(function () { scOcr._w = w; ok(w); }); }, ko);
+    };
+    if (window.Tesseract) return go();
+    var sc = document.createElement('script'); sc.src = 'lib/ocr/tesseract.min.js?v=' + APP_VERSION; sc.onload = go; sc.onerror = ko;
+    document.head.appendChild(sc);
+  });
+  scOcr._p.catch(function () { scOcr._p = null; });
+  return scOcr._p;
+}
+// Busca en el texto leído un código Ripley de 13 dígitos (empieza con 20) con dígito de control válido
+function scNumeros(txt) {
+  var out = [];
+  String(txt || '').split(/\n/).forEach(function (l) {
+    var d = l.replace(/\D/g, '');
+    for (var i = 0; i + 13 <= d.length; i++) { var c = d.substr(i, 13); if (/^2\d/.test(c) && eanValido(c) && out.indexOf(c) < 0) out.push(c); }
+  });
+  return out;
+}
+function scLoopNum(st) {
+  if (!st.vivo || st.lee !== 'numero') return;
+  var v = st.video, vw = v.videoWidth, vh = v.videoHeight, w = scOcr._w;
+  if (!w || !st.stream || !vw || !vh || v.readyState < 2) { st.t = setTimeout(function () { scLoopNum(st); }, 200); return; }
+  var ew = v.clientWidth, eh = v.clientHeight, k = Math.max(ew / vw, eh / vh), ox = (ew - vw * k) / 2, oy = (eh - vh * k) / 2;
+  var fx = ew * 0.04, fw = ew * 0.92, fy = eh * 0.32, fh = eh * 0.28;
+  var sx = Math.max(0, (fx - ox) / k), sy = Math.max(0, (fy - oy) / k);
+  var sw = Math.min(vw - sx, fw / k), sh = Math.min(vh - sy, fh / k);
+  var esc = Math.min(2, 1400 / sw), cw = Math.round(sw * esc), chh = Math.round(sh * esc);
+  var cv = st.cvn || (st.cvn = document.createElement('canvas'));
+  if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; }
+  var cx = cv.getContext('2d', { willReadFrequently: true });
+  cx.filter = 'grayscale(1) contrast(1.6)';
+  cx.drawImage(v, sx, sy, sw, sh, 0, 0, cw, chh);
+  cx.filter = 'none';
+  w.recognize(cv).then(function (r) {
+    if (!st.vivo || st.lee !== 'numero') return;
+    var cs = scNumeros(r && r.data && r.data.text), hit = '';
+    cs.forEach(function (c) {
+      st.hits[c] = (st.hits[c] || 0) + 1;
+      // basta una lectura si el código está en el stock; si no, que se repita
+      if (!hit && (st.hits[c] >= 2 || (st.modo === 'stock' && _st.idx && (_st.idx[parseInt(c.slice(4, 12), 10)] || (window.EXHIB_VENTA && EXHIB_VENTA[c.slice(4, 12)]))))) hit = c;
+    });
+    if (hit) return scLeido(st, hit);
+    st.t = setTimeout(function () { scLoopNum(st); }, 150);
+  }, function () { if (st.vivo) st.t = setTimeout(function () { scLoopNum(st); }, 600); });
 }
 function scUsar(st, stream) {
   if (st.stream && st.stream !== stream) scParar(st.stream);
@@ -2137,7 +2276,7 @@ function scGiro() {
   var h = document.getElementById('scHint'); if (h) h.innerHTML = 'Cámara ' + (sig + 1) + ' de ' + st.cams.length + '<small>Si no lee bien, prueba con otra</small>';
 }
 function scLoop(st) {
-  if (!st.vivo) return;
+  if (!st.vivo || st.lee === 'numero') return;
   var v = st.video, vw = v.videoWidth, vh = v.videoHeight;
   if (!st.stream || !vw || !vh || v.readyState < 2 || (!st.bd && !st.zx)) { st.t = setTimeout(function () { scLoop(st); }, 120); return; }
   // Zona del marco (pantalla) → píxeles del video (object-fit: cover), con margen
@@ -2160,7 +2299,7 @@ function scLoop(st) {
       .then(function (rs) { return rs && rs[0] && rs[0].isValid ? String(rs[0].text) : ''; });
   }
   leer.then(function (t) {
-    if (!st.vivo) return;
+    if (!st.vivo || st.lee === 'numero') return;
     var c = String(t || '').replace(/\D/g, '');
     if (eanValido(c)) {
       st.hits[c] = (st.hits[c] || 0) + 1;
@@ -3840,7 +3979,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.62.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.63.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }

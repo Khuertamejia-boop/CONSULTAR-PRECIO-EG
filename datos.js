@@ -249,6 +249,13 @@ var PROMOS_EG = [
 // cat = departamento · marca · pulgadas (TV, agrupa la lista) · grupo (otros dptos., agrupa por modelo) · plan = 'Reparación' (defecto) o 'Reemplazo'
 // corto = nombre corto · sku = 8 dígitos · hasta = último día (opcional) (el código de barras se arma con el prefijo del departamento, TV = 2018)
 var EG_GRATIS_PLAN = 'Reparación 1 año';
+
+// ── Exhibición → Venta (v3.63) ───────────────────────────────────────
+// Equipos cuya unidad de exhibición tiene otro código que el de venta.
+// Al escanear (o escribir) el SKU de exhibición, "Consultar stock" muestra el de venta.
+// Formato: 'SKU exhibición (8 dígitos)': 'SKU venta (8 dígitos)'
+var EXHIB_VENTA = {
+};
 var EG_GRATIS = [
   { cat: 'tv', sku: '35465407', marca: 'TCL', pulgadas: 85, corto: '85C6K', modelo: '85C6K' },
   { cat: 'tv', sku: '35465404', marca: 'TCL', pulgadas: 55, corto: '55C6K', modelo: '55C6K' },
