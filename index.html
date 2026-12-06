@@ -790,6 +790,57 @@ header{background:transparent;border:0}
 .sg-tb tr.on td{background:#0e7490;color:#fff}
 .sg-tbn{color:#9da1bb;border-color:#26283d}
 }
+/* v3.58: Stock referencial */
+.st-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;height:48px;margin:10px auto 0;padding:0 16px;border:0;border-radius:15px;background:#0e7490;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(14,116,144,.3);transition:transform .12s}
+.st-btn:active{transform:scale(.97)}
+.st-sub{margin:-6px 0 0;font-size:14px;color:#6c6c70}
+.st-q{display:flex;gap:8px}
+.st-q input{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #d8d8e0;border-radius:14px;background:#fff;color:#000;font:inherit;font-size:16px;outline:none}
+.st-q input:focus{border-color:#0e7490}
+.st-q button{flex:none;height:48px;padding:0 14px;border:0;border-radius:14px;background:#0e7490;color:#fff;font:inherit;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
+.st-msg{margin:6px 4px;font-size:14px;line-height:1.45;color:#6c6c70}
+.st-msg.err{color:#c4161c}
+.st-list{background:#fff;border-radius:14px;overflow:hidden}
+.st-row{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;padding:9px 14px;border:0;border-bottom:.5px solid #d8d8dc;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.st-row:last-child{border-bottom:0}
+.st-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st-row .tx b{font-size:14.5px;font-weight:700;line-height:1.3}
+.st-row .tx small{font-size:12px;color:#6c6c70}
+.st-n{flex:none;min-width:48px;display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:10px;background:#e8f7ec;color:#1e7b34;font-size:18px;font-weight:800;line-height:1.1}
+.st-n small{font-size:10px;font-weight:700;opacity:.85}
+.st-n.cero{background:#f2f2f7;color:#8e8e93}
+.st-more{font-size:12.5px;color:#8e8e93;text-align:center;margin:2px 0 0}
+.st-back{align-self:flex-start;display:flex;align-items:center;gap:4px;border:0;background:none;color:#0e7490;font:inherit;font-size:15px;font-weight:700;padding:4px 0;cursor:pointer}
+.st-det{display:flex;flex-direction:column;gap:12px}
+.st-det h3{margin:0;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px}
+.st-det .meta{font-size:13px;color:#6c6c70;margin-top:-6px}
+.st-bc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:14px;background:#fff}
+.st-bc .bc-svg{width:100%;height:auto}
+.st-bc small{font-size:12px;color:#8e8e93}
+.st-ato{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#0e7490;color:#fff}
+.st-ato.cero{background:#8e8e93}
+.st-ato b{font-size:40px;font-weight:800;line-height:1}
+.st-ato div{display:flex;flex-direction:column;gap:2px}
+.st-ato span{font-size:16px;font-weight:700}
+.st-ato small{font-size:12.5px;opacity:.9}
+.st-ot h4{margin:2px 0 6px 4px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#0e7490}
+.st-ot .st-list div{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:.5px solid #d8d8dc;font-size:15px}
+.st-ot .st-list div:last-child{border-bottom:0}
+.st-ot .st-list b{font-size:16px;font-weight:800}
+.st-nt{margin:0;font-size:12.5px;line-height:1.4;color:#8e8e93;text-align:center}
+@media(prefers-color-scheme:dark){
+.st-btn{box-shadow:none}
+.st-sub,.st-msg,.st-row .tx small,.st-det .meta{color:#98989f}
+.st-q input{background:#000;border-color:#2f3148;color:#fff}
+.st-q input:focus{border-color:#22d3ee}
+.st-list{background:#000;box-shadow:inset 0 0 0 1px #26283d}
+.st-row,.st-ot .st-list div{border-color:#26283d}
+.st-n{background:rgba(48,209,88,.16);color:#30d158}
+.st-n.cero{background:#1c1c1e;color:#8e8e93}
+.st-back,.st-ot h4{color:#22d3ee}
+.st-ato.cero{background:#3a3a3c}
+.st-msg.err{color:#ff6961}
+}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1323,6 +1374,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
       <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal"/></div>
     </div>
     <button type="button" class="vc-btn" id="vcBtn" hidden onclick="vcAbrir()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg><span>Ver códigos de <b id="vcCat"></b></span></button>
+    <button type="button" class="st-btn" onclick="stAbrir()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Ver stock referencial</span></button>
     <div class="tools-row" id="toolsRow">
       <a class="autoconsulta-link" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span class="lbl-full">Consultar Precio</span><span class="lbl-short">Consultar Precio</span></a>
       <a class="autoconsulta-link" id="stockLink" href="#" target="gran_volumen" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Gran Volumen</span></a>
@@ -1364,7 +1416,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.57.2</div>
+  <div style="margin-top:10px">Versión 3.58.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1642,6 +1694,88 @@ function vcZoom(i) {
   f.hidden = false;
 }
 function vcZoomX() { var f = document.getElementById('vcFull'); if (f) f.hidden = true; }
+// ── v3.58 · Stock referencial Electro (stock.js se carga solo al abrir) ──
+var ST_DEP_CAT = { D103: 'audio', D113: 'computo', D122: 'electro', D123: 'electronicamenor', D136: 'lineablanca', D171: 'tv', D172: 'consolas', D191: 'telefonia', D200: 'cuidado', D489: 'electro', D502: 'electronicamenor' };
+var _st = { idx: null, q: '' };
+function stCargar() {
+  if (stCargar._p) return stCargar._p;
+  stCargar._p = new Promise(function (ok, ko) {
+    if (window.STOCK) return ok(window.STOCK);
+    var sc = document.createElement('script');
+    sc.src = 'stock.js?v=' + APP_VERSION; sc.onload = function () { window.STOCK ? ok(window.STOCK) : ko(); }; sc.onerror = ko;
+    document.head.appendChild(sc);
+  }).then(function (S) {
+    if (!_st.idx) { _st.idx = {}; S.items.forEach(function (x) { _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + x[0]).replace(/[^A-Z0-9]+/g, ' ') + ' '; }); }
+    return S;
+  });
+  stCargar._p.catch(function () { stCargar._p = null; });
+  return stCargar._p;
+}
+function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
+function stAbrir() {
+  var h = mcTop('') + '<div class="cli-body egf-body st-body">' +
+    '<h2 class="egf-h1">Stock referencial</h2><p class="st-sub" id="stSub">Electro · cargando…</p>' +
+    '<div class="st-q"><input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" oninput="stBuscar(this.value)">' +
+    '<button type="button" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div>' +
+    '<div id="stRes"><p class="st-msg">Escanea la etiqueta del producto o escribe su SKU, código o modelo.</p></div>' +
+    '<p class="st-nt" id="stNt"></p></div>';
+  mcSheet(h);
+  stCargar().then(function (S) {
+    var f = stFecha(S.fecha);
+    document.getElementById('stSub').textContent = 'Electro · ' + S.items.length.toLocaleString('en-US') + ' productos · al ' + f;
+    document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
+    if (_st.q) { document.getElementById('stQ').value = _st.q; stBuscar(_st.q); }
+  }, function () {
+    document.getElementById('stSub').textContent = 'Electro';
+    document.getElementById('stRes').innerHTML = '<p class="st-msg err">No se pudo cargar el stock. Revisa tu conexión y vuelve a abrir.</p>';
+  });
+}
+function stBuscar(v) {
+  _st.q = v; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
+  var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
+  if (!q) { box.innerHTML = '<p class="st-msg">Escanea la etiqueta del producto o escribe su SKU, código o modelo.</p>'; return; }
+  if (/^\d{13}$/.test(q)) return stCodigo(q, true);
+  if (/^\d{8}$/.test(q) && _st.idx[+q]) return stVer(+q, '', true);
+  // palabras cortas (1–2 letras) deben empezar palabra: “65 u” no trae “365”
+  var tk = q.replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (!tk.length || (/^\d+$/.test(q) && dig.length < 3)) { box.innerHTML = '<p class="st-msg">Sigue escribiendo…</p>'; return; }
+  var res = STOCK.items.filter(function (x) { return tk.every(function (t) { return x.n.indexOf(t.length > 2 ? t : ' ' + t) >= 0; }); });
+  res.sort(function (a, b) { return ((b[5] ? b[5][0] : 0) - (a[5] ? a[5][0] : 0)) || (stOtras(b) - stOtras(a)); });
+  if (!res.length) { box.innerHTML = '<p class="st-msg">No encontré “' + mcEsc(v) + '” en el stock de Electro.</p>'; return; }
+  box.innerHTML = '<div class="st-list">' + res.slice(0, 40).map(function (x) {
+    var a = x[5] ? x[5][0] : 0;
+    return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')"><span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + x[0] + ' · ' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</small></span>' +
+      '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>Atocongo</small></span></button>';
+  }).join('') + '</div>' + (res.length > 40 ? '<p class="st-more">Mostrando 40 de ' + res.length + '. Escribe algo más para afinar.</p>' : '');
+}
+function stOtras(x) { return x[6] ? x[6].reduce(function (s, n) { return s + n; }, 0) : 0; }
+function stCodigo(c, tecleado) {
+  stCargar().then(function () {
+    var q = document.getElementById('stQ'); if (q && !tecleado) { q.value = c; _st.q = c; }
+    var sku = parseInt(String(c).slice(4, 12), 10);
+    if (_st.idx[sku]) return stVer(sku, c, true);
+    var box = document.getElementById('stRes'); if (!box) return;
+    box.innerHTML = '<div class="st-det"><div class="st-bc">' + buildBarcode(c) + '</div><p class="st-msg">El SKU <b>' + String(c).slice(4, 12) + '</b> no está en el reporte de stock de Electro al ' + stFecha(STOCK.fecha) + '. Puede no tener stock o ser de otra división.</p></div>';
+  });
+}
+function stVer(sku, code, sinVolver) {
+  var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
+  if (!code) {
+    var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
+    var r = mcResolve(('00000000' + sku).slice(-8), pref); code = r.ok ? r.code : '';
+    var armado = true;
+  }
+  var a = x[5] || [0, 0, 0, 0], ot = (x[6] || []).map(function (n, i) { return [STOCK.tiendas[i + 1], n]; }).filter(function (t) { return t[1] > 0; }).sort(function (p, q) { return q[1] - p[1]; });
+  var det = [];
+  if (a[1] > a[0]) { det.push('Stock total ' + a[1]); if (a[2]) det.push(a[2] + ' reservado' + (a[2] > 1 ? 's' : '')); if (a[3]) det.push(a[3] + ' no disponible' + (a[3] > 1 ? 's' : '')); }
+  box.innerHTML = '<div class="st-det">' + (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
+    '<h3>' + mcEsc(x[1]) + '</h3><div class="meta">' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + ' · ' + mcEsc(x[4]) + ' · SKU ' + x[0] + '</div>' +
+    (code ? '<div class="st-bc">' + buildBarcode(code) + bcCopyBtn(code) + (armado ? '<small>Código armado con el SKU</small>' : '') + '</div>' : '') +
+    '<div class="st-ato' + (a[0] ? '' : ' cero') + '"><b>' + a[0] + '</b><div><span>' + (a[0] === 1 ? 'disponible' : 'disponibles') + ' en Atocongo</span>' + (det.length ? '<small>' + det.join(' · ') + '</small>' : '') + '</div></div>' +
+    '<div class="st-ot"><h4>Otras tiendas</h4>' + (ot.length ? '<div class="st-list">' + ot.map(function (t) { return '<div><span>' + mcEsc(t[0]) + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>' : '<p class="st-msg">Sin stock disponible en otras tiendas.</p>') + '</div></div>';
+  var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
+}
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
   return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -1852,18 +1986,22 @@ function eanValido(c) {
   var s = 0; for (var i = 0; i < 12; i++) s += +c[i] * (i % 2 ? 3 : 1);
   return (10 - s % 10) % 10 === +c[12];
 }
-function scMsg(t) { var m = document.getElementById('eanMsg'); m.className = 'busca-msg err'; m.textContent = t; }
-function scAbrir() {
+function scMsg(t, modo) {
+  if (modo === 'stock') { var r = document.getElementById('stRes'); if (r) r.innerHTML = '<p class="st-msg err">' + mcEsc(t) + '</p>'; return; }
+  var m = document.getElementById('eanMsg'); m.className = 'busca-msg err'; m.textContent = t;
+}
+function scAbrir(modo) {
   if (_sc) return;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scMsg('Este navegador no permite usar la cámara. Escribe el código.'); return; }
-  document.getElementById('scRes').innerHTML = '';
+  modo = modo === 'stock' ? 'stock' : '';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scMsg('Este navegador no permite usar la cámara. Escribe el código.', modo); return; }
+  if (!modo) document.getElementById('scRes').innerHTML = '';
   var cam = document.createElement('div'); cam.className = 'sc-cam'; cam.id = 'scCam';
   cam.innerHTML = '<video playsinline muted autoplay></video><div class="sc-dim"></div><div class="sc-frame"><i></i><i></i><i></i><i></i><u></u></div>' +
     '<div class="sc-top"><button type="button" onclick="scCerrar()" aria-label="Cerrar">' + SC_X + '</button><b>Escanear código</b><button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></div>' +
     '<div class="sc-hint" id="scHint">Abriendo la cámara…</div>' +
     '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ Escribir el código</button></div>';
   document.body.appendChild(cam);
-  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false };
+  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo };
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { _sc.ac = new AC(); _sc.ac.resume && _sc.ac.resume(); } } catch (e) {}
   var st = _sc;
   Promise.all([
@@ -1881,9 +2019,9 @@ function scAbrir() {
   }).catch(function (e) {
     var cam = !e || e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'permiso' : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' || e.name === 'NotReadableError' ? 'cam' : 'lib';
     scCerrar();
-    scMsg(cam === 'permiso' ? 'No hay permiso para usar la cámara. Actívalo en Ajustes › Safari › Cámara (o en el permiso del sitio) y vuelve a intentar.'
+    scMsg((cam === 'permiso' ? 'No hay permiso para usar la cámara. Actívalo en Ajustes › Safari › Cámara (o en el permiso del sitio) y vuelve a intentar.'
       : cam === 'cam' ? 'No se pudo abrir la cámara. Cierra otras apps que la usen y vuelve a intentar.'
-      : 'No se pudo cargar el lector. Revisa tu conexión y vuelve a intentar.');
+      : 'No se pudo cargar el lector. Revisa tu conexión y vuelve a intentar.'), st.modo);
   });
 }
 function scLoop(st) {
@@ -1923,6 +2061,11 @@ function scBip(st) {
 function scLeido(st, c) {
   st.vivo = false; scBip(st);
   st.cam.classList.add('ok');
+  if (st.modo === 'stock') {
+    document.getElementById('scHint').innerHTML = 'Buscando stock…<small>' + c + '</small>';
+    setTimeout(function () { scCerrar(); stCodigo(c); }, 350);
+    return;
+  }
   // v3.37.3: si es la etiqueta Ripley (empieza con 2…) busca solo en ripley.com.pe.
   // Se abre en la misma ventana porque Safari bloquea ventanas nuevas que no salen de un toque.
   var auto = /^2\d/.test(c);
@@ -1959,7 +2102,7 @@ function scCerrar(escribir) {
   if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
   if (st.ac && st.ac.close) setTimeout(function () { try { st.ac.close(); } catch (e) {} }, 300);
   if (st.cam.parentNode) st.cam.parentNode.removeChild(st.cam);
-  if (escribir) document.getElementById('eanInput').focus();
+  if (escribir) { var q = document.getElementById(st.modo === 'stock' ? 'stQ' : 'eanInput'); if (q) q.focus(); }
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && _sc) scCerrar(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && _sc) scCerrar(); });
@@ -3577,7 +3720,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.57.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.58.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
