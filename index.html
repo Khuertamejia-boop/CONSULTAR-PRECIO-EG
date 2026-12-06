@@ -837,6 +837,13 @@ header{background:transparent;border:0}
 .st-back,.st-ato.cero{background:#3a3a3c}
 .st-msg.err{color:#ff6961}
 }
+.st-acts{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
+.st-acts>a,.st-acts>button{width:100%;height:50px;border-radius:14px;font:inherit;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;transition:transform .12s}
+.st-acts>a:active,.st-acts>button:active{transform:scale(.97)}
+.st-lec{border:1.5px solid #0e7490;background:transparent;color:#0e7490}
+.st-acts small{font-size:12px;color:#8e8e93;margin:-2px 0 6px}
+.st-eg{border:0;background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+@media(prefers-color-scheme:dark){.st-lec{border-color:#22d3ee;color:#22d3ee}.st-eg{background:#2f5fe0;box-shadow:none}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1411,7 +1418,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.59.0</div>
+  <div style="margin-top:10px">Versión 3.60.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1764,8 +1771,24 @@ function stVer(sku, code, sinVolver) {
   box.innerHTML = '<div class="st-det">' + (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     (code ? '<div class="st-bc">' + buildBarcode(code) + bcCopyBtn(code) + (armado ? '<small>Código armado con el SKU</small>' : '') + '</div>' : '') +
     '<h3>' + mcEsc(x[1]) + '</h3><div class="meta">' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + ' · ' + mcEsc(x[4]) + ' · SKU ' + x[0] + '</div>' +
-    '<div class="st-ato' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span></div></div>';
+    '<div class="st-ato' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span></div>' +
+    '<div class="st-acts">' + (code ? '<a class="st-lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
+      '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio en el lector</a>' +
+      '<small>Se copia el código: en la lupa 🔍 mantén presionado y elige Pegar</small>' : '') +
+      '<button type="button" class="st-eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div></div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
+}
+// v3.60: "Vender con EG" → va a la calculadora con la categoría del producto y el precio listo para escribir
+function stVender(sku) {
+  var x = _st.idx && _st.idx[sku]; if (!x) return;
+  var key = ST_DEP_CAT[x[3]], chip = key && document.querySelector('#chipsRow .chip[data-cat="' + key + '"]');
+  mcClose();
+  var pr = document.getElementById('precio'); pr.value = '';
+  if (chip) applyCat(key, chip.getAttribute('data-lbl'), chip); else autoCalc();
+  pr.focus();
+  try { pr.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  var t = document.getElementById('shareToast');
+  if (t) { t.textContent = (chip ? (chip.getAttribute('data-lbl') || '') + ' · ' : '') + 'Escribe el precio del lector'; t.classList.add('show'); clearTimeout(stVender._t); stVender._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
 }
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
@@ -3711,7 +3734,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.59.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.60.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
