@@ -1300,8 +1300,9 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .sc-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0}
 .sc-top button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sc-top button.on{background:#fff;color:#111}
-.sc-top button[hidden]{visibility:hidden;display:flex}
-.sc-top b{font-size:16px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sc-top button[hidden]{display:none}
+.sc-r{display:flex;gap:8px}
+.sc-top b{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 14px);line-height:44px;white-space:nowrap;font-size:16px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 .sc-hint{position:absolute;left:16px;right:16px;top:calc(58% + 18px);text-align:center;font-size:15px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .sc-hint small{display:block;margin-top:5px;font-size:12.5px;font-weight:500;color:#d6d9ea}
 .sc-bot{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:flex}
@@ -1418,7 +1419,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.60.1</div>
+  <div style="margin-top:10px">Versión 3.61.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2006,6 +2007,27 @@ function scMsg(t, modo) {
   if (modo === 'stock') { var r = document.getElementById('stRes'); if (r) r.innerHTML = '<p class="st-msg err">' + mcEsc(t) + '</p>'; return; }
   var m = document.getElementById('eanMsg'); m.className = 'busca-msg err'; m.textContent = t;
 }
+// v3.61 · Escáner optimizado para Android:
+//  - Usa el lector nativo del celular (BarcodeDetector de Chrome/Android) cuando existe; zxing queda de respaldo (y es el lector en iPhone).
+//  - Elige la cámara trasera principal (muchos Android abren la gran angular o la macro, que enfocan mal) y la recuerda.
+//  - Enfoque continuo, un poco de zoom para no acercar tanto el celular, tocar la pantalla vuelve a enfocar y botón para cambiar de cámara.
+//  - zxing alterna dos binarizadores (mejor con poca luz o etiquetas brillantes).
+var SC_ANDROID = /Android/i.test(navigator.userAgent || '');
+var SC_CAM_KEY = 'eg_sc_cam';
+var SC_GIRO = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.6-2h6.4l1.6 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15.6 12.4A3.6 3.6 0 1 1 14.5 10"/><path d="M15.2 8.6v2.2H13"/></svg>';
+function scDetector() {
+  if (scDetector._p) return scDetector._p;
+  scDetector._p = !('BarcodeDetector' in window) ? Promise.resolve(null) : Promise.resolve().then(function () {
+    return BarcodeDetector.getSupportedFormats();
+  }).then(function (f) { return f && f.indexOf('ean_13') >= 0 ? new BarcodeDetector({ formats: ['ean_13'] }) : null; }).catch(function () { return null; });
+  return scDetector._p;
+}
+function scVideo(id) {
+  var v = { width: { ideal: 1920 }, height: { ideal: 1080 } };
+  if (id) v.deviceId = { exact: id }; else v.facingMode = { ideal: 'environment' };
+  return navigator.mediaDevices.getUserMedia({ audio: false, video: v });
+}
+function scParar(stream) { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); }
 function scAbrir(modo) {
   if (_sc) return;
   modo = modo === 'stock' ? 'stock' : '';
@@ -2013,37 +2035,95 @@ function scAbrir(modo) {
   if (!modo) document.getElementById('scRes').innerHTML = '';
   var cam = document.createElement('div'); cam.className = 'sc-cam'; cam.id = 'scCam';
   cam.innerHTML = '<video playsinline muted autoplay></video><div class="sc-dim"></div><div class="sc-frame"><i></i><i></i><i></i><i></i><u></u></div>' +
-    '<div class="sc-top"><button type="button" onclick="scCerrar()" aria-label="Cerrar">' + SC_X + '</button><b>Escanear código</b><button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></div>' +
+    '<div class="sc-top"><button type="button" onclick="scCerrar()" aria-label="Cerrar">' + SC_X + '</button><b>Escanear código</b><span class="sc-r">' +
+    '<button type="button" id="scGiro" onclick="scGiro()" aria-label="Cambiar cámara" hidden>' + SC_GIRO + '</button>' +
+    '<button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></span></div>' +
     '<div class="sc-hint" id="scHint">Abriendo la cámara…</div>' +
     '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ ' + (modo ? 'Ingresar manualmente' : 'Escribir el código') + '</button></div>';
   document.body.appendChild(cam);
-  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo };
+  _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo, n: 0 };
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { _sc.ac = new AC(); _sc.ac.resume && _sc.ac.resume(); } } catch (e) {}
   var st = _sc;
-  Promise.all([
-    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }),
-    scLib()
-  ]).then(function (r) {
-    if (!st.vivo) { r[0].getTracks().forEach(function (t) { t.stop(); }); return; }
-    st.stream = r[0]; st.zx = r[1]; st.video.srcObject = st.stream;
-    var p = st.video.play(); if (p && p.catch) p.catch(function () {});
-    var tr = st.stream.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
-    if (caps.torch) document.getElementById('scLuz').hidden = false;
-    if (caps.focusMode && caps.focusMode.indexOf('continuous') >= 0) tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () {});
-    document.getElementById('scHint').innerHTML = 'Apunta al código de barras<small>Se lee solo · Si se ve borroso, aleja un poco el celular</small>';
+  cam.addEventListener('click', function (e) { if (!e.target.closest('button')) scFoco(st); });
+  var guardada = SC_ANDROID ? safeGet(SC_CAM_KEY) : '';
+  var abrir = guardada ? scVideo(guardada).catch(function () { try { localStorage.removeItem(SC_CAM_KEY); } catch (e) {} return scVideo(); }) : scVideo();
+  Promise.all([abrir, scDetector()]).then(function (r) {
+    if (!st.vivo) { scParar(r[0]); return null; }
+    st.bd = r[1];
+    if (st.bd) { scLib().then(function (zx) { st.zx = zx; }, function () {}); return r[0]; }  // nativo listo; zxing de respaldo en segundo plano
+    return scLib().then(function (zx) { st.zx = zx; return r[0]; }, function (e) { scParar(r[0]); throw e; });
+  }).then(function (stream) {
+    if (!stream) return;
+    if (!st.vivo) { scParar(stream); return; }
+    scUsar(st, stream);
+    document.getElementById('scHint').innerHTML = 'Apunta al código de barras<small>Se lee solo · ' + (SC_ANDROID ? 'Si se ve borroso, aleja un poco el celular o toca la pantalla para enfocar' : 'Si se ve borroso, aleja un poco el celular') + '</small>';
     scLoop(st);
+    if (SC_ANDROID) scCamaras(st, !guardada);
   }).catch(function (e) {
     var cam = !e || e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'permiso' : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' || e.name === 'NotReadableError' ? 'cam' : 'lib';
     scCerrar();
-    scMsg((cam === 'permiso' ? 'No hay permiso para usar la cámara. Actívalo en Ajustes › Safari › Cámara (o en el permiso del sitio) y vuelve a intentar.'
+    scMsg((cam === 'permiso' ? (SC_ANDROID ? 'No hay permiso para usar la cámara. Toca el candado junto a la dirección › Permisos › Cámara › Permitir, y vuelve a intentar.' : 'No hay permiso para usar la cámara. Actívalo en Ajustes › Safari › Cámara (o en el permiso del sitio) y vuelve a intentar.')
       : cam === 'cam' ? 'No se pudo abrir la cámara. Cierra otras apps que la usen y vuelve a intentar.'
       : 'No se pudo cargar el lector. Revisa tu conexión y vuelve a intentar.'), st.modo);
   });
 }
+function scUsar(st, stream) {
+  if (st.stream && st.stream !== stream) scParar(st.stream);
+  st.stream = stream; st.video.srcObject = stream; st.hits = {};
+  var p = st.video.play(); if (p && p.catch) p.catch(function () {});
+  var tr = stream.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+  st.tr = tr; st.caps = caps || {}; st.luz = false;
+  var luz = document.getElementById('scLuz'); if (luz) { luz.hidden = !st.caps.torch; luz.classList.remove('on'); }
+  var adv = [];
+  if (st.caps.focusMode && st.caps.focusMode.indexOf('continuous') >= 0) adv.push({ focusMode: 'continuous' });
+  // Android: zoom 1.5× para leer sin acercar tanto (muchas cámaras no enfocan a menos de 10–15 cm)
+  if (SC_ANDROID && st.caps.zoom && st.caps.zoom.max >= 1.5) adv.push({ zoom: Math.max(st.caps.zoom.min || 1, 1.5) });
+  if (adv.length && tr.applyConstraints) tr.applyConstraints({ advanced: adv }).catch(function () {});
+}
+function scFoco(st) {
+  if (!st || !st.tr || !st.caps.focusMode || !st.tr.applyConstraints) return;
+  var fm = st.caps.focusMode;
+  if (fm.indexOf('single-shot') >= 0) st.tr.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] }).then(function () {
+    setTimeout(function () { if (st.vivo && fm.indexOf('continuous') >= 0) st.tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () {}); }, 900);
+  }).catch(function () {});
+  else if (fm.indexOf('continuous') >= 0) st.tr.applyConstraints({ advanced: [{ focusMode: 'manual' }] }).catch(function () {}).then(function () { return st.tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); }).catch(function () {});
+}
+// Cámaras traseras del Android; la principal suele llamarse "camera2 0, facing back"
+function scCamaras(st, elegir) {
+  if (!navigator.mediaDevices.enumerateDevices) return;
+  navigator.mediaDevices.enumerateDevices().then(function (ds) {
+    if (!st.vivo) return;
+    var tras = ds.filter(function (d) { return d.kind === 'videoinput' && !/front|frontal|user|selfie|delan/i.test(d.label || ''); });
+    var back = tras.filter(function (d) { return /back|rear|tras|environment/i.test(d.label || ''); }); if (back.length) tras = back;
+    st.cams = tras;
+    var g = document.getElementById('scGiro'); if (g) g.hidden = tras.length < 2;
+    var actual = st.tr && st.tr.getSettings ? st.tr.getSettings().deviceId : '';
+    if (!elegir || tras.length < 2) { if (actual && tras.length > 1) safeSet(SC_CAM_KEY, actual); return; }
+    var main = tras.filter(function (d) { return /(^|\D)0(\D|$)/.test(d.label || ''); })[0] || tras[0];
+    if (main && main.deviceId && main.deviceId !== actual) scCambiar(st, main.deviceId);
+    else if (actual) safeSet(SC_CAM_KEY, actual);
+  }).catch(function () {});
+}
+function scCambiar(st, id) {
+  if (!st || !st.vivo) return;
+  scParar(st.stream); st.stream = null;
+  scVideo(id).then(function (s) {
+    if (!st.vivo) { scParar(s); return; }
+    scUsar(st, s); safeSet(SC_CAM_KEY, id);
+  }, function () { scVideo().then(function (s) { if (st.vivo) scUsar(st, s); else scParar(s); }, function () {}); });
+}
+function scGiro() {
+  var st = _sc; if (!st || !st.cams || st.cams.length < 2) return;
+  var actual = st.tr && st.tr.getSettings ? st.tr.getSettings().deviceId : '', i = -1;
+  st.cams.forEach(function (d, k) { if (d.deviceId === actual) i = k; });
+  var sig = (i + 1) % st.cams.length;
+  scCambiar(st, st.cams[sig].deviceId);
+  var h = document.getElementById('scHint'); if (h) h.innerHTML = 'Cámara ' + (sig + 1) + ' de ' + st.cams.length + '<small>Si no lee bien, prueba con otra</small>';
+}
 function scLoop(st) {
   if (!st.vivo) return;
   var v = st.video, vw = v.videoWidth, vh = v.videoHeight;
-  if (!vw || !vh || v.readyState < 2) { st.t = setTimeout(function () { scLoop(st); }, 120); return; }
+  if (!st.stream || !vw || !vh || v.readyState < 2 || (!st.bd && !st.zx)) { st.t = setTimeout(function () { scLoop(st); }, 120); return; }
   // Zona del marco (pantalla) → píxeles del video (object-fit: cover), con margen
   var ew = v.clientWidth, eh = v.clientHeight, k = Math.max(ew / vw, eh / vh), ox = (ew - vw * k) / 2, oy = (eh - vh * k) / 2;
   var fx = ew * 0.02, fw = ew * 0.96, fy = eh * 0.28, fh = eh * 0.36;
@@ -2054,15 +2134,23 @@ function scLoop(st) {
   if (cv.width !== cw || cv.height !== chh) { cv.width = cw; cv.height = chh; }
   var cx = st.cx || (st.cx = cv.getContext('2d', { willReadFrequently: true }));
   cx.drawImage(v, sx, sy, sw, sh, 0, 0, cw, chh);
-  var img = cx.getImageData(0, 0, cw, chh);
-  st.zx.readBarcodes(img, { formats: ['EAN13'], tryHarder: true, maxNumberOfSymbols: 1 }).then(function (rs) {
+  st.n++;
+  var leer;
+  if (st.bd && (!st.zx || st.n % 3)) {
+    leer = st.bd.detect(cv).then(function (rs) { return rs && rs[0] ? String(rs[0].rawValue || '') : ''; });
+  } else {
+    var img = cx.getImageData(0, 0, cw, chh);
+    leer = st.zx.readBarcodes(img, { formats: ['EAN13'], tryHarder: true, binarizer: st.n % 2 ? 'GlobalHistogram' : 'LocalAverage', maxNumberOfSymbols: 1 })
+      .then(function (rs) { return rs && rs[0] && rs[0].isValid ? String(rs[0].text) : ''; });
+  }
+  leer.then(function (t) {
     if (!st.vivo) return;
-    var c = rs && rs[0] && rs[0].isValid ? String(rs[0].text).replace(/\D/g, '') : '';
+    var c = String(t || '').replace(/\D/g, '');
     if (eanValido(c)) {
       st.hits[c] = (st.hits[c] || 0) + 1;
       if (st.hits[c] >= 2) return scLeido(st, c);
     }
-    st.t = setTimeout(function () { scLoop(st); }, 90);
+    st.t = setTimeout(function () { scLoop(st); }, 80);
   }, function () { if (st.vivo) st.t = setTimeout(function () { scLoop(st); }, 200); });
 }
 function scBip(st) {
@@ -3736,7 +3824,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.60.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.61.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
