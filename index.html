@@ -1376,7 +1376,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
       <label for="precio">Ingrese precio todo medio de pago</label>
       <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal"/></div>
     </div>
-    <button type="button" class="st-btn" onclick="stAbrir()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Consultar stock al 04/12</span></button>
+    <button type="button" class="st-btn" onclick="stAbrir(true)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Consultar stock al 04/12</span></button>
     <div class="tools-row" id="toolsRow">
       <a class="autoconsulta-link" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span class="lbl-full">Consultar Precio</span><span class="lbl-short">Consultar Precio</span></a>
       <a class="autoconsulta-link" id="stockLink" href="#" target="gran_volumen" rel="noopener"><svg class="scan-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Gran Volumen</span></a>
@@ -1418,7 +1418,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.60.0</div>
+  <div style="margin-top:10px">Versión 3.60.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1715,7 +1715,7 @@ function stCargar() {
 }
 function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
-function stAbrir() {
+function stAbrir(escanear) {
   var h = mcTop('') + '<div class="cli-body egf-body st-body">' +
     '<h2 class="egf-h1">Stock referencial</h2><p class="st-sub" id="stSub">Electro · cargando…</p>' +
     '<div class="st-q"><input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" oninput="stBuscar(this.value)">' +
@@ -1723,6 +1723,8 @@ function stAbrir() {
     '<div id="stRes"><p class="st-msg">Escanea la etiqueta del producto o escribe su SKU, código o modelo.</p></div>' +
     '<p class="st-nt" id="stNt"></p></div>';
   mcSheet(h);
+  // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
+  if (escanear) scAbrir('stock');
   stCargar().then(function (S) {
     var f = stFecha(S.fecha);
     document.getElementById('stSub').textContent = 'Electro · ' + S.items.length.toLocaleString('en-US') + ' productos · al ' + f;
@@ -2013,7 +2015,7 @@ function scAbrir(modo) {
   cam.innerHTML = '<video playsinline muted autoplay></video><div class="sc-dim"></div><div class="sc-frame"><i></i><i></i><i></i><i></i><u></u></div>' +
     '<div class="sc-top"><button type="button" onclick="scCerrar()" aria-label="Cerrar">' + SC_X + '</button><b>Escanear código</b><button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></div>' +
     '<div class="sc-hint" id="scHint">Abriendo la cámara…</div>' +
-    '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ Escribir el código</button></div>';
+    '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ ' + (modo ? 'Ingresar manualmente' : 'Escribir el código') + '</button></div>';
   document.body.appendChild(cam);
   _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo };
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { _sc.ac = new AC(); _sc.ac.resume && _sc.ac.resume(); } } catch (e) {}
@@ -3734,7 +3736,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.60.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.60.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
