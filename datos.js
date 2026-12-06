@@ -223,7 +223,7 @@ var PROMOS_EG = [
   { nombre: 'Antivirus Kaspersky Plus 3 dispositivos 1 año', precio: 89.00, desde: '2026-11-04', hasta: '2026-12-31',
     foto: PR_FOTO.kplus,
     codigos: { computo: '2004377060467' } },
-  { nombre: 'Bitdefender Plus 1 PC', precio: 29.00, desde: '2026-11-04', hasta: '2026-12-31',
+  { nombre: 'Bitdefender Plus 1 PC', precio: 0.00, desde: '2026-11-04', hasta: '2026-12-31',
     foto: PR_FOTO.bitdef,
     codigos: { computo: '2004271618320' } },
   { nombre: 'Monitor portátil Lit', precio: 19.90, desde: '2026-11-04', hasta: '2026-11-30',
