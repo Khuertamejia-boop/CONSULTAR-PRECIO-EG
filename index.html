@@ -923,6 +923,15 @@ header{background:transparent;border:0}
 .st-acts2 .st-lec{background:rgba(34,211,238,.14);color:#22d3ee}
 .st-acts2 .st-eg{background:#2f5fe0}
 }
+/* v3.65.1: descripción y stock centrados, en columna */
+.st-inf{align-items:center;text-align:center}
+.st-stk{flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.st-stk .n{justify-content:center}
+.st-stk .n span{text-align:left}
+.st-stk .st-otros{justify-content:center;padding:0}
+.st-stk .tot{flex-direction:row;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#8e8e93}
+.st-stk .tot b{font-size:16px;color:#000}
+@media(prefers-color-scheme:dark){.st-stk .tot{color:#98989f}.st-stk .tot b{color:#fff}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1502,7 +1511,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.65.0</div>
+  <div style="margin-top:10px">Versión 3.65.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1886,8 +1895,8 @@ function stVer(sku, code, sinVolver, exhib) {
         '<div class="st-bcf"><small>' + (armado ? 'Código armado con el SKU' : 'Código escaneado') + '</small>' + bcCopyBtn(code, true) + '</div>' : '') +
       '<div class="st-inf"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div>' +
       '<div class="st-stk' + (a ? '' : ' cero') + '"><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'disponible' : 'disponibles') + '<br>para venta</span></div>' +
-        '<div class="tot"><small>Total en tienda</small><b>' + tot + '</b></div></div>' +
-      (otros ? '<div class="st-otros">' + otros + '</div>' : '') +
+        (otros ? '<div class="st-otros">' + otros + '</div>' : '') +
+        '<div class="tot">Total en tienda <b>' + tot + '</b></div></div>' +
     '</div>' +
     '<div class="st-acts2">' + (code ? '<a class="st-lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio</a>' : '') +
@@ -4071,7 +4080,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.65.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.65.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
