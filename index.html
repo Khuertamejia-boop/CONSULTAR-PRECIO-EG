@@ -932,6 +932,14 @@ header{background:transparent;border:0}
 .st-stk .tot{flex-direction:row;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#8e8e93}
 .st-stk .tot b{font-size:16px;color:#000}
 @media(prefers-color-scheme:dark){.st-stk .tot{color:#98989f}.st-stk .tot b{color:#fff}}
+/* v3.65.2: caja del código más pequeña y centrada; botón Escanear con texto */
+.st-bcw{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 16px 12px}
+.st-bcw .st-bcz{width:min(100%,250px);padding:10px 12px 6px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #e5e5ea}
+.st-bcw .st-bcz .bc-svg{max-height:84px}
+.st-bcw .st-bcf{justify-content:center;gap:10px;padding:0;background:transparent}
+.st-q .st-sc{width:auto;height:50px;padding:0 16px;gap:7px;font:inherit;font-size:15.5px;font-weight:800}
+.st-in{height:50px}
+@media(prefers-color-scheme:dark){.st-bcw .st-bcz{box-shadow:none}.st-bcw .st-bcf{background:transparent}.st-bcw .st-bcf small{color:#98989f}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1511,7 +1519,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.65.1</div>
+  <div style="margin-top:10px">Versión 3.65.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1825,7 +1833,7 @@ function stAbrir(escanear) {
     '<div class="st-hd"><h2>Stock</h2><span id="stSub">Electro Atocongo</span></div>' +
     '<div class="st-q"><label class="st-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" oninput="stBuscar(this.value)"></label>' +
-    '<button type="button" class="st-sc" onclick="scAbrir(\'stock\')" aria-label="Escanear"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg></button></div>' +
+    '<button type="button" class="st-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg><span>Escanear</span></button></div>' +
     '<div id="stRes">' + stVacio() + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>';
   mcSheet(h);
@@ -1891,8 +1899,8 @@ function stVer(sku, code, sinVolver, exhib) {
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     '<div class="st-card">' +
-      (code ? '<button type="button" class="st-bcz" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button>' +
-        '<div class="st-bcf"><small>' + (armado ? 'Código armado con el SKU' : 'Código escaneado') + '</small>' + bcCopyBtn(code, true) + '</div>' : '') +
+      (code ? '<div class="st-bcw"><button type="button" class="st-bcz" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button>' +
+        '<div class="st-bcf"><small>' + (armado ? 'Armado con el SKU' : 'Código escaneado') + '</small>' + bcCopyBtn(code, true) + '</div></div>' : '') +
       '<div class="st-inf"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div>' +
       '<div class="st-stk' + (a ? '' : ' cero') + '"><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'disponible' : 'disponibles') + '<br>para venta</span></div>' +
         (otros ? '<div class="st-otros">' + otros + '</div>' : '') +
@@ -4080,7 +4088,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.65.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.65.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
