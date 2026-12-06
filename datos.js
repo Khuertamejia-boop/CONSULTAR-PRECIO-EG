@@ -299,13 +299,6 @@ var EG_GRATIS = [
   { cat: 'telefonia', sku: '37388517', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
   { cat: 'telefonia', sku: '37406274', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
   { cat: 'telefonia', sku: '37596836', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
-  // Cómputo · laptops con Reparación 1 año gratis (vigentes; 37631544 retirado el 24/11)
-  { cat: 'computo', sku: '37627689', marca: 'HP', grupo: 'HP', corto: '14-hu0052la Touch C5-120U 8GB 512GB', modelo: '14-hu0052la Touch C5-120U 8GB 512GB' },
-  { cat: 'computo', sku: '37627691', marca: 'HP', grupo: 'HP', corto: '15-fc0372la R7 7730U 16GB 512GB', modelo: '15-fc0372la R7 7730U 16GB 512GB' },
-  { cat: 'computo', sku: '33391669', marca: 'Lenovo', grupo: 'Lenovo', corto: 'LOQ 15IAX9 i5 8GB 512GB', modelo: 'NB LOQ 15IAX9 I5 8G 512G 11S' },
-  { cat: 'computo', sku: '37628188', marca: 'Lenovo', grupo: 'Lenovo', corto: 'IdeaPad Slim 3 14IWC11 Core 5 16GB 512GB + mochila', modelo: 'NB IPS3 14IWC11 CORE5 16G 512G 11S + MOCHILA' },
-  { cat: 'computo', sku: '36891816', marca: 'ASUS', grupo: 'ASUS', corto: 'X1504VA Core 5 8GB 512GB + mochila + mouse', modelo: 'X1504VA-BQ4454W INTEL CORE 5 8GB 512SSD+BP+MOUSE' },
-  { cat: 'computo', sku: '37483369', marca: 'ASUS', grupo: 'ASUS', corto: 'Zenbook UX3407QA X1-Plus 16GB 512GB', modelo: 'UX3407QA-QD289W X1-PLUS 512G SSD 16G' },
   // Línea Blanca · modelos obsoletos y pre obsoletos (stock al 23-24/11: ato = Atocongo, cd = CD Villa El Salvador)
   { cat: 'lineablanca', sku: '27497973', marca: 'Samsung', grupo: 'Refrigeradoras', corto: 'Refrigeradora RS60T5200B1PE', modelo: 'RS60T5200B1PE', ato: 1, cd: 0, hasta: '2026-11-29' },
   { cat: 'lineablanca', sku: '33405009', marca: 'Samsung', grupo: 'Refrigeradoras', corto: 'Refrigeradora RT38DG6730B1PE', modelo: 'RT38DG6730B1PE', ato: 1, cd: 0, hasta: '2026-11-29' },
