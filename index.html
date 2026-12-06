@@ -1318,8 +1318,8 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .sc-top b{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 14px);line-height:44px;white-space:nowrap;font-size:16px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 .sc-hint{position:absolute;left:16px;right:16px;top:calc(58% + 18px);text-align:center;font-size:15px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .sc-hint small{display:block;margin-top:5px;font-size:12.5px;font-weight:500;color:#d6d9ea}
-.sc-modo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.55);white-space:nowrap}
-.sc-modo button{height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#d6d9ea;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sc-modo{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.55)}
+.sc-modo button{flex:1;min-width:0;min-height:42px;padding:4px 10px;line-height:1.15;border:0;border-radius:10px;background:transparent;color:#d6d9ea;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .sc-modo button.on{background:#fff;color:#111}
 .sc-cam.num .sc-frame u{display:none}
 .sc-bot{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:flex}
@@ -1436,7 +1436,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.63.0</div>
+  <div style="margin-top:10px">Versión 3.63.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2121,7 +2121,7 @@ function scAbrir(modo) {
     '<button type="button" id="scGiro" onclick="scGiro()" aria-label="Cambiar cámara" hidden>' + SC_GIRO + '</button>' +
     '<button type="button" id="scLuz" onclick="scLuz()" aria-label="Linterna" hidden>' + SC_LUZ + '</button></span></div>' +
     '<div class="sc-hint" id="scHint">Abriendo la cámara…</div>' +
-    '<div class="sc-modo" role="tablist"><button type="button" role="tab" id="scMB" class="on" onclick="scModo(\'barras\')">Código de barras</button><button type="button" role="tab" id="scMN" onclick="scModo(\'numero\')">Número impreso</button></div>' +
+    '<div class="sc-modo" role="tablist"><button type="button" role="tab" id="scMB" class="on" onclick="scModo(\'barras\')">Código de barras</button><button type="button" role="tab" id="scMN" onclick="scModo(\'numero\')">Leer código de marcaprecio</button></div>' +
     '<div class="sc-bot"><button type="button" onclick="scCerrar(true)">⌨︎ ' + (modo ? 'Ingresar manualmente' : 'Escribir el código') + '</button></div>';
   document.body.appendChild(cam);
   _sc = { cam: cam, video: cam.querySelector('video'), stream: null, t: 0, hits: {}, vivo: true, luz: false, modo: modo, n: 0, lee: 'barras' };
@@ -3979,7 +3979,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.63.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.63.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
