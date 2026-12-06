@@ -857,6 +857,14 @@ header{background:transparent;border:0}
 .st-rel{align-self:stretch;text-align:left;margin-top:6px}
 .st-rel h4{margin:0 0 6px 4px;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#0e7490}
 @media(prefers-color-scheme:dark){.st-exh{background:rgba(255,159,10,.15);color:#ffb340}.st-rel h4{color:#22d3ee}}
+.vc-prodc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;text-align:center}
+.vc-prodc .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8e8e93}
+.vc-prodc b{font-size:16px;font-weight:800;line-height:1.3}
+.vc-prodc .z{width:100%;padding:6px;border:0;border-radius:10px;background:#fff;cursor:zoom-in}
+.vc-prodc .z .bc-svg{display:block;width:100%;height:auto}
+.st-back,.st-back:hover,.st-back:focus{background:none!important;outline:none}
+.vc-h3{margin:4px 0 -2px 4px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#2563eb}
+@media(prefers-color-scheme:dark){.vc-prodc{background:#000;box-shadow:inset 0 0 0 1px #26283d}.vc-prodc .z{background:#fff}.vc-h3{color:#8fbaff}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1436,7 +1444,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.63.2</div>
+  <div style="margin-top:10px">Versión 3.64.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1667,6 +1675,9 @@ function vcAbrir(keep) {
     cat.grupos.map(function (x, i) { var on = i === _vc.g; return '<button type="button" role="tab" class="' + (on ? 'on' : '') + '" aria-selected="' + on + '" onclick="vcGrupo(' + i + ')">' + mcEsc(x.tipo) + '</button>'; }).join('') + '</div>' : '';
   // todos los códigos del tipo elegido, en orden, para deslizar entre planes en pantalla completa
   _vc.flat = []; var fidx = [];
+  var pv = _vc.prod && _vc.prod.cat === k ? _vc.prod : null, pcode = pv ? pv.code : '';
+  if (pv && !pcode) { var px = _st.idx && _st.idx[pv.sku], ppref = px && /HAVIT/i.test(px[2]) ? '2044' : MC_PREF[k] || '2019', pr = mcResolve(('00000000' + pv.sku).slice(-8), ppref); pcode = pr.ok ? pr.code : ''; }
+  if (pcode) _vc.flat.push({ t: 'Producto', cod: pcode });
   g.planes.forEach(function (pl, pi) { fidx[pi] = []; (pl.bc || []).forEach(function (c, ci) { fidx[pi].push(_vc.flat.length); _vc.flat.push({ t: (ci ? c.titulo : g.tipo + ' ' + pl.l), cod: c.cod }); }); });
   var lista = g.planes.map(function (pl, pi) {
     var bc = pl.bc || [], open = _vc.open === pi, eg = bc[0];
@@ -1685,7 +1696,9 @@ function vcAbrir(keep) {
   }).join('');
   var np = promosVigentes(k, 99).length;
   var h = mcTop('') + '<div class="cli-body egf-body vc-body">' +
-    '<h2 class="egf-h1">Códigos ' + mcEsc(hvCorto(k)) + '</h2><p class="vc-sub">' + mcEsc(cat.n) + ' · toca un código para verlo en grande</p>' +
+    (_vc.prod && _vc.prod.cat === k ? '<button type="button" class="st-back" onclick="stVolver()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Volver al producto</button>' : '') +
+    '<h2 class="egf-h1">' + (_vc.prod && _vc.prod.cat === k ? 'Vender con EG' : 'Códigos ' + mcEsc(hvCorto(k))) + '</h2><p class="vc-sub">' + mcEsc(cat.n) + ' · toca un código para verlo en grande</p>' +
+    (_vc.prod && _vc.prod.cat === k ? '<div class="vc-prodc"><span class="t">Producto</span><b>' + mcEsc(_vc.prod.desc) + '</b>' + (pcode ? '<button type="button" class="z" aria-label="Ver en grande" onclick="vcZoom(0)">' + buildBarcode(pcode) + '</button>' : '<small>SKU ' + pv.sku + '</small>') + '</div><h3 class="vc-h3">Planes de Extra Garantía</h3>' : '') +
     seg + '<div class="vc-list">' + lista + '</div>' +
     (np ? '<button type="button" class="vc-pr" onclick="vcPromos()">' + PR_GIFT + 'Promocionales de ' + mcEsc(hvCorto(k)) + '<span class="n">' + np + '</span></button>' : '') +
     REF_NOTE + '</div>';
@@ -1791,6 +1804,7 @@ function stCodigo(c, tecleado) {
 }
 function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
+  _st.cur = { sku: x[0], code: code || '' };
   if (!code) {
     var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
     var r = mcResolve(('00000000' + sku).slice(-8), pref); code = r.ok ? r.code : '';
@@ -1865,15 +1879,18 @@ function stRelacionados(x) {
 }
 // v3.60: "Vender con EG" → va a la calculadora con la categoría del producto y el precio listo para escribir
 function stVender(sku) {
+  // v3.64: "Vender con EG" abre los planes de EG de la categoría del producto, solo con códigos (sin precio)
   var x = _st.idx && _st.idx[sku]; if (!x) return;
   var key = ST_DEP_CAT[x[3]], chip = key && document.querySelector('#chipsRow .chip[data-cat="' + key + '"]');
-  mcClose();
-  var pr = document.getElementById('precio'); pr.value = '';
-  if (chip) applyCat(key, chip.getAttribute('data-lbl'), chip); else autoCalc();
-  pr.focus();
-  try { pr.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-  var t = document.getElementById('shareToast');
-  if (t) { t.textContent = (chip ? (chip.getAttribute('data-lbl') || '') + ' · ' : '') + 'Escribe el precio del lector'; t.classList.add('show'); clearTimeout(stVender._t); stVender._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+  if (!cats[key]) return;
+  if (chip) applyCat(key, chip.getAttribute('data-lbl'), chip); else { catActual = key; autoCalc(); }
+  _vc.prod = { sku: x[0], code: (_st.cur && _st.cur.sku === x[0] ? _st.cur.code : ''), desc: x[1], cat: key };
+  vcAbrir();
+}
+function stVolver() {
+  var p = _vc.prod; _vc.prod = null; if (!p) return;
+  _st.q = ''; stAbrir();
+  stCargar().then(function () { var q = document.getElementById('stQ'); if (q) q.value = p.code || String(p.sku); stVer(p.sku, p.code, true); });
 }
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
@@ -3979,7 +3996,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.63.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.64.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
