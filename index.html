@@ -823,7 +823,7 @@ header{background:transparent;border:0}
 .st-ato.cero{background:#8e8e93}
 .st-ato b{font-size:44px;font-weight:800;line-height:1}
 .st-ato div{display:flex;flex-direction:column;gap:2px}
-.st-ato span{font-size:22px;font-weight:800}
+.st-ato span{font-size:21px;font-weight:800}
 .st-ato small{font-size:12.5px;opacity:.9}
 .st-nt{margin:0;font-size:12.5px;line-height:1.4;color:#8e8e93;text-align:center}
 @media(prefers-color-scheme:dark){
@@ -844,6 +844,13 @@ header{background:transparent;border:0}
 .st-acts small{font-size:12px;color:#8e8e93;margin:-2px 0 6px}
 .st-eg{border:0;background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
 @media(prefers-color-scheme:dark){.st-lec{border-color:#22d3ee;color:#22d3ee}.st-eg{background:#2f5fe0;box-shadow:none}}
+.st-des{align-self:stretch;background:#fff;border-radius:14px;overflow:hidden;text-align:left}
+.st-des div{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:.5px solid #e2e3ec;font-size:15px;color:#3c3c43}
+.st-des div:last-child{border-bottom:0}
+.st-des b{font-size:17px;font-weight:800;color:#000;font-variant-numeric:tabular-nums}
+.st-des .tot span{font-weight:700;color:#000}
+.st-des .ok b{color:#0e7490}
+@media(prefers-color-scheme:dark){.st-des{background:#000;box-shadow:inset 0 0 0 1px #26283d}.st-des div{border-color:#26283d;color:#c7c7cc}.st-des b,.st-des .tot span{color:#fff}.st-des .ok b{color:#22d3ee}}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1419,7 +1426,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.61.1</div>
+  <div style="margin-top:10px">Versión 3.62.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1774,12 +1781,21 @@ function stVer(sku, code, sinVolver) {
   box.innerHTML = '<div class="st-det">' + (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     (code ? '<div class="st-bc">' + buildBarcode(code) + bcCopyBtn(code) + (armado ? '<small>Código armado con el SKU</small>' : '') + '</div>' : '') +
     '<h3>' + mcEsc(x[1]) + '</h3><div class="meta">' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + ' · ' + mcEsc(x[4]) + ' · SKU ' + x[0] + '</div>' +
-    '<div class="st-ato' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span></div>' +
+    '<div class="st-ato' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + ' para venta</span></div>' + stDesglose(x) +
     '<div class="st-acts">' + (code ? '<a class="st-lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
       '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio en el lector</a>' +
       '<small>Se copia el código: en la lupa 🔍 mantén presionado y elige Pegar</small>' : '') +
       '<button type="button" class="st-eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div></div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
+}
+// v3.62: desglose del stock de Atocongo (total, disponible para venta y lo que no se puede vender)
+function stDesglose(x) {
+  var tot = x[6] || 0, filas = [['Stock total en Atocongo', tot, 'tot'], ['Disponible para venta', x[5] || 0, 'ok'],
+    ['No disponible', x[7] || 0], ['Reservado por venta', x[8] || 0], ['Reservado', x[9] || 0], ['Asignado', x[10] || 0], ['Dañado', x[11] || 0]];
+  if (x.length < 7) return '';
+  return '<div class="st-des">' + filas.filter(function (f, i) { return i === 0 || (i > 1 && f[1] > 0); }).map(function (f) {
+    return '<div class="' + (f[2] || '') + '"><span>' + f[0] + '</span><b>' + f[1] + '</b></div>';
+  }).join('') + '</div>';
 }
 // v3.60: "Vender con EG" → va a la calculadora con la categoría del producto y el precio listo para escribir
 function stVender(sku) {
@@ -3824,7 +3840,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.61.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.62.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
