@@ -283,8 +283,10 @@ var EG_GRATIS = [
   { cat: 'tv', sku: '37288634', marca: 'Samsung', pulgadas: 85, corto: 'QN85QN70HAGXPE', modelo: 'QN85QN70HAGXPE', hasta: '2026-12-31' },
   // Telefonía · Reemplazo 1 año gratis · desde el 24/11 hasta el 31/12/2026
   { cat: 'telefonia', sku: '37103778', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Azul oscuro', modelo: 'Galaxy A57 5G 256GB AZOSC T/U', hasta: '2026-12-13' },
-  { cat: 'telefonia', sku: '37406274', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G V2 Azul oscuro', modelo: 'Galaxy A57 5G V2 AZOSC T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103779', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Violeta', modelo: 'Galaxy A57 5G 256GB VIOLE T/U', hasta: '2026-12-13' },
+  // 37406274: en la lista de Samsung figura como "Galaxy A27 5G", pero en el reporte de stock de Ripley es "Galaxy A57 5G V2 AZOSC T/U"
+  // (modelo 37406273, otra versión del A57). Va en su propio grupo para no confundirlo con el A57 azul oscuro original (37103778).
+  { cat: 'telefonia', sku: '37406274', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G V2', corto: 'Galaxy A57 5G V2 Azul oscuro', modelo: 'Galaxy A57 5G V2 AZOSC T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103775', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Gris', modelo: 'Galaxy A37 5G 256GB GRIS T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103776', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Violeta', modelo: 'Galaxy A37 5G 256GB VIOLE T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37388517', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Negro', modelo: 'Galaxy A27 256GB 5G NEGRO T/U', hasta: '2026-12-13' },
