@@ -1417,6 +1417,18 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pr-tx .pv3-tg{align-self:flex-start;font-size:11.5px;line-height:1.35;font-weight:700;white-space:normal}
 .pr-code{margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;letter-spacing:.6px;color:#4b4f6b}
 @media(prefers-color-scheme:dark){.pr-code{color:#b4b8cf}}
+/* v3.67 · Stock del promocional en Atocongo (reporte de stock) */
+.pr-stk{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#e6f6ea;color:#1e7b34;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.pr-stk svg{width:12px;height:12px;flex:none}
+.pr-stk.exh{background:#fff4e0;color:#8a5a00}
+.pr-stk.cero{background:#fdecec;color:#c4161c}
+.pr-stn{margin:-8px 0 12px;text-align:center;font-size:12px;font-weight:600;color:#8b8fa8}
+.egf-pl .nm .pr-stk,.vg-pr .pr-stk{margin-top:3px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-stk{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}:root:not([data-theme="light"]) .pr-stk.cero{background:rgba(255,69,58,.15);color:#ff6961}:root:not([data-theme="light"]) .pr-stn{color:#9da1bb}}
+:root[data-theme="dark"] .pr-stk{background:rgba(48,209,88,.15);color:#30d158}
+:root[data-theme="dark"] .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}
+:root[data-theme="dark"] .pr-stk.cero{background:rgba(255,69,58,.15);color:#ff6961}
+:root[data-theme="dark"] .pr-stn{color:#9da1bb}
 /* v3.37 · Escáner EAN-13 (pestaña Web) */
 .sc-btn{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 14px;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#3b7bff,#2056d8);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.3);-webkit-tap-highlight-color:transparent}
 .sc-btn:active{transform:scale(.98);filter:brightness(.95)}
@@ -1580,7 +1592,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.66.6</div>
+  <div style="margin-top:10px">Versión 3.67.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3495,6 +3507,21 @@ function prMarca(pr) { var m = String(pr.nombre).match(PR_MARCAS); return m ? m[
 function prNombre(pr) { return String(pr.nombre).replace(PR_MARCAS, '').replace(/\s+/g, ' ').trim(); }
 var PR_BCSVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>';
 // Tarjeta v3.35: foto con % o cinta GRATIS, marca, nombre, precio + ahorro; botón "Código" muestra el código de barras
+// v3.67: stock disponible del promocional en Atocongo (SKU = dígitos 5 a 12 del código). '' si el reporte aún no carga
+var PR_STK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>';
+function prStk(code) {
+  if (!code || !_st.idx) return '';
+  var r = _st.idx[+String(code).slice(4, 12)];
+  if (r && r[5] > 0) return '<span class="pr-stk">' + PR_STK_SVG + r[5] + ' disp.</span>';
+  if (r && r[6] > 0) return '<span class="pr-stk exh">' + PR_STK_SVG + 'Solo exhibición</span>';
+  return '<span class="pr-stk cero">' + PR_STK_SVG + 'Sin stock</span>';
+}
+function prStn() { return _st.idx && window.STOCK ? '<p class="pr-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : ''; }
+// carga el reporte de stock y vuelve a pintar la vista si sigue abierta
+function prStkCargar(sel, fn) {
+  if (_st.idx) return;
+  stCargar().then(function () { if (document.querySelector('#mcSheet:not([hidden]) ' + sel)) fn(); }, function () {});
+}
 function promoCard(pr, i, idx, cat, open, on, enPlan, hv) {
   var code = pr.codigos[cat], gratis = pr.precio === 0, mc = prMarca(pr);
   var pct = prVal(pr) && pr.antes > pr.precio ? Math.round((1 - pr.precio / pr.antes) * 100) : 0;
@@ -3504,6 +3531,7 @@ function promoCard(pr, i, idx, cat, open, on, enPlan, hv) {
     '<span class="pr-tx">' + (mc ? '<span class="pr-mc">' + mc + '</span>' : '') + '<span class="pr-nm">' + mcEsc(prNombre(pr)) + '</span>' +
     (gratis ? (enPlan ? '<span class="pr-ok">' + PF_SVG.check + 'Incluido en tu plan</span>' : '<span class="pr-pr"><b>Gratis</b></span>')
       : '<span class="pr-pr"><b>' + prTxt(pr, '+ S/ ') + '</b>' + (pr.antes ? '<s>S/ ' + cliMoney(pr.antes) + '</s>' : '') + '</span>') +
+    prStk(code) +
     (pr.cond && !enPlan ? '<span class="pv3-tg hoy">' + mcEsc(pr.cond) + '</span>' : '') + (on ? '<span class="pr-in">' + PF_SVG.check + 'En tus códigos</span>' : '') + (code && !open ? '<code class="pr-code">' + code + '</code>' : '') + '</span>' +
     '<span class="pr-vc">' + PR_BCSVG + '<span>' + (open ? 'Ocultar' : 'Código') + '</span></span></button>' +
     (open && code ? '<div class="pr-body"><div class="pr-bc">' + buildBarcode(code) + '</div>' + bcCopyBtn(code) +
@@ -3518,7 +3546,7 @@ function promoOpen(idx, keep) {
   var old = document.querySelector('#mcSheet:not([hidden]) .pr-list'), st = keep && old ? old.closest('.cli-body').scrollTop : 0;
   var tipo = _bcTipo[idx], an = _bcAnios[idx] || 1;
   var h = mcTop('<span class="pr-ttl">' + PR_GIFT + 'Promociones</span>') + '<div class="cli-body mc-form"><div class="pr-ctx"><span>' + mcEsc(mcCatName(catActual)) + '</span>' +
-    '<span class="p">EG ' + (tipo ? mcEsc(tipo) + ' ' : '') + an + (an === 1 ? ' año' : ' años') + '</span></div><p class="pr-sub">Toca “Código” para escanear · No son acumulables</p>';
+    '<span class="p">EG ' + (tipo ? mcEsc(tipo) + ' ' : '') + an + (an === 1 ? ' año' : ' años') + '</span></div><p class="pr-sub">Toca “Código” para escanear · No son acumulables</p>' + prStn();
   var grp = function (cls, ttl, lst) {
     if (!lst.length) return '';
     var o = '<div class="pr-sec' + cls + '">' + ttl + ' <span class="c">' + lst.length + '</span></div><div class="pr-list">';
@@ -3530,6 +3558,7 @@ function promoOpen(idx, keep) {
   h +=  (fin ? '<p class="pr-foot">Válidas hasta el ' + +fin.slice(8, 10) + '/' + fin.slice(5, 7) + ' o hasta agotar stock.</p>' : '') + REF_NOTE + '</div>' +
     '<div class="cli-foot vt-foot" id="prVt">' + vtHtml(vtBc(idx, prPrev())) + '</div>';
   var sh = mcSheet(h), body = sh.querySelector('.cli-body'); body.scrollTop = st;
+  prStkCargar('.pr-list', function () { if (_prIdx === idx) promoOpen(idx, true); });
   var c = _prOpen >= 0 && document.getElementById('prCard' + _prOpen);
   if (c) { var r = c.getBoundingClientRect(), b = body.getBoundingClientRect(); if (r.bottom > b.bottom) body.scrollTop += Math.min(r.bottom - b.bottom + 12, r.top - b.top - 8); }
 }
@@ -3681,7 +3710,7 @@ function egfRenderStock(box, it) {
       '<div class="egf-grp">' + g.map(function (x) { return egfFila(x, x[L.k]); }).join('') + '</div></section>';
   }).join('') || '<p class="egf-none">Sin stock por ahora.</p>';
 }
-var EGF_CON_STOCK = ['computo'];
+var EGF_CON_STOCK = ['computo', 'tv', 'telefonia'];   // v3.67: stock disponible al lado de cada producto
 function egfRender() {
   var box = document.getElementById('egfList'); if (!box) return;
   var it = egfItems().filter(function (x) { return x.cat === _egf.cat && (!_egf.pul || x.pul === _egf.pul); });
@@ -3700,7 +3729,8 @@ function egfRender() {
     // TV: por pulgadas
     it.sort(function (a, b) { return (a.pul - b.pul) || (ord(a.marca) - ord(b.marca)) || a.corto.localeCompare(b.corto); });
     var ps = []; it.forEach(function (x) { if (ps.indexOf(x.pul) < 0) ps.push(x.pul); });
-    box.innerHTML = ps.map(function (pu) { return sec(pu ? pu + '″' : 'Otros', it.filter(function (x) { return x.pul === pu; })); }).join('');
+    box.innerHTML = (conStock && _st.idx && window.STOCK ? '<p class="egf-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : '') +
+      ps.map(function (pu) { return sec(pu ? pu + '″' : 'Otros', it.filter(function (x) { return x.pul === pu; })); }).join('');
   } else {
     // Otros departamentos: por modelo (grupo), con sus colores
     var gs = []; it.forEach(function (x) { var g = x.grupo || x.marca || 'Otros'; if (gs.indexOf(g) < 0) gs.push(g); });
@@ -3715,10 +3745,17 @@ function egfPromosHtml(cat, n0, tipo) {
     ps.map(function (pr, i) {
       var c = pr.codigos[cat];
       return '<div class="egf-cod"><div class="egf-cl egf-pl"><span class="n pr">' + (n0 + i) + '</span>' + promoFoto(pr, 'egf-pf') +
-        '<span class="nm">' + mcEsc(pr.nombre) + (pr.cond ? '<i>' + mcEsc(pr.cond) + '</i>' : '') + '</span>' +
+        '<span class="nm">' + mcEsc(pr.nombre) + (pr.cond ? '<i>' + mcEsc(pr.cond) + '</i>' : '') + prStk(c) + '</span>' +
         '<small class="pp' + (pr.precio === 0 ? ' g' : '') + '">' + (prVal(pr) ? '+ ' + prTxt(pr, 'S/ ') : prTxt(pr, '')) + '</small></div>' +
         '<div class="egf-bc">' + buildBarcode(c) + bcCopyBtn(c) + '</div></div>';
     }).join('');
+}
+// v3.67: stock del producto en Atocongo en el detalle (departamentos de EGF_CON_STOCK)
+function egfStkDet(x) {
+  if (typeof x.ato === 'number' || EGF_CON_STOCK.indexOf(x.cat) < 0 || !_st.idx || !window.STOCK) return '';
+  var r = _st.idx[+x.sku], d = r ? r[5] || 0 : 0, t = r ? r[6] || 0 : 0;
+  return '<div class="egf-stk"><span class="' + (d > 0 ? '' : 'cero') + '">Disponibles para venta<b>' + d + '</b></span><span class="' + (t > 0 ? '' : 'cero') + '">Stock total<b>' + t + '</b></span></div>' +
+    '<p class="egf-stn" style="margin:0 4px">Stock en Atocongo al ' + stFecha(STOCK.fecha) + (d === 0 && t > 0 ? ' · solo exhibición' : '') + '</p>';
 }
 function egfDetalle(code) {
   var x = egfItems().filter(function (y) { return y.code === code; })[0]; if (!x) return;
@@ -3727,6 +3764,7 @@ function egfDetalle(code) {
     '<button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button></div>' +
     '<div class="cli-body egf-body">' +
     '<div class="egf-dh">' + egfTile(m, true) + '<div class="tx"><span style="color:' + egfColor(m) + '">' + mcEsc(m) + '</span><b>' + mcEsc(x.modelo) + '</b></div></div>' +
+    egfStkDet(x) +
     (typeof x.ato === 'number' ? '<div class="egf-stk"><span class="' + (x.ato > 0 ? '' : 'cero') + '">Atocongo (Exhibiciones)<b>' + Math.max(0, x.ato) + '</b></span><span class="' + (x.cd > 0 ? '' : 'cero') + '">Stock CD<b>' + Math.max(0, x.cd) + '</b></span></div>' : '') +
     '<div class="egf-inc"><div><span>Incluye gratis</span><b>' + mcEsc(x.plan + ' 1 año') + '</b></div><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></div>' +
     '<div class="egf-cod"><div class="egf-cl"><span class="n">1</span>' + prod + '<small>SKU ' + x.sku + '</small></div><div class="egf-bc">' + buildBarcode(x.code) + bcCopyBtn(x.code) + '</div></div>' +
@@ -3735,6 +3773,7 @@ function egfDetalle(code) {
     '<p class="egf-nota"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Información referencial. Valida la promoción en caja antes de ofrecerla.</p>' +
     '</div>';
   mcSheet(h);
+  prStkCargar('.egf-dh', function () { egfDetalle(code); });
 }
 function hvLista() {
   var out = [];
@@ -3749,7 +3788,7 @@ function hvAbrir(keep) {
   var fin = PROMOS_EG.filter(promoEnFecha).map(function (x) { return x.hasta || ''; }).sort()[0];
   var titulo = typeof PROMOS_TITULO === 'string' ? PROMOS_TITULO : 'Promociones';
   var h = mcTop('<span class="pr-ttl">' + PR_GIFT + mcEsc(titulo) + '</span>') + '<div class="cli-body mc-form hv-body">' +
-    '<p class="pr-sub">Con cualquier Extra Garantía del departamento. Cada producto tiene un código distinto por departamento; toca uno para ver su código de barras.</p>' +
+    '<p class="pr-sub">Con cualquier Extra Garantía del departamento. Cada producto tiene un código distinto por departamento; toca uno para ver su código de barras.</p>' + prStn() +
     '<div class="hv-nav">' + gs.map(function (g) { return '<button type="button" onclick="hvIr(\'' + g.cat + '\')">' + mcIcon(g.cat) + mcEsc(hvCorto(g.cat)) + '</button>'; }).join('') + '</div>';
   gs.forEach(function (g) {
     h += '<section class="hv-sec" id="hv-' + g.cat + '"><h3 class="hv-h"><span class="chip" data-cat="' + g.cat + '">' + mcIcon(g.cat) + '</span>' + mcEsc(mcCatName(g.cat)) + '<small>' + g.items.length + (g.items.length === 1 ? ' producto' : ' productos') + '</small></h3><div class="pr-list">';
@@ -3761,6 +3800,7 @@ function hvAbrir(keep) {
   });
   h += (fin ? '<p class="pr-foot">Válidas hasta el ' + +fin.slice(8, 10) + '/' + fin.slice(5, 7) + ' o hasta agotar stock.</p>' : '') + REF_NOTE + '</div>';
   var sh = mcSheet(h), body = sh.querySelector('.hv-body'); body.scrollTop = st;
+  prStkCargar('.hv-body', function () { hvAbrir(true); });
   var r = _hvOpen && document.getElementById('hvr-' + _hvOpen);
   if (r) { var a = r.getBoundingClientRect(), b = body.getBoundingClientRect(); if (a.bottom > b.bottom) body.scrollTop += Math.min(a.bottom - b.bottom + 12, a.top - b.top - 60); }
 }
@@ -3839,12 +3879,13 @@ function vgRender() {
     ps.forEach(function (p, i) {
       var on = _vg.promo === i;
       h += '<button type="button" class="vg-pr' + (p.foto ? ' ft' : '') + (on ? ' on' : '') + '" onclick="vgPromo(' + i + ')"><span class="vg-rd">' + (on ? PF_SVG.check : '') + '</span>' + promoFoto(p, 'vg-primg') +
-        '<span class="pv2-tx"><span class="pv2-nm">' + mcEsc(p.nombre) + '</span><span class="pv2-pr"><b>' + prTxt(p, 'S/ ') + '</b>' + (p.antes ? '<s>S/ ' + cliMoney(p.antes) + '</s>' : '') + '</span>' +
+        '<span class="pv2-tx"><span class="pv2-nm">' + mcEsc(p.nombre) + '</span><span class="pv2-pr"><b>' + prTxt(p, 'S/ ') + '</b>' + (p.antes ? '<s>S/ ' + cliMoney(p.antes) + '</s>' : '') + '</span>' + prStk(p.codigos[_vg.it.cat]) +
         (p.cond ? '<span class="pv3-tg hoy">' + mcEsc(p.cond) + '</span>' : '') + '</span></button>';
     });
     h += '<button type="button" class="vg-pr vg-none' + (_vg.promo === -1 ? ' on' : '') + '" onclick="vgPromo(-1)"><span class="vg-rd">' + (_vg.promo === -1 ? PF_SVG.check : '') + '</span><span class="pv2-nm">Sin promoción</span></button></div></div>' +
       '<div class="cli-foot"><div id="vgVt">' + vtHtml(vtVg()) + '</div><button type="button" class="mc-b1 mc-wide" onclick="vgGoCodes()"' + (_vg.promo === null ? ' disabled' : '') + '>Ver códigos para caja</button></div>';
     mcSheet(h);
+    prStkCargar('.vg-plans', function () { if (_vg.step === 2) vgRender(); });
   } else {
     vgCodesRender();
   }
@@ -4156,7 +4197,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.66.6';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.67.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
