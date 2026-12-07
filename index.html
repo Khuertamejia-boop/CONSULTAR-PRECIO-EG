@@ -1257,6 +1257,10 @@ body[data-mode="virtual"] #hvChip{display:none!important}
 .egf-r2{min-height:56px;gap:10px}
 .egf-r2 .egf-mk{flex:none;width:66px;height:24px;border-radius:6px;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
 .egf-r2 .tx b{font-size:15.5px;font-weight:600;overflow-wrap:normal;word-break:normal}
+.egf-nt{font-style:normal;font-size:12.5px;font-weight:600;line-height:1.3;color:#8a5a00}
+.egf-dh .tx .egf-nt{font-size:13px;margin-top:2px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .egf-nt{color:#ffb340}}
+:root[data-theme="dark"] .egf-nt{color:#ffb340}
 .egf-r2 .tx code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:.2px;color:#6c6c70}
 .egf-r2 .egf-g{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#1e7b34;text-align:right;line-height:1.2}
 .egf-r2+.egf-r2::before{left:90px}
@@ -1592,7 +1596,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.67.3</div>
+  <div style="margin-top:10px">Versión 3.67.4</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3606,7 +3610,7 @@ function egfItems() {
   if (typeof EG_GRATIS === 'undefined') return [];
   var cs = hvCats();
   return EG_GRATIS.filter(function (x) { return cs.indexOf(x.cat) >= 0 && MC_PREF[x.cat] && promoEnFecha(x); }).map(function (x) {
-    var r = mcResolve(x.sku, MC_PREF[x.cat]); return { cat: x.cat, sku: x.sku, marca: x.marca || '', pul: +x.pulgadas || 0, plan: x.plan || 'Reparación', grupo: x.grupo || '', corto: x.corto || x.modelo, modelo: x.modelo, hasta: x.hasta || '', ato: x.ato, cd: x.cd, code: r.ok ? r.code : '' };
+    var r = mcResolve(x.sku, MC_PREF[x.cat]); return { cat: x.cat, sku: x.sku, marca: x.marca || '', pul: +x.pulgadas || 0, plan: x.plan || 'Reparación', grupo: x.grupo || '', corto: x.corto || x.modelo, modelo: x.modelo, nota: x.nota || '', hasta: x.hasta || '', ato: x.ato, cd: x.cd, code: r.ok ? r.code : '' };
   }).filter(function (x) { return x.code; });
 }
 // v3.53: una pastilla morada por departamento ("EG gratis TV", "EG gratis Telefonía"…)
@@ -3691,7 +3695,7 @@ function egfFila(x, stk, lbl) {
   var m = x.marca || 'Otras', sinMk = x.grupo && x.grupo === m; // agrupado por marca → la etiqueta sobra
   return '<button type="button" class="egf-r egf-r2' + (sinMk ? ' nomk' : '') + '" onclick="egfDetalle(\'' + x.code + '\')">' +
     (sinMk ? '' : '<span class="egf-mk' + (m.length > 8 ? ' lg' : '') + '" style="background:' + egfColor(m) + '">' + mcEsc(m) + '</span>') +
-    '<span class="tx"><b>' + mcEsc(x.corto) + '</b><code>' + x.code + '</code></span>' + (typeof stk === 'string' ? '<em class="egf-u exh">' + mcEsc(stk) + '</em>' : typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
+    '<span class="tx"><b>' + mcEsc(x.corto) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '<code>' + x.code + '</code></span>' + (typeof stk === 'string' ? '<em class="egf-u exh">' + mcEsc(stk) + '</em>' : typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
     '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>';
 }
 // v3.52: Línea Blanca → separado por dónde hay stock (Atocongo primero, luego CD)
@@ -3763,7 +3767,7 @@ function egfDetalle(code) {
   var h = '<div class="cli-top"><button type="button" class="egf-back" onclick="egfAbrir()"><svg viewBox="0 0 12 20" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>EG gratis ' + mcEsc(EGF_PILL[x.cat] || egfTab(x.cat)) + '</button><span class="cli-sp"></span>' +
     '<button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button></div>' +
     '<div class="cli-body egf-body">' +
-    '<div class="egf-dh">' + egfTile(m, true) + '<div class="tx"><span style="color:' + egfColor(m) + '">' + mcEsc(m) + '</span><b>' + mcEsc(x.modelo) + '</b></div></div>' +
+    '<div class="egf-dh">' + egfTile(m, true) + '<div class="tx"><span style="color:' + egfColor(m) + '">' + mcEsc(m) + '</span><b>' + mcEsc(x.modelo) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '</div></div>' +
     egfStkDet(x) +
     (typeof x.ato === 'number' ? '<div class="egf-stk"><span class="' + (x.ato > 0 ? '' : 'cero') + '">Atocongo (Exhibiciones)<b>' + Math.max(0, x.ato) + '</b></span><span class="' + (x.cd > 0 ? '' : 'cero') + '">Stock CD<b>' + Math.max(0, x.cd) + '</b></span></div>' : '') +
     '<div class="egf-inc"><div><span>Incluye gratis</span><b>' + mcEsc(x.plan + ' 1 año') + '</b></div><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></div>' +
@@ -4197,7 +4201,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.67.3';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.67.4';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
