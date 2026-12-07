@@ -1297,11 +1297,29 @@ body[data-mode="virtual"] #hvChip{display:none!important}
 .egf-pf{width:40px;height:40px;flex:none;border-radius:9px;object-fit:cover;background:#fff;border:.5px solid #e5e5ea}
 .egf-pl .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:15px;font-weight:700;line-height:1.25}
 .egf-pl .nm i{font-style:normal;font-size:12px;font-weight:600;color:#6c6c70}
-.egf-cl small.pp{flex:none;margin-left:0;font-size:15px;font-weight:800;color:#d10f6e}
-.egf-cl small.pp.g{color:#1e7b34}
+/* v3.69 · Promocionales en EG gratis: lo que agrega el cliente y el stock, en dos fichas grandes */
+.egf-prm{margin-top:6px}
+.egf-pk{display:flex;gap:8px}
+.egf-pk>span{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 13px 11px;border-radius:14px}
+.egf-pk small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1.2;opacity:.9}
+.egf-pk small svg{width:13px;height:13px;flex:none}
+.egf-pk b{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.egf-pk b.t{font-size:18px;letter-spacing:-.2px}
+.egf-pk b i,.egf-pk b em{font-style:normal;font-size:15px;letter-spacing:0}
+.egf-pk b i{margin-right:4px}
+.egf-pk-p{background:#fff0f7;color:#d10f6e}
+.egf-pk-p.g,.egf-pk-s{background:#e6f6ea;color:#1e7b34}
+.egf-pk-s.exh{background:#fff4e0;color:#8a5a00}
+.egf-pk-s.cero{background:#fdecec;color:#c4161c}
+@media (max-width:359px){.egf-pk>span{padding:9px 10px 10px}.egf-pk small{gap:4px;font-size:11px}.egf-pk b{font-size:21px}.egf-pk b.t{font-size:16px}.egf-pk b i,.egf-pk b em{font-size:13px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .egf-pk-p{background:rgba(253,21,133,.16);color:#ff6fb5}:root:not([data-theme="light"]) .egf-pk-p.g,:root:not([data-theme="light"]) .egf-pk-s{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .egf-pk-s.exh{background:rgba(255,159,10,.15);color:#ffb340}:root:not([data-theme="light"]) .egf-pk-s.cero{background:rgba(255,69,58,.15);color:#ff6961}}
+:root[data-theme="dark"] .egf-pk-p{background:rgba(253,21,133,.16);color:#ff6fb5}
+:root[data-theme="dark"] .egf-pk-p.g,:root[data-theme="dark"] .egf-pk-s{background:rgba(48,209,88,.15);color:#30d158}
+:root[data-theme="dark"] .egf-pk-s.exh{background:rgba(255,159,10,.15);color:#ffb340}
+:root[data-theme="dark"] .egf-pk-s.cero{background:rgba(255,69,58,.15);color:#ff6961}
 .egf-nota{margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:#7a5600}
 .egf-nota svg{flex:none;margin-top:1px}
-@media (prefers-color-scheme:dark){.egf-seg{background:#1c1c1e}.egf-seg button{color:#ebebf5}.egf-seg button.on{background:#636366;color:#fff;box-shadow:none}.egf-szh span{color:#98989f}.egf-r2 .egf-mk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.egf-r2 .egf-g{color:#30d158}.egf-st,.egf-dst{background:rgba(48,209,88,.15);color:#30d158}.egf-st.bajo,.egf-dst.bajo{background:rgba(255,159,10,.16);color:#ff9f0a}.egf-st.cero,.egf-dst.cero{background:#2c2c2e;color:#98989f}.egf-r2 .tx code{color:#98989f}.egf-ph{border-color:#38383a}.egf-ph span,.egf-pl .nm i{color:#98989f}.egf-cl small.pp{color:#ff6fb5}.egf-cl small.pp.g{color:#30d158}.egf-pf{border-color:#2c2c2e}.egf-sub,.egf-sh,.egf-r .tx small,.egf-cl small,.egf-none{color:#98989f}#egfQ{background:#1c1c1e;color:#fff}.egf-cc.todas{background:#1c1c1e;color:#fff}.egf-cc.todas span{color:#98989f}.egf-cc.todas.on{box-shadow:inset 0 0 0 3px #0a84ff}.egf-dh .tx span{color:#98989f!important}.egf-grp{background:#1c1c1e}.egf-r{color:#fff}.egf-r:active{background:#2c2c2e}.egf-r+.egf-r::before{background:#38383a}.egf-r .tx em{color:#30d158}.egf-r .ch{color:#48484a}.egf-tile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.egf-back{color:#0a84ff}.egf-inc{background:rgba(48,209,88,.14);color:#30d158}.egf-inc b{color:#5be37f}.egf-cl .n{background:#3a3a3c}.egf-bc{border-color:#2c2c2e}.egf-nota{color:#f5d27a}}
+@media (prefers-color-scheme:dark){.egf-seg{background:#1c1c1e}.egf-seg button{color:#ebebf5}.egf-seg button.on{background:#636366;color:#fff;box-shadow:none}.egf-szh span{color:#98989f}.egf-r2 .egf-mk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.egf-r2 .egf-g{color:#30d158}.egf-st,.egf-dst{background:rgba(48,209,88,.15);color:#30d158}.egf-st.bajo,.egf-dst.bajo{background:rgba(255,159,10,.16);color:#ff9f0a}.egf-st.cero,.egf-dst.cero{background:#2c2c2e;color:#98989f}.egf-r2 .tx code{color:#98989f}.egf-ph{border-color:#38383a}.egf-ph span,.egf-pl .nm i{color:#98989f}.egf-pf{border-color:#2c2c2e}.egf-sub,.egf-sh,.egf-r .tx small,.egf-cl small,.egf-none{color:#98989f}#egfQ{background:#1c1c1e;color:#fff}.egf-cc.todas{background:#1c1c1e;color:#fff}.egf-cc.todas span{color:#98989f}.egf-cc.todas.on{box-shadow:inset 0 0 0 3px #0a84ff}.egf-dh .tx span{color:#98989f!important}.egf-grp{background:#1c1c1e}.egf-r{color:#fff}.egf-r:active{background:#2c2c2e}.egf-r+.egf-r::before{background:#38383a}.egf-r .tx em{color:#30d158}.egf-r .ch{color:#48484a}.egf-tile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.egf-back{color:#0a84ff}.egf-inc{background:rgba(48,209,88,.14);color:#30d158}.egf-inc b{color:#5be37f}.egf-cl .n{background:#3a3a3c}.egf-bc{border-color:#2c2c2e}.egf-nota{color:#f5d27a}}
 :root[data-theme="dark"] .egf-seg{background:#1c1c1e}
 :root[data-theme="dark"] .egf-grp,:root[data-theme="dark"] #egfQ,:root[data-theme="dark"] .egf-cc.todas{background:#1c1c1e;color:#fff}
 .egf-chip[hidden]{display:none}
@@ -1424,12 +1442,12 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pr-code{margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;letter-spacing:.6px;color:#4b4f6b}
 @media(prefers-color-scheme:dark){.pr-code{color:#b4b8cf}}
 /* v3.67 · Stock del promocional en Atocongo (reporte de stock) */
-.pr-stk{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#e6f6ea;color:#1e7b34;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap}
-.pr-stk svg{width:12px;height:12px;flex:none}
+.pr-stk{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#e6f6ea;color:#1e7b34;font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.pr-stk svg{width:15px;height:15px;flex:none}
 .pr-stk.exh{background:#fff4e0;color:#8a5a00}
 .pr-stk.cero{background:#fdecec;color:#c4161c}
 .pr-stn{margin:2px 0 12px;text-align:center;font-size:12px;font-weight:600;color:#8b8fa8}
-.egf-pl .nm .pr-stk,.vg-pr .pr-stk{margin-top:3px}
+.vg-pr .pr-stk{margin-top:4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-stk{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}:root:not([data-theme="light"]) .pr-stk.cero{background:rgba(255,69,58,.15);color:#ff6961}:root:not([data-theme="light"]) .pr-stn{color:#9da1bb}}
 :root[data-theme="dark"] .pr-stk{background:rgba(48,209,88,.15);color:#30d158}
 :root[data-theme="dark"] .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}
@@ -1598,7 +1616,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.68.1</div>
+  <div style="margin-top:10px">Versión 3.69.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3523,6 +3541,19 @@ function prStk(code) {
   if (r && r[6] > 0) return '<span class="pr-stk exh">' + PR_STK_SVG + 'Solo exhibición</span>';
   return '<span class="pr-stk cero">' + PR_STK_SVG + 'Sin stock</span>';
 }
+// v3.69: precio que agrega el cliente y stock del promocional como fichas grandes (EG gratis)
+var PR_TAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg>';
+function prPrecioFicha(pr) {
+  var v = prVal(pr) ? '<b><i>+ S/</i>' + cliMoney(pr.precio) + '</b>' : pr.precio === 0 ? '<b>Gratis</b>' : '<b class="t">Precio en caja</b>';
+  return '<span class="egf-pk-p' + (pr.precio === 0 ? ' g' : '') + '"><small>' + PR_TAG_SVG + 'Cliente agrega</small>' + v + '</span>';
+}
+function prStkFicha(code) {
+  if (!code || !_st.idx) return '';
+  var r = _st.idx[+String(code).slice(4, 12)], cap = '<small>' + PR_STK_SVG + 'Stock Atocongo</small>';
+  if (r && r[5] > 0) return '<span class="egf-pk-s">' + cap + '<b>' + r[5] + '<em>' + (r[5] === 1 ? ' disponible' : ' disponibles') + '</em></b></span>';
+  if (r && r[6] > 0) return '<span class="egf-pk-s exh">' + cap + '<b class="t">Solo exhibición</b></span>';
+  return '<span class="egf-pk-s cero">' + cap + '<b>Sin stock</b></span>';
+}
 function prStn() { return _st.idx && window.STOCK ? '<p class="pr-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : ''; }
 // carga el reporte de stock y vuelve a pintar la vista si sigue abierta
 function prStkCargar(sel, fn) {
@@ -3748,12 +3779,13 @@ function egfRender() {
 // promocionales vigentes del departamento (mismo plan de 1 año) debajo de los códigos
 function egfPromosHtml(cat, n0, tipo) {
   var ps = promosVigentes(cat, 1, tipo || 'Reparación'); if (!ps.length) return '';
-  return '<div class="egf-ph"><b>Promocionales ' + mcEsc(mcCatName(cat)) + '</b><span>' + ps.length + ' · no acumulables, se cobran aparte</span></div>' +
+  var fe = _st.idx && window.STOCK ? ' · stock al ' + stFecha(STOCK.fecha) : '';
+  return '<div class="egf-ph"><b>Promocionales ' + mcEsc(mcCatName(cat)) + '</b><span>' + ps.length + ' · no acumulables, se cobran aparte' + fe + '</span></div>' +
     ps.map(function (pr, i) {
       var c = pr.codigos[cat];
-      return '<div class="egf-cod"><div class="egf-cl egf-pl"><span class="n pr">' + (n0 + i) + '</span>' + promoFoto(pr, 'egf-pf') +
-        '<span class="nm">' + mcEsc(pr.nombre) + (pr.cond ? '<i>' + mcEsc(pr.cond) + '</i>' : '') + prStk(c) + '</span>' +
-        '<small class="pp' + (pr.precio === 0 ? ' g' : '') + '">' + (prVal(pr) ? '+ ' + prTxt(pr, 'S/ ') : prTxt(pr, '')) + '</small></div>' +
+      return '<div class="egf-cod egf-prm"><div class="egf-cl egf-pl"><span class="n pr">' + (n0 + i) + '</span>' + promoFoto(pr, 'egf-pf') +
+        '<span class="nm">' + mcEsc(pr.nombre) + (pr.cond ? '<i>' + mcEsc(pr.cond) + '</i>' : '') + '</span></div>' +
+        '<div class="egf-pk">' + prPrecioFicha(pr) + prStkFicha(c) + '</div>' +
         '<div class="egf-bc">' + buildBarcode(c) + bcCopyBtn(c) + '</div></div>';
     }).join('');
 }
@@ -4204,7 +4236,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.68.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.69.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
