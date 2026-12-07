@@ -991,6 +991,13 @@ header{background:transparent;border:0}
 .sa-acts .lec{background:#1c1c1e;color:#22d3ee}
 .sa-acts .eg{background:#2f5fe0}
 }
+:root .egf-grp .egf-r2 em.egf-u{background:#e6f6ea;color:#1e7b34}
+:root .egf-grp .egf-r2 em.egf-u.cero{background:#fdecec;color:#c4161c}
+:root .egf-grp .egf-r2 em.egf-u small{color:inherit;opacity:.8}
+.egf-stn{margin:-4px 4px 0;font-size:12.5px;font-weight:600;color:#8e8e93}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .egf-grp .egf-r2 em.egf-u{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .egf-grp .egf-r2 em.egf-u.cero{background:rgba(255,69,58,.15);color:#ff6961}}
+:root[data-theme="dark"] .egf-grp .egf-r2 em.egf-u{background:rgba(48,209,88,.15);color:#30d158}
+:root[data-theme="dark"] .egf-grp .egf-r2 em.egf-u.cero{background:rgba(255,69,58,.15);color:#ff6961}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:11.5px;line-height:1.45;color:#8b8fa8}
 .pr-foot+.ref-note{margin-top:4px}
 @media(prefers-color-scheme:dark){.ref-note{color:#7d81a0}}
@@ -1570,7 +1577,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.66.1</div>
+  <div style="margin-top:10px">Versión 3.66.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3648,11 +3655,11 @@ function egfPul(pu) {
   document.querySelectorAll('#egfSeg button').forEach(function (b) { var on = +b.dataset.p === pu; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   egfRender();
 }
-function egfFila(x, stk) {
+function egfFila(x, stk, lbl) {
   var m = x.marca || 'Otras', sinMk = x.grupo && x.grupo === m; // agrupado por marca → la etiqueta sobra
   return '<button type="button" class="egf-r egf-r2' + (sinMk ? ' nomk' : '') + '" onclick="egfDetalle(\'' + x.code + '\')">' +
     (sinMk ? '' : '<span class="egf-mk' + (m.length > 8 ? ' lg' : '') + '" style="background:' + egfColor(m) + '">' + mcEsc(m) + '</span>') +
-    '<span class="tx"><b>' + mcEsc(x.corto) + '</b><code>' + x.code + '</code></span>' + (typeof stk === 'number' ? '<em class="egf-u">' + stk + '<small>u.</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
+    '<span class="tx"><b>' + mcEsc(x.corto) + '</b><code>' + x.code + '</code></span>' + (typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
     '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>';
 }
 // v3.52: Línea Blanca → separado por dónde hay stock (Atocongo primero, luego CD)
@@ -3671,6 +3678,7 @@ function egfRenderStock(box, it) {
       '<div class="egf-grp">' + g.map(function (x) { return egfFila(x, x[L.k]); }).join('') + '</div></section>';
   }).join('') || '<p class="egf-none">Sin stock por ahora.</p>';
 }
+var EGF_CON_STOCK = ['computo'];
 function egfRender() {
   var box = document.getElementById('egfList'); if (!box) return;
   var it = egfItems().filter(function (x) { return x.cat === _egf.cat && (!_egf.pul || x.pul === _egf.pul); });
@@ -3680,7 +3688,11 @@ function egfRender() {
   // v3.51: si el departamento mezcla vigencias, cada grupo muestra su propia fecha
   var hsCat = []; it.forEach(function (x) { var h = x.hasta || '-'; if (hsCat.indexOf(h) < 0) hsCat.push(h); });
   var fechaGrupo = function (g) { if (hsCat.length < 2) return ''; var h = g[0].hasta; if (!h || g.some(function (x) { return x.hasta !== h; })) return ''; var d = h.split('-'); return ' · hasta ' + d[2] + '/' + d[1]; };
-  var sec = function (titulo, g, color) { return '<section class="egf-sec"><div class="egf-szh">' + (color ? '<span class="egf-gd" style="background:' + color + '"></span>' : '') + '<b>' + titulo + '</b><span>' + g.length + ' ' + (g.length === 1 ? uni[0] : uni[1]) + fechaGrupo(g) + '</span></div><div class="egf-grp">' + g.map(function (x) { return egfFila(x); }).join('') + '</div></section>'; };
+  // v3.66.2: en Cómputo se muestra el stock disponible en Atocongo (reporte de stock) en vez de "1 año gratis"
+  var conStock = EGF_CON_STOCK.indexOf(_egf.cat) >= 0;
+  if (conStock && !_st.idx) { stCargar().then(function () { if (document.getElementById('egfList')) egfRender(); }, function () {}); }
+  var fila = function (x) { if (!conStock || !_st.idx) return egfFila(x); var r = _st.idx[+x.sku]; return egfFila(x, r ? r[5] || 0 : 0, 'disp.'); };
+  var sec = function (titulo, g, color) { return '<section class="egf-sec"><div class="egf-szh">' + (color ? '<span class="egf-gd" style="background:' + color + '"></span>' : '') + '<b>' + titulo + '</b><span>' + g.length + ' ' + (g.length === 1 ? uni[0] : uni[1]) + fechaGrupo(g) + '</span></div><div class="egf-grp">' + g.map(fila).join('') + '</div></section>'; };
   if (it.some(function (x) { return x.pul; })) {
     // TV: por pulgadas
     it.sort(function (a, b) { return (a.pul - b.pul) || (ord(a.marca) - ord(b.marca)) || a.corto.localeCompare(b.corto); });
@@ -3689,7 +3701,8 @@ function egfRender() {
   } else {
     // Otros departamentos: por modelo (grupo), con sus colores
     var gs = []; it.forEach(function (x) { var g = x.grupo || x.marca || 'Otros'; if (gs.indexOf(g) < 0) gs.push(g); });
-    box.innerHTML = gs.map(function (g) { var gi = it.filter(function (x) { return (x.grupo || x.marca || 'Otros') === g; }); return sec('<i class="egf-gn">' + mcEsc(g) + '</i>', gi, EGF_COLOR[g] || null); }).join('');
+    box.innerHTML = (conStock && _st.idx && window.STOCK ? '<p class="egf-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : '') +
+      gs.map(function (g) { var gi = it.filter(function (x) { return (x.grupo || x.marca || 'Otros') === g; }); return sec('<i class="egf-gn">' + mcEsc(g) + '</i>', gi, EGF_COLOR[g] || null); }).join('');
   }
 }
 // promocionales vigentes del departamento (mismo plan de 1 año) debajo de los códigos
@@ -4140,7 +4153,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.66.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.66.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
