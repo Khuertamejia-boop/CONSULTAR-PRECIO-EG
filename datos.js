@@ -299,6 +299,17 @@ var EG_GRATIS = [
   { cat: 'telefonia', sku: '37388517', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
   { cat: 'telefonia', sku: '37406274', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
   { cat: 'telefonia', sku: '37596836', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G', corto: 'Galaxy A27 5G', modelo: 'SAMSUNG GALAXY A27 5G', hasta: '2026-11-29' },
+  // Cómputo · laptops con EG gratis Reparación 1 año (07/12 al 31/12)
+  { cat: 'computo', sku: '37248818', marca: 'Acer', grupo: 'Acer', corto: 'Nitro Lite 16 · Ci5 8/512 · RTX 3050 Rojo', modelo: '16 (165) CI5 (13) 8/512 3050 RED NL16-71G-580G', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '35963931', marca: 'Acer', grupo: 'Acer', corto: 'Nitro Lite 16 · Ci5 8/512 · RTX 3050', modelo: 'GM 16 CI5 (13) 8/512 3050 16 (165) NL16-71G-52K', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '34746471', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ryzen 5 8/512 · RTX 3050', modelo: 'GM R5 (7) 8/512 3050 15 (144) ANV15-41-R0RX', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '34746473', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ci5 16GB 1TB · RTX 3050', modelo: 'GM Ci5 (13) 16/1TB 3050 15 (144) ANV15-51-59FX', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '34746474', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ci7 16/512 · RTX 3050', modelo: 'GM Ci7 (13) 16/512 3050 W11 15 (144) ANV15-51-735', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '34746466', marca: 'Acer', grupo: 'Acer', corto: 'Aspire Lite 15 · Ci5 8/512', modelo: 'NB Ci5 (12H) 8/512 W11 15 AL15-71P-53N7', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '37284163', marca: 'ASUS', grupo: 'ASUS', corto: 'Vivobook 15 X1504VA · Core 5 120U 8/512', modelo: 'X1504VA-E84344W C5-120U/512G PCIE G4 SSD/DDR5 8G', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '36581917', marca: 'HP', grupo: 'HP', corto: '15-fc0276la · Ryzen 7 7730U 16GB 1TB', modelo: '15-fc0276la R7-7730U 16GB 1TB SSD', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '35633632', marca: 'HP', grupo: 'HP', corto: '15-fd0254la · Core i5-1334U 8/512', modelo: '15-fd0254la FHD i5-1334U 08GB 512GB SSD', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '36674659', marca: 'Lenovo', grupo: 'Lenovo', corto: 'LOQ 15IRX10 · Core i7 16/512', modelo: 'NB LOQ 15IRX10 I7 16G 512G 11S', hasta: '2026-12-31' },
   // Línea Blanca · modelos obsoletos y pre obsoletos (stock al 23-24/11: ato = Atocongo, cd = CD Villa El Salvador)
   { cat: 'lineablanca', sku: '27497973', marca: 'Samsung', grupo: 'Refrigeradoras', corto: 'Refrigeradora RS60T5200B1PE', modelo: 'RS60T5200B1PE', ato: 1, cd: 0, hasta: '2026-11-29' },
   { cat: 'lineablanca', sku: '33405009', marca: 'Samsung', grupo: 'Refrigeradoras', corto: 'Refrigeradora RT38DG6730B1PE', modelo: 'RT38DG6730B1PE', ato: 1, cd: 0, hasta: '2026-11-29' },
