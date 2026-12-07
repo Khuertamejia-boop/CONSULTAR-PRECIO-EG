@@ -229,8 +229,8 @@ var PROMOS_EG = [
   { nombre: 'Monitor portátil Lit', precio: 19.90, desde: '2026-11-04', hasta: '2026-11-30',
     foto: PR_FOTO.monitor,
     codigos: { computo: '2004368959107' } },
-  // TV · noviembre 2026
-  { nombre: 'Rack brazo soporte', precio: 19.90, desde: '2026-11-04', hasta: '2026-11-30',
+  // TV · rack y bancada repuestos el 07/12 (vigentes hasta el 31/12); el grill quedó vencido el 30/11
+  { nombre: 'Rack brazo soporte', precio: 19.90, desde: '2026-11-04', hasta: '2026-12-31',
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.rack,
     codigos: { tv: '2018359052128' } },
@@ -238,7 +238,7 @@ var PROMOS_EG = [
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.grill,
     codigos: { tv: '2019224683331' } },
-  { nombre: 'Bancada Tannen (mueble para TV)', precio: 59.00, desde: '2026-11-04', hasta: '2026-11-30',
+  { nombre: 'Bancada Tannen (mueble para TV)', precio: 59.00, desde: '2026-11-04', hasta: '2026-12-31',
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.bancada,
     codigos: { tv: '2018371227405' } }

@@ -1422,7 +1422,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pr-stk svg{width:12px;height:12px;flex:none}
 .pr-stk.exh{background:#fff4e0;color:#8a5a00}
 .pr-stk.cero{background:#fdecec;color:#c4161c}
-.pr-stn{margin:-8px 0 12px;text-align:center;font-size:12px;font-weight:600;color:#8b8fa8}
+.pr-stn{margin:2px 0 12px;text-align:center;font-size:12px;font-weight:600;color:#8b8fa8}
 .egf-pl .nm .pr-stk,.vg-pr .pr-stk{margin-top:3px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-stk{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}:root:not([data-theme="light"]) .pr-stk.cero{background:rgba(255,69,58,.15);color:#ff6961}:root:not([data-theme="light"]) .pr-stn{color:#9da1bb}}
 :root[data-theme="dark"] .pr-stk{background:rgba(48,209,88,.15);color:#30d158}
@@ -1592,7 +1592,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.67.0</div>
+  <div style="margin-top:10px">Versión 3.67.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4197,7 +4197,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.67.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.67.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
