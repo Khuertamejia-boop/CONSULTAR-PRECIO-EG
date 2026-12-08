@@ -284,6 +284,8 @@ var EG_GRATIS = [
   // Telefonía · Reemplazo 1 año gratis · desde el 24/11 hasta el 31/12/2026
   { cat: 'telefonia', sku: '37103778', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Azul oscuro', modelo: 'Galaxy A57 5G 256GB AZOSC T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103779', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Violeta', modelo: 'Galaxy A57 5G 256GB VIOLE T/U', hasta: '2026-12-13' },
+  // 37477108 (2065374771084): también es A57; en el reporte de stock su modelo es "Galaxy A57 5G V2" (sin capacidad), por eso va en su propio grupo
+  { cat: 'telefonia', sku: '37477108', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G V2', corto: 'Galaxy A57 5G V2 Violeta', modelo: 'Galaxy A57 5G V2 VIOLE T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103775', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Gris', modelo: 'Galaxy A37 5G 256GB GRIS T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103776', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Violeta', modelo: 'Galaxy A37 5G 256GB VIOLE T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37388517', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Negro', modelo: 'Galaxy A27 256GB 5G NEGRO T/U', hasta: '2026-12-13' },
