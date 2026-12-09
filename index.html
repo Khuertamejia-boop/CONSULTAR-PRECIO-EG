@@ -1697,16 +1697,70 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egf-chips{flex-direction:column;flex-wrap:nowrap;gap:8px;width:100%;max-width:none}
 .egf-tit{margin-top:4px;text-align:center;font-size:13px;font-weight:700;color:#4b4f6b}
 .egf-grid{display:grid;gap:8px}
-.egf-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;min-width:0;height:64px;padding:10px 10px 9px 12px;box-sizing:border-box;border:0;border-radius:15px;background:linear-gradient(135deg,#a855f7 0%,#7c1fe0 100%);color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 16px rgba(124,31,224,.38),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .12s,filter .12s}
-.egf-tile:active{transform:scale(.96);filter:brightness(.95)}
-.egf-tile .top{display:flex;align-items:center;justify-content:space-between;width:100%}
-.egf-tile .egf-ico{flex:none;width:20px;height:20px;color:#fff}
-.egf-tile .n{min-width:26px;height:22px;padding:0 7px;box-sizing:border-box;border-radius:11px;background:#fff;color:#7c1fe0;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.egf-tile .nm{font-size:14px;font-weight:800;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.egf-tile::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);transform:skewX(-18deg);animation:egfBrillo 4.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
-@media(prefers-reduced-motion:reduce){.egf-tile::after{animation:none}}
-@media (max-width:360px){.egf-tile{padding:9px 8px 8px 10px}.egf-tile .nm{font-size:13px}}
+.egf-cuad{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;min-width:0;height:64px;padding:10px 10px 9px 12px;box-sizing:border-box;border:0;border-radius:15px;background:linear-gradient(135deg,#a855f7 0%,#7c1fe0 100%);color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 16px rgba(124,31,224,.38),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .12s,filter .12s}
+.egf-cuad:active{transform:scale(.96);filter:brightness(.95)}
+.egf-cuad .top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.egf-cuad .egf-ico{flex:none;width:20px;height:20px;color:#fff}
+.egf-cuad .n{min-width:26px;height:22px;padding:0 7px;box-sizing:border-box;border-radius:11px;background:#fff;color:#7c1fe0;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.egf-cuad .nm{font-size:14px;font-weight:800;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egf-cuad::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);transform:skewX(-18deg);animation:egfBrillo 4.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.egf-cuad::after{animation:none}}
+@media (max-width:360px){.egf-cuad{padding:9px 8px 8px 10px}.egf-cuad .nm{font-size:13px}}
 @media(prefers-color-scheme:dark){.egf-tit{color:#b4b8cf}}
+/* v3.74 · EG gratis: lista limpia (propuesta B) */
+.egb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-2px}
+.egb-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:16px;background:#ecebf3;color:#4b4f6b;font-size:12.5px;font-weight:600;white-space:nowrap}
+.egb-chip svg{flex:none;width:14px;height:14px}
+.egb-chip.ok{background:#e3f6ea;color:#15803d;font-weight:700}
+.egb-sec+.egb-sec{margin-top:26px}
+.egb-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 2px 4px}
+.egb-sh .t{min-width:0}
+.egb-sh h3{margin:0;font-size:19px;line-height:23px;font-weight:800;letter-spacing:-.2px}
+.egb-sh .t span{display:block;margin-top:3px;font-size:12.5px;line-height:16px;color:#6c6c70}
+.egb-sh .p{flex:none;text-align:right}
+.egb-sh .p small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#8b8fa8}
+.egb-sh .p b{display:block;margin-top:2px;font-size:17px;font-weight:800}
+.egb-r{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 2px;box-sizing:border-box;border:0;border-bottom:1px solid #e4e4ec;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .12s}
+.egb-r:last-child{border-bottom:0}
+.egb-r:active{opacity:.55}
+.egb-sw{flex:none;width:28px;height:28px;border-radius:14px;box-sizing:border-box;border:1.5px solid rgba(120,120,140,.38)}
+.egb-sw.nd{background:#dcdee7}
+.egb-sw.av{display:flex;align-items:center;justify-content:center;border:0;background:#fff1d6;color:#b45309}
+.egb-mk,.egb-ic{flex:none;width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.egb-mk{font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+.egb-mk.sm{font-size:8.5px}
+.egb-ic svg{width:16px;height:16px}
+.egb-r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.egb-r .tx .mk{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8b8fa8}
+.egb-r .tx b{font-size:16px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.egb-r .tx code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:.2px;color:#6c6c70}
+.egb-r .tx .pr{font-size:12px;font-weight:600;color:#6c6c70}
+.egb-r .tx .pr b{font-size:13px;font-weight:800;color:#16162c}
+.egb-nt{font-style:normal;font-size:12px;font-weight:600;line-height:1.3;color:#b45309}
+.egb-st{flex:none;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.egb-st i{width:8px;height:8px;border-radius:4px;background:currentColor}
+.egb-st.ok{color:#15803d}
+.egb-st.ex{color:#b45309}
+.egb-st.no{color:#dc2626}
+.egb-r .ch{flex:none;color:#c7c7cc}
+@media (max-width:374px){.egb-r{gap:11px}.egb-st{font-size:12px}}
+@media(prefers-color-scheme:dark){
+.egb-chip{background:#1a1a24;color:#b4b8cf}
+.egb-chip.ok{background:rgba(52,211,153,.14);color:#6ee7b7}
+.egb-sh .t span{color:#8b8fa8}
+.egb-sh .p b{color:#fff}
+.egb-r{border-bottom-color:#1a1b26}
+.egb-sw.nd{background:#2a2c3d}
+.egb-sw.av{background:rgba(251,191,36,.16);color:#fbbf24}
+.egb-r .tx code{color:#7c8099}
+.egb-r .tx .pr{color:#8b8fa8}
+.egb-r .tx .pr b{color:#fff}
+.egb-nt{color:#fcd34d}
+.egb-st.ok{color:#34d399}
+.egb-st.ex{color:#fbbf24}
+.egb-st.no{color:#f87171}
+.egb-r .ch{color:#4b4f6b}
+}
   </style>
 </head>
 <body>
@@ -1785,7 +1839,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.73.0</div>
+  <div style="margin-top:10px">Versión 3.74.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3909,7 +3963,7 @@ function egfChipUpd() {
   c.innerHTML = cs.length ? '<div class="egf-tit">EG gratis</div><div class="egf-grid" style="grid-template-columns:repeat(' + cs.length + ',1fr)">' + cs.map(function (k, i) {
     var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)),
       ic = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] svg');
-    return '<button type="button" class="egf-tile" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
+    return '<button type="button" class="egf-cuad" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
       '<span class="top">' + (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="n">' + n + '</span></span><span class="nm">' + nm + '</span></button>'; }).join('') + '</div>' : '';
   c.hidden = !cs.length;
 }
@@ -3953,6 +4007,12 @@ function egfBanner(it) {
   return '<div class="egf-ban"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>' +
     '<b>' + mcEsc(plan) + ' gratis</b>' + (h ? '<span>hasta ' + h[2] + '/' + h[1] + '</span>' : '') + '</div>';
 }
+function egfChips(it) {   // v3.74: etiqueta verde del plan (la del stock la agrega egfRender)
+  var plan = egfPlanTxt(_egf.cat), hs = [], todos = it.length > 0;
+  it.forEach(function (x) { if (!x.hasta) todos = false; else if (hs.indexOf(x.hasta) < 0) hs.push(x.hasta); });
+  var h = todos && hs.length === 1 ? hs[0].split('-') : null;
+  return '<div class="egb-chips" id="egfChips"><span class="egb-chip ok">' + EGB_ESCUDO + mcEsc(plan) + ' gratis' + (h ? ' · hasta ' + h[2] + '/' + h[1] : '') + '</span></div>';
+}
 function egfAbrir() {
   var all = egfItems(); if (!all.length) return;
   var cs = egfCats(all);
@@ -3970,7 +4030,7 @@ function egfAbrir() {
   var seg = ps.length > 1 ? '<div class="egf-seg" id="egfSeg" role="group" aria-label="Filtrar por tamaño" style="grid-template-columns:repeat(' + (ps.length + 1) + ',minmax(0,1fr))">' +
     [0].concat(ps).map(function (pu) { var on = _egf.pul === pu; return '<button type="button" class="' + (on ? 'on' : '') + '" data-p="' + pu + '" aria-pressed="' + on + '" onclick="egfPul(+this.dataset.p)">' + (pu ? pu + '″' : 'Todos') + '</button>'; }).join('') + '</div>' : '';
   var h = mcTop('') + '<div class="cli-body egf-body">' +
-    '<h2 class="egf-h1">EG gratis ' + mcEsc(egfTab(_egf.cat)) + '</h2>' + tabs + egfBanner(it) + seg + '<div id="egfList"></div></div>';
+    '<h2 class="egf-h1">EG gratis ' + mcEsc(egfTab(_egf.cat)) + '</h2>' + tabs + egfChips(it) + seg + '<div id="egfList"></div></div>';
   mcSheet(h);
   egfRender();
 }
@@ -3980,12 +4040,57 @@ function egfPul(pu) {
   document.querySelectorAll('#egfSeg button').forEach(function (b) { var on = +b.dataset.p === pu; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   egfRender();
 }
-function egfFila(x, stk, lbl) {
-  var m = x.marca || 'Otras', sinMk = x.grupo && x.grupo === m; // agrupado por marca → la etiqueta sobra
-  return '<button type="button" class="egf-r egf-r2' + (sinMk ? ' nomk' : '') + '" onclick="egfDetalle(\'' + x.code + '\')">' +
-    (sinMk ? '' : '<span class="egf-mk' + (m.length > 8 ? ' lg' : '') + '" style="background:' + egfColor(m) + '">' + mcEsc(m) + '</span>') +
-    '<span class="tx"><b>' + mcEsc(x.corto) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '<code>' + x.code + '</code>' + (stPrecioSku(x.sku) ? '<span class="egf-po"><small>Precio Original</small><b>S/ ' + poNum(stPrecioSku(x.sku)) + '</b></span>' : '') + '</span>' + (typeof stk === 'string' ? '<em class="egf-u exh">' + mcEsc(stk) + '</em>' : typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
-    '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>';
+// v3.74 · EG gratis con diseño de "lista limpia" (propuesta B): sin cajas, círculo de color o de marca y estado con punto
+var EGB_ESCUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+var EGB_CUBO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+var EGB_AV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17v.01"/></svg>';
+var EGB_CH = '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg>';
+// color de cada variante de celular según su nombre; si no coincide, círculo neutro
+var EGB_SW = [['azul oscuro', '#2D3F6E'], ['azul marino', '#23305A'], ['azul', '#4A6FD8'], ['celeste', '#8EC5EA'], ['violeta', '#B7A3E6'], ['lavanda', '#C8B8EA'], ['lila', '#C9B3EC'], ['morado', '#7C4FD0'], ['rosado', '#F0C3CF'], ['rosa', '#F0C3CF'], ['rojo', '#D64545'], ['coral', '#F08A7A'], ['naranja', '#F2994A'], ['amarillo', '#F2D14B'], ['dorado', '#D9B779'], ['crema', '#EFE6D2'], ['beige', '#E3D5B8'], ['pistacho', '#C3D6A0'], ['menta', '#A8E0C8'], ['verde', '#5FA36A'], ['turquesa', '#3CC4C0'], ['grafito', '#3A3A40'], ['titanio', '#8A8680'], ['gris', '#8D939C'], ['plateado', '#C9CCD1'], ['plata', '#C9CCD1'], ['blanco', '#ECEAE6'], ['negro', '#2A2A30']];
+function egbSw(col) {
+  var t = ' ' + String(col || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + ' ';
+  for (var i = 0; i < EGB_SW.length; i++) if (t.indexOf(' ' + EGB_SW[i][0] + ' ') >= 0) return EGB_SW[i][1];
+  return '';
+}
+function egbColor(x) {   // "Galaxy A57 5G Azul oscuro" del grupo "Galaxy A57 5G · 256GB" → "Azul oscuro"
+  var m = String(x.grupo || '').split(' · ')[0], c = String(x.corto || '');
+  return m && c.toLowerCase().indexOf(m.toLowerCase()) === 0 ? c.slice(m.length).trim() : '';
+}
+function egbEstado(x, conStock) {
+  if (!conStock || !_st.idx) return null;
+  var r = _st.idx[+x.sku], d = r ? r[5] || 0 : 0;
+  if (d > 0) return { c: 'ok', t: d + (d === 1 ? ' disponible' : ' disponibles') };
+  if (r && r[6] > 0) return { c: 'ex', t: 'Solo exhibición' };
+  return { c: 'no', t: 'Sin stock' };
+}
+function egbPrecioGrupo(g) {   // el precio que más se repite en el modelo
+  var n = {}, p0 = 0, n0 = 0;
+  g.forEach(function (x) { var p = stPrecioSku(x.sku); if (p) { n[p] = (n[p] || 0) + 1; if (n[p] > n0) { n0 = n[p]; p0 = p; } } });
+  return p0;
+}
+// o.color: celular → círculo con el color · o.icono: cómputo → ícono con el color de la marca · nada: iniciales de la marca (TV, LB)
+function egfFila(x, est, o) {
+  o = o || {};
+  var m = x.marca || 'Otras', tit = x.corto, ic, mk = '';
+  if (o.color) {
+    var col = egbColor(x), sw = col && egbSw(col);
+    if (col) { tit = col; ic = '<span class="egb-sw' + (sw ? '' : ' nd') + '"' + (sw ? ' style="background:' + sw + '"' : '') + '></span>'; }
+    else if (x.nota) { tit = 'Código especial'; ic = '<span class="egb-sw av">' + EGB_AV + '</span>'; }
+    else ic = '<span class="egb-sw nd"></span>';
+  } else if (o.icono) {
+    ic = '<span class="egb-ic" style="background:' + egfColor(m) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + o.icono + '</svg></span>';
+  } else {
+    ic = '<span class="egb-mk' + (egfIni(m).length > 2 ? ' sm' : '') + '" style="background:' + egfColor(m) + '" aria-hidden="true">' + mcEsc(egfIni(m)) + '</span>';
+    mk = '<small class="mk">' + mcEsc(m) + '</small>';
+  }
+  var p = stPrecioSku(x.sku), pr = p && p !== o.pg ? '<span class="pr">Precio Original <b>S/ ' + poNum(p) + '</b></span>' : '';
+  return '<button type="button" class="egb-r" onclick="egfDetalle(\'' + x.code + '\')">' + ic +
+    '<span class="tx">' + mk + '<b>' + mcEsc(tit) + '</b><code>' + x.code + '</code>' + (x.nota ? '<i class="egb-nt">' + mcEsc(x.nota) + '</i>' : '') + pr + '</span>' +
+    (est ? '<em class="egb-st ' + est.c + '"><i></i>' + est.t + '</em>' : '') + EGB_CH + '</button>';
+}
+function egbSec(tit, meta, filas, pg) {
+  return '<section class="egb-sec"><div class="egb-sh"><div class="t"><h3>' + tit + '</h3>' + (meta ? '<span>' + meta + '</span>' : '') + '</div>' +
+    (pg ? '<div class="p"><small>Precio Original</small><b>S/ ' + poNum(pg) + '</b></div>' : '') + '</div><div class="egb-rows">' + filas + '</div></section>';
 }
 // v3.52: Línea Blanca → separado por dónde hay stock (Atocongo primero, luego CD)
 var EGF_LOC = [
@@ -3998,9 +4103,8 @@ function egfRenderStock(box, it) {
   box.innerHTML = EGF_LOC.map(function (L) {
     var g = it.filter(function (x) { return x[L.k] > 0; }).sort(function (a, b) { return (ol(a.grupo) - ol(b.grupo)) || (b[L.k] - a[L.k]) || a.corto.localeCompare(b.corto); });
     if (!g.length) return '';
-    return '<section class="egf-sec"><div class="egf-loc"><i style="background:' + L.c + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + L.i + '</svg></i>' +
-      '<div class="egf-szh" style="padding-left:0"><b class="egf-gn">' + L.t + '</b>' + (L.x ? '<small class="egf-gx">(' + L.x + ')</small>' : '') + '<span>' + g.length + (g.length === 1 ? ' producto' : ' productos') + '</span></div></div>' +
-      '<div class="egf-grp">' + g.map(function (x) { return egfFila(x, x[L.k]); }).join('') + '</div></section>';
+    return egbSec(mcEsc(L.t), mcEsc((L.x ? L.x + ' · ' : '') + g.length + (g.length === 1 ? ' producto' : ' productos')),
+      g.map(function (x) { var n = x[L.k]; return egfFila(x, { c: 'ok', t: n + (n === 1 ? ' unidad' : ' unidades') }); }).join(''));
   }).join('') || '<p class="egf-none">Sin stock por ahora.</p>';
 }
 var EGF_CON_STOCK = ['computo', 'tv', 'telefonia'];   // v3.67: stock disponible al lado de cada producto
@@ -4008,27 +4112,32 @@ function egfRender() {
   var box = document.getElementById('egfList'); if (!box) return;
   var it = egfItems().filter(function (x) { return x.cat === _egf.cat && (!_egf.pul || x.pul === _egf.pul); });
   var ord = function (m) { var i = EGF_ORDEN.indexOf(m); return i < 0 ? 99 : i; };
-  var uni = _egf.cat === 'telefonia' ? ['color', 'colores'] : ['modelo', 'modelos'];
   if (it.some(function (x) { return typeof x.ato === 'number'; })) return egfRenderStock(box, it);
   // v3.51: si el departamento mezcla vigencias, cada grupo muestra su propia fecha
   var hsCat = []; it.forEach(function (x) { var h = x.hasta || '-'; if (hsCat.indexOf(h) < 0) hsCat.push(h); });
-  var fechaGrupo = function (g) { if (hsCat.length < 2) return ''; var h = g[0].hasta; if (!h || g.some(function (x) { return x.hasta !== h; })) return ''; var d = h.split('-'); return ' · hasta ' + d[2] + '/' + d[1]; };
-  // v3.66.2: en Cómputo se muestra el stock disponible en Atocongo (reporte de stock) en vez de "1 año gratis"
+  var fechaGrupo = function (g) { if (hsCat.length < 2) return ''; var h = g[0].hasta; if (!h || g.some(function (x) { return x.hasta !== h; })) return ''; var d = h.split('-'); return 'hasta ' + d[2] + '/' + d[1]; };
   var conStock = EGF_CON_STOCK.indexOf(_egf.cat) >= 0;
   if (conStock && !_st.idx) { stCargar().then(function () { if (document.getElementById('egfList')) egfRender(); }, function () {}); }
-  var fila = function (x) { if (!conStock || !_st.idx) return egfFila(x); var r = _st.idx[+x.sku]; if (r && !r[5] && r[6] > 0) return egfFila(x, 'Solo exhibición'); return egfFila(x, r ? r[5] || 0 : 0, 'disp.'); };
-  var sec = function (titulo, g, color) { return '<section class="egf-sec"><div class="egf-szh">' + (color ? '<span class="egf-gd" style="background:' + color + '"></span>' : '') + '<b>' + titulo + '</b><span>' + g.length + ' ' + (g.length === 1 ? uni[0] : uni[1]) + fechaGrupo(g) + '</span></div><div class="egf-grp">' + g.map(fila).join('') + '</div></section>'; };
+  var cc = document.getElementById('egfChips');
+  if (cc) { var ov = cc.querySelector('.st'); if (ov) ov.remove(); if (conStock && _st.idx && window.STOCK) cc.insertAdjacentHTML('beforeend', '<span class="egb-chip st">' + EGB_CUBO + 'Stock Atocongo · ' + stFecha(STOCK.fecha) + '</span>'); }
+  var est = function (x) { return egbEstado(x, conStock); };
+  var cuenta = function (g, u) { return g.length + ' ' + (g.length === 1 ? u[0] : u[1]); };
+  var meta = function (a) { return a.filter(Boolean).join(' · '); };
   if (it.some(function (x) { return x.pul; })) {
     // TV: por pulgadas
     it.sort(function (a, b) { return (a.pul - b.pul) || (ord(a.marca) - ord(b.marca)) || a.corto.localeCompare(b.corto); });
     var ps = []; it.forEach(function (x) { if (ps.indexOf(x.pul) < 0) ps.push(x.pul); });
-    box.innerHTML = (conStock && _st.idx && window.STOCK ? '<p class="egf-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : '') +
-      ps.map(function (pu) { return sec(pu ? pu + '″' : 'Otros', it.filter(function (x) { return x.pul === pu; })); }).join('');
+    box.innerHTML = ps.map(function (pu) { var g = it.filter(function (x) { return x.pul === pu; });
+      return egbSec(pu ? pu + '″' : 'Otros', mcEsc(meta([cuenta(g, ['modelo', 'modelos']), fechaGrupo(g)])), g.map(function (x) { return egfFila(x, est(x)); }).join('')); }).join('');
   } else {
-    // Otros departamentos: por modelo (grupo), con sus colores
-    var gs = []; it.forEach(function (x) { var g = x.grupo || x.marca || 'Otros'; if (gs.indexOf(g) < 0) gs.push(g); });
-    box.innerHTML = (conStock && _st.idx && window.STOCK ? '<p class="egf-stn">Stock disponible en Atocongo al ' + stFecha(STOCK.fecha) + '</p>' : '') +
-      gs.map(function (g) { var gi = it.filter(function (x) { return (x.grupo || x.marca || 'Otros') === g; }); return sec('<i class="egf-gn">' + mcEsc(g) + '</i>', gi, EGF_COLOR[g] || null); }).join('');
+    // Celulares: por modelo, con sus colores · Cómputo y otros: por grupo (marca)
+    var tel = _egf.cat === 'telefonia', gs = []; it.forEach(function (x) { var g = x.grupo || x.marca || 'Otros'; if (gs.indexOf(g) < 0) gs.push(g); });
+    box.innerHTML = gs.map(function (g) {
+      var gi = it.filter(function (x) { return (x.grupo || x.marca || 'Otros') === g; }), partes = String(g).split(' · '), pg = tel ? egbPrecioGrupo(gi) : 0;
+      var mt = tel ? meta([gi[0].marca].concat(partes.slice(1), [cuenta(gi, ['color', 'colores']), fechaGrupo(gi)]))
+        : meta([gi[0].marca && gi[0].marca !== g ? gi[0].marca : '', cuenta(gi, ['modelo', 'modelos']), fechaGrupo(gi)]);
+      return egbSec(mcEsc(tel ? partes[0] : g), mcEsc(mt), gi.map(function (x) { return egfFila(x, est(x), tel ? { color: true, pg: pg } : { icono: (EGF_DEP[x.cat] || EGF_DEP._).i }); }).join(''), pg);
+    }).join('');
   }
 }
 // promocionales vigentes del departamento (mismo plan de 1 año) debajo de los códigos
@@ -4491,7 +4600,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.73.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.74.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
