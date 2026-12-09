@@ -1689,6 +1689,24 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 @media (max-width:380px){.chips-row .chip{font-size:11.5px}}
 @media (max-width:360px){.chips-row .chip{padding:0 3px 0 6px;gap:5px;font-size:11px}.chips-row .chip-ico{width:16px;height:16px}.tools-row .autoconsulta-link,.tools-row.interno .autoconsulta-link{font-size:12px;padding:0 6px;gap:6px}}
 @media (max-width:340px){.chips-row .chip{justify-content:center;padding:0 4px}.chips-row .chip-ico{display:none}}
+/* v3.73 · promocionales agrupados: el rosado a todo el ancho y EG gratis en cuadros iguales (mismos colores) */
+.mc-chiprow{align-items:stretch;gap:10px}
+.mc-chiprow #modeCodigos{align-self:center}
+.mc-chipgo.hv-chip,.mc-chipgo.hv-chip:active{width:100%;height:48px;padding:0 16px;gap:10px;border-radius:15px;justify-content:center}
+.mc-chipgo.hv-chip .n{min-width:26px;height:22px;padding:0 7px;margin-right:0;box-sizing:border-box;border-radius:11px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.egf-chips{flex-direction:column;flex-wrap:nowrap;gap:8px;width:100%;max-width:none}
+.egf-tit{margin-top:4px;text-align:center;font-size:13px;font-weight:700;color:#4b4f6b}
+.egf-grid{display:grid;gap:8px}
+.egf-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;min-width:0;height:64px;padding:10px 10px 9px 12px;box-sizing:border-box;border:0;border-radius:15px;background:linear-gradient(135deg,#a855f7 0%,#7c1fe0 100%);color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 16px rgba(124,31,224,.38),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .12s,filter .12s}
+.egf-tile:active{transform:scale(.96);filter:brightness(.95)}
+.egf-tile .top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.egf-tile .egf-ico{flex:none;width:20px;height:20px;color:#fff}
+.egf-tile .n{min-width:26px;height:22px;padding:0 7px;box-sizing:border-box;border-radius:11px;background:#fff;color:#7c1fe0;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.egf-tile .nm{font-size:14px;font-weight:800;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egf-tile::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);transform:skewX(-18deg);animation:egfBrillo 4.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.egf-tile::after{animation:none}}
+@media (max-width:360px){.egf-tile{padding:9px 8px 8px 10px}.egf-tile .nm{font-size:13px}}
+@media(prefers-color-scheme:dark){.egf-tit{color:#b4b8cf}}
   </style>
 </head>
 <body>
@@ -1767,7 +1785,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.72.6</div>
+  <div style="margin-top:10px">Versión 3.73.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3887,8 +3905,12 @@ function egfAbrirCat(k) { _egf.cat = k; _egf.pul = 0; egfAbrir(); }
 function egfChipUpd() {
   var c = document.getElementById('egfChip'); if (!c) return;
   var all = egfItems(), cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-  c.innerHTML = cs.map(function (k, i) { var n = all.filter(function (x) { return x.cat === k; }).length;
-    return '<button type="button" class="egf-pill" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')">EG gratis ' + mcEsc(EGF_PILL[k] || egfTab(k)) + '<span class="n">' + n + '</span></button>'; }).join('');
+  // v3.73: título "EG gratis" y un cuadro morado igual por departamento (ícono del chip, cantidad y nombre)
+  c.innerHTML = cs.length ? '<div class="egf-tit">EG gratis</div><div class="egf-grid" style="grid-template-columns:repeat(' + cs.length + ',1fr)">' + cs.map(function (k, i) {
+    var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)),
+      ic = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] svg');
+    return '<button type="button" class="egf-tile" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
+      '<span class="top">' + (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="n">' + n + '</span></span><span class="nm">' + nm + '</span></button>'; }).join('') + '</div>' : '';
   c.hidden = !cs.length;
 }
 var _egf = { pul: 0, cat: '' };
@@ -4469,7 +4491,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.72.6';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.73.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
