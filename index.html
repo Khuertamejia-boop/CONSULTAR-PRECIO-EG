@@ -813,14 +813,14 @@ header{background:transparent;border:0}
 .st-row .tx .st-po,.egf-r2 .tx .egf-po{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;margin-top:1px;line-height:1.3}
 .st-row .tx .st-po small,.egf-r2 .tx .egf-po small{font-size:12px;font-weight:600;color:#6c6c70}
 .st-row .tx .st-po b{font-size:14px;font-weight:800;color:#000;white-space:nowrap}
-.po-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:11px 15px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #e5e5ea;color:#000}
-.po-bar span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#6c6c70}
-.po-bar span svg{width:16px;height:16px;flex:none}
-.po-bar b{margin-left:auto;font-size:26px;font-weight:800;letter-spacing:-.4px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.po-bar b i{margin-right:4px;font-style:normal;font-size:16px;letter-spacing:0}
-.egf-body .po-bar{border-radius:12px;box-shadow:none}
-@media (max-width:359px){.po-bar b{font-size:22px}.po-bar b i{font-size:14px}}
-@media(prefers-color-scheme:dark){.st-row .tx .st-po small{color:#98989f}.st-row .tx .st-po b{color:#fff}.po-bar{background:#1c1c1e;box-shadow:none;color:#fff}.po-bar span{color:#98989f}}
+.po-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px;border-radius:16px;background:#fff;color:#0f1b4d}
+.po-bar span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#3c3c43}
+.po-bar span svg{width:22px;height:22px;flex:none}
+.po-bar b{margin-left:auto;font-size:32px;font-weight:800;letter-spacing:-.8px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.po-bar b i{margin-right:4px;font-style:normal;font-size:18px;letter-spacing:0}
+.egf-body .po-bar{border-radius:12px}
+@media (max-width:359px){.po-bar b{font-size:26px}.po-bar b i{font-size:15px}}
+@media(prefers-color-scheme:dark){.st-row .tx .st-po small{color:#98989f}.st-row .tx .st-po b{color:#fff}.po-bar{background:#1c1c1e;color:#fff}.po-bar span{color:#c7cbe0}}
 .st-more{font-size:12.5px;color:#8e8e93;text-align:center;margin:2px 0 0}
 .st-back{align-self:flex-start;display:flex;align-items:center;gap:4px;border:0;background:none;color:#0e7490;font:inherit;font-size:15px;font-weight:700;padding:4px 0;cursor:pointer}
 .st-det{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -1555,6 +1555,135 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egf-pill .n{min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:#fff;color:#7c1fe0;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .egf-pill::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);transform:skewX(-18deg);animation:egfBrillo 4.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.egf-pill::after{animation:none}}
+/* v3.71 · Consultar stock con el diseño nuevo: barra azul con curva y ficha en tarjeta. Solo cambia el diseño. */
+.cli-top.st2-top{justify-content:flex-start;gap:8px;padding-bottom:10px;background:#0f2a6e;color:#fff}
+.st2-top .cli-x{flex:none;background:rgba(255,255,255,.14);color:#fff}
+.st2-top .st2-cubo{flex:none;display:flex}
+.st2-top h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:#fff}
+.st2-top .st2-sp{flex:1}
+.st2-pill{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.cli-body.st2{padding:0 0 28px;gap:12px;background:#eef1f8}
+.st2>#stRes,.st2>.st-nt{margin-left:14px;margin-right:14px}
+.st2-hero{position:relative;padding:4px 16px 44px;background:#0f2a6e}
+.st2-q{display:flex;gap:10px}
+.st2-in{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:16px;background:#eef0fb;color:#1f2937;cursor:text}
+.st2-in:focus-within{box-shadow:0 0 0 2px #60a5fa}
+.st2-in input{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:#1f2937;font:inherit;font-size:16px;outline:none}
+.st2-in input::placeholder{color:#6b7280}
+.st2-sc{flex:none;height:52px;padding:0 16px;border:0;border-radius:16px;background:#dbe7ff;color:#1d4ed8;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s}
+.st2-sc:active{transform:scale(.97)}
+.st2-curva{position:absolute;left:0;bottom:-1px;display:block;width:100%;height:40px;color:#eef1f8}
+.st2-curva .ln{stroke:#4f7fe0;stroke-opacity:.7}
+.st2 .st-empty{margin-top:4px;padding:28px 20px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;color:#5b6170}
+.st2 .st-empty svg{color:#1d4ed8}
+.st2 .st-empty b{color:#0f1530}
+.st2 .st-msg:not(.err),.st2 .st-more,.st2 .st-nt{color:#5b6170}
+.st2 .st-list{border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06)}
+.st2 .st-row{padding:12px 14px;gap:12px;border-color:#eef0f5}
+.st2 .st-row .tx b{color:#0f1530;font-weight:800}
+.st2 .st-row .tx small{color:#6b7280}
+.st2 .st-row .tx .st-po b{color:#0f1b4d}
+.st2 .st-n{min-width:56px;padding:6px 8px;border-radius:14px;background:#e9f8ef;border:1px solid #bfe6cd;color:#11692f}
+.st2 .st-n.cero{background:#f3f4f8;border-color:#e5e7ef;color:#5b6170}
+.st2 .st-rel h4{color:#1d4ed8}
+.st2-det .st-back{color:#1d4ed8;min-height:40px}
+.st2-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:24px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 10px 30px rgba(15,42,110,.08)}
+.st2-prod{display:flex;align-items:center;gap:14px}
+.st2-ico{flex:none;width:84px;height:84px;border-radius:18px;background:#eef1f8;display:flex;align-items:center;justify-content:center}
+.st2-ico svg{width:64px;height:48px}
+.st2-prod .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.st2-prod .mk{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#e5e8f5;color:#3d4566;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.st2-det .st2-prod h3{margin:0;font-size:18px;font-weight:800;line-height:1.2;letter-spacing:-.2px;color:#0f1530;overflow-wrap:anywhere}
+.st2-prod .sku{font-size:13px;color:#6b7280}
+.st2 .po-bar{border-radius:16px;background:#eef0f8;color:#0f1b4d}
+.st2 .po-bar span{color:#2b2f45}
+.st2-disp{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:#e9f8ef;border:1px solid #bfe6cd;color:#11692f}
+.st2-disp>svg{flex:none;width:38px;height:38px;color:#16803c}
+.st2-disp .dv{flex:none;align-self:stretch;width:2px;margin:6px 0;border-radius:2px;background:#a7dcb8}
+.st2-disp .n{flex:none;display:flex;flex-direction:column;gap:2px}
+.st2-disp .n b{font-size:50px;font-weight:800;line-height:1;letter-spacing:-1.5px}
+.st2-disp .n span{font-size:17px;font-weight:800}
+.st2-disp .n small{font-size:13px;color:#4b5563}
+.st2-disp .br{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.st2-disp .tr{display:block;height:10px;border-radius:999px;background:#d3e5d9;overflow:hidden}
+.st2-disp .tr i{display:block;height:100%;border-radius:999px;background:#22a04b}
+.st2-disp .br small{font-size:12.5px;font-weight:600;color:#374151}
+.st2-disp.cero{background:#fdecec;border-color:#f6c9c9;color:#c4161c}
+.st2-disp.cero>svg{color:#c4161c}
+.st2-disp.cero .dv{background:#f1b2b2}
+.st2-disp.cero .tr{background:#f3d6d6}
+.st2-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st2-kpi .k{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 14px;border-radius:16px}
+.st2-kpi .v{display:flex;align-items:center;gap:10px}
+.st2-kpi .k b{font-size:30px;font-weight:800;line-height:1}
+.st2-kpi .k>span{font-size:14px;font-weight:700;line-height:1.25}
+.st2-kpi .nd{background:#fff3e0;border:1px solid #fde1b4;color:#8a5a00}
+.st2-kpi .nd .ic{flex:none;width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#fff;display:flex;align-items:center;justify-content:center}
+.st2-kpi .nd .ic svg{width:16px;height:16px}
+.st2-kpi .nd.vacio{background:#f3f4f8;border-color:#e5e7ef;color:#5b6170}
+.st2-kpi .nd.vacio .ic{background:#c7cad3}
+.st2-kpi .tt{background:#f3f4f8;border:1px solid #e5e7ef;color:#111827}
+.st2-kpi .tt svg{flex:none;width:26px;height:26px;color:#4b5563}
+.st2-kpi .tt>span{color:#374151}
+.st2-det .sa-det{margin-top:0}
+.st2-det .sa-bc{border-radius:16px;box-shadow:inset 0 0 0 1px #e4e8f2}
+.st2-det .sa-bc .z{padding:0 13px}
+.st2-det .sa-bc .f{justify-content:center}
+.st2-det .sa-bc .bc-copy.sm{margin:0;height:38px;padding:0 16px;gap:6px;border-color:#bcd0f7;color:#1d4ed8;font-size:14px}
+.st2-det .sa-bc .bc-copy.sm svg{width:16px;height:16px}
+.st2-det .sa-acts{grid-template-columns:1fr 1.3fr;gap:10px}
+.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:56px;border-radius:16px;font-size:16px}
+.st2-det .sa-acts .lec{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7}
+.st2-det .sa-acts .eg{background:#1d4ed8;color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.28)}
+@media (max-width:374px){.st2-top h2{font-size:24px}.st2-pill{padding:6px 8px;font-size:12px}.st2-pill svg{display:none}}
+@media (max-width:359px){.st2-top .st2-cubo{display:none}.st2-ico{width:68px;height:68px}.st2-ico svg{width:52px;height:39px}.st2-disp>svg,.st2-disp .dv{display:none}.st2-disp .n b{font-size:42px}}
+@media(prefers-color-scheme:dark){
+.cli-top.st2-top,.st2-hero{background:#0b1d4d}
+.cli-body.st2{background:#07080d}
+.st2-curva{color:#07080d}
+.st2-curva .ln{stroke:#2f5fe0}
+.st2-in{background:#1a1d29;color:#c5cae0}
+.st2-in input{color:#fff}
+.st2-in input::placeholder{color:#8e93a8}
+.st2-sc{background:#1e3a8a;color:#dbe7ff}
+.st2 .st-empty{background:#12141c;border-color:#232736;color:#9ca3af}
+.st2 .st-empty svg{color:#8ab4ff}
+.st2 .st-empty b{color:#fff}
+.st2 .st-msg:not(.err),.st2 .st-more,.st2 .st-nt{color:#8e8e93}
+.st2 .st-list{background:#12141c;border-color:#232736;box-shadow:none}
+.st2 .st-row{border-color:#232736}
+.st2 .st-row .tx b,.st2 .st-row .tx .st-po b{color:#fff}
+.st2 .st-row .tx small{color:#9ca3af}
+.st2 .st-n{background:#0c2414;border-color:#1f5a32;color:#30d158}
+.st2 .st-n.cero{background:#1b1e2a;border-color:#262a3d;color:#9ca3af}
+.st2 .st-rel h4,.st2-det .st-back{color:#8ab4ff}
+.st2-card{background:#12141c;border-color:#232736;box-shadow:none}
+.st2-ico{background:#2a2f40}
+.st2-prod .mk{background:#262a3d;color:#c7cbe0}
+.st2-det .st2-prod h3{color:#fff}
+.st2-prod .sku{color:#9ca3af}
+.st2 .po-bar{background:#1b1e2a;color:#fff}
+.st2 .po-bar span{color:#c7cbe0}
+.st2-disp{background:#0c2414;border-color:#1f5a32;color:#30d158}
+.st2-disp>svg{color:#30d158}
+.st2-disp .dv{background:#1f5a32}
+.st2-disp .n small{color:#9ca3af}
+.st2-disp .tr{background:#1f3326}
+.st2-disp .tr i{background:#30d158}
+.st2-disp .br small{color:#c7cbe0}
+.st2-disp.cero{background:#2a0f10;border-color:#5a1f22;color:#ff6961}
+.st2-disp.cero>svg{color:#ff6961}
+.st2-disp.cero .dv{background:#5a1f22}
+.st2-disp.cero .tr{background:#3a1d1f}
+.st2-kpi .nd{background:#2a1d06;border-color:#4a3410;color:#ffb340}
+.st2-kpi .nd.vacio{background:#1b1e2a;border-color:#262a3d;color:#8e8e93}
+.st2-kpi .nd.vacio .ic{background:#3a3d4a}
+.st2-kpi .tt{background:#1b1e2a;border-color:#262a3d;color:#fff}
+.st2-kpi .tt svg,.st2-kpi .tt>span{color:#c7cbe0}
+.st2-det .sa-bc{box-shadow:none}
+.st2-det .sa-acts .lec{background:transparent;color:#8ab4ff;box-shadow:inset 0 0 0 1.5px #2f4f9a}
+.st2-det .sa-acts .eg{background:#2f5fe0;box-shadow:none}
+}
   </style>
 </head>
 <body>
@@ -1633,7 +1762,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.70.0</div>
+  <div style="margin-top:10px">Versión 3.71.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1941,13 +2070,39 @@ function stCargar() {
 }
 function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
+// v3.71 · piezas gráficas de Consultar stock (diseño nuevo)
+var ST2_CUBO = '<svg viewBox="0 0 38 38" width="30" height="30" aria-hidden="true"><path d="M19 3L34 11L19 19L4 11Z" fill="#ff4d5a"/><path d="M4 11L19 19L19 36L4 28Z" fill="#e11d2e"/><path d="M34 11L19 19L19 36L34 28Z" fill="#b31322"/><path d="M11.5 7L26.5 15" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>';
+var ST2_CAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+var ST2_CURVA = '<svg class="st2-curva" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C110 42 250 36 390 4V41H0Z" fill="currentColor"/><path class="ln" d="M0 26C110 42 250 36 390 4" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+var ST2_BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+var ST2_ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>';
+var ST2_BARS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M10 20V6M15 20v-10M20 20v-5"/></svg>';
+var ST2_G = '<defs><linearGradient id="st2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset=".45" stop-color="#2563eb"/><stop offset=".72" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>';
+// dibujo del producto según su departamento (el reporte no trae fotos)
+var ST2_ICO = {
+  D171: ST2_G + '<rect x="1" y="1" width="82" height="50" rx="3" fill="#111827"/><rect x="3.5" y="3.5" width="77" height="45" rx="1.5" fill="url(#st2g)"/><path d="M3.5 36C20 26 34 44 52 30S74 22 80.5 28V48.5H3.5Z" fill="#fb923c" opacity=".55"/><path d="M18 51l-5 9M66 51l5 9" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>',
+  D191: ST2_G + '<rect x="27" y="1" width="30" height="60" rx="7" fill="#111827"/><rect x="29.5" y="4" width="25" height="54" rx="5" fill="url(#st2g)"/><rect x="37" y="5.5" width="10" height="3" rx="1.5" fill="#111827"/>',
+  D113: ST2_G + '<rect x="13" y="4" width="58" height="38" rx="3" fill="#111827"/><rect x="16" y="7" width="52" height="32" rx="1.5" fill="url(#st2g)"/><path d="M5 45h74l-5 8H10z" fill="#9ca3af"/><rect x="36" y="45" width="12" height="2.6" rx="1.3" fill="#6b7280"/>',
+  D103: '<rect x="25" y="1" width="34" height="60" rx="8" fill="#1f2937"/><circle cx="42" cy="41" r="12" fill="#111827" stroke="#f97316" stroke-width="3"/><circle cx="42" cy="41" r="4" fill="#4b5563"/><circle cx="42" cy="16" r="6" fill="#111827" stroke="#2563eb" stroke-width="2.5"/>',
+  D123: '<path d="M19 40v-8a23 23 0 0 1 46 0v8" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><rect x="13" y="34" width="15" height="24" rx="6" fill="#2563eb"/><rect x="56" y="34" width="15" height="24" rx="6" fill="#2563eb"/><rect x="17" y="38" width="7" height="16" rx="3" fill="#f97316"/><rect x="60" y="38" width="7" height="16" rx="3" fill="#f97316"/>',
+  D136: '<rect x="25" y="1" width="34" height="60" rx="5" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/><path d="M25 22h34" stroke="#9ca3af" stroke-width="1.5"/><rect x="52" y="8" width="2.8" height="9" rx="1.4" fill="#6b7280"/><rect x="52" y="27" width="2.8" height="15" rx="1.4" fill="#6b7280"/>',
+  D122: ST2_G + '<rect x="6" y="11" width="72" height="42" rx="5" fill="#1f2937"/><rect x="11" y="16" width="47" height="32" rx="3" fill="url(#st2g)" opacity=".9"/><rect x="63" y="17" width="10" height="4" rx="1" fill="#6b7280"/><circle cx="68" cy="31" r="3.2" fill="#9ca3af"/><circle cx="68" cy="42" r="3.2" fill="#9ca3af"/>',
+  D172: '<path d="M22 19h40a14 14 0 0 1 13.6 17.3l-2.6 10.4a6 6 0 0 1-10.3 2.5L56 42H28l-6.7 7.2a6 6 0 0 1-10.3-2.5L8.4 36.3A14 14 0 0 1 22 19z" fill="#1f2937"/><path d="M24 27v10M19 32h10" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="29" r="3.2" fill="#2563eb"/><circle cx="64.5" cy="35.5" r="3.2" fill="#f97316"/>',
+  D200: '<circle cx="32" cy="24" r="17" fill="#1f2937"/><circle cx="32" cy="24" r="7" fill="#f472b6"/><path d="M47 17h24a5 5 0 0 1 0 14H47z" fill="#374151"/><path d="M26 39h12l-2 21h-8z" fill="#1f2937"/>',
+  D489: '<circle cx="17" cy="50" r="8" fill="none" stroke="#1f2937" stroke-width="4"/><circle cx="67" cy="50" r="8" fill="none" stroke="#1f2937" stroke-width="4"/><path d="M17 50h42l8-42h9" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function stIcoDep(dep) {
+  return ST2_ICO[dep] ? '<svg viewBox="0 0 84 62" aria-hidden="true">' + ST2_ICO[dep] + '</svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+}
 function stAbrir(escanear) {
-  // v3.65: diseño más simple — cabecera compacta, buscador con ícono y botón de escanear
-  var h = mcTop('') + '<div class="cli-body egf-body st-body">' +
-    '<div class="sa-hd"><h2>Stock</h2><span id="stSub">Atocongo</span></div>' +
-    '<label class="sa-q"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" oninput="stBuscar(this.value)">' +
-    '<button type="button" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></label>' +
+  // v3.71 · diseño nuevo: barra azul con el título, buscador sobre la curva y resultados en tarjetas (solo diseño)
+  var h = '<div class="cli-top st2-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button>' +
+    '<span class="st2-cubo">' + ST2_CUBO + '</span><h2>Stock</h2><span class="st2-sp"></span><span class="st2-pill">' + ST2_CAL + '<span id="stSub">Atocongo</span></span></div>' +
+    '<div class="cli-body egf-body st-body st2"><div class="st2-hero"><div class="st2-q">' +
+    '<label class="st2-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label>' +
+    '<button type="button" class="st2-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div>' + ST2_CURVA + '</div>' +
     '<div id="stRes">' + stVacio() + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>';
   mcSheet(h);
@@ -2003,25 +2158,23 @@ function stVer(sku, code, sinVolver, exhib) {
   if (!code) {
     var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
     var r = mcResolve(('00000000' + sku).slice(-8), pref); code = r.ok ? r.code : '';
-    var armado = true;
   }
-  // v3.66 · diseño A: producto, 3 indicadores, código para caja y botones
+  // v3.71 · diseño nuevo: tarjeta con el producto, Precio Original, disponibles con barra, no disponibles, total y código para caja
   var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
   _vc.flat = [{ t: x[1], cod: code }];
   var cats_ = [['No disponible', x[7]], ['Reservado por venta', x[8]], ['Reservado', x[9]], ['Asignado', x[10]], ['Dañado', x[11]]].filter(function (c) { return c[1] > 0; });
   var ndLbl = cats_.length === 1 ? cats_[0][0] : 'No disponible';
   var ndDet = cats_.length > 1 ? '<div class="sa-det">' + cats_.map(function (c) { return '<span>' + c[1] + ' ' + c[0].toLowerCase() + '</span>'; }).join('') + '</div>' : '';
-  var lbl2 = function (t) { var w = t.split(' '); return w.length > 1 ? w[0] + '<br>' + w.slice(1).join(' ') : t; };
-  box.innerHTML = '<div class="st-det sa">' +
+  var pct = tot ? Math.min(100, Math.round(a / tot * 100)) : 0;
+  box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
-    '<div class="sa-prod"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div>' + poBar(stPrecio(x)) +
-    '<div class="sa-kpi">' +
-      '<div class="k ok' + (a ? '' : ' cero') + '"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '<br>para venta</span></div>' +
-      '<div class="k nd' + (nd ? '' : ' vacio') + '"><b>' + nd + '</b><span>' + lbl2(nd > 1 && ndLbl === 'No disponible' ? 'No disponibles' : ndLbl) + '</span></div>' +
-      '<div class="k tt"><b>' + tot + '</b><span>Total<br>en tienda</span></div></div>' + ndDet +
-    (code ? '<div class="sa-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button>' +
-      '<div class="f"><small>Código para caja · ' + (armado ? 'armado con el SKU' : 'escaneado') + '</small>' + bcCopyBtn(code, true) + '</div></div>' : '') +
+    '<div class="st2-card"><div class="st2-prod"><span class="st2-ico">' + stIcoDep(x[3]) + '</span><div class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div></div>' + poBar(stPrecio(x)) +
+    '<div class="st2-disp' + (a ? '' : ' cero') + '">' + ST2_BOX + '<i class="dv"></i><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span><small>para venta</small></div>' +
+      '<div class="br"><span class="tr"><i style="width:' + pct + '%"></i></span><small>' + a + ' de ' + tot + ' en tienda</small></div></div>' +
+    '<div class="st2-kpi"><div class="k nd' + (nd ? '' : ' vacio') + '"><div class="v"><span class="ic">' + ST2_ALERT + '</span><b>' + nd + '</b></div><span>' + (nd > 1 && ndLbl === 'No disponible' ? 'No disponibles' : ndLbl) + '</span></div>' +
+      '<div class="k tt"><div class="v">' + ST2_BARS + '<b>' + tot + '</b></div><span>Total en tienda</span></div></div>' + ndDet +
+    (code ? '<div class="sa-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') + '</div>' +
     '<div class="sa-acts">' + (code ? '<a class="lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
@@ -2032,8 +2185,9 @@ function stVer(sku, code, sinVolver, exhib) {
 function stPrecio(x) { return x && x[13] > 0 ? x[13] : 0; }
 function stPrecioSku(sku) { return _st.idx ? stPrecio(_st.idx[+sku]) : 0; }
 function stPrecioCod(code) { return code ? stPrecioSku(String(code).slice(4, 12)) : 0; }
-function stPoFila(x) { var p = stPrecio(x); return p ? '<span class="st-po"><small>Precio Original</small><b>S/ ' + cliMoney(p) + '</b></span>' : ''; }
-function poBar(p) { return p > 0 ? '<div class="po-bar"><span>' + PR_TAG_SVG + 'Precio Original</span><b><i>S/</i>' + cliMoney(p) + '</b></div>' : ''; }
+function poNum(v) { var t = cliMoney(v); return t.slice(-3) === '.00' ? t.slice(0, -3) : t; }   // v3.71: S/ 3,299 (los céntimos solo si existen)
+function stPoFila(x) { var p = stPrecio(x); return p ? '<span class="st-po"><small>Precio Original</small><b>S/ ' + poNum(p) + '</b></span>' : ''; }
+function poBar(p) { return p > 0 ? '<div class="po-bar"><span>' + PR_TAG_SVG + 'Precio Original</span><b><i>S/</i>' + poNum(p) + '</b></div>' : ''; }
 // v3.62: desglose del stock de Atocongo (total, disponible para venta y lo que no se puede vender)
 function stDesglose(x) {
   var tot = x[6] || 0, filas = [['Stock total en Atocongo', tot, 'tot'], ['Disponible para venta', x[5] || 0, 'ok'],
@@ -3755,7 +3909,7 @@ function egfFila(x, stk, lbl) {
   var m = x.marca || 'Otras', sinMk = x.grupo && x.grupo === m; // agrupado por marca → la etiqueta sobra
   return '<button type="button" class="egf-r egf-r2' + (sinMk ? ' nomk' : '') + '" onclick="egfDetalle(\'' + x.code + '\')">' +
     (sinMk ? '' : '<span class="egf-mk' + (m.length > 8 ? ' lg' : '') + '" style="background:' + egfColor(m) + '">' + mcEsc(m) + '</span>') +
-    '<span class="tx"><b>' + mcEsc(x.corto) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '<code>' + x.code + '</code>' + (stPrecioSku(x.sku) ? '<span class="egf-po"><small>Precio Original</small><b>S/ ' + cliMoney(stPrecioSku(x.sku)) + '</b></span>' : '') + '</span>' + (typeof stk === 'string' ? '<em class="egf-u exh">' + mcEsc(stk) + '</em>' : typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
+    '<span class="tx"><b>' + mcEsc(x.corto) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '<code>' + x.code + '</code>' + (stPrecioSku(x.sku) ? '<span class="egf-po"><small>Precio Original</small><b>S/ ' + poNum(stPrecioSku(x.sku)) + '</b></span>' : '') + '</span>' + (typeof stk === 'string' ? '<em class="egf-u exh">' + mcEsc(stk) + '</em>' : typeof stk === 'number' ? '<em class="egf-u' + (stk ? '' : ' cero') + '">' + stk + '<small>' + (lbl || 'u.') + '</small></em>' : '<em class="egf-g">1 año<br>gratis</em>') +
     '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>';
 }
 // v3.52: Línea Blanca → separado por dónde hay stock (Atocongo primero, luego CD)
@@ -4262,7 +4416,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.70.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.71.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
