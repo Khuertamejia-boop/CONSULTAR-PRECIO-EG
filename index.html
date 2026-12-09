@@ -1673,6 +1673,13 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-det .sa-acts .lec{background:transparent;color:#8ab4ff;box-shadow:inset 0 0 0 1.5px #2f4f9a}
 .st2-det .sa-acts .eg{background:#2f5fe0;box-shadow:none}
 }
+/* v3.72 · foto por tipo de producto en la ficha de stock */
+.st2-ico.ft{padding:6px;overflow:hidden}
+.st2-ico.ft img{display:block;max-width:72px;max-height:72px;width:auto;height:auto;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+@media (max-width:374px){.st2-ico.ft img{max-width:56px;max-height:56px}}
+.st2-ico.ft.pr{padding:0;background:#fff;border:1px solid #e3e7f1}
+.st2-ico.ft.pr img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+@media(prefers-color-scheme:dark){.st2-ico.ft.pr{border-color:transparent}}
   </style>
 </head>
 <body>
@@ -1751,7 +1758,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.71.1</div>
+  <div style="margin-top:10px">Versión 3.72.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2039,6 +2046,7 @@ var ST_DEP_CAT = { D103: 'audio', D113: 'computo', D122: 'electro', D123: 'elect
 var _st = { idx: null, q: '' };
 function stCargar() {
   if (stCargar._p) return stCargar._p;
+  stFotosCargar();
   stCargar._p = new Promise(function (ok, ko) {
     if (window.STOCK) return ok(window.STOCK);
     var sc = document.createElement('script');
@@ -2052,7 +2060,7 @@ function stCargar() {
         var m = /^\s*2DA\s+(\d{6,8})/i.exec(x[1]); if (m) { x.dda = +m[1]; (_st.dda[x.dda] = _st.dda[x.dda] || []).push(x); }
       });
     }
-    return S;
+    return stFotosCargar().then(function () { return S; });
   });
   stCargar._p.catch(function () { stCargar._p = null; });
   return stCargar._p;
@@ -2083,6 +2091,46 @@ var ST2_ICO = {
 function stIcoDep(dep) {
   return ST2_ICO[dep] ? '<svg viewBox="0 0 84 62" aria-hidden="true">' + ST2_ICO[dep] + '</svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+}
+// v3.72 · foto realista por tipo de producto en la ficha (fotos.js); si no hay foto, queda el ícono dibujado
+var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas, sin tildes) → foto de fotos.js
+  'D191|CELULARES': 'celular', 'D113|LAPTOPS': 'laptop', 'D113|MONITORES': 'monitor', 'D171|TELEVISORES': 'tv',
+  'D103|AUDIFONOS': 'audifonos', 'D103|PARLANTES BLUETOOTH': 'parlante', 'D136|REFRIGERADORES': 'refri',
+  'D136|REFRIGERACION': 'refri', 'D122|CAFETERAS': 'cafetera', 'D200|CORTADORAS DE PELO': 'afeitadora'
+};
+var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
+function stFotosCargar() {
+  if (stFotosCargar._p) return stFotosCargar._p;
+  return (stFotosCargar._p = new Promise(function (ok) {
+    if (window.ST_FOTOS) return ok();
+    var sc = document.createElement('script');
+    sc.src = 'fotos.js?v=' + APP_VERSION;
+    sc.onload = function () { ok(); };
+    sc.onerror = function () { stFotosCargar._p = null; ok(); };   // sin fotos se ve el ícono
+    document.head.appendChild(sc);
+  }));
+}
+var _stPF = null;
+function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
+  if (!_stPF) {
+    _stPF = {};
+    (typeof PROMOS_EG !== 'undefined' ? PROMOS_EG : []).forEach(function (p) {
+      if (!p.foto || !p.codigos || (typeof PR_FOTO !== 'undefined' && p.foto === PR_FOTO.blanco)) return;
+      for (var k in p.codigos) { var s = +String(p.codigos[k]).slice(4, 12); if (s && !_stPF[s]) _stPF[s] = p.foto; }
+    });
+  }
+  return _stPF[sku] || '';
+}
+function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o null
+  var f = stFotoPromo(x[0]); if (f) return { src: f, pr: 1 };
+  if (/PROYECT|PROJECTOR/i.test(x[1]) && typeof PR_FOTO !== 'undefined' && PR_FOTO.proy) return { src: PR_FOTO.proy, pr: 1 };
+  var F = window.ST_FOTOS, k = F && (ST_FOTO_LINEA[x[3] + '|' + stNorm(x[4]).trim()] || ST_FOTO_DEP[x[3]]);
+  return k && F[k] ? { src: F[k] } : null;
+}
+function stIcoProd(x) {
+  var f = stFotoDe(x);
+  return f ? '<span class="st2-ico ft' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '" alt="" draggable="false"></span>'
+    : '<span class="st2-ico">' + stIcoDep(x[3]) + '</span>';
 }
 function stAbrir(escanear) {
   // v3.71 · diseño nuevo: barra azul con el título, buscador sobre la curva y resultados en tarjetas (solo diseño)
@@ -2158,7 +2206,7 @@ function stVer(sku, code, sinVolver, exhib) {
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
-    '<div class="st2-card"><div class="st2-prod"><span class="st2-ico">' + stIcoDep(x[3]) + '</span><div class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div></div>' + poBar(stPrecio(x)) +
+    '<div class="st2-card"><div class="st2-prod">' + stIcoProd(x) + '<div class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div></div>' + poBar(stPrecio(x)) +
     '<div class="st2-disp' + (a ? '' : ' cero') + '">' + ST2_BOX + '<i class="dv"></i><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span><small>para venta</small></div>' +
       '<div class="ot"><div class="nd' + (nd ? '' : ' vacio') + '"><span class="ic">' + ST2_ALERT + '</span><b>' + nd + '</b><span>' + (nd > 1 && ndLbl === 'No disponible' ? 'No disponibles' : ndLbl) + '</span></div>' +
       '<div class="tt">' + ST2_BARS + '<b>' + tot + '</b><span>Total en tienda</span></div></div></div>' + ndDet +
@@ -4404,7 +4452,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.71.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.72.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
