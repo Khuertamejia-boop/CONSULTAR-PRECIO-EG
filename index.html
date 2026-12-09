@@ -1732,8 +1732,8 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-ic svg{width:16px;height:16px}
 .egb-r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .egb-r .tx .mk{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8b8fa8}
-.egb-r .tx b{font-size:16px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
-.egb-r .tx code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:.2px;color:#6c6c70}
+.egb-r .tx b{font-size:17.5px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.egb-r .tx code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:600;letter-spacing:.2px;color:#6c6c70}
 .egb-r .tx .pr{font-size:12px;font-weight:600;color:#6c6c70}
 .egb-r .tx .pr b{font-size:13px;font-weight:800;color:#16162c}
 .egb-nt{font-style:normal;font-size:12px;font-weight:600;line-height:1.3;color:#b45309}
@@ -1743,7 +1743,9 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-st.ex{color:#b45309}
 .egb-st.no{color:#dc2626}
 .egb-r .ch{flex:none;color:#c7c7cc}
-@media (max-width:374px){.egb-r{gap:11px}.egb-st{font-size:12px}}
+@media (max-width:400px){.egb-r{gap:11px}.egb-r .tx b{font-size:16.5px}.egb-r .tx code{font-size:13.5px}}
+@media (max-width:380px){.egb-st{font-size:12px}.egb-r .tx b{font-size:16px}.egb-r .tx code{font-size:13px}}
+@media (max-width:360px){.egb-r{gap:9px}.egb-r .tx b{font-size:15px}.egb-r .tx code{font-size:12.5px}}
 @media(prefers-color-scheme:dark){
 .egb-chip{background:#1a1a24;color:#b4b8cf}
 .egb-chip.ok{background:rgba(52,211,153,.14);color:#6ee7b7}
@@ -1839,7 +1841,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.74.0</div>
+  <div style="margin-top:10px">Versión 3.74.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4600,7 +4602,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.74.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.74.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
