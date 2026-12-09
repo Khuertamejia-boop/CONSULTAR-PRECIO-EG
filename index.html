@@ -1520,7 +1520,8 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .sc-modo button.on{background:#fff;color:#111}
 .sc-cam.num .sc-frame u{display:none}
 .sc-bot{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:flex}
-.sc-bot button{flex:1;height:50px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.sc-bot button{flex:1;height:50px;border-radius:14px;border:0;background:#2563eb;color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.35)}
+.sc-bot button:active{background:#1d4ed8}
 @media(prefers-color-scheme:dark){
 .sc-or::before,.sc-or::after{background:#26263a}
 .sc-res{background:#0f1a33;border-color:#3b82f6}
@@ -1756,7 +1757,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.72.2</div>
+  <div style="margin-top:10px">Versión 3.72.3</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4458,7 +4459,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.72.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.72.3';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
