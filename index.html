@@ -1763,6 +1763,14 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-st.no{color:#f87171}
 .egb-r .ch{color:#4b4f6b}
 }
+/* v3.74.2 · cuadros de EG gratis del inicio: misma altura que Promocionales (48 px), en una línea y en el azul de "Tienda" */
+.egf-cuad{flex-direction:row;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 8px;background:#2563eb;box-shadow:0 4px 14px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.22)}
+.egf-cuad .egf-ico{display:none}
+.egf-cuad .nm{min-width:0;font-size:14px;line-height:17px}
+.egf-cuad .n{flex:none;min-width:24px;height:22px;padding:0 6px;color:#2563eb}
+@media (max-width:400px){.egf-cuad .nm{font-size:13.5px}}
+@media (max-width:360px){.egf-cuad{gap:5px;padding:0 5px}.egf-cuad .nm{font-size:13px}.egf-cuad .n{min-width:22px;padding:0 5px}}
+@media (max-width:340px){.egf-cuad{gap:4px;padding:0 4px}.egf-cuad .nm{font-size:12px}.egf-cuad .n{min-width:20px;height:20px;padding:0 4px;font-size:11px}}
   </style>
 </head>
 <body>
@@ -1841,7 +1849,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.74.1</div>
+  <div style="margin-top:10px">Versión 3.74.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3966,7 +3974,7 @@ function egfChipUpd() {
     var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)),
       ic = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] svg');
     return '<button type="button" class="egf-cuad" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
-      '<span class="top">' + (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="n">' + n + '</span></span><span class="nm">' + nm + '</span></button>'; }).join('') + '</div>' : '';
+      (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="nm">' + nm + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>' : '';
   c.hidden = !cs.length;
 }
 var _egf = { pul: 0, cat: '' };
@@ -4602,7 +4610,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.74.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.74.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
