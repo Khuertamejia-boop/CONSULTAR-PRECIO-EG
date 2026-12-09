@@ -1556,24 +1556,22 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egf-pill::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);transform:skewX(-18deg);animation:egfBrillo 4.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.egf-pill::after{animation:none}}
 /* v3.71 · Consultar stock con el diseño nuevo: barra azul con curva y ficha en tarjeta. Solo cambia el diseño. */
-.cli-top.st2-top{justify-content:flex-start;gap:8px;padding-bottom:10px;background:#0f2a6e;color:#fff}
-.st2-top .cli-x{flex:none;background:rgba(255,255,255,.14);color:#fff}
+.cli-top.st2-top{justify-content:flex-start;gap:8px;padding-bottom:8px;background:#eef1f8;color:#111827}
+.st2-top .cli-x{flex:none}
 .st2-top .st2-cubo{flex:none;display:flex}
-.st2-top h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:#fff}
+.st2-top h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:#111827}
 .st2-top .st2-sp{flex:1}
-.st2-pill{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.st2-pill{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid #d9dfec;background:#fff;color:#374151;font-size:13px;font-weight:600;white-space:nowrap}
 .cli-body.st2{padding:0 0 28px;gap:12px;background:#eef1f8}
 .st2>#stRes,.st2>.st-nt{margin-left:14px;margin-right:14px}
-.st2-hero{position:relative;padding:4px 16px 44px;background:#0f2a6e}
+.st2-hero{position:relative;padding:2px 16px 4px}
 .st2-q{display:flex;gap:10px}
-.st2-in{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:16px;background:#eef0fb;color:#1f2937;cursor:text}
+.st2-in{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:16px;border:1px solid #dde3f0;background:#fff;color:#1f2937;cursor:text}
 .st2-in:focus-within{box-shadow:0 0 0 2px #60a5fa}
 .st2-in input{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:#1f2937;font:inherit;font-size:16px;outline:none}
 .st2-in input::placeholder{color:#6b7280}
 .st2-sc{flex:none;height:52px;padding:0 16px;border:0;border-radius:16px;background:#dbe7ff;color:#1d4ed8;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s}
 .st2-sc:active{transform:scale(.97)}
-.st2-curva{position:absolute;left:0;bottom:-1px;display:block;width:100%;height:40px;color:#eef1f8}
-.st2-curva .ln{stroke:#4f7fe0;stroke-opacity:.7}
 .st2 .st-empty{margin-top:4px;padding:28px 20px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;color:#5b6170}
 .st2 .st-empty svg{color:#1d4ed8}
 .st2 .st-empty b{color:#0f1530}
@@ -1630,11 +1628,11 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 @media (max-width:374px){.st2-top h2{font-size:24px}.st2-pill{padding:6px 8px;font-size:12px}.st2-pill svg{display:none}}
 @media (max-width:359px){.st2-top .st2-cubo{display:none}.st2-ico{width:68px;height:68px}.st2-ico svg{width:52px;height:39px}.st2-disp>svg,.st2-disp .dv{display:none}.st2-disp .n b{font-size:42px}}
 @media(prefers-color-scheme:dark){
-.cli-top.st2-top,.st2-hero{background:#0b1d4d}
+.cli-top.st2-top{background:#07080d;color:#fff}
+.st2-top h2{color:#fff}
+.st2-pill{border-color:#262a3a;background:#14141f;color:#d1d5db}
 .cli-body.st2{background:#07080d}
-.st2-curva{color:#07080d}
-.st2-curva .ln{stroke:#2f5fe0}
-.st2-in{background:#1a1d29;color:#c5cae0}
+.st2-in{background:#1a1d29;border-color:#262a3a;color:#c5cae0}
 .st2-in input{color:#fff}
 .st2-in input::placeholder{color:#8e93a8}
 .st2-sc{background:#1e3a8a;color:#dbe7ff}
@@ -1758,7 +1756,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.72.1</div>
+  <div style="margin-top:10px">Versión 3.72.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2070,7 +2068,6 @@ function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 
 // v3.71 · piezas gráficas de Consultar stock (diseño nuevo)
 var ST2_CUBO = '<svg viewBox="0 0 38 38" width="30" height="30" aria-hidden="true"><path d="M19 3L34 11L19 19L4 11Z" fill="#ff4d5a"/><path d="M4 11L19 19L19 36L4 28Z" fill="#e11d2e"/><path d="M34 11L19 19L19 36L34 28Z" fill="#b31322"/><path d="M11.5 7L26.5 15" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>';
 var ST2_CAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-var ST2_CURVA = '<svg class="st2-curva" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C110 42 250 36 390 4V41H0Z" fill="currentColor"/><path class="ln" d="M0 26C110 42 250 36 390 4" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
 var ST2_BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 var ST2_ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>';
 var ST2_BARS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M10 20V6M15 20v-10M20 20v-5"/></svg>';
@@ -2148,7 +2145,7 @@ function stAbrir(escanear) {
     '<div class="cli-body egf-body st-body st2"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st2-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label>' +
-    '<button type="button" class="st2-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div>' + ST2_CURVA + '</div>' +
+    '<button type="button" class="st2-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div></div>' +
     '<div id="stRes">' + stVacio() + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>';
   mcSheet(h);
@@ -4461,7 +4458,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.72.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.72.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
