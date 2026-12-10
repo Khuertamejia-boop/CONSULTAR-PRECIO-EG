@@ -1816,6 +1816,20 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .logo-wrap{position:relative;display:block;line-height:0;flex-shrink:0}
 .santa-gorro{display:none;position:absolute;width:24%;left:0;top:-33%;transform:rotate(-16deg);transform-origin:50% 80%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .navidad .santa-gorro{display:block}
+/* v3.76 · Navidad: luces que titilan debajo del encabezado y gorro que se mueve (se apagan solas el 7 de enero) */
+.luces{display:block;height:26px;margin:-10px 0 8px;pointer-events:none}
+.luces[hidden]{display:none}
+.luces svg{display:block;overflow:visible}
+.luces .cable{fill:none;stroke:#4b5160;stroke-width:1.3}
+.luces .casq{fill:#4b5160}
+.luces .foco{animation:lucesFoco 2.2s ease-in-out infinite}
+.luces .halo{opacity:.5;animation:lucesHalo 2.2s ease-in-out infinite}
+@keyframes lucesFoco{0%,100%{opacity:1}50%{opacity:.38}}
+@keyframes lucesHalo{0%,100%{opacity:.55}50%{opacity:0}}
+.navidad .santa-gorro{animation:gorroMeneo 3.6s ease-in-out infinite}
+@keyframes gorroMeneo{0%,60%,100%{transform:rotate(-16deg)}68%{transform:rotate(-27deg)}76%{transform:rotate(-7deg)}84%{transform:rotate(-22deg)}92%{transform:rotate(-12deg)}}
+@media(prefers-color-scheme:dark){.luces .cable{stroke:#7c8296}.luces .casq{fill:#7c8296}.luces .halo{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.luces .foco,.luces .halo,.navidad .santa-gorro{animation:none}}
   </style>
 </head>
 <body>
@@ -1826,6 +1840,34 @@ body[data-mode="virtual"] #egfChip{display:none!important}
     <script>(function(){var d=new Date(),m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('navidad');})();</script>
     <div class="hdr-txt"><div class="hdr-t">Extra Garantía</div><div class="subtitle">Uso interno &middot; Atocongo</div></div>
   </header>
+  <div class="luces" id="luces" hidden aria-hidden="true"></div>
+  <script>
+  // v3.76: guirnalda de luces navideñas debajo del encabezado (solo en temporada: clase .navidad en <html>)
+  function lucesPintar() {
+    var c = document.getElementById('luces'); if (!c) return;
+    if (!document.documentElement.classList.contains('navidad')) { c.hidden = true; return; }
+    c.hidden = false;
+    var w = Math.round(c.getBoundingClientRect().width); if (!w || w === +c.getAttribute('data-w')) return;
+    c.setAttribute('data-w', w);
+    var n = Math.max(6, Math.round(w / 34)), p = w / n, y0 = 3, cae = 7, d = 'M0 ' + y0, f = '',
+      cols = ['#ff3b3b', '#ffd23f', '#22c55e', '#3b82f6', '#ff5ec4'];
+    for (var i = 0; i < n; i++) {
+      var xm = i * p + p / 2, col = cols[i % cols.length], rot = i % 2 ? 14 : -14,
+        dur = (1.8 + (i * 7 % 5) * 0.22).toFixed(2) + 's', del = ((i * 0.53) % 2.1).toFixed(2) + 's',
+        an = ' style="animation-duration:' + dur + ';animation-delay:' + del + '"';
+      d += ' Q' + xm.toFixed(1) + ' ' + (y0 + cae * 2) + ' ' + (i * p + p).toFixed(1) + ' ' + y0;
+      f += '<g transform="translate(' + xm.toFixed(1) + ' ' + (y0 + cae) + ') rotate(' + rot + ')">' +
+        '<circle class="halo" cy="8" r="7" fill="' + col + '" filter="url(#lucesBlur)"' + an + '/>' +
+        '<rect class="casq" x="-2.2" y="-1" width="4.4" height="4.2" rx="1"/>' +
+        '<ellipse class="foco" cy="8.4" rx="3.6" ry="5.4" fill="' + col + '"' + an + '/>' +
+        '<ellipse cx="-1.2" cy="6.6" rx="1" ry="1.8" fill="#fff" opacity=".55"/></g>';
+    }
+    c.innerHTML = '<svg width="' + w + '" height="26" viewBox="0 0 ' + w + ' 26"><defs><filter id="lucesBlur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter></defs>' +
+      '<path class="cable" d="' + d + '"/>' + f + '</svg>';
+  }
+  lucesPintar();
+  (function () { var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(lucesPintar, 150); }); window.addEventListener('load', lucesPintar); })();
+  </script>
 
   <div class="mode-tabs">
     <button class="mode-tab active" id="modeFisica" onclick="switchMode('fisica')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Tienda</button>
@@ -1895,7 +1937,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.75.1</div>
+  <div style="margin-top:10px">Versión 3.76.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4663,7 +4705,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.75.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.76.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
