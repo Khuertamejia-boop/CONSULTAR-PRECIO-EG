@@ -1857,6 +1857,44 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 #chipsRow .chip.fav::after{box-shadow:0 0 0 2px #000}
 #chipsRow .chip.pressing{background:#22243a}
 }
+/* v3.79 · ficha de EG gratis: una sola tarjeta como la de Stock, más compacta */
+.egf-card{gap:10px;padding:12px;border-radius:22px}
+.egf-card .st2-prod{gap:12px}
+.egf-card .st2-ico{width:56px;height:56px;border-radius:15px}
+.egf-card .st2-ico.egf-ico{background:transparent}
+.egf-card .st2-prod .tx{gap:4px}
+.egf-card .st2-prod h3{font-size:20px;letter-spacing:-.3px}
+.egf-card .egf-nt{font-size:12.5px;font-style:normal;font-weight:700;color:#b45309}
+.egf-card .po-bar{padding:8px 14px;border-radius:14px;background:#eef0f8;color:#0f1b4d}
+.egf-card .po-bar span{color:#2b2f45}
+.egf-card .po-bar b{font-size:26px}
+.egf-card .po-bar span{font-size:14.5px}
+.egf-card .st2-disp{gap:10px;padding:8px 14px;border-radius:14px}
+.egf-card .st2-disp>svg{width:30px;height:30px}
+.egf-card .st2-disp .dv{margin:4px 0}
+.egf-card .st2-disp .n b{font-size:34px;letter-spacing:-1px}
+.egf-card .st2-disp .n{gap:1px}
+.egf-card .st2-disp .n span{font-size:15px}
+.egf-card .st2-disp .n small{font-size:12px}
+.egf-card .st2-disp .ot{gap:4px}
+.egf-card .st2-disp .ot b{font-size:16px}
+.egf-card .st2-disp .ot>div>span:last-child{font-size:12px}
+.egf-card .st2-disp .ot .ic,.egf-card .st2-disp .ot .tt>svg{width:20px;height:20px}
+.egf-card .sa-det{margin-top:-4px}
+.egf-inc2{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:14px;background:#eef3fe;border:1px solid #d6e2fb;color:#1d4ed8}
+.egf-inc2 svg{flex:none;color:#16a34a}
+.egf-inc2 span{font-size:13.5px;font-weight:600;color:#4b5563}
+.egf-inc2 b{margin-left:auto;font-size:15.5px;font-weight:800;white-space:nowrap}
+@media (max-width:359px){.egf-card .st2-ico{width:48px;height:48px}.egf-card .st2-prod h3{font-size:18px}.egf-card .po-bar b{font-size:24px}.egf-inc2 b{font-size:14px}}
+@media(prefers-color-scheme:dark){
+.egf-card .po-bar{background:#1b1e2a;color:#fff}
+.egf-card .po-bar span{color:#c7cbe0}
+.egf-card .st2-prod h3{color:#fff}
+.egf-card .egf-nt{color:#fbbf24}
+.egf-inc2{background:rgba(37,99,235,.14);border-color:rgba(96,140,255,.3);color:#9db9ff}
+.egf-inc2 svg{color:#4ade80}
+.egf-inc2 span{color:#9da1bb}
+}
   </style>
 </head>
 <body>
@@ -2010,7 +2048,7 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.78.2</div>
+  <div style="margin-top:10px">Versión 3.79.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2458,24 +2496,28 @@ function stVer(sku, code, sinVolver, exhib) {
   }
   // v3.71 · diseño nuevo: tarjeta con el producto, Precio Original, stock y código para caja
   // v3.71.1: disponibles, no disponibles y total en una sola tarjeta (sin barra ni recuadros que repetían los números)
-  var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
   _vc.flat = [{ t: x[1], cod: code }];
-  var cats_ = [['No disponible', x[7]], ['Reservado por venta', x[8]], ['Reservado', x[9]], ['Asignado', x[10]], ['Dañado', x[11]]].filter(function (c) { return c[1] > 0; });
-  var ndLbl = cats_.length === 1 ? cats_[0][0] : 'No disponible';
-  var ndDet = cats_.length > 1 ? '<div class="sa-det">' + cats_.map(function (c) { return '<span>' + c[1] + ' ' + c[0].toLowerCase() + '</span>'; }).join('') + '</div>' : '';
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     '<div class="st2-card"><div class="st2-prod">' + stIcoProd(x) + '<div class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div></div>' + poBar(stPrecio(x)) +
-    '<div class="st2-disp' + (a ? '' : ' cero') + '">' + ST2_BOX + '<i class="dv"></i><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span><small>para venta</small></div>' +
-      '<div class="ot"><div class="nd' + (nd ? '' : ' vacio') + '"><span class="ic">' + ST2_ALERT + '</span><b>' + nd + '</b><span>' + (nd > 1 && ndLbl === 'No disponible' ? 'No disponibles' : ndLbl) + '</span></div>' +
-      '<div class="tt">' + ST2_BARS + '<b>' + tot + '</b><span>Total en tienda</span></div></div></div>' + ndDet +
+    st2Disp(x) +
     (code ? '<div class="sa-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') + '</div>' +
     '<div class="sa-acts">' + (code ? '<a class="lec" href="https://lector-precios.ripley.com.pe/search" target="_blank" rel="noopener" onclick="scCopiar(\'' + code + '\')">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ver precio</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
     stRelacionados(x) + '</div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
+}
+// v3.79: bloque verde de stock (disponibles · no disponibles · total), compartido por la ficha de Stock y la de EG gratis
+function st2Disp(x) {
+  var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
+  var cats_ = [['No disponible', x[7]], ['Reservado por venta', x[8]], ['Reservado', x[9]], ['Asignado', x[10]], ['Dañado', x[11]]].filter(function (c) { return c[1] > 0; });
+  var ndLbl = cats_.length === 1 ? cats_[0][0] : 'No disponible';
+  var ndDet = cats_.length > 1 ? '<div class="sa-det">' + cats_.map(function (c) { return '<span>' + c[1] + ' ' + c[0].toLowerCase() + '</span>'; }).join('') + '</div>' : '';
+  return '<div class="st2-disp' + (a ? '' : ' cero') + '">' + ST2_BOX + '<i class="dv"></i><div class="n"><b>' + a + '</b><span>' + (a === 1 ? 'Disponible' : 'Disponibles') + '</span><small>para venta</small></div>' +
+    '<div class="ot"><div class="nd' + (nd ? '' : ' vacio') + '"><span class="ic">' + ST2_ALERT + '</span><b>' + nd + '</b><span>' + (nd > 1 && ndLbl === 'No disponible' ? 'No disponibles' : ndLbl) + '</span></div>' +
+    '<div class="tt">' + ST2_BARS + '<b>' + tot + '</b><span>Total en tienda</span></div></div></div>' + ndDet;
 }
 // v3.70: Precio Original = precio máster del reporte de stock (posición 13 de cada item)
 function stPrecio(x) { return x && x[13] > 0 ? x[13] : 0; }
@@ -4338,23 +4380,33 @@ function egfStkDet(x) {
   return '<div class="egf-stk"><span class="' + (d > 0 ? '' : 'cero') + '">Disponibles para venta<b>' + d + '</b></span><span class="' + (t > 0 ? '' : 'cero') + '">Stock total<b>' + t + '</b></span></div>' +
     '<p class="egf-stn" style="margin:0 4px">Stock en Atocongo al ' + stFecha(STOCK.fecha) + (d === 0 && t > 0 ? ' · solo exhibición' : '') + '</p>';
 }
+// v3.79: cabecera de la ficha de EG gratis con el estilo de la ficha de Stock: producto, Precio Original, stock y la EG incluida en una sola tarjeta
+function egfCard(x, m) {
+  var r = _st.idx && window.STOCK ? _st.idx[+x.sku] : null, conStk = typeof x.ato !== 'number' && EGF_CON_STOCK.indexOf(x.cat) >= 0 && !!_st.idx && !!window.STOCK;
+  var ico = r ? stIcoProd(r) : '<span class="st2-ico egf-ico">' + egfTile(m, true) + '</span>';
+  var stk = '';
+  if (conStk) stk = st2Disp(r || []).replace('<small>para venta</small>', '<small>para venta · al ' + stFecha(STOCK.fecha) + '</small>');
+  else if (typeof x.ato === 'number') stk = '<div class="st2-disp' + (x.ato > 0 ? '' : ' cero') + '">' + ST2_BOX + '<i class="dv"></i><div class="n"><b>' + Math.max(0, x.ato) + '</b><span>En Atocongo</span><small>exhibiciones</small></div>' +
+    '<div class="ot"><div class="tt">' + ST2_BARS + '<b>' + Math.max(0, x.cd) + '</b><span>Stock CD</span></div></div></div>';
+  return '<div class="st2-card egf-card"><div class="st2-prod">' + ico + '<div class="tx"><span class="mk">' + mcEsc(m) + (r ? ' · ' + mcEsc(r[4]) : '') + '</span><h3>' + mcEsc(x.modelo) + '</h3>' +
+    '<span class="sku">SKU ' + x.sku + (r && STOCK.deps[r[3]] ? ' · ' + mcEsc(STOCK.deps[r[3]]) : '') + '</span>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '</div></div>' +
+    poBar(stPrecioSku(x.sku)) + stk +
+    '<div class="egf-inc2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Incluye gratis</span><b>' + mcEsc(x.plan + ' 1 año') + '</b></div></div>';
+}
 function egfDetalle(code) {
   var x = egfItems().filter(function (y) { return y.code === code; })[0]; if (!x) return;
   var m = x.marca || 'Otras', eg = egfCodigoEG(x.cat, x.plan), prod = { tv: 'Televisor', telefonia: 'Celular', computo: 'Laptop' }[x.cat] || x.corto.split(' ')[0];
   var h = '<div class="cli-top"><button type="button" class="egf-back" onclick="egfAbrir()"><svg viewBox="0 0 12 20" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>EG gratis ' + mcEsc(EGF_PILL[x.cat] || egfTab(x.cat)) + '</button><span class="cli-sp"></span>' +
     '<button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button></div>' +
     '<div class="cli-body egf-body">' +
-    '<div class="egf-dh">' + egfTile(m, true) + '<div class="tx"><span style="color:' + egfColor(m) + '">' + mcEsc(m) + '</span><b>' + mcEsc(x.modelo) + '</b>' + (x.nota ? '<i class="egf-nt">' + mcEsc(x.nota) + '</i>' : '') + '</div></div>' +
-    poBar(stPrecioSku(x.sku)) + egfStkDet(x) +
-    (typeof x.ato === 'number' ? '<div class="egf-stk"><span class="' + (x.ato > 0 ? '' : 'cero') + '">Atocongo (Exhibiciones)<b>' + Math.max(0, x.ato) + '</b></span><span class="' + (x.cd > 0 ? '' : 'cero') + '">Stock CD<b>' + Math.max(0, x.cd) + '</b></span></div>' : '') +
-    '<div class="egf-inc"><div><span>Incluye gratis</span><b>' + mcEsc(x.plan + ' 1 año') + '</b></div><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></div>' +
+    egfCard(x, m) +
     '<div class="egf-cod"><div class="egf-cl"><span class="n">1</span>' + prod + '<small>SKU ' + x.sku + '</small></div><div class="egf-bc">' + buildBarcode(x.code) + bcCopyBtn(x.code) + '</div></div>' +
     (eg ? '<div class="egf-cod"><div class="egf-cl"><span class="n eg">2</span>' + mcEsc(eg.titulo) + '<small>Gratis</small></div><div class="egf-bc">' + buildBarcode(eg.cod) + bcCopyBtn(eg.cod) + '</div></div>' : '') +
     egfPromosHtml(x.cat, eg ? 3 : 2, x.plan) +
     '<p class="egf-nota"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Información referencial. Valida la promoción en caja antes de ofrecerla.</p>' +
     '</div>';
   mcSheet(h);
-  prStkCargar('.egf-dh', function () { egfDetalle(code); });
+  prStkCargar('.egf-card', function () { egfDetalle(code); });
 }
 function hvLista() {
   var out = [];
@@ -4778,7 +4830,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.78.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.79.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
