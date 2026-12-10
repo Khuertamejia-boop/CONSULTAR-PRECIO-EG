@@ -1832,6 +1832,31 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 @keyframes gorroMeneo{0%,60%,100%{transform:rotate(-16deg)}68%{transform:rotate(-27deg)}76%{transform:rotate(-7deg)}84%{transform:rotate(-22deg)}92%{transform:rotate(-12deg)}}
 @media(prefers-color-scheme:dark){.lz-cable{stroke:#1f3d1f}.lz-hebra.a{stroke:#77a96a}.lz-hebra.b{stroke:#3d6e38}.lz-sombra{opacity:0}}
 @media(prefers-reduced-motion:reduce){.lz-on,.navidad .santa-gorro{animation:none}}
+/* v3.78 · categorías como pastillas pequeñas y centradas (opción A); solo la fila principal #chipsRow */
+#chipsRow{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 6px;max-width:350px;margin-left:auto;margin-right:auto}
+#chipsRow .chip{flex:none;height:34px;padding:0 11px 0 9px;gap:6px;justify-content:center;border:1px solid #e2e3ec;border-radius:17px;background:#fff;color:#4b4f6b;font-size:12.5px;line-height:15px;overflow:visible;box-shadow:0 1px 2px rgba(22,22,44,.05)}
+#chipsRow .chip-ico{display:block;width:15px;height:15px}
+#chipsRow .chip.fav{border-color:#e2e3ec}
+#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.4)}
+#chipsRow .chip.fav::after{top:-6px;right:-5px;width:16px;height:16px;border-radius:8px;background:#f0a830;color:#1a1200;font-size:10px;line-height:16px;text-align:center;box-shadow:0 0 0 2px #f6f6fa}
+#chipsRow .chip.pressing{transform:scale(.95);background:#eef0f7}
+#chipsRow .chip.active.pressing{background:#1d4ed8}
+/* filas de 3 siempre, como en la maqueta (3 · 3 · 3) */
+#chipsRow{row-gap:0}
+#chipsRow .chip{margin:4px 0}
+#chipsRow .chip:nth-child(-n+3){order:1}
+#chipsRow .chip:nth-child(n+4):nth-child(-n+6){order:3}
+#chipsRow .chip:nth-child(n+7){order:5}
+#chipsRow::before,#chipsRow::after{content:'';flex-basis:100%;height:0;order:2}
+#chipsRow::after{order:4}
+@media (max-width:340px){#chipsRow{column-gap:5px}#chipsRow .chip{padding:0 9px 0 8px;gap:5px;font-size:12px}#chipsRow .chip-ico{width:14px;height:14px}}
+@media (max-width:330px){#chipsRow{column-gap:4px}#chipsRow .chip{padding:0 8px 0 7px;gap:4px;font-size:11.5px}#chipsRow .chip-ico{width:13px;height:13px}}
+@media(prefers-color-scheme:dark){
+#chipsRow .chip,#chipsRow .chip.fav{background:#1a1b27;border-color:#2a2c42;color:#d6d9ea;box-shadow:none}
+#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.45)}
+#chipsRow .chip.fav::after{box-shadow:0 0 0 2px #000}
+#chipsRow .chip.pressing{background:#22243a}
+}
   </style>
 </head>
 <body>
@@ -1985,7 +2010,7 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.77.0</div>
+  <div style="margin-top:10px">Versión 3.78.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4753,7 +4778,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.77.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.78.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
