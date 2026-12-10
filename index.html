@@ -1779,6 +1779,39 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 @media (max-width:400px){.egf-cuad .nm{font-size:13.5px}}
 @media (max-width:360px){.egf-cuad{gap:5px;padding:0 5px}.egf-cuad .nm{font-size:13px}.egf-cuad .n{min-width:22px;padding:0 5px}}
 @media (max-width:340px){.egf-cuad{gap:4px;padding:0 4px}.egf-cuad .nm{font-size:12px}.egf-cuad .n{min-width:20px;height:20px;padding:0 4px;font-size:11px}}
+/* v3.75 · propuesta A: Promocionales y EG gratis agrupados en una tarjeta blanca; EG gratis en azul claro */
+.pz-card{display:flex;flex-direction:column;width:100%;padding:14px;box-sizing:border-box;border-radius:20px;background:#fff;border:1px solid #ececf3;box-shadow:0 1px 2px rgba(22,22,44,.04),0 10px 26px rgba(22,22,44,.07)}
+.pz-card[hidden],body[data-mode="virtual"] #pzCard{display:none!important}
+.mc-chiprow{margin-bottom:14px}
+.pz-card .egf-chips{gap:0;margin-top:14px}
+.pz-card #hvChip[hidden]+.egf-chips{margin-top:0}
+.pz-card .egf-tit{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:800;color:#16162c}
+.pz-card .egf-tit .ln{flex:1;min-width:12px;height:1px;background:#ececf3}
+.pz-card .egf-tit .t{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pz-card .egf-tit svg{flex:none;color:#16a34a}
+.pz-card .egf-tit .s{font-weight:600;color:#6b6f88;margin-left:-2px}
+.pz-card .egf-cuad{height:44px;border:1px solid #d6e2fb;border-radius:12px;background:#eef3fe;color:#1d4ed8;box-shadow:none}
+.pz-card .egf-cuad::after{display:none}
+.pz-card .egf-cuad .n{min-width:24px;height:21px;padding:0 6px;border-radius:11px;background:#2563eb;color:#fff;font-size:12px}
+.pz-card .egf-cuad:active{transform:scale(.96);filter:none;background:#e1eafd}
+.pz-card{padding:14px 12px}
+.pz-card .egf-grid{gap:6px}
+.pz-card .egf-cuad{gap:5px;padding:0 4px}
+.pz-card .egf-cuad .n{min-width:22px;padding:0 5px}
+@media (max-width:400px){.pz-card .egf-cuad{padding:0 3px}}
+@media (max-width:380px){.pz-card .egf-tit{gap:8px;font-size:12.5px}.pz-card .egf-cuad .nm{font-size:12.5px}}
+@media (max-width:360px){.pz-card{padding:12px 10px}.pz-card .egf-cuad{gap:4px;padding:0 3px}.pz-card .egf-cuad .nm{font-size:12px}.pz-card .egf-cuad .n{min-width:20px;height:20px;padding:0 4px;font-size:11px}}
+@media (max-width:340px){.pz-card .egf-tit .s{display:none}}
+@media (max-width:330px){.pz-card .egf-grid{gap:5px}.pz-card .egf-cuad{gap:3px;padding:0 2px}.pz-card .egf-cuad .nm{font-size:11.5px}.pz-card .egf-cuad .n{min-width:18px;height:19px;padding:0 3px;font-size:10.5px}}
+@media(prefers-color-scheme:dark){
+.pz-card{background:#12131c;border-color:#23263a;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pz-card .egf-tit{color:#eef0f8}
+.pz-card .egf-tit .ln{background:#23263a}
+.pz-card .egf-tit svg{color:#4ade80}
+.pz-card .egf-tit .s{color:#9da1bb}
+.pz-card .egf-cuad{background:rgba(37,99,235,.14);border-color:rgba(96,140,255,.3);color:#9db9ff}
+.pz-card .egf-cuad:active{background:rgba(37,99,235,.22)}
+}
   </style>
 </head>
 <body>
@@ -1793,7 +1826,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
     <button class="mode-tab active" id="modeFisica" onclick="switchMode('fisica')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Tienda</button>
     <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Web</button>
   </div>
-  <div class="mc-chiprow"><button type="button" class="mc-chipgo" id="modeCodigos" onclick="switchMode('codigos')" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>Mis productos<span class="n" id="mcChipN" hidden></span></button><button type="button" class="mc-chipgo hv-chip" id="hvChip" onclick="hvAbrir()" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="hvChipT">Promociones</span><span class="n" id="hvChipN"></span></button><div class="egf-chips" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div>
+  <div class="mc-chiprow"><button type="button" class="mc-chipgo" id="modeCodigos" onclick="switchMode('codigos')" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>Mis productos<span class="n" id="mcChipN" hidden></span></button><div class="pz-card" id="pzCard" hidden><button type="button" class="mc-chipgo hv-chip" id="hvChip" onclick="hvAbrir()" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="hvChipT">Promociones</span><span class="n" id="hvChipN"></span></button><div class="egf-chips" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
 
   <div id="viewFisica">
   <div class="card">
@@ -1857,7 +1890,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.74.5</div>
+  <div style="margin-top:10px">Versión 3.75.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3978,12 +4011,19 @@ function egfChipUpd() {
   var c = document.getElementById('egfChip'); if (!c) return;
   var all = egfItems(), cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
   // v3.73: título "EG gratis" y un cuadro morado igual por departamento (ícono del chip, cantidad y nombre)
-  c.innerHTML = cs.length ? '<div class="egf-tit">EG gratis</div><div class="egf-grid" style="grid-template-columns:repeat(' + cs.length + ',1fr)">' + cs.map(function (k, i) {
+  c.innerHTML = cs.length ? '<div class="egf-tit"><span class="ln"></span><span class="t">' + EGF_TIT_ESCUDO + 'EG gratis<span class="s"> · plan de 1 año</span></span><span class="ln"></span></div><div class="egf-grid" style="grid-template-columns:repeat(' + cs.length + ',1fr)">' + cs.map(function (k, i) {
     var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)),
       ic = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] svg');
     return '<button type="button" class="egf-cuad" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
       (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="nm">' + nm + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>' : '';
   c.hidden = !cs.length;
+  pzCardUpd();
+}
+// v3.75: escudo del título de EG gratis y tarjeta que agrupa Promocionales + EG gratis (se oculta si los dos están ocultos)
+var EGF_TIT_ESCUDO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+function pzCardUpd() {
+  var k = document.getElementById('pzCard'), a = document.getElementById('hvChip'), b = document.getElementById('egfChip');
+  if (k) k.hidden = !!((!a || a.hidden) && (!b || b.hidden));
 }
 var _egf = { pul: 0, cat: '' };
 // Colores de cada marca (sin logos) · iniciales para el cuadrito de la fila
@@ -4618,7 +4658,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.74.5';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.75.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
