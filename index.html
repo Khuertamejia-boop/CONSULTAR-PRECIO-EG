@@ -1895,6 +1895,88 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 .egf-inc2 svg{color:#4ade80}
 .egf-inc2 span{color:#9da1bb}
 }
+/* ═══ v3.80 · parte de arriba con estilo de app de iPhone ═══ */
+/* Encabezado: logo | Extra Garantía · estado de conexión */
+header{justify-content:flex-start;gap:12px;padding:4px 2px 2px;margin-bottom:16px}
+header .logo-img{height:38px;border-radius:6px}
+.hdr-div{flex:none;width:1px;height:32px;border-radius:1px;background:rgba(60,60,67,.2)}
+.hdr-txt{flex:0 1 auto;min-width:0}
+.hdr-t{font-size:20px;font-weight:700;line-height:24px;letter-spacing:-.45px;color:#000}
+header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;letter-spacing:-.08px;color:rgba(60,60,67,.6)}
+.hdr-net{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 10px;border-radius:14px;background:rgba(52,199,89,.14);color:#248a3d;font-size:13px;font-weight:600;letter-spacing:-.08px;white-space:nowrap}
+.hdr-net i{flex:none;width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.2)}
+.hdr-net.off{background:rgba(142,142,147,.16);color:#6c6c70}
+.hdr-net.off i{background:#8e8e93;box-shadow:none}
+header.con-luces{padding-bottom:30px;margin-bottom:10px}
+.santa-gorro{width:27%;left:-1%;top:-40%}
+/* Selector Tienda / Web (segmented control) */
+.mode-tabs{position:relative;display:flex;gap:0;padding:3px;margin-bottom:14px;border:0;border-radius:13px;background:rgba(118,118,128,.12);box-shadow:none}
+.mode-tabs .mode-tab{position:relative;z-index:1;height:36px;padding:0;gap:7px;border-radius:10px;background:transparent;color:#3c3c43;font-size:15px;font-weight:600;letter-spacing:-.24px;transition:color .25s,opacity .2s}
+.mode-tabs .mode-tab .mt-ico{width:19px;height:19px;margin:-3px 0}
+.mode-tabs .mode-tab.active{background:transparent;color:#2563eb}
+.mode-tabs .mode-tab:not(.active):active{opacity:.5}
+.mt-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04),0 0 0 .5px rgba(0,0,0,.04);transition:transform .34s cubic-bezier(.3,.8,.25,1);pointer-events:none}
+#modeVirtual.active~.mt-thumb{transform:translateX(100%)}
+/* Promocionales y Extra garantía gratis: dos tarjetas independientes */
+.mc-chiprow{margin:0 0 14px;gap:12px}
+.pz-pila{display:flex;flex-direction:column;gap:12px;width:100%}
+.pz-pila[hidden]{display:none}
+.ios-row,.egh{width:100%;box-sizing:border-box;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(17,24,39,.06)}
+.ios-row{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 16px 12px 14px;border:0;color:#000;font:inherit;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .25s,transform .25s}
+.ios-row[hidden],.egh[hidden]{display:none}
+.ios-row:active{background:#e9e9ee;transform:scale(.985);transition:none}
+.ios-ico{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px}
+.ios-ico.rosa{background:#ffe5f1;color:#e0117a}
+.ios-ico.azul{background:#e6eeff;color:#2563eb}
+.ios-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ios-tx b{font-size:17px;font-weight:600;line-height:21px;letter-spacing:-.43px;color:#000;text-wrap:balance}
+.ios-tx small{font-size:13px;font-weight:400;line-height:17px;letter-spacing:-.08px;color:rgba(60,60,67,.6);text-wrap:balance}
+.ios-row .ios-tx small #hvChipN{font-weight:600;color:#e0117a}
+.ios-chev{flex:none;color:#c4c4c7}
+.ios-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 12px;box-sizing:border-box;border-radius:15px;font-size:17px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.ios-badge.azul{background:#e6eeff;color:#2563eb}
+.egh{padding:14px}
+.egh-hd{display:flex;align-items:center;gap:12px;padding:0 2px 0 0}
+.egh-deps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:14px}
+.egh-dep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;height:72px;padding:0 6px;border:0;border-radius:14px;background:#f1f5fe;color:#000;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .25s,transform .25s}
+.egh-dep .nm{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-size:14px;font-weight:600;line-height:18px;letter-spacing:-.15px;white-space:nowrap}
+.egh-dep .nm svg{flex:none;color:#a3adc2}
+.egh-dep .n{font-size:28px;font-weight:700;line-height:32px;letter-spacing:-.6px;color:#2563eb;font-variant-numeric:tabular-nums}
+.egh-dep:active{background:#e1eafd;transform:scale(.96);transition:none}
+@media (max-width:414px){header{gap:10px}header .logo-img{height:34px}.hdr-div{height:30px}.hdr-t{font-size:19px;line-height:23px}header .subtitle{font-size:12.5px}.hdr-net{gap:5px;height:26px;padding:0 10px 0 9px;font-size:12.5px}.ios-tx b{font-size:16px;line-height:20px;letter-spacing:-.32px}}
+@media (max-width:400px){header{gap:9px}header .logo-img{height:32px}}
+@media (max-width:380px){header{gap:9px}header .logo-img{height:30px}.hdr-div{height:28px}.hdr-t{font-size:17.5px;line-height:21px}header .subtitle{font-size:12px;line-height:16px}.hdr-net{padding:0 9px 0 8px;font-size:12px}.ios-row{gap:11px;padding:12px 14px 12px 12px}.ios-tx b{font-size:15.5px}.egh{padding:13px 12px}.egh-hd{gap:11px}.egh-dep .n{font-size:26px}}
+@media (max-width:370px){header{gap:8px}header .logo-img{height:28px}.hdr-div{height:26px}.hdr-t{font-size:17px;line-height:21px}header .subtitle{font-size:11.5px;line-height:15px}.hdr-net{gap:4px;height:24px;padding:0 8px 0 7px;font-size:11.5px}.hdr-net i{width:7px;height:7px}}
+@media (max-width:350px){header{gap:8px}header .logo-img{height:28px}.hdr-div{height:26px}.hdr-t{font-size:16px;line-height:20px}header .subtitle{font-size:11.5px;line-height:15px}.hdr-net{width:24px;height:24px;padding:0;justify-content:center}.hdr-net>span{display:none}
+.ios-ico{width:36px;height:36px;border-radius:11px}.ios-ico svg{width:20px;height:20px}.ios-tx b{font-size:15px;line-height:19px}.ios-tx small{font-size:12.5px}.ios-badge{min-width:38px;height:28px;padding:0 10px;font-size:16px}.egh-deps{gap:6px}.egh-dep{height:66px;padding:0 4px}.egh-dep .nm{font-size:13px;gap:3px}.egh-dep .n{font-size:24px;line-height:28px}.mode-tabs .mode-tab{font-size:14px}}
+@media(prefers-color-scheme:dark){
+.hdr-div{background:rgba(84,84,88,.7)}
+.hdr-t{color:#fff}
+header .subtitle{color:rgba(235,235,245,.6)}
+.hdr-net{background:rgba(48,209,88,.16);color:#30d158}
+.hdr-net i{background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.22)}
+.hdr-net.off{background:rgba(142,142,147,.2);color:#a1a1a6}
+.hdr-net.off i{background:#8e8e93;box-shadow:none}
+.mode-tabs{background:rgba(118,118,128,.24)}
+.mode-tabs .mode-tab{color:rgba(235,235,245,.62)}
+.mode-tabs .mode-tab.active{color:#fff}
+.mode-tabs .mode-tab.active .mt-ico{color:#5b9dff}
+.mt-thumb{background:#48484a;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.ios-row,.egh{background:#1c1c1e;box-shadow:none}
+.ios-row{color:#fff}
+.ios-row:active{background:#2c2c2e}
+.ios-ico.rosa{background:rgba(255,55,138,.18);color:#ff6fae}
+.ios-ico.azul{background:rgba(10,132,255,.2);color:#5b9dff}
+.ios-tx b{color:#fff}
+.ios-tx small{color:rgba(235,235,245,.6)}
+.ios-row .ios-tx small #hvChipN{color:#ff6fae}
+.ios-chev{color:rgba(235,235,245,.3)}
+.ios-badge.azul{background:rgba(10,132,255,.2);color:#5b9dff}
+.egh-dep{background:rgba(118,118,128,.18);color:#fff}
+.egh-dep .nm svg{color:rgba(235,235,245,.35)}
+.egh-dep .n{color:#5b9dff}
+.egh-dep:active{background:rgba(118,118,128,.32)}
+}
   </style>
 </head>
 <body>
@@ -1903,9 +1985,23 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
   <header>
     <span class="logo-wrap"><img class="logo-img" src="data:image/png;base64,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" alt="Ripley Atocongo"/><svg class="santa-gorro" viewBox="0 0 64 58" aria-hidden="true"><path d="M7 45C10 27 22 9 41 7c11-1 18 6 19 17l-6 2c-1-6-4-9-8-8 2 9 6 18 10 27z" fill="#e3262f"/><path d="M41 7c11-1 18 6 19 17l-6 2c-1-6-4-9-8-8-3-4-4-7-5-11z" fill="#b8141d"/><path d="M14 40c4-14 12-25 24-29" fill="none" stroke="#ff6b6f" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><rect x="2" y="40" width="58" height="14" rx="7" fill="#fff"/><path d="M5 50c16 3 36 3 52 0" fill="none" stroke="#dcdde5" stroke-width="2.2" stroke-linecap="round"/><circle cx="57" cy="28" r="7.5" fill="#fff"/><circle cx="59" cy="30" r="3.5" fill="#e9eaf0"/></svg></span>
     <script>(function(){var d=new Date(),m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('navidad');})();</script>
+    <span class="hdr-div" aria-hidden="true"></span>
     <div class="hdr-txt"><div class="hdr-t">Extra Garantía</div><div class="subtitle">Uso interno &middot; Atocongo</div></div>
+    <span class="hdr-net" id="hdrNet" role="status" aria-live="polite" aria-label="Conectado a internet"><i></i><span>Conectado</span></span>
     <svg class="luces" id="luces" aria-hidden="true" focusable="false"></svg>
   </header>
+  <script>
+  // v3.80: estado de conexión del encabezado (verde = con internet, gris = sin conexión)
+  function hdrNetUpd() {
+    var e = document.getElementById('hdrNet'); if (!e) return;
+    var on = navigator.onLine !== false;
+    e.classList.toggle('off', !on);
+    e.lastChild.textContent = on ? 'Conectado' : 'Sin conexión';
+    e.setAttribute('aria-label', on ? 'Conectado a internet' : 'Sin conexión a internet');
+  }
+  hdrNetUpd();
+  window.addEventListener('online', hdrNetUpd); window.addEventListener('offline', hdrNetUpd);
+  </script>
   <script>
   // v3.77: luces navideñas colgadas del logo y del texto del encabezado: cable verde trenzado, ganchitos y focos de vidrio que titilan
   var LZ_COL = [   // encendido · brillo · borde · apagado claro · apagado oscuro
@@ -1924,7 +2020,7 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
     var lg = H.querySelector('.logo-img'), tx = H.querySelector('.hdr-txt'), st = H.querySelector('.subtitle'); if (!lg || !tx) return;
     var hr = H.getBoundingClientRect(), g = lg.getBoundingClientRect(), t = tx.getBoundingClientRect(), sb = (st || tx).getBoundingClientRect();
     if (!hr.width || !g.width) return;
-    var ox = hr.left, oy = hr.top, yl = g.bottom - oy - 3, yt = Math.min(sb.bottom - oy + 3, yl), xl = g.left - ox + 4, xm = g.right - ox - 4, xr = t.right - ox,
+    var ox = hr.left, oy = hr.top, yl = g.bottom - oy - 3, yt = sb.bottom - oy + 2, xl = g.left - ox + 4, xm = g.right - ox - 4, xr = t.right - ox,
       key = [hr.width, hr.height, xl, xm, xr, yl, yt].map(Math.round).join(',');
     if (key === L.getAttribute('data-k')) return;
     L.setAttribute('data-k', key);
@@ -1981,10 +2077,11 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
   </script>
 
   <div class="mode-tabs">
-    <button class="mode-tab active" id="modeFisica" onclick="switchMode('fisica')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Tienda</button>
-    <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Web</button>
+    <button class="mode-tab active" id="modeFisica" onclick="switchMode('fisica')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 4.8 4.3A1.6 1.6 0 0 1 6.3 3.3h11.4a1.6 1.6 0 0 1 1.5 1l1.6 4.3"/><path d="M3.2 8.6h17.6v1.2a2.6 2.6 0 0 1-4.4 1.9 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4-1.9z"/><path d="M4.6 12.3V19a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-6.7"/><path d="M9.8 20.8v-4.3a1.4 1.4 0 0 1 1.4-1.4h1.6a1.4 1.4 0 0 1 1.4 1.4v4.3"/></svg><span>Tienda</span></button>
+    <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Web</span></button>
+    <span class="mt-thumb" aria-hidden="true"></span>
   </div>
-  <div class="mc-chiprow"><button type="button" class="mc-chipgo" id="modeCodigos" onclick="switchMode('codigos')" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>Mis productos<span class="n" id="mcChipN" hidden></span></button><div class="pz-card" id="pzCard" hidden><button type="button" class="mc-chipgo hv-chip" id="hvChip" onclick="hvAbrir()" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="hvChipT">Promociones</span><span class="n" id="hvChipN"></span></button><div class="egf-chips" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
+  <div class="mc-chiprow"><button type="button" class="mc-chipgo" id="modeCodigos" onclick="switchMode('codigos')" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>Mis productos<span class="n" id="mcChipN" hidden></span></button><div class="pz-pila" id="pzCard" hidden><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">promociones vigentes</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
 
   <div id="viewFisica">
   <div class="card">
@@ -2048,7 +2145,7 @@ header.con-luces{padding-bottom:30px;margin-bottom:8px}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.79.4</div>
+  <div style="margin-top:10px">Versión 3.80.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4155,6 +4252,7 @@ function hvChipUpd() {
   var cs = hvCats(), n = PROMOS_EG.filter(function (p) { return promoEnFecha(p) && p.codigos && cs.some(function (k) { return p.codigos[k]; }); }).length;
   document.getElementById('hvChipT').textContent = typeof PROMOS_TITULO === 'string' ? PROMOS_TITULO : 'Promociones';
   document.getElementById('hvChipN').textContent = n; c.hidden = !n;
+  var cs2 = document.getElementById('hvChipS'); if (cs2) cs2.textContent = n === 1 ? 'promoción vigente' : 'promociones vigentes';
   egfChipUpd();
 }
 // ── Extra Garantía gratis (v3.42): modelos que ya traen 1 año de Reparación · referencial ──
@@ -4172,16 +4270,21 @@ function egfAbrirCat(k) { _egf.cat = k; _egf.pul = 0; egfAbrir(); }
 function egfChipUpd() {
   var c = document.getElementById('egfChip'); if (!c) return;
   var all = egfItems(), cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-  // v3.73: título "EG gratis" y un cuadro morado igual por departamento (ícono del chip, cantidad y nombre)
-  c.innerHTML = cs.length ? '<div class="egf-tit"><span class="ln"></span><span class="t">' + EGF_TIT_ESCUDO + 'EG gratis<span class="s"> · plan de 1 año</span></span><span class="ln"></span></div><div class="egf-grid" style="grid-template-columns:repeat(' + cs.length + ',1fr)">' + cs.map(function (k, i) {
-    var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)),
-      ic = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] svg');
-    return '<button type="button" class="egf-cuad" style="--d:' + (i * 0.35) + 's" onclick="egfAbrirCat(\'' + k + '\')" aria-label="EG gratis ' + nm + ': ' + n + '">' +
-      (ic ? ic.outerHTML.replace(/class="[^"]*"/, 'class="egf-ico"') : '') + '<span class="nm">' + nm + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>' : '';
+  // v3.80: tarjeta estilo iOS: encabezado "Extra garantía gratis" con el total y un botón por departamento
+  var tot = 0;
+  var deps = cs.map(function (k) {
+    var n = all.filter(function (x) { return x.cat === k; }).length, nm = mcEsc(EGF_PILL[k] || egfTab(k)); tot += n;
+    return '<button type="button" class="egh-dep" onclick="egfAbrirCat(\'' + k + '\')" aria-label="Extra garantía gratis ' + nm + ': ' + n + ' productos">' +
+      '<span class="nm">' + nm + EGH_CHEV + '</span><span class="n">' + n + '</span></button>';
+  }).join('');
+  c.innerHTML = cs.length ? '<div class="egh-hd"><span class="ios-ico azul">' + EGH_ESCUDO + '</span><span class="ios-tx"><b>Extra garantía gratis</b><small>Plan de 1 año por departamento</small></span>' +
+    '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps" style="--n:' + cs.length + '">' + deps + '</div>' : '';
   c.hidden = !cs.length;
   pzCardUpd();
 }
 // v3.75: escudo del título de EG gratis y tarjeta que agrupa Promocionales + EG gratis (se oculta si los dos están ocultos)
+var EGH_ESCUDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+var EGH_CHEV = '<svg viewBox="0 0 9 15" width="6" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
 var EGF_TIT_ESCUDO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
 function pzCardUpd() {
   var k = document.getElementById('pzCard'), a = document.getElementById('hvChip'), b = document.getElementById('egfChip');
@@ -4830,7 +4933,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.79.4';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.80.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
