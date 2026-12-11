@@ -1956,6 +1956,75 @@ header .subtitle{color:rgba(235,235,245,.6)}
 .egh-dep .n{color:#5b9dff}
 .egh-dep:active{background:rgba(118,118,128,.32)}
 }
+/* ═══ v3.81 · planes con estilo de app de iPhone (tarjetas) ═══ */
+.pk-wrap .pk-tabs{gap:0;padding:3px;margin-bottom:12px;border-radius:13px;background:rgba(118,118,128,.12);box-shadow:none}
+.pk-wrap .pk-tab{height:36px;border-radius:10px;color:#3c3c43;font-size:15px;font-weight:600;letter-spacing:-.24px;transition:background .25s,color .25s,box-shadow .25s}
+.pk-wrap .pk-tab.on{background:#fff;color:#000;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04),0 0 0 .5px rgba(0,0,0,.04)}
+.pk-wrap .pk-grid{gap:10px}
+.pk-grid .pk{background:#fff;border:0;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(17,24,39,.05);transition:box-shadow .2s}
+.pk-grid .pk.pk-best,.pk-grid .pk.pk-open{border:0}
+.pk-grid .pk.pk-open{box-shadow:0 0 0 1.5px rgba(37,99,235,.42),0 4px 16px rgba(17,24,39,.06)}
+.pk-grid .pk-tog{gap:8px;padding:12px 14px 0}
+.pk-grid .pk-tog:active{opacity:.75}
+.pk-grid .pk-r1{gap:8px}
+.pk-grid .pk-head{padding:4px 10px;border-radius:8px;font-size:12.5px;font-weight:700;letter-spacing:.3px;background:#e8efff;color:#2563eb}
+.pk-grid .pk-ree .pk-head{background:#e1f5ef;color:#12715a}
+.pk-grid .pk-dan .pk-head{background:#fdf1dc;color:#8a5a08}
+.pk-grid .pk-r1r{gap:8px}
+.pk-grid .pk-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.pk-grid .pk-tag-best{background:linear-gradient(90deg,#d6f3cd 0%,#fbf2c0 100%);color:#2f6a1d}
+.pk-grid .pk-tag-best svg{flex:none;color:#2fa84f}
+.pk-grid .pk-tag-save{background:#e2f5e6;color:#1f7a37}
+.pk-grid .pk-chev{width:16px;height:16px;color:#c4c4c7}
+.pk-grid .pk-r2{display:grid;grid-template-columns:minmax(0,1.65fr) 1px minmax(0,1fr);grid-template-areas:"tot vr eg" "sv sv sv";column-gap:16px;row-gap:8px;align-items:center;flex-wrap:nowrap}
+.pk-c1{grid-area:tot;min-width:0}
+.pk-c2{grid-area:eg;min-width:0}
+.pk-vr{grid-area:vr;align-self:stretch;width:1px;margin:2px 0;background:#e5e5ea}
+.pk-lbl{display:block;font-size:13.5px;font-weight:500;line-height:17px;letter-spacing:-.1px;color:#4b4b55;white-space:nowrap}
+.pk-grid .pk-price{display:block;margin-top:1px;font-size:clamp(20px,6vw,26px);font-weight:700;line-height:1.15;letter-spacing:-.6px;color:#0f1222;white-space:nowrap}
+.pk-grid .pk-price.l12{font-size:clamp(19px,5.6vw,24px)}
+.pk-grid .pk-price.l13{font-size:clamp(17px,5vw,21px)}
+.pk-egp{display:block;margin-top:2px;font-size:clamp(16px,4.9vw,21px);font-weight:700;line-height:1.2;letter-spacing:-.4px;color:#0f1222;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk-egp small{font-size:11px;font-weight:600;letter-spacing:0;color:#8e8e93}
+.pk-grid .pk-r2 .pk-save{grid-area:sv;justify-self:start;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 6px;border-radius:14px;background:#e5f6e9;color:#1f7a37;font-size:13.5px;font-weight:600;letter-spacing:-.1px;white-space:nowrap}
+.pk-grid .pk-r2 .pk-save .pk-ok{flex:none;color:#2fa84f}
+.pk-grid .pk-r2 .pk-save-no{padding:0 12px;background:#f2f2f7;color:#6c6c70}
+.pk-grid .pk-det{margin:12px 14px 0;border-radius:12px;background:#f5f6fa;box-shadow:none}
+.pk-grid .pk-r3{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px 12px}
+.pk-grid .pk-r3.uno{grid-template-columns:1fr}
+.pk-grid .pk-r3 .pk-prm,.pk-grid .pk-r3 .pk-cod{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:42px;margin:0;padding:0 10px;border:0;border-radius:12px;color:#fff;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s}
+.pk-grid .pk-r3 .pk-prm{background:#e8397d}
+.pk-grid .pk-r3 .pk-prm:active{background:#cf2a6b;transform:scale(.97)}
+.pk-grid .pk-r3 .pk-prm b{font-size:inherit;font-weight:700}
+.pk-grid .pk-r3 .pk-prm svg{width:19px;height:19px}
+.pk-grid .pk-r3 .pk-cod{background:#2563eb}
+.pk-grid .pk-r3 .pk-cod:active{background:#1d4fc4;transform:scale(.97)}
+.pk-grid .pk-r3 .pk-cod svg{width:17px;height:17px}
+.pk-grid .pk-r3 span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.pk-grid .pk-tog{padding:12px 12px 0}.pk-grid .pk-det{margin:12px 12px 0}.pk-grid .pk-r3{gap:8px;padding:10px 12px 12px}.pk-grid .pk-r2{column-gap:12px}.pk-lbl{font-size:12.5px}.pk-grid .pk-r2 .pk-save{font-size:12.5px;height:28px}.pk-grid .pk-r3 .pk-prm,.pk-grid .pk-r3 .pk-cod{font-size:14px;gap:6px}.pk-grid .pk-tag{font-size:10.5px;padding:4px 8px}.pk-grid .pk-head{font-size:12px}.pk-wrap .pk-tab{font-size:14px}}
+@media (max-width:350px){.pk-grid .pk-r2{grid-template-columns:minmax(0,1.45fr) 1px minmax(0,1fr)}.pk-grid .pk-r3 .pk-prm svg,.pk-grid .pk-r3 .pk-cod svg{display:none}}
+@media(prefers-color-scheme:dark){
+.pk-wrap .pk-tabs{background:rgba(118,118,128,.24);box-shadow:none}
+.pk-wrap .pk-tab{color:rgba(235,235,245,.62)}
+.pk-wrap .pk-tab.on{background:#48484a;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.pk-grid .pk{background:#1c1c1e;box-shadow:none}
+.pk-grid .pk.pk-open{box-shadow:0 0 0 1.5px rgba(10,132,255,.55)}
+.pk-grid .pk-head{background:rgba(10,132,255,.2);color:#6aa9ff}
+.pk-grid .pk-ree .pk-head{background:rgba(94,208,180,.16);color:#86e3cc}
+.pk-grid .pk-dan .pk-head{background:rgba(240,168,48,.16);color:#ffc56b}
+.pk-grid .pk-tag-best{background:linear-gradient(90deg,rgba(48,209,88,.24) 0%,rgba(255,214,10,.2) 100%);color:#b5ef9c}
+.pk-grid .pk-tag-best svg{color:#30d158}
+.pk-grid .pk-tag-save{background:rgba(48,209,88,.18);color:#5fe08a}
+.pk-grid .pk-chev{color:rgba(235,235,245,.3)}
+.pk-vr{background:rgba(84,84,88,.6)}
+.pk-lbl{color:rgba(235,235,245,.6)}
+.pk-grid .pk-price,.pk-egp{color:#fff}
+.pk-egp small{color:rgba(235,235,245,.5)}
+.pk-grid .pk-r2 .pk-save{background:rgba(48,209,88,.16);color:#5fe08a;box-shadow:none}
+.pk-grid .pk-r2 .pk-save .pk-ok{color:#30d158}
+.pk-grid .pk-r2 .pk-save-no{background:rgba(118,118,128,.22);color:rgba(235,235,245,.6);box-shadow:none}
+.pk-grid .pk-det{background:#2c2c2e;box-shadow:none}
+}
   </style>
 </head>
 <body>
@@ -2049,7 +2118,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.80.1</div>
+  <div style="margin-top:10px">Versión 3.81.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2096,6 +2165,8 @@ var _bcRegistry = [];
 var REF_NOTE = '<p class="ref-note">Precios y promociones referenciales. Consulta el monto final en caja.</p>';
 var _pkTab = { cat: '', i: 0 };
 const PK_CHEV = '<svg class="pk-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const PK_OK = '<svg class="pk-ok" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.6 12.4 3 3 5.9-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PK_STAR = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.85 5.8 6.4.93-4.63 4.5 1.1 6.37L12 17.2l-5.72 3 1.1-6.37-4.63-4.5 6.4-.93z"/></svg>';
 const PK_BC_ICO = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="2" height="16" rx=".4"/><rect x="7" y="4" width="1" height="16" rx=".4"/><rect x="10" y="4" width="2.4" height="16" rx=".4"/><rect x="14.4" y="4" width="1" height="16" rx=".4"/><rect x="17" y="4" width="1.4" height="16" rx=".4"/><rect x="20" y="4" width="1.6" height="16" rx=".4"/></svg>';
 function calcular() {
   _bcRegistry = []; _bcAnios = []; _bcTipo = []; _bcVenta = [];
@@ -2158,17 +2229,23 @@ function calcular() {
       const t = r.total;
       const detalleArgs = "'" + widgetLabel + "','" + grupo.tipo + "'," + (t*0.3699) + "," + (t*0.1995) + "," + (t*0.1320) + "," + (t*0.1000) + "," + (t*0.0882);
       const totalTxt = s(t);
-      const fs = totalTxt.length <= 11 ? 23 : (totalTxt.length <= 12 ? 21 : 18);
+      const fsCls = totalTxt.length <= 11 ? '' : (totalTxt.length <= 12 ? ' l12' : ' l13');
+      // v3.81: tarjeta estilo iOS: años y tasa · etiqueta · Total con garantía | Precio EG · ahorro · Promociones y Códigos
       let save;
-      if (r.cuponAplica) save = '<span class="pk-save">Ahorras ' + s(r.descMonto) + ' (&minus;' + p(plan.d) + ')</span>';
+      if (r.cuponAplica) save = '<span class="pk-save">' + PK_OK + 'Ahorras ' + s(r.descMonto) + ' (&minus;' + p(plan.d) + ')</span>';
       else if (plan.d > 0 && plan.minCupon) save = '<span class="pk-save pk-save-no">Cupón desde ' + s(plan.minCupon + 0.01) + '</span>';
       else save = '<span class="pk-save pk-save-no">Sin cupón</span>';
+      const np = plan.bc ? promosVigentes(key, parseInt(plan.l, 10) || 1, grupo.tipo, precio, r.eg - (r.cuponAplica ? r.descMonto : 0)).length : 0;
+      const btns = (np ? '<button type="button" class="pk-prm" onclick="promoOpen(' + bcIdx + ')" aria-label="Promociones (' + np + ')">' + PR_GIFT + '<span><b>' + np + '</b> ' + (np === 1 ? 'Promoción' : 'Promociones') + '</span></button>' : '') +
+        (plan.bc ? '<button type="button" class="pk-cod" onclick="openBcModal(' + bcIdx + ')">' + PK_BC_ICO + '<span>Códigos</span></button>' : '');
       html += '<div class="pk ' + pkCls + (r.tagCls === 'pk-tag-best' ? ' pk-best' : '') + '" style="animation-delay:' + (idx<7?idx*35:0) + 'ms">' +
         '<button type="button" class="pk-tog" aria-expanded="false" onclick="togglePk(this)">' +
           '<span class="pk-r1"><span class="pk-head">' + widgetLabel + ' &middot; ' + p(plan.t) + '</span>' +
-            '<span class="pk-r1r">' + (r.tag ? '<span class="pk-tag ' + r.tagCls + '">' + r.tag + '</span>' : '') + PK_CHEV + '</span></span>' +
-          '<span class="pk-r2"><span class="pk-tot"><span class="pk-tot-lbl">Total</span><span class="pk-price" style="font-size:' + fs + 'px">' + totalTxt + '</span></span>' +
-            '<span class="pk-eg">EG <b>' + s(r.eg) + '</b>' + (r.capped ? ' <small>(máx)</small>' : '') + '</span></span>' +
+            '<span class="pk-r1r">' + (r.tag ? '<span class="pk-tag ' + r.tagCls + '">' + (r.tagCls === 'pk-tag-best' ? PK_STAR : '') + r.tag + '</span>' : '') + PK_CHEV + '</span></span>' +
+          '<span class="pk-r2"><span class="pk-c1"><span class="pk-lbl">Total con garantía</span><span class="pk-price' + fsCls + '">' + totalTxt + '</span></span>' +
+            '<span class="pk-vr" aria-hidden="true"></span>' +
+            '<span class="pk-c2"><span class="pk-lbl">Precio EG</span><span class="pk-egp">' + s(r.eg) + (r.capped ? ' <small>(máx)</small>' : '') + '</span></span>' +
+            save + '</span>' +
         '</button>' +
         '<div class="pk-det" hidden>' +
           '<div class="pk-row"><span>Precio producto</span><b>' + s(precio) + '</b></div>' +
@@ -2179,11 +2256,7 @@ function calcular() {
           '<div class="pk-acts"><button type="button" class="pk-cuotas" onclick="openDetalleModal(' + detalleArgs + ')">Ver cuotas con Tarjeta Ripley</button>' +
           '</div>' +
         '</div>' +
-        '<div class="pk-r3">' + save + '<span class="pk-btns">' +
-          (function () { var np = plan.bc ? promosVigentes(key, parseInt(plan.l, 10) || 1, grupo.tipo, precio, r.eg - (r.cuponAplica ? r.descMonto : 0)).length : 0;
-            return np ? '<button type="button" class="pk-prm" onclick="promoOpen(' + bcIdx + ')" aria-label="Promociones (' + np + ')">' + PR_GIFT + '<b>' + np + '</b></button>' : ''; })() +
-          (plan.bc ? '<button type="button" class="pk-cod" onclick="openBcModal(' + bcIdx + ')">' + PK_BC_ICO + '<span>Códigos</span></button>' : '') +
-        '</span></div>' +
+        (btns ? '<div class="pk-r3' + (np && plan.bc ? '' : ' uno') + '">' + btns + '</div>' : '') +
       '</div>';
     });
     html += '</div></div>';
@@ -4837,7 +4910,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.80.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.81.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
