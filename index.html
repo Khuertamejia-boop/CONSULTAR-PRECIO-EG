@@ -1812,26 +1812,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pz-card .egf-cuad{background:rgba(37,99,235,.14);border-color:rgba(96,140,255,.3);color:#9db9ff}
 .pz-card .egf-cuad:active{background:rgba(37,99,235,.22)}
 }
-/* v3.75.1 · Navidad: gorro sobre el logo, solo del 1 de diciembre al 6 de enero (clase .navidad en <html>) */
 .logo-wrap{position:relative;display:block;line-height:0;flex-shrink:0}
-.santa-gorro{display:none;position:absolute;width:24%;left:0;top:-33%;transform:rotate(-16deg);transform-origin:50% 80%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.navidad .santa-gorro{display:block}
-/* v3.77 · Navidad: luces colgadas del logo y del texto del encabezado (cable trenzado y focos de vidrio) y gorro que se mueve; se apagan solas el 7 de enero */
-header{position:relative}
-header.con-luces{padding-bottom:30px;margin-bottom:8px}
-.luces{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.lz-cable{fill:none;stroke:#152d16;stroke-width:2.7;stroke-linecap:round}
-.lz-hebra{fill:none;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:2.5 2.5}
-.lz-hebra.a{stroke:#5a8d50}
-.lz-hebra.b{stroke:#2f5a2c;stroke-dashoffset:2.5}
-.lz-sombra{opacity:.22}
-.lz-halo{mix-blend-mode:normal}
-.lz-on{animation:lzOn 4s ease-in-out infinite}
-@keyframes lzOn{0%,36%,100%{opacity:1}46%{opacity:.06}56%{opacity:1}72%{opacity:.8}80%{opacity:1}}
-.navidad .santa-gorro{animation:gorroMeneo 3.6s ease-in-out infinite}
-@keyframes gorroMeneo{0%,60%,100%{transform:rotate(-16deg)}68%{transform:rotate(-27deg)}76%{transform:rotate(-7deg)}84%{transform:rotate(-22deg)}92%{transform:rotate(-12deg)}}
-@media(prefers-color-scheme:dark){.lz-cable{stroke:#1f3d1f}.lz-hebra.a{stroke:#77a96a}.lz-hebra.b{stroke:#3d6e38}.lz-sombra{opacity:0}}
-@media(prefers-reduced-motion:reduce){.lz-on,.navidad .santa-gorro{animation:none}}
 /* v3.78 · categorías como pastillas pequeñas y centradas (opción A); solo la fila principal #chipsRow */
 #chipsRow{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 6px;max-width:350px;margin-left:auto;margin-right:auto}
 #chipsRow .chip{flex:none;height:34px;padding:0 11px 0 9px;gap:6px;justify-content:center;border:1px solid #e2e3ec;border-radius:17px;background:#fff;color:#4b4f6b;font-size:12.5px;line-height:15px;overflow:visible;box-shadow:0 1px 2px rgba(22,22,44,.05)}
@@ -1907,8 +1888,6 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .hdr-net i{flex:none;width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.2)}
 .hdr-net.off{background:rgba(142,142,147,.16);color:#6c6c70}
 .hdr-net.off i{background:#8e8e93;box-shadow:none}
-header.con-luces{padding-bottom:30px;margin-bottom:10px}
-.santa-gorro{width:27%;left:-1%;top:-40%}
 /* Selector Tienda / Web (segmented control) */
 .mode-tabs{position:relative;display:flex;gap:0;padding:3px;margin-bottom:14px;border:0;border-radius:13px;background:rgba(118,118,128,.12);box-shadow:none}
 .mode-tabs .mode-tab{position:relative;z-index:1;height:36px;padding:0;gap:7px;border-radius:10px;background:transparent;color:#3c3c43;font-size:15px;font-weight:600;letter-spacing:-.24px;transition:color .25s,opacity .2s}
@@ -1983,12 +1962,10 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="mini-bar" id="miniBar" aria-hidden="true"><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba para cambiar el precio"><span id="miniTxt"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
 <div class="container">
   <header>
-    <span class="logo-wrap"><img class="logo-img" src="data:image/png;base64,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" alt="Ripley Atocongo"/><svg class="santa-gorro" viewBox="0 0 64 58" aria-hidden="true"><path d="M7 45C10 27 22 9 41 7c11-1 18 6 19 17l-6 2c-1-6-4-9-8-8 2 9 6 18 10 27z" fill="#e3262f"/><path d="M41 7c11-1 18 6 19 17l-6 2c-1-6-4-9-8-8-3-4-4-7-5-11z" fill="#b8141d"/><path d="M14 40c4-14 12-25 24-29" fill="none" stroke="#ff6b6f" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><rect x="2" y="40" width="58" height="14" rx="7" fill="#fff"/><path d="M5 50c16 3 36 3 52 0" fill="none" stroke="#dcdde5" stroke-width="2.2" stroke-linecap="round"/><circle cx="57" cy="28" r="7.5" fill="#fff"/><circle cx="59" cy="30" r="3.5" fill="#e9eaf0"/></svg></span>
-    <script>(function(){var d=new Date(),m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('navidad');})();</script>
+    <span class="logo-wrap"><img class="logo-img" src="data:image/png;base64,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" alt="Ripley Atocongo"/></span>
     <span class="hdr-div" aria-hidden="true"></span>
     <div class="hdr-txt"><div class="hdr-t">Extra Garantía</div><div class="subtitle">Uso interno &middot; Atocongo</div></div>
     <span class="hdr-net" id="hdrNet" role="status" aria-live="polite" aria-label="Conectado a internet"><i></i><span>Conectado</span></span>
-    <svg class="luces" id="luces" aria-hidden="true" focusable="false"></svg>
   </header>
   <script>
   // v3.80: estado de conexión del encabezado (verde = con internet, gris = sin conexión)
@@ -2001,79 +1978,6 @@ header .subtitle{color:rgba(235,235,245,.6)}
   }
   hdrNetUpd();
   window.addEventListener('online', hdrNetUpd); window.addEventListener('offline', hdrNetUpd);
-  </script>
-  <script>
-  // v3.77: luces navideñas colgadas del logo y del texto del encabezado: cable verde trenzado, ganchitos y focos de vidrio que titilan
-  var LZ_COL = [   // encendido · brillo · borde · apagado claro · apagado oscuro
-    ['#ff2b2b', '#ffa192', '#a30d12', '#8c2a2a', '#3d0a0c'],
-    ['#ffb21a', '#ffe7a3', '#b86a00', '#8a6420', '#3a2606'],
-    ['#22d36a', '#a6f7c4', '#0b7a35', '#2d6b45', '#0b2a17'],
-    ['#3d8bff', '#b5d4ff', '#1546b8', '#2f4f86', '#0c1a3a'],
-    ['#ff4fc8', '#ffc2ec', '#b0187e', '#85346c', '#330a28']
-  ];
-  var LZ_FOCO = 'M-3.3 5.6C-5.9 8.2-5.7 12.8-3.4 15.8C-2 17.6-.9 18.9 0 19.8C.9 18.9 2 17.6 3.4 15.8C5.7 12.8 5.9 8.2 3.3 5.6Z';
-  function lzBez(p, t) { var u = 1 - t; return [u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7]]; }
-  function lucesPintar() {
-    var H = document.querySelector('header'), L = document.getElementById('luces'); if (!H || !L) return;
-    if (!document.documentElement.classList.contains('navidad')) { L.style.display = 'none'; H.classList.remove('con-luces'); return; }
-    H.classList.add('con-luces'); L.style.display = '';
-    var lg = H.querySelector('.logo-img'), tx = H.querySelector('.hdr-txt'), st = H.querySelector('.subtitle'); if (!lg || !tx) return;
-    var hr = H.getBoundingClientRect(), g = lg.getBoundingClientRect(), t = tx.getBoundingClientRect(), sb = (st || tx).getBoundingClientRect();
-    if (!hr.width || !g.width) return;
-    var ox = hr.left, oy = hr.top, yl = g.bottom - oy - 3, yt = sb.bottom - oy + 2, xl = g.left - ox + 4, xm = g.right - ox - 4, xr = t.right - ox,
-      key = [hr.width, hr.height, xl, xm, xr, yl, yt].map(Math.round).join(',');
-    if (key === L.getAttribute('data-k')) return;
-    L.setAttribute('data-k', key);
-    // Ganchos: esquinas de abajo del logo y, bajo el texto, uno cada ~105 px hasta el final del subtítulo
-    var hooks = [[xl, yl], [xm, yl]], n2 = Math.max(1, Math.round((xr - xm) / 105)), k, j;
-    for (k = 1; k <= n2; k++) hooks.push([xm + (xr - xm) * k / n2, yt]);
-    var d = '', bulbs = [], maxY = 0;
-    for (k = 0; k < hooks.length - 1; k++) {
-      var a = hooks[k], b = hooks[k + 1], w = b[0] - a[0], cae = Math.max(8, Math.min(15, w * 0.12)),
-        p = [a[0], a[1], a[0] + w * 0.28, a[1] + cae * 1.33, b[0] - w * 0.28, b[1] + cae * 1.33, b[0], b[1]];
-      d += (k ? '' : 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1)) + 'C' + p.slice(2).map(function (v) { return v.toFixed(1); }).join(' ');
-      var len = [0], prev = lzBez(p, 0);
-      for (j = 1; j <= 40; j++) { var q = lzBez(p, j / 40); len.push(len[j - 1] + Math.sqrt((q[0] - prev[0]) * (q[0] - prev[0]) + (q[1] - prev[1]) * (q[1] - prev[1]))); prev = q; }
-      var total = len[40], nb = Math.max(2, Math.round(total / 25));
-      for (j = 0; j < nb; j++) {
-        var meta = total * (j + 0.5) / nb, m = 1; while (m < 40 && len[m] < meta) m++;
-        var tt = (m - 1 + (meta - len[m - 1]) / ((len[m] - len[m - 1]) || 1)) / 40,
-          P = lzBez(p, tt), P1 = lzBez(p, Math.max(0, tt - 0.01)), P2 = lzBez(p, Math.min(1, tt + 0.01)),
-          ang = Math.atan2(P2[1] - P1[1], P2[0] - P1[0]) * 180 / Math.PI;
-        bulbs.push({ x: P[0], y: P[1], r: ang * 0.7 + (bulbs.length % 2 ? 7 : -7), c: bulbs.length % LZ_COL.length });
-        maxY = Math.max(maxY, P[1] + 22);
-      }
-    }
-    var defs = '<filter id="lzBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>' +
-      '<linearGradient id="lzSock" x1="0" x2="1"><stop offset="0" stop-color="#0d240f"/><stop offset=".45" stop-color="#40703c"/><stop offset="1" stop-color="#0d240f"/></linearGradient>';
-    LZ_COL.forEach(function (c, i) {
-      defs += '<radialGradient id="lzOn' + i + '" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".24" stop-color="' + c[1] + '"/><stop offset=".64" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient>' +
-        '<radialGradient id="lzOff' + i + '" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="' + c[3] + '"/><stop offset="1" stop-color="' + c[4] + '"/></radialGradient>' +
-        '<radialGradient id="lzHalo' + i + '"><stop offset="0" stop-color="' + c[0] + '" stop-opacity=".85"/><stop offset=".4" stop-color="' + c[0] + '" stop-opacity=".3"/><stop offset="1" stop-color="' + c[0] + '" stop-opacity="0"/></radialGradient>';
-    });
-    var sombra = '<g class="lz-sombra" filter="url(#lzBlur)" transform="translate(.6 1.8)"><path d="' + d + '" fill="none" stroke="#000" stroke-width="2.4"/>', halos = '', focos = '';
-    bulbs.forEach(function (b, i) {
-      var an = ' style="animation-duration:' + (3.1 + ((i * 0.618) % 1) * 2.4).toFixed(2) + 's;animation-delay:-' + (((i * 0.382) % 1) * 4).toFixed(2) + 's"',
-        tr = ' transform="translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + b.r.toFixed(1) + ')"';
-      sombra += '<path' + tr + ' d="' + LZ_FOCO + '"/>';
-      halos += '<g' + tr + '><circle class="lz-on lz-halo" cy="12.5" r="13" fill="url(#lzHalo' + b.c + ')"' + an + '/></g>';
-      focos += '<g' + tr + '><path d="' + LZ_FOCO + '" fill="url(#lzOff' + b.c + ')"/>' +
-        '<path class="lz-on" d="' + LZ_FOCO + '" fill="url(#lzOn' + b.c + ')"' + an + '/>' +
-        '<path d="M-2.3 8.3C-3.3 9.9-3.2 12.1-2.3 13.7" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>' +
-        '<rect x="-2.7" y="-.4" width="5.4" height="6.6" rx="1.2" fill="url(#lzSock)"/>' +
-        '<path d="M-2.7 2.2h5.4M-2.7 4.2h5.4" stroke="#081a0a" stroke-width=".6" opacity=".7"/></g>';
-    });
-    var ganchos = hooks.map(function (h) { return '<g transform="translate(' + h[0].toFixed(1) + ' ' + h[1].toFixed(1) + ')"><rect x="-3.2" y="-2.6" width="6.4" height="5.2" rx="1.6" fill="url(#lzSock)"/><rect x="-1.6" y="-1.9" width="3.2" height="1.1" rx=".5" fill="#7aa86f" opacity=".7"/></g>'; }).join('');
-    var W = Math.ceil(hr.width), Hh = Math.ceil(Math.max(hr.height, maxY));
-    L.setAttribute('width', W); L.setAttribute('height', Hh); L.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
-    L.innerHTML = '<defs>' + defs + '</defs>' + sombra + '</g>' + halos + '<path class="lz-cable" d="' + d + '"/><path class="lz-hebra a" transform="translate(0 -.6)" d="' + d + '"/><path class="lz-hebra b" transform="translate(0 .6)" d="' + d + '"/>' + focos + ganchos;
-  }
-  lucesPintar();
-  (function () {
-    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(lucesPintar, 150); });
-    window.addEventListener('load', lucesPintar);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lucesPintar);
-  })();
   </script>
 
   <div class="mode-tabs">
@@ -2145,7 +2049,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.80.0</div>
+  <div style="margin-top:10px">Versión 3.80.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4933,7 +4837,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.80.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.80.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
