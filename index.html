@@ -1430,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.5.0</div>
+  <div style="margin-top:10px">Versión 4.6.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1875,6 +1875,34 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
   ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
   ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
+  // v4.6 · JBL por color (antes que la foto del modelo)
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bAZUL/i, 'jblgo5azul'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bBLANC/i, 'jblgo5blanco'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bCELES/i, 'jblgo5celeste'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bMILIT/i, 'jblgo5militar'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bMORAD/i, 'jblgo5morado'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bROJO/i, 'jblgo5rojo'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bGO 5\b.*\bROSAD/i, 'jblgo5rosado'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bROSAD/i, 'jblflip7rosado'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bBOOMBOX 4\b.*\bAZUL/i, 'jblboombox4azul'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bCHARGE 6\b.*\b(?:NEGRO|BLACK)/i, 'jblcharge6negro'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bXTREME 5\b.*\b(?:NEGRO|BLACK)/i, 'jblxtreme5negro'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bCLIP 5\b/i, 'jblclip5negro'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bWAVE BUDS 2\b.*\bBLANC/i, 'jblwavebuds2blanco'],
+  ['D103', 'ONE BODY', /^JBL\b.*\bPARTYBOX 130\b.*\bBLANC/i, 'jblpartybox130blanco'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bLIVE 780\b.*\b(?:NEGRO|BLACK)/i, 'jbllive780negro'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bLIVE 780\b.*\bAZUL/i, 'jbllive780azul'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 780\b.*\bBLANC/i, 'jbltune780blanco'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 780\b.*\b(?:NEGRO|BLACK)/i, 'jbltune780negro'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 530\b.*\bAZUL/i, 'jbltune530azul'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 530\b.*\bBLANC/i, 'jbltune530blanco'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 530\b.*\bLAVAN/i, 'jbltune530lavanda'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 530\b.*\bMARRO/i, 'jbltune530beige'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 680\b.*\bAZUL/i, 'jbltune680azul'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 680\b.*\bBLANC/i, 'jbltune680blanco'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 680\b.*\bMARRO/i, 'jbltune680beige'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 730\b.*\bAZUL/i, 'jbltune730azul'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 730\b.*\bBLANC/i, 'jbltune730blanco'],
   // v4.4 · JBL (una foto por modelo; Flip 7 por color)
   ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bROJO/i, 'jblflip7rojo'],
   ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bAZUL/i, 'jblflip7azul'],
@@ -1987,6 +2015,33 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  jblboombox4azul: 'img/md/jblboombox4azul-9756e461.webp',
+  jblcharge6negro: 'img/md/jblcharge6negro-06fe0604.webp',
+  jblclip5negro: 'img/md/jblclip5negro-af71a4b4.webp',
+  jblflip7rosado: 'img/md/jblflip7rosado-211f3170.webp',
+  jblgo5azul: 'img/md/jblgo5azul-b198bf13.webp',
+  jblgo5blanco: 'img/md/jblgo5blanco-92cdbe63.webp',
+  jblgo5celeste: 'img/md/jblgo5celeste-2a7d413f.webp',
+  jblgo5militar: 'img/md/jblgo5militar-2eabff0f.webp',
+  jblgo5morado: 'img/md/jblgo5morado-ccd025df.webp',
+  jblgo5rojo: 'img/md/jblgo5rojo-c6439264.webp',
+  jblgo5rosado: 'img/md/jblgo5rosado-c877faf3.webp',
+  jbllive780azul: 'img/md/jbllive780azul-1bd4f6c0.webp',
+  jbllive780negro: 'img/md/jbllive780negro-8c04bdfd.webp',
+  jblpartybox130blanco: 'img/md/jblpartybox130blanco-2c3cf963.webp',
+  jbltune530azul: 'img/md/jbltune530azul-357c07e2.webp',
+  jbltune530beige: 'img/md/jbltune530beige-2afa352f.webp',
+  jbltune530blanco: 'img/md/jbltune530blanco-5629dc98.webp',
+  jbltune530lavanda: 'img/md/jbltune530lavanda-95d8c13e.webp',
+  jbltune680azul: 'img/md/jbltune680azul-1de2e2fd.webp',
+  jbltune680beige: 'img/md/jbltune680beige-6afb5315.webp',
+  jbltune680blanco: 'img/md/jbltune680blanco-9d0e090c.webp',
+  jbltune730azul: 'img/md/jbltune730azul-4c60c4d9.webp',
+  jbltune730blanco: 'img/md/jbltune730blanco-a939c13d.webp',
+  jbltune780blanco: 'img/md/jbltune780blanco-e779a458.webp',
+  jbltune780negro: 'img/md/jbltune780negro-7bbfde88.webp',
+  jblwavebuds2blanco: 'img/md/jblwavebuds2blanco-887bde34.webp',
+  jblxtreme5negro: 'img/md/jblxtreme5negro-f9bb5960.webp',
   jblgo5: 'img/md/jblgo5-3cbcb04b.webp',
   jblpartybox330: 'img/md/jblpartybox330-0ebc9a24.webp',
   jbltouronem3: 'img/md/jbltouronem3-1a1aacbc.webp',
@@ -3591,7 +3646,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.5.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.6.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
