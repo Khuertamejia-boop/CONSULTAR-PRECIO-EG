@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '3.88.0';
+const VERSION = '3.89.0';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -30,7 +30,8 @@ const FOTOS = [
   './img/st/licuadora-18d0df3b.webp', './img/st/mando-e4402e63.webp', './img/st/monitor-d71b0f2c.webp',
   './img/st/parlante-75311309.webp', './img/st/refri-0d424fff.webp', './img/st/tablet-0c8ad933.webp',
   './img/st/torre-c96bad2f.webp', './img/st/tv-2ff72905.webp',
-  './img/st/iphone17promax-553782b3.webp', './img/st/iphone17pro-c272cd31.webp', './img/st/iphone17-e765454b.webp', './img/st/iphone15-bcf737f4.webp', './img/st/galaxyultra-73615665.webp', './img/st/tvsamsung-28e247b8.webp', './img/st/tvlg-b153ad34.webp', './img/st/tvhisense-a91be623.webp', './img/st/parlante2-8c77ab67.webp', './img/st/parlantevolkano-f22cd08d.webp', './img/st/torresony-22fbb093.webp', './img/st/plancha-8be7a40f.webp', './img/st/hervidor-fc7820c8.webp', './img/st/ventilador-347fd667.webp', './img/st/alisador-97c4bdf7.webp', './img/st/mochila-137d749a.webp', './img/st/rack-0d05cc34.webp', './img/st/office-30260ed8.webp'
+  './img/st/iphone17promax-553782b3.webp', './img/st/iphone17pro-c272cd31.webp', './img/st/iphone17-e765454b.webp', './img/st/iphone15-bcf737f4.webp', './img/st/galaxyultra-73615665.webp', './img/st/tvsamsung-28e247b8.webp', './img/st/tvlg-b153ad34.webp', './img/st/tvhisense-a91be623.webp', './img/st/parlante2-8c77ab67.webp', './img/st/parlantevolkano-f22cd08d.webp', './img/st/torresony-22fbb093.webp', './img/st/plancha-8be7a40f.webp', './img/st/hervidor-fc7820c8.webp', './img/st/ventilador-347fd667.webp', './img/st/alisador-97c4bdf7.webp', './img/st/mochila-137d749a.webp', './img/st/rack-0d05cc34.webp', './img/st/office-30260ed8.webp',
+  './img/st/audifsony-bd78cb17.webp', './img/st/audifonos2-13f76b46.webp', './img/st/airpods3-68183160.webp', './img/st/jblcharge-1979b663.webp', './img/st/reloj-1c26a7df.webp'
 ];
 const PROPIAS = [CACHE, CACHE_FOTOS, CACHE_LIB];
 

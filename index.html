@@ -1398,7 +1398,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.88.0</div>
+  <div style="margin-top:10px">Versión 3.89.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1754,15 +1754,20 @@ function stIcoDep(dep) {
 // v3.72 · foto realista por tipo de producto en la ficha (ST_FOTOS, img/st/); si no hay foto, queda el ícono dibujado
 var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas, sin tildes) → foto de ST_FOTOS
   'D191|CELULARES': 'celular', 'D113|TABLETS': 'tablet', 'D113|LAPTOPS': 'laptop', 'D113|MONITORES': 'monitor',
-  'D171|TELEVISORES': 'tv', 'D103|AUDIFONOS': 'airpods', 'D103|PARLANTES BLUETOOTH': 'parlante2', 'D103|ONE BODY': 'torre',
+  'D171|TELEVISORES': 'tv', 'D103|AUDIFONOS': 'airpods3', 'D103|PARLANTES BLUETOOTH': 'parlante2', 'D103|ONE BODY': 'torre',
   'D136|REFRIGERADORES': 'refri', 'D136|REFRIGERACION': 'refri', 'D136|LAVADORAS': 'lavadora', 'D136|LAVASECAS': 'lavadora',
   'D122|CAFETERAS': 'cafetera', 'D122|LICUADORAS': 'licuadora', 'D200|CORTADORAS DE PELO': 'afeitadora',
   'D122|PLANCHAS': 'plancha', 'D122|HERVIDORES': 'hervidor', 'D200|ALISADORES': 'alisador', 'D113|SOFTWARE': 'office'
 };
 var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
+var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
-  ['D103', 'AUDIFONOS', /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i, 'audifonos'],
+  ['D103', 'AUDIFONOS', /^APPLE\b.*AIRPODS PRO/i, 'airpods'],
+  ['D103', 'AUDIFONOS', new RegExp('^SONY\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifsony'],
+  ['D103', 'AUDIFONOS', new RegExp('^JBL\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifonos'],
+  ['D103', 'AUDIFONOS', ST_OVER, 'audifonos2'],
   ['D103', 'PARLANTES BLUETOOTH', /^AMAZON\b/i, 'echo'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\b(CHARGE|FLIP|XTREME|BOOMBOX)\b/i, 'jblcharge'],
   ['D103', 'PARLANTES BLUETOOTH', /^JBL\b/i, 'parlante'],
   ['D103', 'PARLANTES BLUETOOTH', /^VOLKANO\b/i, 'parlantevolkano'],
   ['D103', 'ONE BODY', /^SONY\b/i, 'torresony'],
@@ -1778,6 +1783,7 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D171', 'ACCESORIOS', /\bRACK\b/i, 'rack'],
   ['D122', 'CLIMATIZACION', /VENTILADOR/i, 'ventilador'],
   ['D123', 'ACCESORIOS', /MOCHILA/i, 'mochila'],
+  ['D123', 'ACCESORIOS TELEFONIA', /WATCH|RELOJ|\bBAND\b/i, 'reloj'],
   ['D172', '', /^NINTENDO\b/i, 'consola']
 ];
 // v3.84 · fotos por tipo de producto: archivos WebP en img/st/ (fondo transparente, lado mayor 216 px). El celular solo baja la que muestra
@@ -1818,7 +1824,12 @@ var ST_FOTOS = {
   alisador: 'img/st/alisador-97c4bdf7.webp',
   mochila: 'img/st/mochila-137d749a.webp',
   rack: 'img/st/rack-0d05cc34.webp',
-  office: 'img/st/office-30260ed8.webp'
+  office: 'img/st/office-30260ed8.webp',
+  audifsony: 'img/st/audifsony-bd78cb17.webp',
+  audifonos2: 'img/st/audifonos2-13f76b46.webp',
+  airpods3: 'img/st/airpods3-68183160.webp',
+  jblcharge: 'img/st/jblcharge-1979b663.webp',
+  reloj: 'img/st/reloj-1c26a7df.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -3525,7 +3536,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.88.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.89.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
