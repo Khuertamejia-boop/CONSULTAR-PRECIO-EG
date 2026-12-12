@@ -1411,7 +1411,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.93.0</div>
+  <div style="margin-top:10px">Versión 3.94.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1784,6 +1784,13 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D171', 'TELEVISORES', /OLED\d\dC6/i, 'tvlgc6'],
   ['D171', 'TELEVISORES', /HYLED5529/i, 'tvhyundai'],
   ['D171', 'TELEVISORES', /\b\d\dC6K\b/i, 'tvtclc6k'],
+  ['D171', 'TELEVISORES', /QN70H/i, 'tvqn70h'],
+  ['D171', 'TELEVISORES', /QD68SG/i, 'tvhisqd6'],
+  ['D171', 'TELEVISORES', /QNED70/i, 'tvlgqned70'],
+  ['D171', 'TELEVISORES', /M80H/i, 'tvm80h'],
+  ['D171', 'TELEVISORES', /GL4060/i, 'tvsharp'],
+  ['D171', 'TELEVISORES', /HYLED6513/i, 'tvhyundai65'],
+  ['D171', 'TELEVISORES', /U6ESG/i, 'tvhisu6'],
   ['D103', 'AUDIFONOS', /^APPLE\b.*AIRPODS PRO/i, 'airpods'],
   ['D103', 'AUDIFONOS', new RegExp('^SONY\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifsony'],
   ['D103', 'AUDIFONOS', new RegExp('^JBL\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifonos'],
@@ -1852,15 +1859,22 @@ var ST_FOTOS = {
   airpods3: 'img/st/airpods3-68183160.webp',
   jblcharge: 'img/st/jblcharge-1979b663.webp',
   reloj: 'img/st/reloj-1c26a7df.webp',
-  // v3.92 · modelos exactos
-  galaxya57: 'img/st/galaxya57-9f512447.webp',
-  galaxya37: 'img/st/galaxya37-66cfafca.webp',
-  galaxya27: 'img/st/galaxya27-e2011cb9.webp',
-  tvmicrorgb: 'img/st/tvmicrorgb-7f19ce26.webp',
-  tvs90h: 'img/st/tvs90h-dfbe4356.webp',
-  tvlgc6: 'img/st/tvlgc6-d163c05f.webp',
-  tvhyundai: 'img/st/tvhyundai-4e46791a.webp',
-  tvtclc6k: 'img/st/tvtclc6k-b3084ea1.webp'
+  // fotos por modelo (img/md): se bajan cuando se muestran, no al instalar
+  galaxya57: 'img/md/galaxya57-9f512447.webp',
+  galaxya37: 'img/md/galaxya37-66cfafca.webp',
+  galaxya27: 'img/md/galaxya27-e2011cb9.webp',
+  tvmicrorgb: 'img/md/tvmicrorgb-7f19ce26.webp',
+  tvs90h: 'img/md/tvs90h-dfbe4356.webp',
+  tvlgc6: 'img/md/tvlgc6-d163c05f.webp',
+  tvhyundai: 'img/md/tvhyundai-4e46791a.webp',
+  tvtclc6k: 'img/md/tvtclc6k-b3084ea1.webp',
+  tvhisqd6: 'img/md/tvhisqd6-e1c3778a.webp',
+  tvhisu6: 'img/md/tvhisu6-0574602e.webp',
+  tvhyundai65: 'img/md/tvhyundai65-80729c24.webp',
+  tvlgqned70: 'img/md/tvlgqned70-481d0b5e.webp',
+  tvm80h: 'img/md/tvm80h-731d9a53.webp',
+  tvqn70h: 'img/md/tvqn70h-15194f05.webp',
+  tvsharp: 'img/md/tvsharp-fd2baec7.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -1879,12 +1893,17 @@ function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o nu
   var F = window.ST_FOTOS; if (!F) return null;
   var lin = stNorm(x[4]).trim(), t = x[2] + ' ' + x[1], k = '';
   for (var i = 0; i < ST_FOTO_REGLA.length && !k; i++) { var r = ST_FOTO_REGLA[i]; if (r[0] === x[3] && (!r[1] || r[1] === lin) && r[2].test(t)) k = r[3]; }
-  k = k || ST_FOTO_LINEA[x[3] + '|' + lin] || ST_FOTO_DEP[x[3]];
-  return k && F[k] ? { src: F[k] } : null;
+  var kl = ST_FOTO_LINEA[x[3] + '|' + lin] || ST_FOTO_DEP[x[3]];
+  k = k || kl; if (!k || !F[k]) return null;
+  var o = { src: F[k] }; if (/^img\/md\//.test(F[k]) && kl && F[kl]) o.alt = F[kl];   // respaldo sin internet
+  return o;
 }
+function fotoAlt(f) { return f && f.alt ? ' data-alt="' + f.alt + '"' : ''; }
+// una foto por modelo que no se pudo bajar (sin internet) cambia a la de su línea
+document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-alt')) { var a = t.getAttribute('data-alt'); t.removeAttribute('data-alt'); t.src = a; } }, true);
 function stIcoProd(x) {
   var f = stFotoDe(x);
-  return f ? '<span class="st2-ico ft' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '" alt="" draggable="false" decoding="async"></span>'
+  return f ? '<span class="st2-ico ft' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>'
     : '<span class="st2-ico">' + stIcoDep(x[3]) + '</span>';
 }
 function stAbrir(escanear) {
@@ -3230,7 +3249,7 @@ function egfFila(x, est, o) {
     var col = egbColor(x), sw = col && egbSw(col), fc = egfFoto(x);
     if (fc) {   // v3.93: foto del modelo, con el color como puntito en la esquina
       tit = col || (x.nota ? 'Código especial' : tit);
-      ic = '<span class="egb-ph' + (fc.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + fc.src + '" alt="" loading="lazy" decoding="async">' + (sw ? '<i class="egb-psw" style="background:' + sw + '"></i>' : '') + '</span>';
+      ic = '<span class="egb-ph' + (fc.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + fc.src + '"' + fotoAlt(fc) + ' alt="" loading="lazy" decoding="async">' + (sw ? '<i class="egb-psw" style="background:' + sw + '"></i>' : '') + '</span>';
     }
     else if (col) { tit = col; ic = '<span class="egb-sw' + (sw ? '' : ' nd') + '"' + (sw ? ' style="background:' + sw + '"' : '') + '></span>'; }
     else if (x.nota) { tit = 'Código especial'; ic = '<span class="egb-sw av">' + EGB_AV + '</span>'; }
@@ -3239,7 +3258,7 @@ function egfFila(x, est, o) {
     ic = '<span class="egb-ic" style="background:' + egfColor(m) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + o.icono + '</svg></span>';
   } else {
     var f = egfFoto(x);   // v3.90: miniatura del producto; si no hay foto, el círculo de la marca
-    ic = f ? '<span class="egb-ph' + (f.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + f.src + '" alt="" loading="lazy" decoding="async"></span>'
+    ic = f ? '<span class="egb-ph' + (f.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async"></span>'
       : '<span class="egb-mk' + (egfIni(m).length > 2 ? ' sm' : '') + '" style="background:' + egfColor(m) + '" aria-hidden="true">' + mcEsc(egfIni(m)) + '</span>';
     mk = '<small class="mk">' + mcEsc(m) + '</small>';
   }
@@ -3585,7 +3604,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.93.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.94.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
@@ -3609,6 +3628,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localh
   });
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').then(function (r) { _swReg = r; }).catch(function () {});
+    setTimeout(fotosEgPrecargar, 6000);
   });
   // Al volver a la app revisa si hay versión nueva (como mucho cada 5 minutos)
   var _swRevisado = Date.now();
@@ -3616,6 +3636,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localh
     if (document.hidden || !_swReg || Date.now() - _swRevisado < 5 * 60 * 1000) return;
     _swRevisado = Date.now(); _swReg.update().catch(function () {});
   });
+}
+// Las fotos por modelo de EG gratis se dejan guardadas para verlas sin internet (el service worker las guarda al pedirlas)
+function fotosEgPrecargar() {
+  if (!navigator.onLine || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+  stCargar().then(function () {
+    var us = []; egfItems().forEach(function (x) { var f = egfFoto(x); if (f && /^img\/md\//.test(f.src) && us.indexOf(f.src) < 0) us.push(f.src); });
+    us.forEach(function (u, i) { setTimeout(function () { fetch(u).catch(function () {}); }, 300 * i); });
+  }, function () {});
 }
 window.addEventListener('offline', function () { mcToast('Sin conexión: usando la versión guardada'); });
 // Instalar: en Android usa el aviso del sistema; en iPhone muestra los pasos

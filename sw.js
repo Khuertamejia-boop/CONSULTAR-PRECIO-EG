@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '3.93.0';
+const VERSION = '3.94.0';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -31,10 +31,13 @@ const FOTOS = [
   './img/st/parlante-75311309.webp', './img/st/refri-0d424fff.webp', './img/st/tablet-0c8ad933.webp',
   './img/st/torre-c96bad2f.webp', './img/st/tv-2ff72905.webp',
   './img/st/iphone17promax-553782b3.webp', './img/st/iphone17pro-c272cd31.webp', './img/st/iphone17-e765454b.webp', './img/st/iphone15-bcf737f4.webp', './img/st/galaxyultra-73615665.webp', './img/st/tvsamsung-28e247b8.webp', './img/st/tvlg-b153ad34.webp', './img/st/tvhisense-a91be623.webp', './img/st/parlante2-8c77ab67.webp', './img/st/parlantevolkano-f22cd08d.webp', './img/st/torresony-22fbb093.webp', './img/st/plancha-8be7a40f.webp', './img/st/hervidor-fc7820c8.webp', './img/st/ventilador-347fd667.webp', './img/st/alisador-97c4bdf7.webp', './img/st/mochila-137d749a.webp', './img/st/rack-0d05cc34.webp', './img/st/office-30260ed8.webp',
-  './img/st/audifsony-bd78cb17.webp', './img/st/audifonos2-13f76b46.webp', './img/st/airpods3-68183160.webp', './img/st/jblcharge-1979b663.webp', './img/st/reloj-1c26a7df.webp',
-  './img/st/galaxya57-9f512447.webp', './img/st/galaxya37-66cfafca.webp', './img/st/galaxya27-e2011cb9.webp', './img/st/tvmicrorgb-7f19ce26.webp', './img/st/tvs90h-dfbe4356.webp', './img/st/tvlgc6-d163c05f.webp', './img/st/tvhyundai-4e46791a.webp', './img/st/tvtclc6k-b3084ea1.webp'
+  './img/st/audifsony-bd78cb17.webp', './img/st/audifonos2-13f76b46.webp', './img/st/airpods3-68183160.webp', './img/st/jblcharge-1979b663.webp', './img/st/reloj-1c26a7df.webp'
 ];
-const PROPIAS = [CACHE, CACHE_FOTOS, CACHE_LIB];
+// Fotos por modelo (img/md/): no se bajan al instalar; se guardan al mostrarse, hasta un máximo.
+// Pasado el máximo se borran las que llevan más tiempo sin verse.
+const CACHE_MODELOS = 'eg-modelos';
+const MAX_MODELOS = 300;
+const PROPIAS = [CACHE, CACHE_FOTOS, CACHE_LIB, CACHE_MODELOS];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE)
@@ -73,6 +76,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;            // enlaces de Ripley y otros: sin tocar
   var ruta = url.pathname;
+  if (/\/img\/md\//.test(ruta)) return e.respondWith(fotoModelo(e, req, ruta));
   if (/\/img\//.test(ruta)) return e.respondWith(primeroGuardado(CACHE_FOTOS, req, ruta));
   if (/\/lib\//.test(ruta)) return e.respondWith(primeroGuardado(CACHE_LIB, req, ruta));
   var nav = req.mode === 'navigate';
@@ -100,5 +104,26 @@ function primeroGuardado(nombre, req, clave) {
         return res;
       });
     });
+  });
+}
+
+// Foto por modelo: guardada → al instante (y pasa al final de la cola); si no, se baja, se guarda y se recorta la cola
+var _colaMd = Promise.resolve();   // los cambios a la caché de modelos van de a uno, así el recorte siempre ve todo
+function enCola(fn) { _colaMd = _colaMd.then(fn, fn).catch(function () {}); return _colaMd; }
+function fotoModelo(e, req, clave) {
+  return caches.open(CACHE_MODELOS).then(function (c) {
+    return c.match(clave, { ignoreSearch: true }).then(function (g) {
+      if (g) { var cp = g.clone(); e.waitUntil(enCola(function () { return c.delete(clave).then(function () { return c.put(clave, cp); }); })); return g; }
+      return fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') { var cp = res.clone(); e.waitUntil(enCola(function () { return c.put(clave, cp).then(function () { return recortar(c); }); })); }
+        return res;
+      });
+    });
+  });
+}
+function recortar(c) {
+  return c.keys().then(function (ks) {
+    var sobran = ks.length - MAX_MODELOS; if (sobran <= 0) return;
+    return Promise.all(ks.slice(0, sobran).map(function (k) { return c.delete(k); }));
   });
 }
