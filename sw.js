@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '3.87.1';
+const VERSION = '3.88.0';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -27,9 +27,10 @@ const FOTOS = [
   './img/st/afeitadora-9a917a43.webp', './img/st/airpods-e10696f1.webp', './img/st/audifonos-5e8d09ff.webp',
   './img/st/cafetera-cd677bb2.webp', './img/st/celular-d389f33c.webp', './img/st/consola-8d6b1bf9.webp',
   './img/st/echo-8c0c3533.webp', './img/st/laptop-a8f67261.webp', './img/st/lavadora-527d3e2a.webp',
-  './img/st/licuadora-18d0df3b.webp', './img/st/mando-90d1af6e.webp', './img/st/monitor-d71b0f2c.webp',
+  './img/st/licuadora-18d0df3b.webp', './img/st/mando-e4402e63.webp', './img/st/monitor-d71b0f2c.webp',
   './img/st/parlante-75311309.webp', './img/st/refri-0d424fff.webp', './img/st/tablet-0c8ad933.webp',
-  './img/st/torre-c96bad2f.webp', './img/st/tv-f070f2df.webp'
+  './img/st/torre-c96bad2f.webp', './img/st/tv-2ff72905.webp',
+  './img/st/iphone17promax-553782b3.webp', './img/st/iphone17pro-c272cd31.webp', './img/st/iphone17-e765454b.webp', './img/st/iphone15-bcf737f4.webp', './img/st/galaxyultra-73615665.webp', './img/st/tvsamsung-28e247b8.webp', './img/st/tvlg-b153ad34.webp', './img/st/tvhisense-a91be623.webp', './img/st/parlante2-8c77ab67.webp', './img/st/parlantevolkano-f22cd08d.webp', './img/st/torresony-22fbb093.webp', './img/st/plancha-8be7a40f.webp', './img/st/hervidor-fc7820c8.webp', './img/st/ventilador-347fd667.webp', './img/st/alisador-97c4bdf7.webp', './img/st/mochila-137d749a.webp', './img/st/rack-0d05cc34.webp', './img/st/office-30260ed8.webp'
 ];
 const PROPIAS = [CACHE, CACHE_FOTOS, CACHE_LIB];
 

@@ -1398,7 +1398,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.87.1</div>
+  <div style="margin-top:10px">Versión 3.88.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1754,14 +1754,30 @@ function stIcoDep(dep) {
 // v3.72 · foto realista por tipo de producto en la ficha (ST_FOTOS, img/st/); si no hay foto, queda el ícono dibujado
 var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas, sin tildes) → foto de ST_FOTOS
   'D191|CELULARES': 'celular', 'D113|TABLETS': 'tablet', 'D113|LAPTOPS': 'laptop', 'D113|MONITORES': 'monitor',
-  'D171|TELEVISORES': 'tv', 'D103|AUDIFONOS': 'airpods', 'D103|PARLANTES BLUETOOTH': 'parlante', 'D103|ONE BODY': 'torre',
+  'D171|TELEVISORES': 'tv', 'D103|AUDIFONOS': 'airpods', 'D103|PARLANTES BLUETOOTH': 'parlante2', 'D103|ONE BODY': 'torre',
   'D136|REFRIGERADORES': 'refri', 'D136|REFRIGERACION': 'refri', 'D136|LAVADORAS': 'lavadora', 'D136|LAVASECAS': 'lavadora',
-  'D122|CAFETERAS': 'cafetera', 'D122|LICUADORAS': 'licuadora', 'D200|CORTADORAS DE PELO': 'afeitadora'
+  'D122|CAFETERAS': 'cafetera', 'D122|LICUADORAS': 'licuadora', 'D200|CORTADORAS DE PELO': 'afeitadora',
+  'D122|PLANCHAS': 'plancha', 'D122|HERVIDORES': 'hervidor', 'D200|ALISADORES': 'alisador', 'D113|SOFTWARE': 'office'
 };
 var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
   ['D103', 'AUDIFONOS', /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i, 'audifonos'],
   ['D103', 'PARLANTES BLUETOOTH', /^AMAZON\b/i, 'echo'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b/i, 'parlante'],
+  ['D103', 'PARLANTES BLUETOOTH', /^VOLKANO\b/i, 'parlantevolkano'],
+  ['D103', 'ONE BODY', /^SONY\b/i, 'torresony'],
+  // v3.88 · por marca y modelo
+  ['D191', 'CELULARES', /^APPLE\b.*IPHONE 1[7-9] PRO MAX/i, 'iphone17promax'],
+  ['D191', 'CELULARES', /^APPLE\b.*IPHONE 1[7-9] PRO\b/i, 'iphone17pro'],
+  ['D191', 'CELULARES', /^APPLE\b.*IPHONE 1[7-9]\b/i, 'iphone17'],
+  ['D191', 'CELULARES', /^APPLE\b.*IPHONE/i, 'iphone15'],
+  ['D191', 'CELULARES', /^SAMSUNG\b.*\bS2\d ULTRA\b/i, 'galaxyultra'],
+  ['D171', 'TELEVISORES', /^SAMSUNG\b/i, 'tvsamsung'],
+  ['D171', 'TELEVISORES', /^LG\b/i, 'tvlg'],
+  ['D171', 'TELEVISORES', /^HISENSE\b/i, 'tvhisense'],
+  ['D171', 'ACCESORIOS', /\bRACK\b/i, 'rack'],
+  ['D122', 'CLIMATIZACION', /VENTILADOR/i, 'ventilador'],
+  ['D123', 'ACCESORIOS', /MOCHILA/i, 'mochila'],
   ['D172', '', /^NINTENDO\b/i, 'consola']
 ];
 // v3.84 · fotos por tipo de producto: archivos WebP en img/st/ (fondo transparente, lado mayor 216 px). El celular solo baja la que muestra
@@ -1771,19 +1787,38 @@ var ST_FOTOS = {
   tablet: 'img/st/tablet-0c8ad933.webp',
   laptop: 'img/st/laptop-a8f67261.webp',
   monitor: 'img/st/monitor-d71b0f2c.webp',
-  tv: 'img/st/tv-f070f2df.webp',
+  tv: 'img/st/tv-2ff72905.webp',
   airpods: 'img/st/airpods-e10696f1.webp',
   audifonos: 'img/st/audifonos-5e8d09ff.webp',
   parlante: 'img/st/parlante-75311309.webp',
   echo: 'img/st/echo-8c0c3533.webp',
   torre: 'img/st/torre-c96bad2f.webp',
   consola: 'img/st/consola-8d6b1bf9.webp',
-  mando: 'img/st/mando-90d1af6e.webp',
+  mando: 'img/st/mando-e4402e63.webp',
   refri: 'img/st/refri-0d424fff.webp',
   lavadora: 'img/st/lavadora-527d3e2a.webp',
   cafetera: 'img/st/cafetera-cd677bb2.webp',
   licuadora: 'img/st/licuadora-18d0df3b.webp',
-  afeitadora: 'img/st/afeitadora-9a917a43.webp'
+  afeitadora: 'img/st/afeitadora-9a917a43.webp',
+  // v3.88 · por marca y por línea
+  iphone17promax: 'img/st/iphone17promax-553782b3.webp',
+  iphone17pro: 'img/st/iphone17pro-c272cd31.webp',
+  iphone17: 'img/st/iphone17-e765454b.webp',
+  iphone15: 'img/st/iphone15-bcf737f4.webp',
+  galaxyultra: 'img/st/galaxyultra-73615665.webp',
+  tvsamsung: 'img/st/tvsamsung-28e247b8.webp',
+  tvlg: 'img/st/tvlg-b153ad34.webp',
+  tvhisense: 'img/st/tvhisense-a91be623.webp',
+  parlante2: 'img/st/parlante2-8c77ab67.webp',
+  parlantevolkano: 'img/st/parlantevolkano-f22cd08d.webp',
+  torresony: 'img/st/torresony-22fbb093.webp',
+  plancha: 'img/st/plancha-8be7a40f.webp',
+  hervidor: 'img/st/hervidor-fc7820c8.webp',
+  ventilador: 'img/st/ventilador-347fd667.webp',
+  alisador: 'img/st/alisador-97c4bdf7.webp',
+  mochila: 'img/st/mochila-137d749a.webp',
+  rack: 'img/st/rack-0d05cc34.webp',
+  office: 'img/st/office-30260ed8.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -3490,7 +3525,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.87.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.88.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
