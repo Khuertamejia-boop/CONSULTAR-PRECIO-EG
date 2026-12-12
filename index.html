@@ -1421,7 +1421,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.97.0</div>
+  <div style="margin-top:10px">Versión 3.98.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1816,6 +1816,16 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /\bMOTO G06\b/i, 'motog06'],
   ['D191', 'CELULARES', /\bMOTO G17\b/i, 'motog17'],
   ['D191', 'CELULARES', /\bMOTO G67\b/i, 'motog67'],
+  ['D191', 'CELULARES', /EDGE 60 FUSION/i, 'motoedge60fusion'],
+  ['D191', 'CELULARES', /SIGNATURE 27/i, 'motosignature27'],
+  ['D191', 'CELULARES', /\bG MAX\b/i, 'motogmax'],
+  ['D191', 'CELULARES', /\bMOTO G47\b/i, 'motog47'],
+  ['D191', 'CELULARES', /\bMOTO G77\b/i, 'motog77'],
+  // Nothing: una foto por modelo
+  ['D191', 'CELULARES', /PHONE \(4A\) PRO/i, 'nothing4apro'],
+  ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
+  ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
+  ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
   ['D103', 'AUDIFONOS', /MOTOBUDS/i, 'motobuds'],
   ['D103', 'AUDIFONOS', /^APPLE\b.*AIRPODS PRO/i, 'airpods'],
   ['D103', 'AUDIFONOS', new RegExp('^SONY\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifsony'],
@@ -1914,7 +1924,16 @@ var ST_FOTOS = {
   motog06: 'img/md/motog06-c34f9389.webp',
   motog17: 'img/md/motog17-40b8b2fa.webp',
   motog67: 'img/md/motog67-53a473fe.webp',
-  motorazr70u: 'img/md/motorazr70u-949ba499.webp'
+  motorazr70u: 'img/md/motorazr70u-949ba499.webp',
+  motoedge60fusion: 'img/md/motoedge60fusion-01d39d43.webp',
+  motog47: 'img/md/motog47-8b23b9af.webp',
+  motog77: 'img/md/motog77-fe7810cc.webp',
+  motogmax: 'img/md/motogmax-8a0f4f61.webp',
+  motosignature27: 'img/md/motosignature27-48dcccee.webp',
+  nothing3: 'img/md/nothing3-56606f08.webp',
+  nothing4a: 'img/md/nothing4a-23db32ad.webp',
+  nothing4apro: 'img/md/nothing4apro-451f257a.webp',
+  nothing4b: 'img/md/nothing4b-8434eb89.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -3645,7 +3664,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.97.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.98.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
