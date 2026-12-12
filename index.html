@@ -1048,6 +1048,11 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-r{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 2px;box-sizing:border-box;border:0;border-bottom:1px solid #e4e4ec;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .12s}
 .egb-r:last-child{border-bottom:0}
 .egb-r:active{opacity:.55}
+/* v3.91 · cada grupo (marca, tamaño, modelo) en su tarjeta blanca */
+.egb-rows{margin-top:8px;padding:0 12px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(17,24,39,.06)}
+@media (max-width:380px){.egb-rows{padding:0 10px}}
+.egb-r .tx .pr b{white-space:nowrap}
+@media(prefers-color-scheme:dark){.egb-rows{background:#1c1c1e;box-shadow:none}.egb-rows .egb-r{border-bottom-color:#38383a}}
 .egb-sw{flex:none;width:28px;height:28px;border-radius:14px;box-sizing:border-box;border:1.5px solid rgba(120,120,140,.38)}
 .egb-sw.nd{background:#dcdee7}
 .egb-sw.av{display:flex;align-items:center;justify-content:center;border:0;background:#fff1d6;color:#b45309}
@@ -1402,7 +1407,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.90.0</div>
+  <div style="margin-top:10px">Versión 3.91.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3553,7 +3558,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.90.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.91.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
