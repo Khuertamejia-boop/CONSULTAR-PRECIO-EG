@@ -1846,6 +1846,14 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 #chipsRow .chip.pressing{background:rgba(118,118,128,.32)}
 #chipsRow .chip.active.pressing{background:#1d4ed8}
 }
+/* v3.83.1 · EG gratis: botones de 44 px como los de Categoría, con nombre, flecha y número en una línea (TV › 20); con 4 o más departamentos vuelven a ir en dos líneas */
+#egfChip .egh-dep{flex-direction:row;gap:6px;height:44px;padding:0 6px;border-radius:12px}
+#egfChip .egh-dep .nm{max-width:none;min-width:0}
+#egfChip .egh-dep .n{font-size:17px;line-height:22px;letter-spacing:-.3px}
+#egfChip .egh-deps.muchos .egh-dep{flex-direction:column;gap:0;height:56px}
+@media (max-width:380px){#egfChip .egh-dep{gap:5px;padding:0 4px}#egfChip .egh-dep .nm{font-size:13.5px}#egfChip .egh-dep .n{font-size:16px}}
+@media (max-width:350px){#egfChip .egh-dep{gap:4px;padding:0 3px}#egfChip .egh-dep .nm{font-size:12.5px;gap:3px}#egfChip .egh-dep .n{font-size:15px;line-height:20px}}
+@media (max-width:330px){#egfChip .egh-dep:not(.x) .nm svg{display:none}}
 /* v3.79 · ficha de EG gratis: una sola tarjeta como la de Stock, más compacta */
 .egf-card{gap:10px;padding:12px;border-radius:22px}
 .egf-card .st2-prod{gap:12px}
@@ -2125,7 +2133,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.83.0</div>
+  <div style="margin-top:10px">Versión 3.83.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4271,7 +4279,7 @@ function egfChipUpd() {
       '<span class="nm">' + nm + EGH_CHEV + '</span><span class="n">' + n + '</span></button>';
   }).join('');
   c.innerHTML = cs.length ? '<div class="egh-hd"><span class="ios-ico azul">' + EGH_ESCUDO + '</span><span class="ios-tx"><b>Extra garantía gratis</b><small>Plan de 1 año por departamento</small></span>' +
-    '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps" style="--n:' + cs.length + '">' + deps + '</div>' : '';
+    '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps' + (cs.length > 3 ? ' muchos' : '') + '" style="--n:' + cs.length + '">' + deps + '</div>' : '';
   c.hidden = !cs.length;
   pzCardUpd();
 }
@@ -4926,7 +4934,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.83.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.83.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
