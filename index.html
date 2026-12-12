@@ -1421,7 +1421,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.98.1</div>
+  <div style="margin-top:10px">Versión 3.99.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1821,6 +1821,19 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /\bG MAX\b/i, 'motogmax'],
   ['D191', 'CELULARES', /\bMOTO G47\b/i, 'motog47'],
   ['D191', 'CELULARES', /\bMOTO G77\b/i, 'motog77'],
+  // Samsung por modelo
+  ['D191', 'CELULARES', /S26 ULTRA/i, 'galaxys26u'],
+  ['D191', 'CELULARES', /S25 ULTRA/i, 'galaxys25u'],
+  ['D191', 'CELULARES', /GALAXY S26\b/i, 'galaxys26'],
+  ['D191', 'CELULARES', /GALAXY A17\b/i, 'galaxya17'],
+  ['D191', 'CELULARES', /GALAXY A07\b/i, 'galaxya07'],
+  // Laptops: solo el código exacto (la foto trae las especificaciones dibujadas)
+  ['D113', 'LAPTOPS', /ANV15-51-59FX/i, 'lapanv1559fx'],
+  ['D113', 'LAPTOPS', /NL16-71G-580G/i, 'lapnl16580g'],
+  ['D113', 'LAPTOPS', /X1504VA-E84344W/i, 'lapx1504va'],
+  ['D113', 'LAPTOPS', /LOQ 15IRX10 I7 16G 512G/i, 'laploq15irx10'],
+  ['D113', 'LAPTOPS', /15-FD0254LA/i, 'laphpfd0254'],
+  ['D113', 'LAPTOPS', /15-FC0276LA/i, 'laphpfc0276'],
   // Nothing: una foto por modelo
   ['D191', 'CELULARES', /PHONE \(4A\) PRO/i, 'nothing4apro'],
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
@@ -1933,7 +1946,18 @@ var ST_FOTOS = {
   nothing3: 'img/md/nothing3-56606f08.webp',
   nothing4a: 'img/md/nothing4a-23db32ad.webp',
   nothing4apro: 'img/md/nothing4apro-451f257a.webp',
-  nothing4b: 'img/md/nothing4b-8434eb89.webp'
+  nothing4b: 'img/md/nothing4b-8434eb89.webp',
+  galaxya07: 'img/md/galaxya07-d9062540.webp',
+  galaxya17: 'img/md/galaxya17-16fe66db.webp',
+  galaxys25u: 'img/md/galaxys25u-805f1da3.webp',
+  galaxys26: 'img/md/galaxys26-97d1693f.webp',
+  galaxys26u: 'img/md/galaxys26u-a6b2f19c.webp',
+  lapanv1559fx: 'img/md/lapanv1559fx-29290da1.webp',
+  laphpfc0276: 'img/md/laphpfc0276-9834980e.webp',
+  laphpfd0254: 'img/md/laphpfd0254-ab49112b.webp',
+  laploq15irx10: 'img/md/laploq15irx10-24bc2601.webp',
+  lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
+  lapx1504va: 'img/md/lapx1504va-dcf342e2.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -3664,7 +3688,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.98.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.99.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
