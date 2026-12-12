@@ -1050,7 +1050,9 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-r:active{opacity:.55}
 /* v3.91 · cada grupo (marca, tamaño, modelo) en su tarjeta blanca */
 .egb-rows{margin-top:8px;padding:0 12px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(17,24,39,.06)}
-@media (max-width:380px){.egb-rows{padding:0 10px}}
+.egb-rows .egb-r{gap:10px}
+@media (max-width:400px){.egb-rows .egb-r{gap:8px}}
+@media (max-width:380px){.egb-rows{padding:0 10px}.egb-ph{width:56px;height:56px}}
 .egb-r .tx .pr b{white-space:nowrap}
 @media(prefers-color-scheme:dark){.egb-rows{background:#1c1c1e;box-shadow:none}.egb-rows .egb-r{border-bottom-color:#38383a}}
 .egb-sw{flex:none;width:28px;height:28px;border-radius:14px;box-sizing:border-box;border:1.5px solid rgba(120,120,140,.38)}
@@ -1060,7 +1062,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-mk,.egb-ic{flex:none;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .egb-mk{font-size:17px;font-weight:800;letter-spacing:-.3px}
 .egb-mk.sm{font-size:13.5px}
-.egb-ph{flex:none;width:48px;height:48px;padding:3px;box-sizing:border-box;border-radius:13px;background:#eef1f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.egb-ph{flex:none;width:62px;height:62px;padding:4px;box-sizing:border-box;border-radius:13px;background:#eef1f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .egb-ph img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
 .egb-ph.pr{background:#fff}
 @media(prefers-color-scheme:dark){.egb-ph{background:#2c2c2e}.egb-ph.pr{background:#fff}}
@@ -1407,7 +1409,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.91.0</div>
+  <div style="margin-top:10px">Versión 3.92.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1771,6 +1773,15 @@ var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas,
 var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
+  // v3.92 · foto del modelo exacto (EG gratis)
+  ['D191', 'CELULARES', /GALAXY[ -]?A57\b/i, 'galaxya57'],
+  ['D191', 'CELULARES', /GALAXY[ -]?A37\b/i, 'galaxya37'],
+  ['D191', 'CELULARES', /GALAXY[ -]?A27\b/i, 'galaxya27'],
+  ['D171', 'TELEVISORES', /R85H/i, 'tvmicrorgb'],
+  ['D171', 'TELEVISORES', /S90H/i, 'tvs90h'],
+  ['D171', 'TELEVISORES', /OLED\d\dC6/i, 'tvlgc6'],
+  ['D171', 'TELEVISORES', /HYLED5529/i, 'tvhyundai'],
+  ['D171', 'TELEVISORES', /\b\d\dC6K\b/i, 'tvtclc6k'],
   ['D103', 'AUDIFONOS', /^APPLE\b.*AIRPODS PRO/i, 'airpods'],
   ['D103', 'AUDIFONOS', new RegExp('^SONY\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifsony'],
   ['D103', 'AUDIFONOS', new RegExp('^JBL\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifonos'],
@@ -1838,7 +1849,16 @@ var ST_FOTOS = {
   audifonos2: 'img/st/audifonos2-13f76b46.webp',
   airpods3: 'img/st/airpods3-68183160.webp',
   jblcharge: 'img/st/jblcharge-1979b663.webp',
-  reloj: 'img/st/reloj-1c26a7df.webp'
+  reloj: 'img/st/reloj-1c26a7df.webp',
+  // v3.92 · modelos exactos
+  galaxya57: 'img/st/galaxya57-9f512447.webp',
+  galaxya37: 'img/st/galaxya37-66cfafca.webp',
+  galaxya27: 'img/st/galaxya27-e2011cb9.webp',
+  tvmicrorgb: 'img/st/tvmicrorgb-7f19ce26.webp',
+  tvs90h: 'img/st/tvs90h-dfbe4356.webp',
+  tvlgc6: 'img/st/tvlgc6-d163c05f.webp',
+  tvhyundai: 'img/st/tvhyundai-4e46791a.webp',
+  tvtclc6k: 'img/st/tvtclc6k-b3084ea1.webp'
 };
 var _stPF = null;
 function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos.js)
@@ -3558,7 +3578,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.91.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.92.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
