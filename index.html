@@ -1154,28 +1154,29 @@ body[data-mode="virtual"] #pzCard{display:none!important}
 .egf-card .po-bar{padding:8px 14px;border-radius:14px;background:#eef0f8;color:#0f1b4d}
 .egf-card .po-bar span{color:#2b2f45}
 .egf-card .sa-det{margin-top:-4px}
-/* v3.95 · tarjeta de EG gratis: foto más grande, precio y disponibles más compactos */
-.egf-card{gap:9px}
-.egf-card .st2-ico{width:108px;height:108px;border-radius:20px}
-.egf-card .st2-ico.ft img{max-width:98px;max-height:98px}
-.egf-card .po-bar{padding:8px 14px;border-radius:14px}
-.egf-card .po-bar span{font-size:14px}
-.egf-card .po-bar span svg{width:19px;height:19px}
-.egf-card .po-bar b{font-size:24px}
-.egf-card .po-bar b i{font-size:14px}
-.egf-card .st2-disp{padding:9px 14px;gap:10px;border-radius:14px}
-.egf-card .st2-disp>svg,.egf-card .st2-disp .dv{display:none}
-.egf-card .st2-disp .n{display:grid;grid-template-columns:auto auto;gap:0 10px;align-items:center}
-.egf-card .st2-disp .n b{grid-row:1/3;font-size:38px;letter-spacing:-1px}
-.egf-card .st2-disp .n span{font-size:15px;line-height:1.15}
-.egf-card .st2-disp .n small{font-size:11.5px}
-.egf-card .st2-disp .ot{gap:5px;align-items:flex-end}
-.egf-card .st2-disp .ot>div{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 6px}
-.egf-card .st2-disp .ot b{font-size:16px}
-.egf-card .st2-disp .ot .ic,.egf-card .st2-disp .ot .tt>svg{width:18px;height:18px}
-.egf-card .st2-disp .ot .ic svg{width:11px;height:11px}
-.egf-card .st2-disp .ot>div>span:last-child{font-size:12px;text-align:right}
-@media (max-width:380px){.egf-card .st2-ico{width:92px;height:92px}.egf-card .st2-ico.ft img{max-width:80px;max-height:80px}.egf-card .st2-disp .n b{font-size:34px}}
+/* v3.95 · tarjeta de EG gratis (y de la ficha de Stock desde v3.96): foto más grande, precio y disponibles más compactos */
+:is(.egf-card,.st2-det .st2-card){gap:9px}
+:is(.egf-card,.st2-det .st2-card) .st2-ico{width:108px;height:108px;border-radius:20px}
+:is(.egf-card,.st2-det .st2-card) .st2-ico.ft img{max-width:98px;max-height:98px}
+:is(.egf-card,.st2-det .st2-card) .po-bar{padding:8px 14px;border-radius:14px}
+:is(.egf-card,.st2-det .st2-card) .po-bar span{font-size:14px}
+:is(.egf-card,.st2-det .st2-card) .po-bar span svg{width:19px;height:19px}
+:is(.egf-card,.st2-det .st2-card) .po-bar b{font-size:24px}
+:is(.egf-card,.st2-det .st2-card) .po-bar b i{font-size:14px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp{padding:9px 14px;gap:10px;border-radius:14px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp>svg,:is(.egf-card,.st2-det .st2-card) .st2-disp .dv{display:none}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .n{display:grid;grid-template-columns:auto auto;gap:0 10px;align-items:center}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .n b{grid-row:1/3;font-size:38px;letter-spacing:-1px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .n span{font-size:15px;line-height:1.15}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .n small{font-size:11.5px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot{gap:5px;align-items:flex-end}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot>div{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 6px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot b{font-size:16px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot .ic,:is(.egf-card,.st2-det .st2-card) .st2-disp .ot .tt>svg{width:18px;height:18px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot .ic svg{width:11px;height:11px}
+:is(.egf-card,.st2-det .st2-card) .st2-disp .ot>div>span:last-child{font-size:12px;text-align:right}
+@media (max-width:380px){:is(.egf-card,.st2-det .st2-card) .st2-ico{width:92px;height:92px}:is(.egf-card,.st2-det .st2-card) .st2-ico.ft img{max-width:80px;max-height:80px}:is(.egf-card,.st2-det .st2-card) .st2-disp .n b{font-size:34px}}
+@media (max-width:359px){.st2-det .st2-card .st2-ico{width:80px;height:80px}.st2-det .st2-card .st2-ico.ft img{max-width:72px;max-height:72px}}
 .egf-inc2{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:14px;background:#eef3fe;border:1px solid #d6e2fb;color:#1d4ed8}
 .egf-inc2 svg{flex:none;color:#16a34a}
 .egf-inc2 span{font-size:13.5px;font-weight:600;color:#4b5563}
@@ -1420,7 +1421,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.95.0</div>
+  <div style="margin-top:10px">Versión 3.96.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3625,7 +3626,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.95.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.96.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
