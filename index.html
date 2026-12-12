@@ -1069,7 +1069,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.12.0</div>
+  <div style="margin-top:10px">Versión 4.13.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1517,6 +1517,17 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
   ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
   ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
+  // v4.13 · Volkano, segunda tanda (capturas de Asesor Pro)
+  ['D103', '', /\bFLASH BT SPEAKER\b/i, 'vkflashcombo'],
+  ['D123', '', /\bFLEXI SERIES\b/i, 'vkflexi'],
+  ['D123', '', /\bMOCHILA UNDERSEAT\b.*\bNEGRO/i, 'vkmochilanegro'],
+  ['D103', '', /\bLONDON SERIES\b.*\bBLACK/i, 'vklondonnegro'],
+  ['D103', '', /\bBUDS X3\b.*\bNEG/i, 'vkbudsx3negro'],
+  ['D103', '', /\bBUDS X3\b.*\bBLAN/i, 'vkbudsx3blanco'],
+  ['D103', '', /\bODYSSEY\b.*\bNEGR/i, 'vkodysseynegro'],
+  ['D103', '', /\bODYSSEY\b.*\bNUDE/i, 'vkodysseynude'],
+  ['D123', '', /\bSOLACE POWER BANK\b/i, 'vksolace'],
+  ['D103', '', /\bVK-FRC001\b/i, 'vkfrc001'],
   // v4.12 · Sony (capturas de Asesor Pro; solo el color que muestra la foto)
   ['D103', '', /SRS-ULT10\b.*(?:\/ ?W|BLANC)/i, 'sonyult10blanco'],
   ['D103', '', /SRS-ULT10 ?\/H/i, 'sonyult10verde'],
@@ -1716,6 +1727,16 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  vkbudsx3blanco: 'img/md/vkbudsx3blanco-45127b76.webp',
+  vkbudsx3negro: 'img/md/vkbudsx3negro-56fd83b9.webp',
+  vkflashcombo: 'img/md/vkflashcombo-e4543d47.webp',
+  vkflexi: 'img/md/vkflexi-c2ee4a70.webp',
+  vkfrc001: 'img/md/vkfrc001-595bfb93.webp',
+  vklondonnegro: 'img/md/vklondonnegro-2066aeb9.webp',
+  vkmochilanegro: 'img/md/vkmochilanegro-a60756ae.webp',
+  vkodysseynegro: 'img/md/vkodysseynegro-650ef44e.webp',
+  vkodysseynude: 'img/md/vkodysseynude-7003c0c1.webp',
+  vksolace: 'img/md/vksolace-71722999.webp',
   sonyc510blanco: 'img/md/sonyc510blanco-adc63afb.webp',
   sonyc710nazul: 'img/md/sonyc710nazul-599135dd.webp',
   sonych520negro: 'img/md/sonych520negro-c0ca33e2.webp',
@@ -3404,7 +3425,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.12.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.13.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
