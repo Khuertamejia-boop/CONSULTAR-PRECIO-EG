@@ -1148,6 +1148,15 @@ body[data-mode="virtual"] #pzCard{display:none!important}
 .egf-card .st2-prod{gap:12px}
 .egf-card .st2-ico{width:56px;height:56px;border-radius:15px}
 .egf-card .st2-ico.egf-ico{background:transparent}
+/* v4.0 · miniatura en los resultados de Stock */
+.st-ph{flex:none;width:58px;height:58px;padding:4px;box-sizing:border-box;border-radius:14px;background:#eef1f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st-ph img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.st-ph.pr{background:#fff;border:1px solid #e3e7f1}
+.st-ph.ic svg{width:34px;height:26px;color:#8b8fa8}
+.st2 .st-row{align-items:center}
+@media (max-width:380px){.st-ph{width:50px;height:50px;border-radius:12px}.st2 .st-row{gap:10px;padding:11px 12px}}
+@media(prefers-color-scheme:dark){.st-ph{background:#2c2c2e}.st-ph.pr{background:#fff;border-color:transparent}.st-ph.ic{background:#e5e7ef}}
+
 .egf-card .st2-prod .tx{gap:4px}
 .egf-card .st2-prod h3{font-size:20px;letter-spacing:-.3px}
 .egf-card .egf-nt{font-size:12.5px;font-style:normal;font-weight:700;color:#b45309}
@@ -1421,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.99.0</div>
+  <div style="margin-top:10px">Versión 4.0.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2033,7 +2042,7 @@ function stBuscar(v) {
   if (!res.length) { box.innerHTML = '<p class="st-msg">No encontré “' + mcEsc(v) + '” en el stock de Electro.</p>'; return; }
   box.innerHTML = '<div class="st-list">' + res.slice(0, 40).map(function (x) {
     var a = x[5];
-    return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')"><span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + x[0] + ' · ' + mcEsc(x[2]) + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</small>' + stPoFila(x) + '</span>' +
+    return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
       '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
   }).join('') + '</div>' + (res.length > 40 ? '<p class="st-more">Mostrando 40 de ' + res.length + '. Escribe algo más para afinar.</p>' : '');
 }
@@ -2098,9 +2107,15 @@ function stTok(x) {
   return x.tk;
 }
 function stEsModelo(t) { return /[A-Z]/.test(t) && /\d/.test(t) && !/^\d+(GB|TB|MP|W|HZ|P|MAH|KG|L|LT|M|CM|PULG|MM)$/.test(t); }
+// v4.0 · miniatura del producto a la izquierda de cada resultado (foto por modelo/línea o, si no hay, el ícono del departamento)
+function stMini(x) {
+  var f = stFotoDe(x);
+  return f ? '<span class="st-ph' + (f.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async"></span>'
+    : '<span class="st-ph ic" aria-hidden="true">' + stIcoDep(x[3]) + '</span>';
+}
 function stFila(x, extra) {
   var a = x[5] || 0;
-  return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')"><span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
+  return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
     '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
 }
 function stRelacionados(x) {
@@ -3688,7 +3703,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.99.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.0.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
