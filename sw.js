@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '4.13.0';
+const VERSION = '4.14.0';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
