@@ -1565,6 +1565,13 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-top h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:#111827}
 .st2-top .st2-sp{flex:1}
 .st2-pill{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid #d9dfec;background:#fff;color:#374151;font-size:13px;font-weight:600;white-space:nowrap}
+/* v3.83 · Stock: "Última actualización" (fecha y hora) arriba a la derecha, como en Asesor Pro; Atocongo pasa debajo del título */
+.st2-tit{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st2-tit small{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;line-height:16px;color:#6b7280;white-space:nowrap}
+.st2-tit small svg{flex:none}
+.st2-act{flex:none;display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:16px;color:#4b5563;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st2-act[hidden]{display:none}
+@media(prefers-color-scheme:dark){.st2-tit small{color:#9ca3af}.st2-act{color:#a1a1aa}}
 .cli-body.st2{padding:0 0 28px;gap:12px;background:#eef1f8}
 .st2>#stRes,.st2>.st-nt{margin-left:14px;margin-right:14px}
 .st2-hero{position:relative;padding:2px 16px 4px}
@@ -2118,7 +2125,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.82.1</div>
+  <div style="margin-top:10px">Versión 3.83.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2431,6 +2438,14 @@ function stCargar() {
 }
 function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
+// v3.83 · "Última actualización" del stock: STOCK.act (fecha y hora de Lima en que se actualizó stock.js, por reporte o ventas).
+// Si falta o es más vieja que el reporte, se muestra solo la fecha del reporte.
+function stActual(S) {
+  var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/), d = f.split('-');
+  if (m && m[1] + '-' + m[2] + '-' + m[3] >= f) return m[3] + '/' + m[2] + '/' + m[1] + ', ' + m[4] + ':' + m[5] + ':' + m[6];
+  return d.length === 3 ? d[2] + '/' + d[1] + '/' + d[0] : f;
+}
+var ST2_TIENDA = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 4.8 4.3A1.6 1.6 0 0 1 6.3 3.3h11.4a1.6 1.6 0 0 1 1.5 1l1.6 4.3"/><path d="M3.2 8.6h17.6v1.2a2.6 2.6 0 0 1-4.4 1.9 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4-1.9z"/><path d="M4.6 12.3V19a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-6.7"/><path d="M9.8 20.8v-4.3a1.4 1.4 0 0 1 1.4-1.4h1.6a1.4 1.4 0 0 1 1.4 1.4v4.3"/></svg>';
 // v3.71 · piezas gráficas de Consultar stock (diseño nuevo)
 var ST2_CUBO = '<svg viewBox="0 0 38 38" width="30" height="30" aria-hidden="true"><path d="M19 3L34 11L19 19L4 11Z" fill="#ff4d5a"/><path d="M4 11L19 19L19 36L4 28Z" fill="#e11d2e"/><path d="M34 11L19 19L19 36L34 28Z" fill="#b31322"/><path d="M11.5 7L26.5 15" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>';
 var ST2_CAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -2507,7 +2522,8 @@ function stIcoProd(x) {
 function stAbrir(escanear) {
   // v3.71 · diseño nuevo: barra azul con el título, buscador sobre la curva y resultados en tarjetas (solo diseño)
   var h = '<div class="cli-top st2-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button>' +
-    '<span class="st2-cubo">' + ST2_CUBO + '</span><h2>Stock</h2><span class="st2-sp"></span><span class="st2-pill">' + ST2_CAL + '<span id="stSub">Atocongo</span></span></div>' +
+    '<span class="st2-cubo">' + ST2_CUBO + '</span><span class="st2-tit"><h2>Stock</h2><small>' + ST2_TIENDA + 'Atocongo</small></span><span class="st2-sp"></span>' +
+    '<span class="st2-act" id="stAct"><span>Última actualización:</span><span id="stActF">' + (window.STOCK ? stActual(STOCK) : '') + '</span></span></div>' +
     '<div class="cli-body egf-body st-body st2"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st2-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label>' +
@@ -2519,11 +2535,11 @@ function stAbrir(escanear) {
   if (escanear) scAbrir('stock');
   stCargar().then(function (S) {
     var f = stFecha(S.fecha);
-    document.getElementById('stSub').textContent = 'Atocongo · al ' + f;
+    var af = document.getElementById('stActF'); if (af) af.textContent = stActual(S);
     document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
     if (_st.q) { document.getElementById('stQ').value = _st.q; stBuscar(_st.q); }
   }, function () {
-    document.getElementById('stSub').textContent = 'Electro';
+    var sa = document.getElementById('stAct'); if (sa) sa.hidden = true;
     document.getElementById('stRes').innerHTML = '<p class="st-msg err">No se pudo cargar el stock. Revisa tu conexión y vuelve a abrir.</p>';
   });
 }
@@ -4910,7 +4926,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.82.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.83.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
