@@ -1,7 +1,7 @@
 // ═════════════════════════════════════════════════════════════════════
 // DATOS DEL MES · Consultor de Garantía Extendida (Ripley Atocongo)
 // Aquí va todo lo que cambia cada mes: tasas, códigos de Extra Garantía y
-// cupones, cupones de la tienda virtual, marcas de promotores y promociones.
+// cupones, cupones de la tienda virtual y promociones.
 // index.html carga este archivo antes que la app. Al cambiar algo aquí, sube
 // también la versión de sw.js para que los celulares reciban el aviso.
 // ═════════════════════════════════════════════════════════════════════
@@ -128,20 +128,6 @@ var CUPONES_WEB = [
     {desc:'Reparación 4 años', cod:'COMPREP5', dscto:'10%', tasa:'33%'},
     {desc:'Reparación 5 años', cod:'COMPREP5', dscto:'10%', tasa:'34%'}
   ]}
-];
-
-// Marcas de promotores con su área sugerida (el promotor puede ajustarla)
-var MARCAS = [
-  { n: 'Sony', g: ['audiotv'] }, { n: 'JBL', g: ['audiotv', 'menor'] },
-  { n: 'Samsung TV', g: ['audiotv'] }, { n: 'Samsung Telefonía', g: ['telefonia'] }, { n: 'Samsung Línea Blanca', g: ['lb'] },
-  { n: 'LG TV', g: ['audiotv'] }, { n: 'LG Audio', g: ['audiotv'] }, { n: 'LG Línea Blanca', g: ['lb'] },
-  { n: 'TCL', g: ['audiotv'] }, { n: 'Hisense', g: ['audiotv'] }, { n: 'Hyundai', g: ['audiotv'] }, { n: 'Sharp', g: ['audiotv'] },
-  { n: 'HP', g: ['computo'] }, { n: 'Acer', g: ['computo'] }, { n: 'Asus', g: ['computo'] }, { n: 'Lenovo', g: ['computo'] },
-  { n: 'Apple', g: ['telefonia', 'computo'] }, { n: 'Oppo', g: ['telefonia'] }, { n: 'Honor', g: ['telefonia'] }, { n: 'Xiaomi', g: ['telefonia'] },
-  { n: 'Motorola', g: ['telefonia'] }, { n: 'Infinix', g: ['telefonia'] }, { n: 'Nothing', g: ['telefonia'] },
-  { n: 'Gama', g: ['cuidado'] }, { n: 'BaByliss', g: ['cuidado'] }, { n: 'Philips', g: ['cuidado'] },
-  { n: 'Siegen', g: ['lb'] }, { n: 'Thomas', g: ['lb'] }, { n: 'Imaco', g: ['lb'] }, { n: 'Oster', g: ['lb'] }, { n: 'Ninja', g: ['lb'] }, { n: 'Taurus', g: ['lb'] },
-  { n: 'Electrolux', g: ['lb'] }, { n: 'Mabe', g: ['lb'] }, { n: 'Sole', g: ['lb'] }, { n: 'Indurama', g: ['lb'] }
 ];
 
 // ═══ Promociones con Extra Garantía (se actualizan cada mes) ═══
