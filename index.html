@@ -1430,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.2.0</div>
+  <div style="margin-top:10px">Versión 4.3.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2280,12 +2280,7 @@ function openBcModal(idx, keepScroll) {
   for (var i=0;i<parsed.length;i++) {
     out += '<div class="bc-section"><div class="bc-subtitle">' + parsed[i].titulo + '</div>' + buildBarcode(parsed[i].cod) + bcCopyBtn(parsed[i].cod) + '</div>';
   }
-  if (_bcProd) {
-    out += '<div class="bc-section bc-prod"><div class="bc-subtitle">Producto</div><div class="bc-pdesc">' + mcEsc(_bcProd.desc || 'Sin descripción') + '</div>' +
-      buildBarcode(_bcProd.code) + bcCopyBtn(_bcProd.code) + '<div class="bc-pacts"><button type="button" onclick="mcPickOpen()">Cambiar</button><button type="button" onclick="bcProdClear()">Quitar</button></div></div>';
-  }
-  var adds = [];
-  if (!_bcProd) adds.push('<button type="button" class="bc-addbtn" onclick="mcPickOpen()">' + MC_SVG.plus + 'Producto</button>');
+  // v4.3 · solo los códigos y el total; una promo se agrega desde «Promociones» (Agregar a la venta)
   var prs = promosIdx(idx);
   if (_bcPromo && prs.indexOf(_bcPromo) < 0) _bcPromo = null;
   if (_bcPromo) {
@@ -2293,11 +2288,7 @@ function openBcModal(idx, keepScroll) {
     out += '<div class="bc-section bc-prod bc-promo"><div class="bc-subtitle">Promoción</div>' + promoFoto(_bcPromo, 'bc-pimg') + '<div class="bc-pdesc">' + mcEsc(_bcPromo.nombre) + '</div>' +
       '<div class="bc-pprice">' + prTxt(_bcPromo, '+ S/ ') + prTachado(_bcPromo, pc) + '</div>' +
       buildBarcode(pc) + bcCopyBtn(pc) + '<div class="bc-pacts"><button type="button" onclick="promoOpen(' + idx + ')">Cambiar</button><button type="button" onclick="bcPromoClear()">Quitar</button></div></div>';
-  } else if (prs.length) {
-    adds.push('<button type="button" class="bc-addbtn bc-addpr" onclick="promoOpen(' + idx + ')">' + PR_GIFT + 'Promoción · ' + prs.length + '</button>');
   }
-  // Botones pequeños para agregar, en una sola fila
-  if (adds.length) out += '<div class="bc-adds">' + adds.join('') + '</div>';
   var box = document.getElementById('bcContent');
   box.innerHTML = out + REF_NOTE;
   document.getElementById('bcVt').innerHTML = vtHtml(vtBc(idx));
@@ -2838,17 +2829,13 @@ function copiarCodigo(cod, el){
 }
 
 // ── Productos guardados: botón «Producto» en Códigos de barra (se guardan solo en este celular) ──
-var MC_KEY = 'eg_mis_codigos';
 var MC_PREF = {tv:'2018', audio:'2018', computo:'2004', consolas:'2031', lineablanca:'2003', electro:'2019', cuidado:'2019', electronicamenor:'2065', telefonia:'2065'};
 var MC_ORDER = ['tv','audio','electronicamenor','computo','consolas','telefonia','lineablanca','electro','cuidado'];
 var _mcForm = null, _bcProd = null, _bcIdxOpen = -1;
 
 function mcEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function mcLoad() { try { var a = JSON.parse(safeGet(MC_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function mcSave(a) { safeSet(MC_KEY, JSON.stringify(a)); }
 function mcCheck(d12) { var s = 0; for (var i = 0; i < 12; i++) s += +d12[i] * (i % 2 ? 3 : 1); return (10 - s % 10) % 10; }
 function mcCatName(k) { return (cats[k] && cats[k].n) || 'Otros'; }
-function mcCatOf(code) { for (var i = 0; i < MC_ORDER.length; i++) if (MC_PREF[MC_ORDER[i]] === code.slice(0, 4)) return MC_ORDER[i]; return ''; }
 function mcIcon(k) { var e = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] .chip-ico'); return e ? e.outerHTML : ''; }
 function mcToast(msg) {
   var t = document.getElementById('shareToast'); if (!t) return;
@@ -2872,69 +2859,8 @@ function mcResolve(raw, pref) {
   return { ok: false, msg: 'El código debe tener 8, 12 o 13 dígitos (tiene ' + d.length + ')' };
 }
 
-function mcFilter(list, q) {
-  q = (q || '').trim().toLowerCase();
-  return list.filter(function (it) { return !q || (it.desc + ' ' + (it.note || '') + ' ' + it.code + ' ' + mcLinea(it)).toLowerCase().indexOf(q) >= 0; });
-}
-function mcGroupsHtml(list, first) {
-  var groups = {};
-  var favs = list.filter(function (it) { return it.fav; });
-  list = list.filter(function (it) { return !it.fav; });
-  list.forEach(function (it) { var k = it.cat || ''; (groups[k] = groups[k] || []).push(it); });
-  var keys = MC_ORDER.filter(function (k) { return groups[k]; }); if (groups['']) keys.push('');
-  if (first && groups[first]) keys = [first].concat(keys.filter(function (k) { return k !== first; }));
-  var multi = keys.length > 1 || favs.length > 0, h = '';
-  var row = function (it) {
-    return '<button type="button" class="mc-row" onclick="mcPickSel(\'' + it.id + '\')">' + (it.fav ? '<span class="mc-fav on" aria-hidden="true">★</span>' : '') +
-      '<span class="mc-tx"><b>' + mcEsc(it.desc || 'Sin descripción') + '</b>' + (it.note ? '<small>' + mcEsc(it.note) + '</small>' : '') + '<code>SKU ' + it.code.slice(4, 12) + '</code></span>' +
-      (it.precio ? '<span class="mc-pr">' + mcPrecioTxt(it.precio, false) + '</span>' : '') + MC_SVG.add + '</button>';
-  };
-  var wrap = function (items) { return '<div class="mc-rows">' + items.map(row).join('') + '</div>'; };
-  var bySize = function (a, b) { return (mcSize(a.desc) || 999) - (mcSize(b.desc) || 999) || (a.desc || '').localeCompare(b.desc || '', 'es', { sensitivity: 'base', numeric: true }); };
-  if (favs.length) h += '<div class="mc-grp mc-grp-fav"><div class="mc-grp-h mc-fav-h"><span class="mc-fav-ic" aria-hidden="true">★</span><span>Favoritos</span></div>' + wrap(favs.sort(bySize)) + '</div>';
-  keys.forEach(function (k) {
-    var g = groups[k];
-    h += '<div class="mc-grp">';
-    if (multi || !k) h += '<div class="mc-grp-h mc-grp-cat">' + (k ? '<span class="chip" data-cat="' + k + '">' + mcIcon(k) + '</span>' : '') + '<span>' + mcEsc(k ? mcCatName(k) : 'Otros') + '</span></div>';
-    if (!k) { h += wrap(g.sort(bySize)) + '</div>'; return; }
-    var subs = {};
-    g.forEach(function (it) { var l = mcLinea(it); (subs[l] = subs[l] || []).push(it); });
-    Object.keys(subs).sort(function (x, y) { return mcLineaIdx(k, x) - mcLineaIdx(k, y) || x.localeCompare(y, 'es'); }).forEach(function (l) {
-      var rows = subs[l].sort(bySize);
-      h += '<div class="mc-ln"><div class="mc-ln-h"><span>' + mcEsc(l) + '</span></div>' + wrap(rows) + '</div>';
-    });
-    h += '</div>';
-  });
-  return h;
-}
 
 // ── Agregar producto a la ventana de Códigos ──
-function mcPickOpen() {
-  var all = mcLoad();
-  var h = mcTop('Agregar producto') + '<div class="cli-body mc-form">' +
-    '<button type="button" class="mc-new" onclick="mcOpenForm()">' + MC_SVG.plus + 'Nuevo código</button>' +
-    '<div class="mc-search" id="mcPickBox"' + (all.length < 4 ? ' hidden' : '') + '>' + MC_SVG.search + '<input id="mcPickQ" type="search" placeholder="Buscar modelo o SKU" autocomplete="off" oninput="mcPickRender()"></div>' +
-    '<div id="mcPickList" class="mc-pick"></div></div>';
-  mcSheet(h);
-  mcPickRender();
-}
-function mcPickRender() {
-  var box = document.getElementById('mcPickList'); if (!box) return;
-  var all = mcLoad();
-  if (!all.length) {
-    box.innerHTML = '<div class="mc-empty"><div class="mc-empty-ic">' + MC_SVG.barcode + '</div><b>Aún no tienes productos guardados</b>' +
-      '<span>Toca «Nuevo código» para agregar este producto. Quedará en tu lista para la próxima venta.</span></div>';
-    return;
-  }
-  var q = document.getElementById('mcPickQ').value, list = mcFilter(all, q);
-  box.innerHTML = list.length ? mcGroupsHtml(list, catActual) : '<div class="mc-none">No hay resultados para “' + mcEsc(q.trim()) + '”.</div>';
-}
-function mcPickSel(id) {
-  var it = mcLoad().filter(function (x) { return x.id === id; })[0]; if (!it) return;
-  _bcProd = it; mcClose();
-  if (_bcIdxOpen >= 0) openBcModal(_bcIdxOpen, true);
-}
-function bcProdClear() { _bcProd = null; if (_bcIdxOpen >= 0) openBcModal(_bcIdxOpen, true); }
 
 // ── Hoja (pantalla completa) reutilizable ──
 function mcSheet(html) {
@@ -2956,85 +2882,8 @@ function mcClose() {
 function mcTop(title) {
   return '<div class="cli-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button><span class="mc-title">' + title + '</span><span class="cli-sp"></span></div>';
 }
-function mcChips(sel, fn) {
-  return MC_ORDER.map(function (k) {
-    var ch = document.querySelector('#chipsRow .chip[data-cat="' + k + '"]');
-    var lbl = ch ? (ch.querySelector('.chip-txt') || ch).textContent : k;
-    return '<button type="button" class="chip mc-chip' + (k === sel ? ' active' : '') + '" data-cat="' + k + '" onclick="' + fn + '(\'' + k + '\')">' + mcIcon(k) + '<span class="chip-txt">' + mcEsc(lbl) + '</span></button>';
-  }).join('');
-}
-function mcSetChips(scope, k) {
-  var cs = document.querySelectorAll('#mcSheet ' + scope + ' .mc-chip');
-  for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('active', cs[i].getAttribute('data-cat') === k);
-}
 
 // ── Nuevo código (desde «Producto»: se guarda y se agrega a la venta) ──
-function mcOpenForm() {
-  var cat = catActual && MC_PREF[catActual] ? catActual : '';
-  _mcForm = { cat: cat, userCat: false };
-  var h = mcTop('Nuevo código') + '<div class="cli-body mc-form">' +
-    '<label class="mc-lbl" for="mcCode">SKU o código <small id="mcCount"></small></label>' +
-    '<input id="mcCode" class="mc-in mc-in-code" inputmode="numeric" autocomplete="off" placeholder="8 o 13 dígitos" oninput="mcFormUpd()">' +
-    '<div id="mcDepBox"><div class="mc-lbl">Departamento <small id="mcPrefLbl"></small></div>' +
-    '<div class="chips-row mc-chips">' + mcChips(cat, 'mcFormCat') + '</div>' +
-    '<div class="mc-otro"><label for="mcPref">¿Otro departamento? Prefijo</label><input id="mcPref" class="mc-in" inputmode="numeric" maxlength="4" placeholder="0000" oninput="mcFormUpd()"></div></div>' +
-    '<div id="mcPrev" class="mc-prev"></div>' +
-    '<label class="mc-lbl" for="mcDesc">Descripción</label>' +
-    '<input id="mcDesc" class="mc-in" maxlength="80" placeholder="Ej: TV Samsung 55&quot; QLED Q7F" oninput="mcLineaUpd()">' +
-    '<label class="mc-lbl" for="mcLinea">Línea <small id="mcLineaHint"></small></label>' +
-    '<input id="mcLinea" class="mc-in" maxlength="40" list="mcLineaList" autocomplete="off" placeholder="Automática" oninput="mcLineaUpd()"><datalist id="mcLineaList"></datalist>' +
-    '<label class="mc-lbl" for="mcNote">Nota <small>opcional</small></label>' +
-    '<input id="mcNote" class="mc-in" maxlength="80" placeholder="Ej: color negro, en exhibición">' +
-    '<label class="mc-lbl" for="mcPrecio">Precio <small>opcional</small></label>' +
-    '<div class="mc-prw"><span>S/</span><input id="mcPrecio" class="mc-in" inputmode="decimal" autocomplete="off" placeholder="Ej: 1599"></div>' +
-    '<label class="mc-favsw" for="mcFav"><span class="mc-fav-ic" aria-hidden="true">★</span><span class="t"><b>Favorito</b><small>Aparece primero en tu lista</small></span>' +
-    '<input type="checkbox" id="mcFav" role="switch"><span class="sw" aria-hidden="true"></span></label>' +
-    '</div><div class="cli-foot"><button type="button" class="mc-b1 mc-wide" id="mcSaveBtn" onclick="mcFormSave()">' + MC_SVG.check + 'Guardar</button></div>';
-  mcSheet(h);
-  mcFormUpd();
-  setTimeout(function () { var i = document.getElementById('mcCode'); if (i) i.focus(); }, 60);
-}
-function mcFormCat(k) {
-  if (!_mcForm) return;
-  _mcForm.cat = _mcForm.cat === k ? '' : k; _mcForm.userCat = true;
-  document.getElementById('mcPref').value = '';
-  mcSetChips('#mcDepBox', _mcForm.cat);
-  mcFormUpd();
-}
-function mcFormUpd() {
-  if (!_mcForm) return;
-  var raw = document.getElementById('mcCode').value, d = raw.replace(/\D/g, '');
-  var otro = document.getElementById('mcPref').value.replace(/\D/g, '');
-  if (otro && _mcForm.cat) { _mcForm.cat = ''; mcSetChips('#mcDepBox', ''); }
-  var pref = otro.length === 4 ? otro : (_mcForm.cat ? MC_PREF[_mcForm.cat] : '');
-  document.getElementById('mcCount').textContent = d.length ? d.length + ' dígitos' : '';
-  document.getElementById('mcPrefLbl').textContent = d.length === 8 ? (pref ? 'Prefijo ' + pref : 'necesario para el SKU') : 'para ordenar tu lista';
-  var r = mcResolve(raw, pref);
-  _mcForm.res = r;
-  var pv = document.getElementById('mcPrev'), btn = document.getElementById('mcSaveBtn');
-  btn.disabled = !r.ok;
-  if (!r.ok) { pv.innerHTML = d.length ? '<div class="mc-msg">' + mcEsc(r.msg) + '</div>' : ''; mcLineaUpd(); return; }
-  if (!otro && r.how !== 'sku' && !_mcForm.userCat) { var k = mcCatOf(r.code); if (k !== _mcForm.cat) { _mcForm.cat = k; mcSetChips('#mcDepBox', k); } }
-  var dup = mcLoad().filter(function (x) { return x.code === r.code; })[0];
-  pv.innerHTML = '<div class="mc-parts"><div class="p"><b>' + r.code.slice(0, 4) + '</b><span>Depto.</span></div><div class="s"><b>' + r.code.slice(4, 12) + '</b><span>SKU</span></div><div class="c"><b>' + r.code[12] + '</b><span>Verificador</span></div></div>' +
-    '<div class="mc-pbc">' + buildBarcode(r.code) + '</div>' +
-    (dup ? '<div class="mc-msg warn">Ya lo tienes guardado como “' + mcEsc(dup.desc || dup.code) + '”. Se actualizará.</div>' : '');
-  mcLineaUpd();
-}
-function mcFormSave() {
-  if (!_mcForm || !_mcForm.res || !_mcForm.res.ok) return;
-  var code = _mcForm.res.code, all = mcLoad();
-  var desc = document.getElementById('mcDesc').value.trim(), note = document.getElementById('mcNote').value.trim(), linea = document.getElementById('mcLinea').value.trim();
-  var cat = _mcForm.cat || mcCatOf(code), precio = mcPrecioLeer('mcPrecio'), fav = document.getElementById('mcFav').checked;
-  var obj = all.filter(function (x) { return x.code === code; })[0];   // si ya estaba guardado, se actualiza
-  if (obj) { obj.desc = desc; obj.note = note; obj.cat = cat; obj.linea = linea; obj.ts = Date.now(); }
-  else { obj = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: code, desc: desc, note: note, cat: cat, linea: linea, ts: Date.now() }; all.push(obj); }
-  if (precio) obj.precio = precio; else delete obj.precio;
-  if (fav) obj.fav = true; else delete obj.fav;
-  mcSave(all);
-  mcToast('Producto agregado');
-  mcPickSel(obj.id);
-}
 
 var MC_SVG = (function () {
   function s(p, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -3048,16 +2897,6 @@ var MC_SVG = (function () {
 })();
 
 // v3.41 · precio de los productos guardados
-function mcPrecioTxt(v, dec) {
-  var n = +v; if (!(n > 0)) return '';
-  var f = fmtEn(dec || n % 1 ? 2 : 0);
-  return 'S/ ' + (f ? f.format(n) : n.toLocaleString('en-US', { minimumFractionDigits: dec || n % 1 ? 2 : 0, maximumFractionDigits: 2 }));
-}
-function mcPrecioLeer(id) {
-  var e = document.getElementById(id); if (!e) return undefined;
-  var n = parseFloat((e.value || '').replace(/[^\d.]/g, ''));
-  return n > 0 ? Math.round(n * 100) / 100 : undefined;
-}
 var PF_SVG = (function () {
   function s(p, w, sw) { return '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   return {
@@ -3066,50 +2905,7 @@ var PF_SVG = (function () {
 })();
 
 // ═══ Líneas de producto: la lista se ordena sola según la descripción ═══
-var MC_LINEAS = {
-  tv: [['OLED', /\b(qd-?)?w?oled\b/i], ['Neo QLED / Mini LED', /mini\s*-?led|neo\s*qled/i], ['QLED', /\bqled\b/i], ['QNED', /\bqned\b/i], ['NanoCell', /nano\s*cell/i],
-       ['The Frame', /the\s*frame/i], ['Barras y sonido', /barra|soundbar|sound\s*bar|\bhw[-\s]?[a-z]\d|subwoofer|home\s*theater|teatro\s*en\s*casa|equipo\s*de\s*sonido/i],
-       ['Proyectores', /proyector|freestyle|premiere/i], ['UHD / LED', /crystal|uhd|\bled\b|4k|8k|full\s*hd|\bfhd\b|smart\s*tv|\btv\b|televisor/i]],
-  audio: [['Barras de sonido', /barra|soundbar|sound\s*bar|\bhw[-\s]?[a-z]\d/i], ['Audífonos', /aud[ií]fono|buds|airpods|earbuds|headphone|\btune\s*\d|\bw[hf]-/i],
-          ['Equipos de sonido', /minicomponente|mini\s*componente|equipo|torre|xboom|home\s*theater/i],
-          ['Parlantes', /parlante|speaker|\bgo\s?\d|\bflip\b|\bcharge\b|\bclip\b|boombox|partybox|xtreme|pulse|\bsrs/i], ['Radios y tocadiscos', /tocadisco|radio|vinilo/i]],
-  telefonia: [['Plegables', /\bfold|\bflip|razr|plegable/i], ['Tablets', /\btab\b|tablet|ipad/i], ['Relojes y wearables', /watch|reloj|\bband\b|buds|aud[ií]fono/i], ['Celulares', /./]],
-  computo: [['Laptops gamer', /gamer|gaming|\brog\b|\btuf\b|legion|omen|victus|nitro|predator|\bloq\b/i],
-            ['Laptops', /laptop|notebook|port[aá]til|macbook|ideapad|vivobook|zenbook|pavilion|thinkpad|aspire|inspiron|yoga|chromebook|probook|elitebook|\bhp\s?\d{2}\b/i],
-            ['All in One', /all\s*in\s*one|\baio\b|imac/i], ['Monitores', /monitor/i], ['Impresoras', /impresora|multifuncional|printer|ink\s*tank|ecotank|smart\s*tank|deskjet/i],
-            ['Tablets', /\btab\b|tablet|ipad/i], ['Accesorios', /mouse|teclado|mochila|aud[ií]fono|cargador|disco|memoria|\busb\b|webcam/i]],
-  consolas: [['Consolas', /playstation|\bps[45]\b|xbox|switch|consola|steam\s*deck/i], ['Controles y accesorios', /control|mando|dualsense|headset|aud[ií]fono|volante|cargador/i], ['Juegos', /juego|game/i]],
-  lineablanca: [['Refrigeradoras', /refri|refrigerador|frigobar|side\s*by\s*side|french\s*door|congelador|no\s*frost/i], ['Lavadoras y secadoras', /lava|seca|centr[ií]fug/i],
-                ['Cocinas y hornos', /cocina|horno|encimera|campana|empotr/i], ['Termas', /terma|calentador/i]],
-  electro: [['Microondas', /microondas/i], ['Freidoras y ollas', /freidora|air\s*fryer|olla|arrocera|multicooker/i], ['Licuadoras y batidoras', /licuadora|batidora|procesador|extractor|exprimidor/i],
-            ['Cafeteras y hervidores', /cafetera|hervidor|tetera|espresso|tostadora|sandwichera/i], ['Aspiradoras', /aspiradora|robot/i],
-            ['Climatización', /ventilador|aire\s*acondicionado|calefactor|purificador|humidificador/i], ['Planchas', /plancha|vaporizador/i]],
-  cuidado: [['Cuidado bucal', /cepillo\s*(dental|de\s*dientes|el[eé]ctrico)|irrigador/i], ['Afeitadoras y cortapelos', /afeitadora|cortapelo|cortadora|barber|trimmer|rasuradora|depiladora/i],
-            ['Secadoras y planchas de cabello', /secador|plancha|alisador|rizador|ondulador|cepillo/i]],
-  electronicamenor: [['Audífonos', /aud[ií]fono|buds|earbuds|headphone/i], ['Cargadores y cables', /cargador|cable|power\s*bank|bater[ií]a/i], ['Smartwatch', /watch|reloj|\bband\b/i], ['Parlantes', /parlante|speaker/i]]
-};
-function mcLineaAuto(desc, cat) { var rs = MC_LINEAS[cat] || []; for (var i = 0; i < rs.length; i++) if (rs[i][1].test(desc || '')) return rs[i][0]; return 'Otros'; }
-function mcLinea(it) { return (it.linea || '').trim() || mcLineaAuto(it.desc, it.cat); }
 // Orden en que se muestran (el de detección es distinto: las reglas generales van al final)
-var MC_LINEAS_ORDEN = { tv: ['OLED', 'Neo QLED / Mini LED', 'QLED', 'QNED', 'NanoCell', 'UHD / LED', 'The Frame', 'Proyectores', 'Barras y sonido'],
-                        telefonia: ['Celulares', 'Plegables', 'Tablets', 'Relojes y wearables'] };
-function mcLineaIdx(cat, l) {
-  if (l === 'Otros') return 999;
-  var rs = MC_LINEAS_ORDEN[cat] || (MC_LINEAS[cat] || []).map(function (r) { return r[0]; });
-  var i = rs.indexOf(l);
-  return i >= 0 ? i : 500;
-}
-function mcSize(desc) { var m = String(desc || '').match(/(\d{2,3})\s*(?:"|”|''|pulg|in\b)/i); return m ? +m[1] : 0; }
-function mcLineaUpd() {
-  if (!_mcForm) return;
-  var desc = document.getElementById('mcDesc').value, cat = _mcForm.cat || (_mcForm.res && _mcForm.res.ok ? mcCatOf(_mcForm.res.code) : '');
-  var auto = mcLineaAuto(desc, cat), inp = document.getElementById('mcLinea');
-  inp.placeholder = 'Automática: ' + auto;
-  document.getElementById('mcLineaHint').textContent = inp.value.trim() ? 'personalizada' : 'se ordena sola';
-  var names = (MC_LINEAS[cat] || []).map(function (r) { return r[0]; });
-  mcLoad().forEach(function (x) { if (x.cat === cat && x.linea && names.indexOf(x.linea) < 0) names.push(x.linea); });
-  document.getElementById('mcLineaList').innerHTML = names.map(function (n) { return '<option value="' + mcEsc(n) + '">'; }).join('');
-}
 
 var PR_GIFT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 var _bcPromo = null, _bcAnios = [], _bcTipo = [], _bcVenta = [], _vtOpen = false, _prIdx = -1;
@@ -3130,7 +2926,7 @@ function vtHtml(o) {
 }
 function vtBc(idx, prev) {
   var v = _bcVenta[idx]; if (!v) return null;
-  return { precio: v.precio, eg: v.eg, cup: v.cup, d: v.d, tipo: v.tipo, l: v.l, prod: _bcProd ? _bcProd.desc : '', pr: prev || _bcPromo, prev: !!prev && prev !== _bcPromo };
+  return { precio: v.precio, eg: v.eg, cup: v.cup, d: v.d, tipo: v.tipo, l: v.l, prod: '', pr: prev || _bcPromo, prev: !!prev && prev !== _bcPromo };
 }
 function prPrev() { if (_prIdx < 0 || _prOpen < 0) return null; return promosIdx(_prIdx)[_prOpen] || null; }
 function vtToggle() {
@@ -3754,7 +3550,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.2.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.3.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
