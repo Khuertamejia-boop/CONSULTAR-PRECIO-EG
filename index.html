@@ -1814,7 +1814,8 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 }
 .logo-wrap{position:relative;display:block;line-height:0;flex-shrink:0}
 /* v3.82 · categorías en una tarjeta de borde a borde como EG gratis (opción B): botones compactos con ícono y nombre, 3 por fila, en el mismo orden */
-.egh.cat-card{width:auto;margin:-8px -2px 18px}
+.egh.cat-card{width:auto;margin:-8px -2px -2px}
+.cat-card .field-price{max-width:none;margin:12px 0 0}
 .ios-ico.indigo{background:#ecebfd;color:#5856d6}
 .cat-sub .cat-star{color:#f0a830}
 .promotor .cat-sub{display:none}
@@ -2071,11 +2072,9 @@ header .subtitle{color:rgba(235,235,245,.6)}
       <button class="chip" data-cat="lineablanca" data-lbl="Línea Blanca"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/></svg><span class="chip-txt">LB</span></button>
       <button class="chip" data-cat="computo" data-lbl="Cómputo"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="chip-txt">Cómputo</span></button>
     </div>
-    </div>
-
     <div class="field field-price">
-      <label for="precio">Ingrese precio todo medio de pago</label>
-      <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal"/></div>
+      <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal" aria-label="Precio todo medio de pago"/></div>
+    </div>
     </div>
     <button type="button" class="st-btn" onclick="stAbrir(true)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg><span>Consultar stock al 11/12</span></button>
     <div class="tools-row" id="toolsRow">
@@ -2119,7 +2118,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.82.0</div>
+  <div style="margin-top:10px">Versión 3.82.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4911,7 +4910,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.82.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.82.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
