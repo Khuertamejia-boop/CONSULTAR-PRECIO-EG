@@ -1055,6 +1055,10 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-mk,.egb-ic{flex:none;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .egb-mk{font-size:17px;font-weight:800;letter-spacing:-.3px}
 .egb-mk.sm{font-size:13.5px}
+.egb-ph{flex:none;width:48px;height:48px;padding:3px;box-sizing:border-box;border-radius:13px;background:#eef1f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.egb-ph img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.egb-ph.pr{background:#fff}
+@media(prefers-color-scheme:dark){.egb-ph{background:#2c2c2e}.egb-ph.pr{background:#fff}}
 .egb-ic svg{width:26px;height:26px}
 .egb-r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .egb-r .tx .mk{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8b8fa8}
@@ -1398,7 +1402,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.89.0</div>
+  <div style="margin-top:10px">Versión 3.90.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3180,6 +3184,17 @@ function egbPrecioGrupo(g) {   // el precio que más se repite en el modelo
   return p0;
 }
 // o.color: celular → círculo con el color · o.icono: cómputo → ícono con el color de la marca · nada: iniciales de la marca (TV, LB)
+// v3.90 · la misma foto que en la ficha de stock (por marca y línea); si el SKU no está en el reporte, se arma con el departamento
+var EGF_DEP = { tv: ['D171', 'Televisores'], telefonia: ['D191', 'Celulares'], computo: ['D113', 'Laptops'] };
+var EGF_LB = { Refrigeradoras: 'Refrigeradores', Lavadoras: 'Lavadoras' };
+function egfFoto(x) {
+  var r = _st.idx && window.STOCK ? _st.idx[+x.sku] : null;
+  if (!r) {
+    var d = EGF_DEP[x.cat] || (x.cat === 'lineablanca' && EGF_LB[x.grupo] ? ['D136', EGF_LB[x.grupo]] : null); if (!d) return null;
+    r = [+x.sku, x.modelo || x.corto || '', String(x.marca || '').toUpperCase(), d[0], d[1]];
+  }
+  return stFotoDe(r);
+}
 function egfFila(x, est, o) {
   o = o || {};
   var m = x.marca || 'Otras', tit = x.corto, ic, mk = '';
@@ -3191,7 +3206,9 @@ function egfFila(x, est, o) {
   } else if (o.icono) {
     ic = '<span class="egb-ic" style="background:' + egfColor(m) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + o.icono + '</svg></span>';
   } else {
-    ic = '<span class="egb-mk' + (egfIni(m).length > 2 ? ' sm' : '') + '" style="background:' + egfColor(m) + '" aria-hidden="true">' + mcEsc(egfIni(m)) + '</span>';
+    var f = egfFoto(x);   // v3.90: miniatura del producto; si no hay foto, el círculo de la marca
+    ic = f ? '<span class="egb-ph' + (f.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + f.src + '" alt="" loading="lazy" decoding="async"></span>'
+      : '<span class="egb-mk' + (egfIni(m).length > 2 ? ' sm' : '') + '" style="background:' + egfColor(m) + '" aria-hidden="true">' + mcEsc(egfIni(m)) + '</span>';
     mk = '<small class="mk">' + mcEsc(m) + '</small>';
   }
   var p = stPrecioSku(x.sku), pr = p && p !== o.pg ? '<span class="pr">Precio Original <b>S/ ' + poNum(p) + '</b></span>' : '';
@@ -3536,7 +3553,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.89.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.90.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
