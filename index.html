@@ -1430,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.3.0</div>
+  <div style="margin-top:10px">Versión 4.4.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1875,6 +1875,21 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
   ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
   ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
+  // v4.4 · JBL (una foto por modelo; Flip 7 por color)
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bROJO/i, 'jblflip7rojo'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bAZUL/i, 'jblflip7azul'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b.*\bCAMUF/i, 'jblflip7camu'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bFLIP 7\b/i, 'jblflip7negro'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bCHARGE 6\b/i, 'jblcharge6azul'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bBOOMBOX 4\b/i, 'jblboombox4'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bXTREME 4\b/i, 'jblxtreme4'],
+  ['D103', 'PARLANTES BLUETOOTH', /^JBL\b.*\bXTREME 5\b/i, 'jblxtreme5milit'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bTUNE 780\b/i, 'jbltune780'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bLIVE 780\b/i, 'jbllive780'],
+  ['D103', 'AUDIFONOS', /^JBL\b.*\bWAVE BUDS 2\b/i, 'jblwavebuds2'],
+  ['D103', 'ONE BODY', /^JBL\b.*\bPARTYBOX CLUB 120\b/i, 'jblpartyboxclub120'],
+  ['D103', 'ONE BODY', /^JBL\b.*\bPARTYBOX 130\b/i, 'jblpartybox130'],
+  ['D103', 'ONE BODY', /^JBL\b.*\bPARTYBOX 520\b/i, 'jblpartybox520'],
   ['D103', 'AUDIFONOS', /MOTOBUDS/i, 'motobuds'],
   ['D103', 'AUDIFONOS', /^APPLE\b.*AIRPODS PRO/i, 'airpods'],
   ['D103', 'AUDIFONOS', new RegExp('^SONY\\b.*(?:' + ST_OVER.source + ')', 'i'), 'audifsony'],
@@ -1966,6 +1981,20 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  jblboombox4: 'img/md/jblboombox4-cdcdaac7.webp',
+  jblcharge6azul: 'img/md/jblcharge6azul-82cb98d2.webp',
+  jblflip7azul: 'img/md/jblflip7azul-c13c2ec8.webp',
+  jblflip7camu: 'img/md/jblflip7camu-e216ae5c.webp',
+  jblflip7negro: 'img/md/jblflip7negro-379c0306.webp',
+  jblflip7rojo: 'img/md/jblflip7rojo-e273f8fb.webp',
+  jbllive780: 'img/md/jbllive780-690ecd2c.webp',
+  jblpartybox130: 'img/md/jblpartybox130-cf5b81c2.webp',
+  jblpartybox520: 'img/md/jblpartybox520-71dba97d.webp',
+  jblpartyboxclub120: 'img/md/jblpartyboxclub120-88792327.webp',
+  jbltune780: 'img/md/jbltune780-08333a9b.webp',
+  jblwavebuds2: 'img/md/jblwavebuds2-f0f068a8.webp',
+  jblxtreme4: 'img/md/jblxtreme4-5d1d925e.webp',
+  jblxtreme5milit: 'img/md/jblxtreme5milit-8070c6db.webp',
   motoedge60pro: 'img/md/motoedge60pro-9d4cfa71.webp',
   motoedge70: 'img/md/motoedge70-4b073a31.webp',
   motoedge70fusion: 'img/md/motoedge70fusion-f4bb88ae.webp',
@@ -3550,7 +3579,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.3.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.4.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
