@@ -1065,7 +1065,9 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .egb-ph{flex:none;width:62px;height:62px;padding:4px;box-sizing:border-box;border-radius:13px;background:#eef1f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .egb-ph img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
 .egb-ph.pr{background:#fff}
-@media(prefers-color-scheme:dark){.egb-ph{background:#2c2c2e}.egb-ph.pr{background:#fff}}
+.egb-ph{position:relative}
+.egb-psw{position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:50%;box-sizing:border-box;border:2.5px solid #eef1f8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+@media(prefers-color-scheme:dark){.egb-ph{background:#2c2c2e}.egb-ph.pr{background:#fff}.egb-psw{border-color:#2c2c2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
 .egb-ic svg{width:26px;height:26px}
 .egb-r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .egb-r .tx .mk{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8b8fa8}
@@ -1409,7 +1411,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.92.1</div>
+  <div style="margin-top:10px">Versión 3.93.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3213,7 +3215,8 @@ function egbPrecioGrupo(g) {   // el precio que más se repite en el modelo
 var EGF_FDEP = { tv: ['D171', 'Televisores'], telefonia: ['D191', 'Celulares'], computo: ['D113', 'Laptops'] };
 var EGF_LB = { Refrigeradoras: 'Refrigeradores', Lavadoras: 'Lavadoras' };
 function egfFoto(x) {
-  var r = _st.idx && window.STOCK ? _st.idx[+x.sku] : null;
+  // un código con nota se muestra como el modelo de su grupo, no como lo nombra el sistema
+  var r = !x.nota && _st.idx && window.STOCK ? _st.idx[+x.sku] : null;
   if (!r) {
     var d = EGF_FDEP[x.cat] || (x.cat === 'lineablanca' && EGF_LB[x.grupo] ? ['D136', EGF_LB[x.grupo]] : null); if (!d) return null;
     r = [+x.sku, x.modelo || x.corto || '', String(x.marca || '').toUpperCase(), d[0], d[1]];
@@ -3224,8 +3227,12 @@ function egfFila(x, est, o) {
   o = o || {};
   var m = x.marca || 'Otras', tit = x.corto, ic, mk = '';
   if (o.color) {
-    var col = egbColor(x), sw = col && egbSw(col);
-    if (col) { tit = col; ic = '<span class="egb-sw' + (sw ? '' : ' nd') + '"' + (sw ? ' style="background:' + sw + '"' : '') + '></span>'; }
+    var col = egbColor(x), sw = col && egbSw(col), fc = egfFoto(x);
+    if (fc) {   // v3.93: foto del modelo, con el color como puntito en la esquina
+      tit = col || (x.nota ? 'Código especial' : tit);
+      ic = '<span class="egb-ph' + (fc.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + fc.src + '" alt="" loading="lazy" decoding="async">' + (sw ? '<i class="egb-psw" style="background:' + sw + '"></i>' : '') + '</span>';
+    }
+    else if (col) { tit = col; ic = '<span class="egb-sw' + (sw ? '' : ' nd') + '"' + (sw ? ' style="background:' + sw + '"' : '') + '></span>'; }
     else if (x.nota) { tit = 'Código especial'; ic = '<span class="egb-sw av">' + EGB_AV + '</span>'; }
     else ic = '<span class="egb-sw nd"></span>';
   } else if (o.icono) {
@@ -3578,7 +3585,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.92.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.93.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
