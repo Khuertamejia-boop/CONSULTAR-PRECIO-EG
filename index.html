@@ -1430,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.0.0</div>
+  <div style="margin-top:10px">Versión 4.1.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1836,6 +1836,23 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /GALAXY S26\b/i, 'galaxys26'],
   ['D191', 'CELULARES', /GALAXY A17\b/i, 'galaxya17'],
   ['D191', 'CELULARES', /GALAXY A07\b/i, 'galaxya07'],
+  ['D191', 'CELULARES', /GALAXY A07S\b/i, 'galaxya07s'],
+  ['D191', 'CELULARES', /GALAXY A08\b/i, 'galaxya08'],
+  // Tablets Samsung (el teclado-funda va primero para que no tome la foto de la tablet)
+  ['D113', 'TABLETS', /BOOKCOVER KBD/i, 'samkbds10fe'],
+  ['D113', 'TABLETS', /TAB S12\+/i, 'tabs12p'],
+  ['D113', 'TABLETS', /TAB S12 ULTRA/i, 'tabs12u'],
+  ['D113', 'TABLETS', /S10 ?FE ?(PLUS|\+)/i, 'tabs10fep'],
+  ['D113', 'TABLETS', /S10 ?FE\b/i, 'tabs10fe'],
+  ['D113', 'TABLETS', /S10 LITE/i, 'tabs10lite'],
+  ['D113', 'TABLETS', /TAB A11\+/i, 'taba11p'],
+  // Tablets Lenovo
+  ['D113', 'TABLETS', /TB520FU/i, 'lenyogatabplus'],
+  ['D113', 'TABLETS', /TB305FU/i, 'lentabone'],
+  ['D113', 'TABLETS', /TB373FU/i, 'lenideatabpro'],
+  ['D113', 'TABLETS', /TB336FU.*FO\+P/i, 'lenideatabfolio'],
+  ['D113', 'TABLETS', /TB336FU.*KB\+P/i, 'lenideatabkb'],
+  ['D113', 'TABLETS', /TB361FU/i, 'lenideatabplus'],
   // Laptops: solo el código exacto (la foto trae las especificaciones dibujadas)
   ['D113', 'LAPTOPS', /ANV15-51-59FX/i, 'lapanv1559fx'],
   ['D113', 'LAPTOPS', /NL16-71G-580G/i, 'lapnl16580g'],
@@ -1963,6 +1980,21 @@ var ST_FOTOS = {
   galaxys26u: 'img/md/galaxys26u-a6b2f19c.webp',
   lapanv1559fx: 'img/md/lapanv1559fx-29290da1.webp',
   laphpfc0276: 'img/md/laphpfc0276-9834980e.webp',
+  galaxya07s: 'img/md/galaxya07s-7bfdb229.webp',
+  galaxya08: 'img/md/galaxya08-dc52497b.webp',
+  lenideatabfolio: 'img/md/lenideatabfolio-bf4efce7.webp',
+  lenideatabkb: 'img/md/lenideatabkb-22dcb555.webp',
+  lenideatabplus: 'img/md/lenideatabplus-ee3845fc.webp',
+  lenideatabpro: 'img/md/lenideatabpro-a6e4d817.webp',
+  lentabone: 'img/md/lentabone-5898a783.webp',
+  lenyogatabplus: 'img/md/lenyogatabplus-950e7547.webp',
+  samkbds10fe: 'img/md/samkbds10fe-1aa46c09.webp',
+  taba11p: 'img/md/taba11p-1457a10f.webp',
+  tabs10fe: 'img/md/tabs10fe-741a2b71.webp',
+  tabs10fep: 'img/md/tabs10fep-296d3b2c.webp',
+  tabs10lite: 'img/md/tabs10lite-92c87aed.webp',
+  tabs12p: 'img/md/tabs12p-b2592d01.webp',
+  tabs12u: 'img/md/tabs12u-868b4664.webp',
   laphpfd0254: 'img/md/laphpfd0254-ab49112b.webp',
   laploq15irx10: 'img/md/laploq15irx10-24bc2601.webp',
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
@@ -3703,7 +3735,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.0.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.1.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
