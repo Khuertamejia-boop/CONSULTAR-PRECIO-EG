@@ -1430,7 +1430,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.1.0</div>
+  <div style="margin-top:10px">Versión 4.2.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1853,6 +1853,16 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D113', 'TABLETS', /TB336FU.*FO\+P/i, 'lenideatabfolio'],
   ['D113', 'TABLETS', /TB336FU.*KB\+P/i, 'lenideatabkb'],
   ['D113', 'TABLETS', /TB361FU/i, 'lenideatabplus'],
+  ['D113', 'TABLETS', /TB311XU/i, 'lentablte'],
+  // Tablets Apple, Honor, Huawei y Xiaomi
+  ['D113', 'TABLETS', /IPAD (A16|WIFI)\b/i, 'ipada16'],
+  ['D113', 'TABLETS', /PAD X7\b/i, 'honorpadx7'],
+  ['D113', 'TABLETS', /PAD X9B MAX/i, 'honorx9bmax'],
+  ['D113', 'TABLETS', /HONOR PAD 20\b/i, 'honorpad20'],
+  ['D113', 'TABLETS', /MATEPAD SE 11/i, 'matepadse11'],
+  ['D113', 'TABLETS', /MATEPAD 11\.5/i, 'matepad115'],
+  ['D113', 'TABLETS', /MATEPAD AIR/i, 'matepadair'],
+  ['D113', 'TABLETS', /REDMI PAD 2 PRO/i, 'redmipad2pro'],
   // Laptops: solo el código exacto (la foto trae las especificaciones dibujadas)
   ['D113', 'LAPTOPS', /ANV15-51-59FX/i, 'lapanv1559fx'],
   ['D113', 'LAPTOPS', /NL16-71G-580G/i, 'lapnl16580g'],
@@ -1980,6 +1990,15 @@ var ST_FOTOS = {
   galaxys26u: 'img/md/galaxys26u-a6b2f19c.webp',
   lapanv1559fx: 'img/md/lapanv1559fx-29290da1.webp',
   laphpfc0276: 'img/md/laphpfc0276-9834980e.webp',
+  honorpad20: 'img/md/honorpad20-d99f2fcc.webp',
+  honorpadx7: 'img/md/honorpadx7-ebc1bd61.webp',
+  honorx9bmax: 'img/md/honorx9bmax-25d58cf5.webp',
+  ipada16: 'img/md/ipada16-97971b93.webp',
+  lentablte: 'img/md/lentablte-102658d7.webp',
+  matepad115: 'img/md/matepad115-800dba37.webp',
+  matepadair: 'img/md/matepadair-54ff72f2.webp',
+  matepadse11: 'img/md/matepadse11-5dfe6685.webp',
+  redmipad2pro: 'img/md/redmipad2pro-3de8c497.webp',
   galaxya07s: 'img/md/galaxya07s-7bfdb229.webp',
   galaxya08: 'img/md/galaxya08-dc52497b.webp',
   lenideatabfolio: 'img/md/lenideatabfolio-bf4efce7.webp',
@@ -3735,7 +3754,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.1.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.2.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
