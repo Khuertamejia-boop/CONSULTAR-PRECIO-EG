@@ -1813,30 +1813,30 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pz-card .egf-cuad:active{background:rgba(37,99,235,.22)}
 }
 .logo-wrap{position:relative;display:block;line-height:0;flex-shrink:0}
-/* v3.78 · categorías como pastillas pequeñas y centradas (opción A); solo la fila principal #chipsRow */
-#chipsRow{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 6px;max-width:350px;margin-left:auto;margin-right:auto}
-#chipsRow .chip{flex:none;height:34px;padding:0 11px 0 9px;gap:6px;justify-content:center;border:1px solid #e2e3ec;border-radius:17px;background:#fff;color:#4b4f6b;font-size:12.5px;line-height:15px;overflow:visible;box-shadow:0 1px 2px rgba(22,22,44,.05)}
-#chipsRow .chip-ico{display:block;width:15px;height:15px}
-#chipsRow .chip.fav{border-color:#e2e3ec}
-#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.4)}
-#chipsRow .chip.fav::after{top:-6px;right:-5px;width:16px;height:16px;border-radius:8px;background:#f0a830;color:#1a1200;font-size:10px;line-height:16px;text-align:center;box-shadow:0 0 0 2px #f6f6fa}
-#chipsRow .chip.pressing{transform:scale(.95);background:#eef0f7}
+/* v3.82 · categorías en una tarjeta de borde a borde como EG gratis (opción B): botones compactos con ícono y nombre, 3 por fila, en el mismo orden */
+.egh.cat-card{width:auto;margin:-8px -2px 18px}
+.ios-ico.indigo{background:#ecebfd;color:#5856d6}
+.cat-sub .cat-star{color:#f0a830}
+.promotor .cat-sub{display:none}
+#chipsRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:none;margin:14px 0 0}
+#chipsRow .chip{position:relative;min-width:0;height:44px;margin:0;padding:0 6px;gap:6px;justify-content:center;border:0;border-radius:12px;background:#f1f5fe;color:#000;font-size:13px;font-weight:600;line-height:18px;letter-spacing:-.15px;overflow:visible;box-shadow:none;transition:background .25s,color .25s,transform .25s}
+#chipsRow .chip-ico{display:block;width:17px;height:17px}
+#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+#chipsRow .chip.fav::after{top:-6px;right:-5px;width:16px;height:16px;border-radius:8px;background:#f0a830;color:#1a1200;font-size:10px;line-height:16px;text-align:center;box-shadow:0 0 0 2px #fff}
+#chipsRow .chip.pressing{transform:scale(.96);background:#e1eafd;transition:none}
 #chipsRow .chip.active.pressing{background:#1d4ed8}
-/* filas de 3 siempre, como en la maqueta (3 · 3 · 3) */
-#chipsRow{row-gap:0}
-#chipsRow .chip{margin:4px 0}
-#chipsRow .chip:nth-child(-n+3){order:1}
-#chipsRow .chip:nth-child(n+4):nth-child(-n+6){order:3}
-#chipsRow .chip:nth-child(n+7){order:5}
-#chipsRow::before,#chipsRow::after{content:'';flex-basis:100%;height:0;order:2}
-#chipsRow::after{order:4}
-@media (max-width:340px){#chipsRow{column-gap:5px}#chipsRow .chip{padding:0 9px 0 8px;gap:5px;font-size:12px}#chipsRow .chip-ico{width:14px;height:14px}}
-@media (max-width:330px){#chipsRow{column-gap:4px}#chipsRow .chip{padding:0 8px 0 7px;gap:4px;font-size:11.5px}#chipsRow .chip-ico{width:13px;height:13px}}
+@media (max-width:400px){#chipsRow .chip{padding:0 4px;gap:5px}#chipsRow .chip-ico{width:16px;height:16px}}
+@media (max-width:380px){#chipsRow .chip{font-size:12.5px}#chipsRow .chip-ico{width:15px;height:15px}}
+@media (max-width:370px){#chipsRow .chip{gap:4px;font-size:12px}}
+@media (max-width:350px){#chipsRow{gap:6px}#chipsRow .chip{padding:0 3px;font-size:11.5px}#chipsRow .chip-ico{width:14px;height:14px}}
+@media (max-width:330px){#chipsRow .chip{padding:0 4px}#chipsRow .chip-ico{display:none}}
 @media(prefers-color-scheme:dark){
-#chipsRow .chip,#chipsRow .chip.fav{background:#1a1b27;border-color:#2a2c42;color:#d6d9ea;box-shadow:none}
-#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.45)}
-#chipsRow .chip.fav::after{box-shadow:0 0 0 2px #000}
-#chipsRow .chip.pressing{background:#22243a}
+.ios-ico.indigo{background:rgba(94,92,230,.24);color:#9b99ff}
+#chipsRow .chip,#chipsRow .chip.fav{background:rgba(118,118,128,.18);color:#fff;box-shadow:none}
+#chipsRow .chip.active,#chipsRow .chip.active.fav{background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.45)}
+#chipsRow .chip.fav::after{box-shadow:0 0 0 2px #1c1c1e}
+#chipsRow .chip.pressing{background:rgba(118,118,128,.32)}
+#chipsRow .chip.active.pressing{background:#1d4ed8}
 }
 /* v3.79 · ficha de EG gratis: una sola tarjeta como la de Stock, más compacta */
 .egf-card{gap:10px;padding:12px;border-radius:22px}
@@ -2058,8 +2058,8 @@ header .subtitle{color:rgba(235,235,245,.6)}
 
   <div id="viewFisica">
   <div class="card">
-    <div class="cat-label">Categoría</div>
-    <div class="chip-hint">Mantén presionado un chip para fijarlo como favorito &#9733;</div>
+    <div class="egh cat-card" role="group" aria-labelledby="catTit">
+    <div class="egh-hd"><span class="ios-ico indigo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="ios-tx"><b id="catTit">Categoría</b><small class="cat-sub">Mantén presionada para fijar tu favorita <span class="cat-star">&#9733;</span></small></span></div>
     <div class="chips-row" id="chipsRow">
       <button class="chip" data-cat="consolas" data-lbl="Videojuegos / Consolas"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><path d="M15.5 12h.01M18 10.5h.01"/></svg><span class="chip-txt">Consolas</span></button>
       <button class="chip" data-cat="electronicamenor" data-lbl="Electrónica Menor"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><span class="chip-txt">Elec. Menor</span></button>
@@ -2070,6 +2070,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
       <button class="chip" data-cat="telefonia" data-lbl="Telefonía Móvil"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span class="chip-txt">Telefonía</span></button>
       <button class="chip" data-cat="lineablanca" data-lbl="Línea Blanca"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/></svg><span class="chip-txt">LB</span></button>
       <button class="chip" data-cat="computo" data-lbl="Cómputo"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="chip-txt">Cómputo</span></button>
+    </div>
     </div>
 
     <div class="field field-price">
@@ -2118,7 +2119,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
   <div class="modo-foot" id="modoFoot"></div>
-  <div style="margin-top:10px">Versión 3.81.0</div>
+  <div style="margin-top:10px">Versión 3.82.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3902,7 +3903,7 @@ function aplicarPerfil() {
     chips[i].style.order = g && pos >= 0 ? pos : '';
     if (pos >= 0) { vis++; if (g && pos === 0) first = chips[i]; }
   }
-  row.style.gridTemplateColumns = pro ? 'repeat(' + Math.min(vis, 3) + ',minmax(0,1fr))' : '';
+  row.style.gridTemplateColumns = pro ? 'repeat(' + (vis === 4 ? 2 : Math.min(vis, 3)) + ',minmax(0,1fr))' : '';   // v3.82: 4 categorías en 2 + 2
   if (g && g.cats.indexOf(catActual) < 0 && first) applyCat(first.getAttribute('data-cat'), first.getAttribute('data-lbl'), first);
   var mf = document.getElementById('modoFoot');
   if (mf) mf.innerHTML = (pro ? 'Modo promotor · ' + mcEsc(p.marca) + ' · ' + mcEsc(g.n) : 'Modo asesor') + ' · <button type="button" onclick="abrirPerfil(true)">Cambiar</button>';
@@ -4910,7 +4911,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.81.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.82.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 function updAplicar() { location.reload(); }
