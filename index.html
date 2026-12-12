@@ -202,10 +202,9 @@ header{background:transparent;border:0}
 .cli-x{background:#14141f;color:#b4b8cf}
 .cli-foot{background:#000000;border-color:#22243a}
 }
-/* v3.41 · Libreta 3 por fila, favoritos y precio */
+/* v3.41 · favoritos y precio de los productos guardados */
 .mc-fav{flex:none;width:30px;height:30px;margin:-4px 0 -4px -4px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:#b9bcc8;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mc-fav.on{color:#e0a800}
-.mc-lc .mc-fav{position:absolute;top:0;right:2px;margin:0;width:26px;height:22px;font-size:14px}
 .mc-pr{flex:none;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .mc-fav-h{color:#b78300}
 .mc-fav-ic{color:#e0a800;font-size:15px;line-height:1}
@@ -224,40 +223,10 @@ header{background:transparent;border:0}
 .mc-favsw input:checked+.sw{background:#2563eb}
 .mc-favsw input:checked+.sw::after{transform:translateX(20px)}
 .mc-favsw input:focus-visible+.sw{outline:2px solid #2563eb;outline-offset:2px}
-.mc-vpr{color:inherit}
-@media (prefers-color-scheme:dark){.mc-fav{color:#5b5f78}.mc-fav.on{color:#f2c14e}.mc-lc .mc-fav{color:#b9bcc8}.mc-lc .mc-fav.on{color:#e0a800}.mc-fav-h{color:#f2c14e}.mc-favsw{background:#12131c}.mc-favsw .t small{color:#9da1bb}.mc-favsw .sw{background:#2e3046}}
+@media (prefers-color-scheme:dark){.mc-fav{color:#5b5f78}.mc-fav.on{color:#f2c14e}.mc-fav-h{color:#f2c14e}.mc-favsw{background:#12131c}.mc-favsw .t small{color:#9da1bb}.mc-favsw .sw{background:#2e3046}}
 :root[data-theme="dark"] .mc-fav-h{color:#f2c14e}
 :root[data-theme="dark"] .mc-favsw{background:#12131c}
-/* v3.40 · Libreta de productos (etiquetas) */
-.mc-vt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 12px;border-radius:12px;background:#eceef5}
-.mc-vt button{height:38px;border:0;border-radius:9px;background:transparent;color:#5b5f78;font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
-.mc-vt button.on{background:#fff;color:#1d4fc4;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.mc-lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 6px}
-.mc-lc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:22px 6px 9px;border:1px solid #e2e3ec;border-radius:12px;background:#fff;color:#111;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mc-lc:active{transform:scale(.98)}
-.mc-lc .bc-svg{display:block;width:100%;height:auto;margin-bottom:-3px}
-.mc-lc .bc-svg text{display:none}
-.mc-lc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:0;color:#111}
-.mc-lc b{max-width:100%;font-size:11px;font-weight:700;line-height:1.25;color:#222;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.mc-lc-pr{font-size:12px;font-weight:800;color:#111;font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){.mc-vt{background:#12131c}.mc-vt button{color:#9da1bb}.mc-vt button.on{background:#24314d;color:#dce7ff;box-shadow:none}.mc-lc{border-color:#2a2c42}}
-:root[data-theme="dark"] .mc-vt{background:#12131c}
-:root[data-theme="dark"] .mc-vt button{color:#9da1bb}
-:root[data-theme="dark"] .mc-vt button.on{background:#24314d;color:#dce7ff;box-shadow:none}
-/* v3.39 · Generar código de barra con SKU (pantalla principal de Tienda) */
-.gn-row{margin:0 0 12px}
-.gn-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid #bcd0fb;background:#eef4ff;color:#1d4fc4;font:inherit;font-size:14.5px;font-weight:800;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.gn-btn:active{background:#dfeafe}
-.gn-btn svg{flex:none}
-.gn-foot{display:flex;gap:8px}
-.gn-foot .mc-b2{flex:1}.gn-foot .mc-b1{flex:1.3}
-.gn-hint{margin:14px 0 0;font-size:13px;color:#6b6f8a;text-align:center}
-.gn-ok{margin:10px 0 0;font-size:13px;font-weight:700;color:#16a34a;text-align:center}
-@media (prefers-color-scheme:dark){.gn-btn{background:#101a33;border-color:#27407a;color:#a9c8ff}.gn-btn:active{background:#16203a}.gn-hint{color:#8b8fab}.gn-ok{color:#4ade80}}
-:root[data-theme="dark"] .gn-btn{background:#101a33;border-color:#27407a;color:#a9c8ff}
-:root[data-theme="dark"] .gn-hint{color:#8b8fab}
-:root[data-theme="dark"] .gn-ok{color:#4ade80}
-/* Mis códigos v3.14 */
+/* v3.14 · botón «Producto» en Códigos de barra y productos guardados */
 .bc-addbtn{width:100%;max-width:285px;height:50px;border-radius:14px;border:1.5px dashed #9bb7f0;background:#f2f6fe;color:#1d4fc4;font:inherit;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .bc-pdesc{margin:-6px 0 12px;font-size:15px;font-weight:800;color:#16162c;line-height:1.3}
 .bc-pacts{display:flex;justify-content:center;gap:18px;margin-top:10px}
@@ -269,18 +238,13 @@ header{background:transparent;border:0}
 /* v3.74.5: íconos en Tienda (carrito) y Web (globo), con el mismo tamaño de pestaña */
 .mode-tab{display:flex;align-items:center;justify-content:center;gap:7px}
 .mode-tab .mt-ico{flex:none;width:16px;height:16px;margin:-2px 0}
-#viewCodigos{padding:6px 2px 4px}
-.mp-panel{z-index:220}
-.mp-body{gap:0}
-.mp-panel #viewCodigos{padding:0 0 8px}
 .mc-new{width:100%;height:50px;border:0;border-radius:15px;background:#2563eb;color:#fff;font:inherit;font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .mc-new:active{background:#1d4fc4}
 .mc-search{position:relative;margin-top:14px}
 .mc-search[hidden]{display:none}
 .mc-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8b8fa8;pointer-events:none}
-#mcSearch,#mcPickQ{width:100%;height:46px;box-sizing:border-box;padding:0 14px 0 42px;border:1.5px solid #e4e5ef;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#16162c;outline:none}
-#mcSearch:focus,#mcPickQ:focus{border-color:#2563eb}
-#mcList{margin-top:16px}
+#mcPickQ{width:100%;height:46px;box-sizing:border-box;padding:0 14px 0 42px;border:1.5px solid #e4e5ef;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#16162c;outline:none}
+#mcPickQ:focus{border-color:#2563eb}
 .mc-grp-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;font-weight:800;color:#4b4f6b}
 .mc-grp-h .chip{all:unset;display:inline-flex}
 .mc-grp-h .chip-ico{width:17px;height:17px}
@@ -298,28 +262,13 @@ header{background:transparent;border:0}
 .mc-empty b{font-size:16px}
 .mc-empty span{font-size:13.5px;line-height:1.45;color:#6e7189;max-width:280px}
 .mc-none{padding:20px 4px;text-align:center;font-size:14px;color:#6e7189}
-.mc-io{display:flex}
-.mc-io button{border-radius:12px;background:transparent;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
-.mc-io button:disabled{opacity:.45}
-.mc-local{text-align:center;font-size:11.5px;color:#8b8fa8}
 /* hojas */
 .mc-title{font-size:15px;font-weight:800}
 .mc-sheet .cli-body{gap:0}
-.mc-view{align-items:center;text-align:center;padding-top:10px}
-.mc-cat{all:unset;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#ecebf3;font-size:12.5px;font-weight:700;color:#4b4f6b}
-.mc-cat .chip-ico{width:16px;height:16px}
-.mc-vdesc{margin:14px 0 0;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
-.mc-vnote{margin:6px 0 0;font-size:15px;color:#5d6178}
-.mc-vbc{width:100%;margin-top:22px;padding:18px 10px 10px;box-sizing:border-box;background:#fff;border-radius:18px;border:1px solid #e2e3ec}
-.mc-vbc .bc-svg{width:100%;max-width:360px}
-.mc-vsku{margin-top:12px;font-size:13px;color:#6e7189}
-.mc-vsku b{color:#16162c;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.mc-foot{display:flex;gap:8px}
-.mc-b1,.mc-b2{height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.mc-b1{height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
 .mc-b1{flex:1.3;border:0;background:#2563eb;color:#fff}
 .mc-b1:active{background:#1d4fc4}
 .mc-b1:disabled{opacity:.45}
-.mc-b2{flex:1;border:1.5px solid #e2e3ec;background:transparent;color:#4b4f6b}
 .mc-wide{width:100%}
 .mc-form{padding-top:8px}
 .mc-lbl{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:13px;font-weight:700;color:#4b4f6b}
@@ -327,7 +276,6 @@ header{background:transparent;border:0}
 .mc-in{width:100%;height:50px;box-sizing:border-box;padding:0 14px;border:1.5px solid #e4e5ef;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#16162c;outline:none}
 .mc-in:focus{border-color:#2563eb}
 .mc-in-code{font-size:22px;font-weight:800;letter-spacing:2px;text-align:center;font-variant-numeric:tabular-nums}
-.mc-ta{height:auto;min-height:150px;padding:12px 14px;line-height:1.5;resize:vertical;font-size:15px}
 .mc-chips{margin-bottom:0}
 .mc-otro{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;font-size:13px;color:#6e7189}
 .mc-otro .mc-in{width:84px;height:40px;padding:0 8px;text-align:center;font-weight:700;letter-spacing:2px}
@@ -345,24 +293,13 @@ header{background:transparent;border:0}
 .mc-msg{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#fdecef;color:#a3233f;font-size:13px;font-weight:700;text-align:center}
 .mc-msg.warn{background:#fff4dd;color:#7a5200}
 .mc-msg.ok{background:#e5f6ec;color:#1a6b44}
-.mc-help{margin:4px 0 12px;font-size:13.5px;line-height:1.5;color:#5d6178}
-.mc-help b{color:#16162c}
-.mc-impres{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-#mcImpDep[hidden]{display:none}
 @media(prefers-color-scheme:dark){
-.mc-help{color:#b4b8cf}.mc-help b{color:#f2f3f8}
-#mcSearch,#mcPickQ,.mc-in{background:transparent;border-color:#2f3148;color:#f2f3f8}
+#mcPickQ,.mc-in{background:transparent;border-color:#2f3148;color:#f2f3f8}
 .mc-grp-h{color:#b4b8cf}.mc-grp-h small{color:#7d81a0}
 .mc-rows,.mc-row{border-color:#22243a}
 .mc-tx small,.mc-tx code{color:#9da1bb}
 .mc-go,.mc-empty-ic{background:#1f3357;color:#a9c8ff}
 .mc-empty span,.mc-none{color:#9da1bb}
-.mc-io button,.mc-b2{border-color:#2f3148;color:#b4b8cf}
-.mc-local{color:#7d81a0}
-.mc-cat{background:#14141f;color:#b4b8cf}
-.mc-vnote{color:#b4b8cf}
-.mc-vbc{border-color:#2a2c42}
-.mc-vsku{color:#9da1bb}.mc-vsku b{color:#f2f3f8}
 .mc-lbl{color:#b4b8cf}.mc-lbl small{color:#7d81a0}
 .mc-otro{color:#9da1bb}
 .mc-parts .p b{background:#1f3357;color:#a9c8ff}
@@ -375,115 +312,18 @@ header{background:transparent;border:0}
 .mc-msg.ok{background:#123826;color:#6fe0a8}
 .bc-addbtn{background:rgba(37,99,235,.12);border-color:rgba(143,186,255,.5);color:#a9c8ff}
 }
-/* Encabezado de marca en Mis códigos */
-.mc-mono{width:52px;height:52px;border-radius:16px;background:#16162c;color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 /* Líneas dentro de la lista */
 .mc-ln{margin-top:4px}
 .mc-ln-h{display:flex;align-items:baseline;gap:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
 .mc-ln-h small{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:0;color:#8b8fa8}
 .mc-grp-cat{margin-bottom:10px}
-.mc-sw{position:relative;overflow:hidden;border-bottom:1px solid #e2e3ec}
-.mc-sw .mc-row{position:relative;z-index:1;border-bottom:0;background:#f6f6fa;transition:transform .22s ease}
-.mc-sw-del{position:absolute;top:0;right:0;bottom:0;width:92px;border:0;background:#d23b5a;color:#fff;font:inherit;font-size:13px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 /* Venta */
-.vg-steps{display:flex;align-items:center;gap:6px;margin:2px 0 16px;font-size:12px;font-weight:700;color:#8b8fa8}
-.vg-steps span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.vg-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ecebf3;color:#6e7189;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
-.vg-steps .on{color:#16162c}.vg-steps .on i{background:#2563eb;color:#fff}
-.vg-steps .ok i{background:#e5f6ec;color:#1a6b44}
-.vg-steps b{flex:1;height:2px;background:#e2e3ec;border-radius:2px;min-width:8px}
-.vg-prod{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#fff;border:1px solid #e2e3ec;margin-bottom:16px}
-.vg-prod .ic{all:unset;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#e6efff;display:flex;align-items:center;justify-content:center}
-.vg-prod .chip-ico{width:22px;height:22px}
-.vg-prod b{display:block;font-size:15px;line-height:1.25}
-.vg-prod code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#6e7189}
-.vg-lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:700;color:#4b4f6b}
-.vg-lbl small{font-size:12px;font-weight:600;color:#8b8fa8}
-.vg-last{border:0;border-radius:999px;background:#e6efff;color:#1d4fc4;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.vg-price{position:relative;margin-bottom:16px}
-.vg-price span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:700;color:#8b8fa8}
-.vg-price input{width:100%;height:56px;box-sizing:border-box;border:1.5px solid #e4e5ef;border-radius:15px;background:#fff;font:inherit;font-size:24px;font-weight:800;text-align:center;color:#16162c;outline:none;font-variant-numeric:tabular-nums}
-.vg-price input:focus{border-color:#2563eb}
-.vg-wait{padding:18px 12px;border-radius:14px;border:1.5px dashed #d4d7e3;text-align:center;font-size:13.5px;color:#6e7189}
-.vg-tabs{margin-bottom:12px}
-.vg-plans{display:flex;flex-direction:column;gap:8px}
-.vg-plan{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px;border-radius:16px;border:1.5px solid #e2e3ec;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.vg-plan.on,.vg-pr.on{border-color:#2563eb;background:#eef4ff}
-.vg-rd{width:22px;height:22px;border-radius:50%;border:2px solid #c9cfdc;display:flex;align-items:center;justify-content:center;color:#fff;box-sizing:border-box}
-.vg-plan.on .vg-rd,.vg-pr.on .vg-rd{border-color:#2563eb;background:#2563eb}
-.vg-plan .l{display:flex;flex-direction:column;gap:5px;min-width:0}
-.vg-plan .hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.vg-plan .r{text-align:right}
-.vg-plan .r b{display:block;font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.vg-plan .r small{font-size:12px;color:#6e7189;white-space:nowrap}
-.vg-sv{font-size:12.5px;font-weight:700;color:#1a6b44}
-.vg-sv.no{color:#6e7189;font-weight:600}
-.vg-pr{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:12px;border-radius:16px;border:1.5px solid #e2e3ec;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.vg-pr .pv2-nm{display:block;font-size:15px;font-weight:800}
-.vg-pr .pv2-pr{display:flex;align-items:baseline;gap:8px;margin-top:3px}
-.vg-pr .pv2-pr b{font-size:19px;font-weight:800}
-.vg-pr .pv2-pr s{font-size:13px;color:#8b8fa8}
-.vg-pr .pv3-tg{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#b26b00}
-.vg-none{background:transparent}
-.vg-none .pv2-nm{font-size:14.5px;font-weight:700;color:#4b4f6b}
-.pv3-plan{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#e6efff;color:#1d4fc4;font-size:13px;font-weight:800}
-.vg-codes{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.vg-code{display:block;width:100%;border-radius:16px;border:1px solid #e2e3ec;background:#fff;padding:10px 12px 8px;font:inherit;color:#16162c;text-align:left;cursor:pointer}
-.vg-code .h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.vg-code .n{width:24px;height:24px;flex-shrink:0;border-radius:50%;background:#2563eb;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.vg-code .h b{display:block;font-size:14px;line-height:1.2}
-.vg-code .h small{display:block;font-size:12px;color:#6e7189;font-weight:600}
-.vg-code .bcw{display:block;background:#fff;border-radius:10px;padding:6px 4px 2px;text-align:center}
-.vg-code .bc-svg{max-width:300px}
-.vg-code.done{border-color:#bfe5cf}
-.vg-code.done .n{background:#1a8455}
-.vg-code.done .bcw{opacity:.35}
-.vg-hint{margin-top:10px;text-align:center;font-size:12.5px;color:#6e7189}
 @media(prefers-color-scheme:dark){
-.mc-mono{background:#f2f3f8;color:#000000}.mc-ln-h small{color:#7d81a0}
-.mc-sw{border-color:#22243a}
-.mc-sw .mc-row{background:#000000}
-.vg-steps{color:#7d81a0}.vg-steps .on{color:#f2f3f8}
-.vg-steps i{background:#14141f;color:#9da1bb}.vg-steps .on i{background:#2563eb;color:#fff}
-.vg-steps .ok i{background:#123826;color:#6fe0a8}
-.vg-steps b{background:#22243a}
-.vg-prod,.vg-plan,.vg-pr,.vg-code{background:#0b0b12;border-color:#2a2c42}
-.vg-none{background:transparent}
-.vg-prod .ic{background:#1f3357}
-.vg-prod code,.vg-plan .r small,.vg-code .h small,.vg-hint{color:#9da1bb}
-.vg-lbl{color:#b4b8cf}.vg-lbl small{color:#7d81a0}
-.vg-last{background:#1f3357;color:#a9c8ff}
-.vg-price input{background:transparent;border-color:#2f3148;color:#f2f3f8}
-.vg-price input:focus{border-color:#3b82f6}
-.vg-price span{color:#9da1bb}
-.vg-wait{border-color:#3a3d57;color:#9da1bb}
-.vg-plan.on,.vg-pr.on{border-color:#3b82f6;background:#0f1a33}
-.vg-rd{border-color:#3a3d57}
-.vg-plan.on .vg-rd,.vg-pr.on .vg-rd{border-color:#3b82f6;background:#3b82f6}
-.vg-sv{color:#6fe0a8}.vg-sv.no{color:#9da1bb}
-.vg-none .pv2-nm{color:#b4b8cf}
-.vg-pr .pv2-pr s{color:#7d81a0}.vg-pr .pv3-tg{color:#ffc56b}
-.pv3-plan{background:#1f3357;color:#a9c8ff}
-.vg-code{color:#f2f3f8}
-.vg-code.done{border-color:#1f5a3c}
+.mc-ln-h small{color:#7d81a0}
 }
-/* v3.18 · Mis códigos: chip, lista en tarjetas, ver código */
+/* v3.18 · lista de productos guardados */
 .cli-body>*{flex-shrink:0}
 .mc-chiprow{display:flex;justify-content:center}
-.mc-chipgo{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #dcdde8;background:#fff;color:#2c2f48;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .13s,border-color .13s,color .13s}
-.mc-chipgo svg{color:#2563eb}
-.mc-chipgo .n{font-size:12px;font-weight:800;line-height:1;color:#1d4fc4;background:#e6efff;border-radius:8px;padding:4px 7px;margin-right:-4px}
-.mc-chipgo.active{background:#2563eb;border-color:#2563eb;color:#fff}
-.mc-chipgo.active svg{color:#fff}
-.mc-chipgo.active .n{background:rgba(255,255,255,.22);color:#fff}
-.mc-hd{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
-.mc-hd .mc-mono{width:44px;height:44px;min-width:44px;margin:0;border-radius:12px;font-size:16px}
-.mc-hd .mc-mono-ic{background:#e6efff;color:#1d4fc4}
-.mc-hd-t{flex:1;min-width:0}
-.mc-hd-t b{display:block;font-size:19px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mc-hd-t small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#6e7189;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#viewCodigos .mc-search{margin-top:0}
-#mcSearchBox:not([hidden])+#mcList{margin-top:14px}
 .mc-grp+.mc-grp{margin-top:22px}
 .mc-ln-h{margin:0 0 6px 4px;font-size:11.5px;color:#8b8fa8}
 .mc-ln+.mc-ln{margin-top:14px}
@@ -492,32 +332,11 @@ header{background:transparent;border:0}
 .mc-rows>*{border-bottom:1px solid #ecedf4}
 .mc-rows>*:last-child{border-bottom:0}
 .mc-tx code{font-family:inherit;letter-spacing:0}
-.mc-chev{flex:none;color:#b4b8cf}
-.mc-io{margin-top:20px;gap:4px;justify-content:center}
-.mc-io button{flex:none;height:38px;border:0;padding:0 12px;color:#2563eb;font-size:13.5px}
-.mc-local{margin-top:2px}
-.mc-acts{display:flex;justify-content:center;gap:34px;margin-top:26px}
-.mc-act{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;color:#4b4f6b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mc-act .ic{width:52px;height:52px;border-radius:50%;background:#e6efff;color:#1d4fc4;display:flex;align-items:center;justify-content:center;transition:background .13s,color .13s}
-.mc-act:active .ic{opacity:.7}
-.mc-act-del{color:#c22b4a}.mc-act-del .ic{background:#fde8ec;color:#d23b5a}
-.mc-act-del.arm .ic{background:#d23b5a;color:#fff}
-.mc-foot .mc-close{flex:1}.mc-foot .mc-sell{flex:2.2}
 @media(prefers-color-scheme:dark){
-.mc-chipgo{background:transparent;border-color:#2f3148;color:#d6d9ea}
-.mc-chipgo svg{color:#8fbaff}
-.mc-chipgo .n{background:#16203a;color:#8fbaff}
-.mc-hd-t small{color:#9da1bb}
-.mc-hd .mc-mono-ic{background:#1f3357;color:#a9c8ff}
 .mc-ln-h{color:#7d81a0}
 .mc-rows{background:#11121b;border-color:#1d1f2e}
 .mc-rows .mc-row{background:#11121b}
 .mc-rows>*{border-color:#1d1f2e}
-.mc-chev{color:#4d5170}
-.mc-io button{color:#8fbaff}
-.mc-act{color:#b4b8cf}.mc-act .ic{background:#14141f;color:#8fbaff}
-.mc-act-del{color:#ff9aad}.mc-act-del .ic{background:#2a1219;color:#ff7a93}
-.mc-act-del.arm .ic{background:#d23b5a;color:#fff}
 }
 /* v3.19 · Copiar código */
 .bc-copy{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;margin-top:8px;padding:0 11px;border:1.5px solid #dcdde8;border-radius:999px;background:#fff;color:#1d4fc4;font:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,border-color .15s}
@@ -527,12 +346,6 @@ header{background:transparent;border:0}
 .bc-copy.ok{border-color:#9fd8b8;color:#1a7a4d}
 .bc-copy.ok .i1{display:none}.bc-copy.ok .i2{display:inline}
 .bc-copy.sm{flex:none;margin:0 0 0 auto;height:26px;padding:0 9px;font-size:11.5px;gap:4px}
-.vg-code .h>span:nth-child(2){min-width:0}
-.mc-vbc .bc-copy{margin-top:6px}
-@media(prefers-color-scheme:dark){
-.vg-code .bc-copy.sm{background:transparent;border-color:#2f3148;color:#8fbaff}
-.vg-code .bc-copy.sm.ok{border-color:#1f5a3c;color:#5fd39a}
-}
 /* v3.20 · Promociones */
 .bc-pprice{margin:-6px 0 12px;font-size:14px;font-weight:800}
 .bc-pprice s{margin-left:7px;font-weight:600;color:#8b8fa8}
@@ -544,8 +357,6 @@ header{background:transparent;border:0}
 .pr-bc{display:block;background:#fff;border-radius:10px;padding:8px 6px 3px;text-align:center}
 .pr-bc .bc-svg{width:100%;max-width:300px;height:auto}
 .bc-pimg{display:block;width:72px;height:72px;margin:-4px auto 8px;object-fit:contain}
-.vg-primg{width:48px;height:48px;border-radius:10px;background:#fff;border:1px solid #ecedf4;object-fit:contain}
-.vg-pr.ft{grid-template-columns:24px 48px minmax(0,1fr)}
 .pr-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;line-height:1.2}
 .pr-pr b{font-weight:800;white-space:nowrap}
 .pr-pr s{font-size:12px;color:#8b8fa8;white-space:nowrap}
@@ -556,7 +367,7 @@ header{background:transparent;border:0}
 .pr-card{background:#11121b;border-color:#1d1f2e;color:#f2f3f8}
 .pr-pr b{color:#5fd39a}
 .pr-pr s{color:#7d81a0}
-.pr-img,.vg-primg{border-color:#1d1f2e}
+.pr-img{border-color:#1d1f2e}
 }
 /* v3.55: Seguro Celular (Insurama) en Telefonía */
 .sg-card{margin:14px 0 0;padding:16px;border-radius:18px;background:#fff;border:1.5px solid #e2e3ec;display:flex;flex-direction:column;gap:12px}
@@ -810,26 +621,16 @@ header{background:transparent;border:0}
 .pr-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;margin-top:10px;border:0;border-radius:12px;background:#fd1585;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .pr-add:active{background:#d90f70}
 .pr-add svg{width:18px;height:18px}
-.vg-pr.ft.on{border-color:#fd1585;background:#fff0f7}
-.vg-pr.ft.on .vg-rd{border-color:#fd1585;background:#fd1585}
-.vg-pr.ft .pv2-pr b{color:#d10f6e}
-.vg-code.vg-prc{border-color:#ff8cc3}
-.vg-code.vg-prc .n{background:#fd1585}
-.vg-code.vg-prc .h b{color:#d10f6e}
 @media(prefers-color-scheme:dark){
 .bc-addpr{border-color:rgba(253,21,133,.55);background:rgba(253,21,133,.13);color:#ff6fb5}
-.pr-pr b,.pr-in,.vg-pr.ft .pv2-pr b{color:#ff6fb5}
+.pr-pr b,.pr-in{color:#ff6fb5}
 .pr-card.open{border-color:rgba(253,21,133,.75)}
 .pr-card.on{border-color:rgba(253,21,133,.75);background:#1d0b15}
 .pr-bc{border-color:transparent}
-.vg-pr.ft.on{border-color:#fd1585;background:#1d0b15}
-.vg-code.vg-prc{border-color:rgba(253,21,133,.6)}
-.vg-code.vg-prc .h b{color:#ff6fb5}
 }
 /* v3.26 · Resumen de la venta fijo */
 #bcVt{flex:none}
 #bcVt .vt{margin-top:10px}
-#vgVt .vt{margin-bottom:10px}
 #mcSheet .cli-foot.vt-foot{padding-top:10px}
 .vt{border-radius:14px;background:#f2f4fb;border:1px solid #e3e6f2;text-align:left;font-variant-numeric:tabular-nums}
 .vt-h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:6px;row-gap:1px;width:100%;padding:9px 10px 9px 12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -868,8 +669,6 @@ header{background:transparent;border:0}
 .mc-chiprow{flex-direction:column}
 .hv-chip{border-color:#ffb3d6}
 .hv-chip[hidden]{display:none}
-/* v3.68: el botón Mis productos queda oculto (v3.85: ya no hay modo promotor) */
-#modeCodigos[hidden]{display:none}
 body[data-mode="virtual"] #hvChip{display:none!important}
 /* v3.43 · EG gratis estilo iOS */
 .cli-body.egf-body{display:flex;flex-direction:column;gap:12px}
@@ -1040,7 +839,6 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .pr-stk.exh{background:#fff4e0;color:#8a5a00}
 .pr-stk.cero{background:#fdecec;color:#c4161c}
 .pr-stn{margin:2px 0 12px;text-align:center;font-size:12px;font-weight:600;color:#8b8fa8}
-.vg-pr .pr-stk{margin-top:4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-stk{background:rgba(48,209,88,.15);color:#30d158}:root:not([data-theme="light"]) .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}:root:not([data-theme="light"]) .pr-stk.cero{background:rgba(255,69,58,.15);color:#ff6961}:root:not([data-theme="light"]) .pr-stn{color:#9da1bb}}
 :root[data-theme="dark"] .pr-stk{background:rgba(48,209,88,.15);color:#30d158}
 :root[data-theme="dark"] .pr-stk.exh{background:rgba(255,159,10,.15);color:#ffb340}
@@ -1107,13 +905,7 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .sc-otro,.sc-res .acts .sc-go{border-color:rgba(59,130,246,.55);color:#8fbaff}
 }
 /* v3.34 · Chip de promocionales destacado: rosado sólido, letras blancas */
-.mc-chipgo.hv-chip,.mc-chipgo.hv-chip:active{border:0;background:linear-gradient(135deg,#ff2e93 0%,#e0117a 100%);color:#fff;font-size:15px;font-weight:800;letter-spacing:.1px;box-shadow:0 6px 18px rgba(224,17,122,.38),inset 0 1px 0 rgba(255,255,255,.25)}
-.mc-chipgo.hv-chip svg{color:#fff;width:20px;height:20px}
-.mc-chipgo.hv-chip .n{background:#fff;color:#d10f6e}
-.mc-chipgo.hv-chip:active{transform:scale(.97);filter:brightness(.95)}
-.mc-chipgo.hv-chip{animation:hvPulso 2.6s ease-in-out infinite}
 @keyframes hvPulso{0%,100%{box-shadow:0 6px 18px rgba(224,17,122,.38),inset 0 1px 0 rgba(255,255,255,.25)}50%{box-shadow:0 6px 26px rgba(253,21,133,.65),inset 0 1px 0 rgba(255,255,255,.25)}}
-@media(prefers-reduced-motion:reduce){.mc-chipgo.hv-chip{animation:none}}
 /* v3.50: chip EG gratis con más vida (morado lleno + brillo que pasa) */
 @keyframes egfBrillo{0%,55%{left:-60%}85%,100%{left:120%}}
 @keyframes egfLatido{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.18)}80%{transform:scale(1)}}
@@ -1258,9 +1050,6 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 @media (max-width:340px){.chips-row .chip{justify-content:center;padding:0 4px}.chips-row .chip-ico{display:none}}
 /* v3.73 · promocionales agrupados: el rosado a todo el ancho y EG gratis en cuadros iguales (mismos colores) */
 .mc-chiprow{align-items:stretch}
-.mc-chiprow #modeCodigos{align-self:center}
-.mc-chipgo.hv-chip,.mc-chipgo.hv-chip:active{width:100%;height:48px;padding:0 16px;gap:10px;border-radius:15px;justify-content:center}
-.mc-chipgo.hv-chip .n{min-width:26px;height:22px;padding:0 7px;margin-right:0;box-sizing:border-box;border-radius:11px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
 /* v3.74 · EG gratis: lista limpia (propuesta B) */
 .egb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-2px}
 .egb-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:16px;background:#ecebf3;color:#4b4f6b;font-size:12.5px;font-weight:600;white-space:nowrap}
@@ -1575,7 +1364,7 @@ header .subtitle{color:rgba(235,235,245,.6)}
     <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Web</span></button>
     <span class="mt-thumb" aria-hidden="true"></span>
   </div>
-  <div class="mc-chiprow"><button type="button" class="mc-chipgo" id="modeCodigos" onclick="switchMode('codigos')" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg>Mis productos<span class="n" id="mcChipN" hidden></span></button><div class="pz-pila" id="pzCard" hidden><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">promociones vigentes</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
+  <div class="mc-chiprow"><div class="pz-pila" id="pzCard" hidden><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">promociones vigentes</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
 
   <div id="viewFisica">
   <div class="card">
@@ -1623,21 +1412,11 @@ header .subtitle{color:rgba(235,235,245,.6)}
       <div id="cuponesList" class="vc-grid"></div>
     </div>
   </div>
-  <div id="viewCodigos" style="display:none">
-    <div id="mcHead"><div class="cat-label">Mis productos</div></div>
-    <div class="mc-search" id="mcSearchBox" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="mcSearch" type="search" placeholder="Buscar modelo o SKU" autocomplete="off" oninput="mcRender()"></div>
-    <div id="mcList"></div>
-    <div class="mc-io">
-      <button type="button" onclick="mcOpenImport()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Importar lista</button>
-      <button type="button" id="mcShareList" onclick="mcShareList()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartir lista</button>
-    </div>
-    <div class="mc-local">Tu lista se guarda solo en este celular.</div>
-  </div>
 </div>
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 3.85.0</div>
+  <div style="margin-top:10px">Versión 3.86.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2831,16 +2610,15 @@ function copiarCodigo(cod, el){
   }
 }
 
-// ── Mis códigos: lista personal de códigos de barras (se guarda solo en este celular) ──
+// ── Productos guardados: botón «Producto» en Códigos de barra (se guardan solo en este celular) ──
 var MC_KEY = 'eg_mis_codigos';
 var MC_PREF = {tv:'2018', audio:'2018', computo:'2004', consolas:'2031', lineablanca:'2003', electro:'2019', cuidado:'2019', electronicamenor:'2065', telefonia:'2065'};
 var MC_ORDER = ['tv','audio','electronicamenor','computo','consolas','telefonia','lineablanca','electro','cuidado'];
-var _mcForm = null, _mcImport = { cat: '' }, _mcViewBlob = null, _mcDelTimer = null, _bcProd = null, _bcIdxOpen = -1;
+var _mcForm = null, _bcProd = null, _bcIdxOpen = -1;
 
 function mcEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function mcLoad() { try { var a = JSON.parse(safeGet(MC_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function mcSave(a) { safeSet(MC_KEY, JSON.stringify(a)); mcChipUpd(); }
-function mcChipUpd() { var e = document.getElementById('mcChipN'); if (!e) return; var n = mcLoad().length; e.textContent = n; e.hidden = !n; }
+function mcSave(a) { safeSet(MC_KEY, JSON.stringify(a)); }
 function mcCheck(d12) { var s = 0; for (var i = 0; i < 12; i++) s += +d12[i] * (i % 2 ? 3 : 1); return (10 - s % 10) % 10; }
 function mcCatName(k) { return (cats[k] && cats[k].n) || 'Otros'; }
 function mcCatOf(code) { for (var i = 0; i < MC_ORDER.length; i++) if (MC_PREF[MC_ORDER[i]] === code.slice(0, 4)) return MC_ORDER[i]; return ''; }
@@ -2867,28 +2645,11 @@ function mcResolve(raw, pref) {
   return { ok: false, msg: 'El código debe tener 8, 12 o 13 dígitos (tiene ' + d.length + ')' };
 }
 
-// ── Lista ──
-function mcRender() {
-  var box = document.getElementById('mcList'); if (!box) return;
-  mcHeadRender();
-  var all = mcLoad();
-  var sb = document.getElementById('mcSearchBox'); sb.hidden = all.length < 4;
-  document.getElementById('mcShareList').disabled = !all.length;
-  if (!all.length) {
-    box.innerHTML = '<div class="mc-empty"><div class="mc-empty-ic">' + MC_SVG.barcode + '</div><b>Aún no tienes códigos guardados</b>' +
-      '<span>Genera el código de barras con el SKU, guárdalo una vez y luego muéstralo en caja con un toque.</span></div>';
-    return;
-  }
-  var q = (document.getElementById('mcSearch').value || '').trim();
-  var list = mcFilter(all, q);
-  if (!list.length) { box.innerHTML = '<div class="mc-none">No hay resultados para “' + mcEsc(q) + '”.</div>'; return; }
-  box.innerHTML = mcGroupsHtml(list, 'mcOpenView', '', mcVista() === 'libreta');
-}
 function mcFilter(list, q) {
   q = (q || '').trim().toLowerCase();
   return list.filter(function (it) { return !q || (it.desc + ' ' + (it.note || '') + ' ' + it.code + ' ' + mcLinea(it)).toLowerCase().indexOf(q) >= 0; });
 }
-function mcGroupsHtml(list, fn, first, lib) {
+function mcGroupsHtml(list, first) {
   var groups = {};
   var favs = list.filter(function (it) { return it.fav; });
   list = list.filter(function (it) { return !it.fav; });
@@ -2896,25 +2657,12 @@ function mcGroupsHtml(list, fn, first, lib) {
   var keys = MC_ORDER.filter(function (k) { return groups[k]; }); if (groups['']) keys.push('');
   if (first && groups[first]) keys = [first].concat(keys.filter(function (k) { return k !== first; }));
   var multi = keys.length > 1 || favs.length > 0, h = '';
-  var view = fn === 'mcOpenView';
-  var star = function (it) {
-    if (!view) return it.fav ? '<span class="mc-fav on" aria-hidden="true">★</span>' : '';
-    return '<span class="mc-fav' + (it.fav ? ' on' : '') + '" role="button" tabindex="0" aria-label="' + (it.fav ? 'Quitar de favoritos' : 'Marcar como favorito') + '" onclick="event.stopPropagation();mcFavToggle(\'' + it.id + '\')">' + (it.fav ? '★' : '☆') + '</span>';
-  };
-  var card = function (it) {
-    return '<button type="button" class="mc-lc" onclick="mcOpenView(\'' + it.id + '\')" aria-label="' + mcEsc((it.desc || 'Producto') + ', código ' + it.code) + '">' + star(it) +
-      buildBarcode(it.code) + '<code>' + it.code + '</code><b>' + mcEsc(it.desc || 'Sin descripción') + '</b>' +
-      (it.precio ? '<span class="mc-lc-pr">' + mcPrecioTxt(it.precio, true) + '</span>' : '') + '</button>';
-  };
-  var wrap = function (items) { return lib ? '<div class="mc-lib">' + items.map(card).join('') + '</div>' : '<div class="mc-rows">' + items.map(row).join('') + '</div>'; };
   var row = function (it) {
-    var inner = star(it) + '<span class="mc-tx"><b>' + mcEsc(it.desc || 'Sin descripción') + '</b>' +
-      (it.note ? '<small>' + mcEsc(it.note) + '</small>' : '') + '<code>SKU ' + it.code.slice(4, 12) + '</code></span>' +
-      (it.precio ? '<span class="mc-pr">' + mcPrecioTxt(it.precio, false) + '</span>' : '') + (fn === 'mcOpenView' ? MC_SVG.chev : MC_SVG.add);
-    if (fn !== 'mcOpenView') return '<button type="button" class="mc-row" onclick="' + fn + '(\'' + it.id + '\')">' + inner + '</button>';
-    return '<div class="mc-sw"><button type="button" class="mc-sw-del" tabindex="-1" onclick="mcSwDel(\'' + it.id + '\')">' + MC_SVG.trash + 'Eliminar</button>' +
-      '<button type="button" class="mc-row" onclick="mcRowTap(this, \'' + it.id + '\')">' + inner + '</button></div>';
+    return '<button type="button" class="mc-row" onclick="mcPickSel(\'' + it.id + '\')">' + (it.fav ? '<span class="mc-fav on" aria-hidden="true">★</span>' : '') +
+      '<span class="mc-tx"><b>' + mcEsc(it.desc || 'Sin descripción') + '</b>' + (it.note ? '<small>' + mcEsc(it.note) + '</small>' : '') + '<code>SKU ' + it.code.slice(4, 12) + '</code></span>' +
+      (it.precio ? '<span class="mc-pr">' + mcPrecioTxt(it.precio, false) + '</span>' : '') + MC_SVG.add + '</button>';
   };
+  var wrap = function (items) { return '<div class="mc-rows">' + items.map(row).join('') + '</div>'; };
   var bySize = function (a, b) { return (mcSize(a.desc) || 999) - (mcSize(b.desc) || 999) || (a.desc || '').localeCompare(b.desc || '', 'es', { sensitivity: 'base', numeric: true }); };
   if (favs.length) h += '<div class="mc-grp mc-grp-fav"><div class="mc-grp-h mc-fav-h"><span class="mc-fav-ic" aria-hidden="true">★</span><span>Favoritos</span></div>' + wrap(favs.sort(bySize)) + '</div>';
   keys.forEach(function (k) {
@@ -2933,60 +2681,11 @@ function mcGroupsHtml(list, fn, first, lib) {
   return h;
 }
 
-// ── Deslizar una fila a la izquierda muestra "Eliminar" ──
-var MC_SW = 92;
-function mcSwSet(r, open) {
-  if (open) mcSwCloseAll(r);
-  r.classList.toggle('sw-open', open);
-  r.style.transform = open ? 'translateX(-' + MC_SW + 'px)' : '';
-}
-function mcSwCloseAll(except) {
-  var os = document.querySelectorAll('#mcList .mc-row.sw-open'), n = 0;
-  for (var i = 0; i < os.length; i++) if (os[i] !== except) { mcSwSet(os[i], false); n++; }
-  return n > 0;
-}
-function mcRowTap(el, id) {
-  if (el._swiped) return;
-  if (el.classList.contains('sw-open')) { mcSwSet(el, false); return; }
-  if (mcSwCloseAll()) return;
-  mcOpenView(id);
-}
-function mcSwDel(id) {
-  var it = mcLoad().filter(function (x) { return x.id === id; })[0];
-  mcSave(mcLoad().filter(function (x) { return x.id !== id; }));
-  mcRender(); mcToast(it && it.desc ? '“' + it.desc + '” eliminado' : 'Código eliminado');
-}
-(function () {
-  var st = null;
-  document.addEventListener('touchstart', function (e) {
-    var r = e.target.closest && e.target.closest('#mcList .mc-row');
-    if (!r) { if (!(e.target.closest && e.target.closest('.mc-sw-del'))) mcSwCloseAll(); st = null; return; }
-    st = { r: r, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, open: r.classList.contains('sw-open'), dir: null };
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (!st) return;
-    var dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
-    if (!st.dir) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; st.dir = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v'; if (st.dir === 'h') st.r.style.transition = 'none'; }
-    if (st.dir !== 'h') return;
-    st.dx = dx;
-    st.r.style.transform = 'translateX(' + Math.min(0, Math.max(-MC_SW - 30, (st.open ? -MC_SW : 0) + dx)) + 'px)';
-  }, { passive: true });
-  document.addEventListener('touchend', function () {
-    if (!st) return;
-    var r = st.r; r.style.transition = '';
-    if (st.dir === 'h') {
-      mcSwSet(r, (st.open ? -MC_SW : 0) + st.dx < -MC_SW / 2);
-      r._swiped = true; setTimeout(function () { r._swiped = false; }, 400);
-    }
-    st = null;
-  });
-})();
-
 // ── Agregar producto a la ventana de Códigos ──
 function mcPickOpen() {
   var all = mcLoad();
   var h = mcTop('Agregar producto') + '<div class="cli-body mc-form">' +
-    '<button type="button" class="mc-new" onclick="mcOpenForm(null, true)">' + MC_SVG.plus + 'Nuevo código</button>' +
+    '<button type="button" class="mc-new" onclick="mcOpenForm()">' + MC_SVG.plus + 'Nuevo código</button>' +
     '<div class="mc-search" id="mcPickBox"' + (all.length < 4 ? ' hidden' : '') + '>' + MC_SVG.search + '<input id="mcPickQ" type="search" placeholder="Buscar modelo o SKU" autocomplete="off" oninput="mcPickRender()"></div>' +
     '<div id="mcPickList" class="mc-pick"></div></div>';
   mcSheet(h);
@@ -3001,7 +2700,7 @@ function mcPickRender() {
     return;
   }
   var q = document.getElementById('mcPickQ').value, list = mcFilter(all, q);
-  box.innerHTML = list.length ? mcGroupsHtml(list, 'mcPickSel', catActual) : '<div class="mc-none">No hay resultados para “' + mcEsc(q.trim()) + '”.</div>';
+  box.innerHTML = list.length ? mcGroupsHtml(list, catActual) : '<div class="mc-none">No hay resultados para “' + mcEsc(q.trim()) + '”.</div>';
 }
 function mcPickSel(id) {
   var it = mcLoad().filter(function (x) { return x.id === id; })[0]; if (!it) return;
@@ -3022,33 +2721,10 @@ function mcSheet(html) {
   document.documentElement.classList.add('cli-lock');
   return ov;
 }
-// v3.44 · Mis productos en su propia ventana (como EG gratis)
-function mpPanel() {
-  var p = document.getElementById('mpPanel'); if (p) return p;
-  p = document.createElement('div'); p.id = 'mpPanel'; p.className = 'cli mp-panel'; p.hidden = true;
-  p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', 'Mis productos');
-  p.innerHTML = '<div class="cli-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mpCerrar()">' + CLI_ICO.x + '</button><span class="cli-sp"></span></div><div class="cli-body mp-body"></div>';
-  var v = document.getElementById('viewCodigos'); v.style.display = 'block';
-  p.querySelector('.mp-body').appendChild(v);
-  document.body.appendChild(p);
-  return p;
-}
-function mpAbierto() { var p = document.getElementById('mpPanel'); return !!(p && !p.hidden); }
-function mpAbrir() {
-  var p = mpPanel(); mcRender(); p.hidden = false;
-  p.querySelector('.mp-body').scrollTop = 0;
-  document.documentElement.classList.add('cli-lock');
-}
-function mpCerrar() {
-  var p = document.getElementById('mpPanel'); if (p) p.hidden = true;
-  var sh = document.getElementById('mcSheet');
-  if (!sh || sh.hidden) document.documentElement.classList.remove('cli-lock');
-  mcChipUpd();
-}
 function mcClose() {
   var ov = document.getElementById('mcSheet'); if (ov) ov.hidden = true;
-  if (!mpAbierto()) document.documentElement.classList.remove('cli-lock');
-  _mcForm = null; _mcViewBlob = null; _gn = null;
+  document.documentElement.classList.remove('cli-lock');
+  _mcForm = null;
 }
 function mcTop(title) {
   return '<div class="cli-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button><span class="mc-title">' + title + '</span><span class="cli-sp"></span></div>';
@@ -3065,130 +2741,31 @@ function mcSetChips(scope, k) {
   for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('active', cs[i].getAttribute('data-cat') === k);
 }
 
-// ── Ver código (para escanear en caja) ──
-function mcOpenView(id) {
-  var it = mcLoad().filter(function (x) { return x.id === id; })[0]; if (!it) return;
-  var h = mcTop('Código de barras') + '<div class="cli-body mc-view">' +
-    (it.cat ? '<span class="mc-cat chip" data-cat="' + it.cat + '">' + mcIcon(it.cat) + mcEsc(mcCatName(it.cat)) + ' · ' + mcEsc(mcLinea(it)) + '</span>' : '') +
-    '<h2 class="mc-vdesc">' + mcEsc(it.desc || 'Sin descripción') + '</h2>' + (it.note ? '<p class="mc-vnote">' + mcEsc(it.note) + '</p>' : '') +
-    '<div class="mc-vbc">' + buildBarcode(it.code) + bcCopyBtn(it.code) + '</div>' +
-    '<div class="mc-vsku">SKU <b>' + it.code.slice(4, 12) + '</b> · Depto. <b>' + it.code.slice(0, 4) + '</b>' + (it.precio ? ' · <b class="mc-vpr">' + mcPrecioTxt(it.precio, true) + '</b>' : '') + '</div>' +
-    '<div class="mc-acts">' +
-    '<button type="button" class="mc-act" onclick="mcOpenForm(\'' + it.id + '\')"><span class="ic">' + MC_SVG.edit + '</span>Editar</button>' +
-    '<button type="button" class="mc-act" onclick="mcShareImg(\'' + it.id + '\')"><span class="ic">' + MC_SVG.share + '</span>Imagen</button>' +
-    '<button type="button" class="mc-act mc-act-del" id="mcDel" onclick="mcDelete(\'' + it.id + '\')"><span class="ic">' + MC_SVG.trash + '</span>Eliminar</button>' +
-    '</div></div><div class="cli-foot mc-foot">' +
-    '<button type="button" class="mc-b2 mc-close" onclick="mcClose()">Cerrar</button>' +
-    '<button type="button" class="mc-b1 mc-sell" onclick="vgStart(\'' + it.id + '\')">' + VG_SVG.sell + 'Vender este producto</button></div>';
-  mcSheet(h);
-  _mcViewBlob = null;
-  mcImage(it, function (b) { _mcViewBlob = b; });
-}
-function mcDelete(id) {
-  var b = document.getElementById('mcDel');
-  if (!b.classList.contains('arm')) {
-    b.classList.add('arm'); b.lastChild.textContent = '¿Eliminar?';
-    clearTimeout(_mcDelTimer); _mcDelTimer = setTimeout(function () { if (b) { b.classList.remove('arm'); b.lastChild.textContent = 'Eliminar'; } }, 3000);
-    return;
-  }
-  mcSave(mcLoad().filter(function (x) { return x.id !== id; }));
-  mcClose(); mcRender(); mcToast('Código eliminado');
-}
-
-// ── Imagen descargable (descripción + código de barras) ──
-function mcBits(code) {
-  var L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],
-      G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'],
-      R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'],
-      P = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
-  var d = code.split(''), par = P[+d[0]], bits = '101', i;
-  for (i = 0; i < 6; i++) bits += (par[i] === 'L' ? L : G)[+d[i + 1]];
-  bits += '01010';
-  for (i = 7; i < 13; i++) bits += R[+d[i]];
-  return bits + '101';
-}
-function mcWrap(ctx, text, maxW, maxLines) {
-  var words = String(text).split(/\s+/), lines = [], cur = '';
-  words.forEach(function (w) {
-    var t = cur ? cur + ' ' + w : w;
-    if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
-  });
-  if (cur) lines.push(cur);
-  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
-  return lines;
-}
-function mcImage(it, cb) {
-  try {
-    var W = 1080, PAD = 72, M = 9, BH = 320, font = '-apple-system, "Segoe UI", system-ui, Roboto, Arial, sans-serif';
-    var c = document.createElement('canvas'), x = c.getContext('2d');
-    x.font = '800 54px ' + font;
-    var tl = mcWrap(x, it.desc || 'Código ' + it.code, W - PAD * 2, 3);
-    x.font = '500 36px ' + font;
-    var nl = it.note ? mcWrap(x, it.note, W - PAD * 2, 2) : [];
-    var H = PAD + tl.length * 66 + (nl.length ? 12 + nl.length * 46 : 0) + 48 + BH + 84 + 52 + PAD;
-    c.width = W; c.height = H;
-    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-    var y = PAD;
-    x.fillStyle = '#16162c'; x.textBaseline = 'top'; x.textAlign = 'center';
-    x.font = '800 54px ' + font; tl.forEach(function (l) { x.fillText(l, W / 2, y); y += 66; });
-    if (nl.length) { y += 12; x.fillStyle = '#5d6178'; x.font = '500 36px ' + font; nl.forEach(function (l) { x.fillText(l, W / 2, y); y += 46; }); }
-    y += 48;
-    var bits = mcBits(it.code), bx = Math.round((W - bits.length * M) / 2);
-    x.fillStyle = '#000';
-    for (var i = 0; i < bits.length; i++) if (bits[i] === '1') x.fillRect(bx + i * M, y, M, BH);
-    y += BH + 20;
-    x.font = '600 52px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    x.fillText(it.code.split('').join(' '), W / 2, y);
-    y += 74;
-    x.fillStyle = '#6e7189'; x.font = '600 30px ' + font;
-    x.fillText('SKU ' + it.code.slice(4, 12) + '  ·  Depto. ' + it.code.slice(0, 4), W / 2, y);
-    c.toBlob(function (b) { cb(b); }, 'image/png');
-  } catch (e) { cb(null); }
-}
-function mcShareImg(id) {
-  var it = mcLoad().filter(function (x) { return x.id === id; })[0]; if (!it) return;
-  function go(blob) {
-    if (!blob) { mcToast('No se pudo crear la imagen'); return; }
-    var name = 'codigo-' + it.code + '.png', file = null;
-    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: it.desc || it.code }).catch(function () {});
-      return;
-    }
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    mcToast('Imagen descargada');
-  }
-  if (_mcViewBlob) go(_mcViewBlob); else mcImage(it, go);
-}
-
-// ── Crear / editar ──
-function mcOpenForm(id, fromPick) {
-  var it = id ? mcLoad().filter(function (x) { return x.id === id; })[0] : null;
-  var cat = it ? (it.cat || '') : (catActual && MC_PREF[catActual] ? catActual : '');
-  _mcForm = { id: it ? it.id : null, cat: cat, pref: '', userCat: !!it, fromPick: !!fromPick };
-  var h = mcTop(it ? 'Editar código' : 'Nuevo código') + '<div class="cli-body mc-form">' +
+// ── Nuevo código (desde «Producto»: se guarda y se agrega a la venta) ──
+function mcOpenForm() {
+  var cat = catActual && MC_PREF[catActual] ? catActual : '';
+  _mcForm = { cat: cat, userCat: false };
+  var h = mcTop('Nuevo código') + '<div class="cli-body mc-form">' +
     '<label class="mc-lbl" for="mcCode">SKU o código <small id="mcCount"></small></label>' +
-    '<input id="mcCode" class="mc-in mc-in-code" inputmode="numeric" autocomplete="off" placeholder="8 o 13 dígitos" value="' + (it ? it.code : '') + '" oninput="mcFormUpd()">' +
+    '<input id="mcCode" class="mc-in mc-in-code" inputmode="numeric" autocomplete="off" placeholder="8 o 13 dígitos" oninput="mcFormUpd()">' +
     '<div id="mcDepBox"><div class="mc-lbl">Departamento <small id="mcPrefLbl"></small></div>' +
     '<div class="chips-row mc-chips">' + mcChips(cat, 'mcFormCat') + '</div>' +
     '<div class="mc-otro"><label for="mcPref">¿Otro departamento? Prefijo</label><input id="mcPref" class="mc-in" inputmode="numeric" maxlength="4" placeholder="0000" oninput="mcFormUpd()"></div></div>' +
     '<div id="mcPrev" class="mc-prev"></div>' +
     '<label class="mc-lbl" for="mcDesc">Descripción</label>' +
-    '<input id="mcDesc" class="mc-in" maxlength="80" placeholder="Ej: TV Samsung 55&quot; QLED Q7F" value="' + mcEsc(it ? it.desc : '') + '" oninput="mcLineaUpd()">' +
+    '<input id="mcDesc" class="mc-in" maxlength="80" placeholder="Ej: TV Samsung 55&quot; QLED Q7F" oninput="mcLineaUpd()">' +
     '<label class="mc-lbl" for="mcLinea">Línea <small id="mcLineaHint"></small></label>' +
-    '<input id="mcLinea" class="mc-in" maxlength="40" list="mcLineaList" autocomplete="off" placeholder="Automática" value="' + mcEsc(it ? (it.linea || '') : '') + '" oninput="mcLineaUpd()"><datalist id="mcLineaList"></datalist>' +
+    '<input id="mcLinea" class="mc-in" maxlength="40" list="mcLineaList" autocomplete="off" placeholder="Automática" oninput="mcLineaUpd()"><datalist id="mcLineaList"></datalist>' +
     '<label class="mc-lbl" for="mcNote">Nota <small>opcional</small></label>' +
-    '<input id="mcNote" class="mc-in" maxlength="80" placeholder="Ej: color negro, en exhibición" value="' + mcEsc(it ? it.note : '') + '">' +
+    '<input id="mcNote" class="mc-in" maxlength="80" placeholder="Ej: color negro, en exhibición">' +
     '<label class="mc-lbl" for="mcPrecio">Precio <small>opcional</small></label>' +
-    '<div class="mc-prw"><span>S/</span><input id="mcPrecio" class="mc-in" inputmode="decimal" autocomplete="off" placeholder="Ej: 1599" value="' + (it && it.precio ? it.precio : '') + '"></div>' +
+    '<div class="mc-prw"><span>S/</span><input id="mcPrecio" class="mc-in" inputmode="decimal" autocomplete="off" placeholder="Ej: 1599"></div>' +
     '<label class="mc-favsw" for="mcFav"><span class="mc-fav-ic" aria-hidden="true">★</span><span class="t"><b>Favorito</b><small>Aparece primero en tu lista</small></span>' +
-    '<input type="checkbox" id="mcFav" role="switch"' + (it && it.fav ? ' checked' : '') + '><span class="sw" aria-hidden="true"></span></label>' +
+    '<input type="checkbox" id="mcFav" role="switch"><span class="sw" aria-hidden="true"></span></label>' +
     '</div><div class="cli-foot"><button type="button" class="mc-b1 mc-wide" id="mcSaveBtn" onclick="mcFormSave()">' + MC_SVG.check + 'Guardar</button></div>';
   mcSheet(h);
   mcFormUpd();
-  if (!it) setTimeout(function () { var i = document.getElementById('mcCode'); if (i) i.focus(); }, 60);
+  setTimeout(function () { var i = document.getElementById('mcCode'); if (i) i.focus(); }, 60);
 }
 function mcFormCat(k) {
   if (!_mcForm) return;
@@ -3211,7 +2788,7 @@ function mcFormUpd() {
   btn.disabled = !r.ok;
   if (!r.ok) { pv.innerHTML = d.length ? '<div class="mc-msg">' + mcEsc(r.msg) + '</div>' : ''; mcLineaUpd(); return; }
   if (!otro && r.how !== 'sku' && !_mcForm.userCat) { var k = mcCatOf(r.code); if (k !== _mcForm.cat) { _mcForm.cat = k; mcSetChips('#mcDepBox', k); } }
-  var dup = mcLoad().filter(function (x) { return x.code === r.code && x.id !== _mcForm.id; })[0];
+  var dup = mcLoad().filter(function (x) { return x.code === r.code; })[0];
   pv.innerHTML = '<div class="mc-parts"><div class="p"><b>' + r.code.slice(0, 4) + '</b><span>Depto.</span></div><div class="s"><b>' + r.code.slice(4, 12) + '</b><span>SKU</span></div><div class="c"><b>' + r.code[12] + '</b><span>Verificador</span></div></div>' +
     '<div class="mc-pbc">' + buildBarcode(r.code) + '</div>' +
     (dup ? '<div class="mc-msg warn">Ya lo tienes guardado como “' + mcEsc(dup.desc || dup.code) + '”. Se actualizará.</div>' : '');
@@ -3221,195 +2798,29 @@ function mcFormSave() {
   if (!_mcForm || !_mcForm.res || !_mcForm.res.ok) return;
   var code = _mcForm.res.code, all = mcLoad();
   var desc = document.getElementById('mcDesc').value.trim(), note = document.getElementById('mcNote').value.trim(), linea = document.getElementById('mcLinea').value.trim();
-  var dup = all.filter(function (x) { return x.code === code && x.id !== _mcForm.id; })[0];
-  var target = _mcForm.id ? all.filter(function (x) { return x.id === _mcForm.id; })[0] : dup;
-  if (_mcForm.id && dup) all = all.filter(function (x) { return x !== dup; });
   var cat = _mcForm.cat || mcCatOf(code), precio = mcPrecioLeer('mcPrecio'), fav = document.getElementById('mcFav').checked;
-  if (target) { target.code = code; target.desc = desc; target.note = note; target.cat = cat; target.linea = linea; target.ts = Date.now(); }
-  else { target = null; all.push({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: code, desc: desc, note: note, cat: cat, linea: linea, ts: Date.now() }); }
-  var obj = target || all[all.length - 1];
+  var obj = all.filter(function (x) { return x.code === code; })[0];   // si ya estaba guardado, se actualiza
+  if (obj) { obj.desc = desc; obj.note = note; obj.cat = cat; obj.linea = linea; obj.ts = Date.now(); }
+  else { obj = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: code, desc: desc, note: note, cat: cat, linea: linea, ts: Date.now() }; all.push(obj); }
   if (precio) obj.precio = precio; else delete obj.precio;
   if (fav) obj.fav = true; else delete obj.fav;
   mcSave(all);
-  var id = (target || all[all.length - 1]).id;
-  mcRender();
-  if (_mcForm.fromPick) { mcToast('Producto agregado'); mcPickSel(id); return; }
-  mcToast(target ? 'Código actualizado' : 'Código guardado');
-  mcOpenView(id);
-}
-
-// ── Generar código de barra con SKU (desde la pantalla principal de Tienda) ──
-// SKU de 8 dígitos + departamento (prefijo) → EAN-13 con su dígito verificador. Se puede guardar en Mis productos o descartar.
-var _gn = null;
-function gnOpen() {
-  var cat = catActual && MC_PREF[catActual] ? catActual : '';
-  _gn = { cat: cat, userCat: false, res: null, saved: 0 };
-  var h = mcTop('Generar código de barra') + '<div class="cli-body mc-form">' +
-    '<label class="mc-lbl" for="gnCode">SKU o código <small id="gnCount"></small></label>' +
-    '<input id="gnCode" class="mc-in mc-in-code" inputmode="numeric" autocomplete="off" placeholder="8 o 13 dígitos" oninput="gnUpd()">' +
-    '<div id="gnDep"><div class="mc-lbl">Departamento <small id="gnPrefLbl"></small></div>' +
-    '<div class="chips-row mc-chips">' + mcChips(cat, 'gnCat') + '</div>' +
-    '<div class="mc-otro"><label for="gnPref">¿Otro departamento? Prefijo</label><input id="gnPref" class="mc-in" inputmode="numeric" maxlength="4" placeholder="0000" oninput="gnUpd()"></div></div>' +
-    '<div id="gnPrev" class="mc-prev"></div>' +
-    '<div id="gnMore" hidden><label class="mc-lbl" for="gnDesc">Descripción <small>opcional</small></label>' +
-    '<input id="gnDesc" class="mc-in" maxlength="80" placeholder="Ej: Parlante JBL Go 4">' +
-    '<label class="mc-lbl" for="gnPrecio">Precio <small>opcional</small></label>' +
-    '<div class="mc-prw"><span>S/</span><input id="gnPrecio" class="mc-in" inputmode="decimal" autocomplete="off" placeholder="Ej: 249"></div></div>' +
-    '<div id="gnMsg"></div>' +
-    '</div><div class="cli-foot gn-foot"><button type="button" class="mc-b2" id="gnDiscard" onclick="gnDiscard()">Descartar y generar otro</button>' +
-    '<button type="button" class="mc-b1" id="gnSave" onclick="gnSave()" disabled>' + MC_SVG.check + 'Guardar</button></div>';
-  mcSheet(h);
-  gnUpd();
-  setTimeout(function () { var i = document.getElementById('gnCode'); if (i) i.focus(); }, 60);
-}
-function gnCat(k) {
-  if (!_gn) return;
-  _gn.cat = _gn.cat === k ? '' : k; _gn.userCat = true;
-  document.getElementById('gnPref').value = '';
-  mcSetChips('#gnDep', _gn.cat);
-  gnUpd();
-}
-function gnUpd() {
-  if (!_gn) return;
-  var raw = document.getElementById('gnCode').value, d = raw.replace(/\D/g, '');
-  var otro = document.getElementById('gnPref').value.replace(/\D/g, '');
-  if (otro && _gn.cat) { _gn.cat = ''; mcSetChips('#gnDep', ''); }
-  var pref = otro.length === 4 ? otro : (_gn.cat ? MC_PREF[_gn.cat] : '');
-  document.getElementById('gnCount').textContent = d.length ? d.length + ' dígitos' : '';
-  document.getElementById('gnPrefLbl').textContent = d.length === 8 ? (pref ? 'Prefijo ' + pref : 'necesario para el SKU') : 'para ordenar tu lista';
-  var r = mcResolve(raw, pref); _gn.res = r;
-  var pv = document.getElementById('gnPrev'), btn = document.getElementById('gnSave'), more = document.getElementById('gnMore');
-  btn.disabled = !r.ok; more.hidden = !r.ok;
-  document.getElementById('gnMsg').innerHTML = '';
-  if (!r.ok) { pv.innerHTML = d.length ? '<div class="mc-msg">' + mcEsc(r.msg) + '</div>' : '<p class="gn-hint">Escribe el SKU de 8 dígitos, elige el departamento y se genera el código de barras.</p>'; return; }
-  if (!otro && r.how !== 'sku' && !_gn.userCat) { var k = mcCatOf(r.code); if (k !== _gn.cat) { _gn.cat = k; mcSetChips('#gnDep', k); } }
-  var dup = mcLoad().filter(function (x) { return x.code === r.code; })[0];
-  pv.innerHTML = '<div class="mc-parts"><div class="p"><b>' + r.code.slice(0, 4) + '</b><span>Depto.</span></div><div class="s"><b>' + r.code.slice(4, 12) + '</b><span>SKU</span></div><div class="c"><b>' + r.code[12] + '</b><span>Verificador</span></div></div>' +
-    '<div class="mc-pbc">' + buildBarcode(r.code) + bcCopyBtn(r.code) + '</div>' +
-    (dup ? '<div class="mc-msg warn">Ya lo tienes guardado como “' + mcEsc(dup.desc || dup.code) + '”. Si guardas, se actualiza.</div>' : '');
-}
-// Descartar: limpia el SKU y la descripción, mantiene el departamento elegido y deja el teclado listo
-function gnDiscard() {
-  if (!_gn) return;
-  document.getElementById('gnCode').value = ''; document.getElementById('gnDesc').value = ''; document.getElementById('gnPrecio').value = '';
-  document.getElementById('gnPref').value = ''; _gn.userCat = !!_gn.cat;
-  gnUpd();
-  var i = document.getElementById('gnCode'); if (i) i.focus();
-}
-function gnSave() {
-  if (!_gn || !_gn.res || !_gn.res.ok) return;
-  var code = _gn.res.code, all = mcLoad(), desc = document.getElementById('gnDesc').value.trim();
-  var cat = _gn.cat || mcCatOf(code);
-  var target = all.filter(function (x) { return x.code === code; })[0];
-  var precio = mcPrecioLeer('gnPrecio');
-  if (target) { if (desc) target.desc = desc; if (precio) target.precio = precio; target.cat = cat; target.ts = Date.now(); }
-  else { var nv = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: code, desc: desc, note: '', cat: cat, linea: '', ts: Date.now() }; if (precio) nv.precio = precio; all.push(nv); }
-  mcSave(all); mcRender();
-  _gn.saved++;
-  mcToast(target ? 'Código actualizado en Mis productos' : 'Guardado en Mis productos');
-  gnDiscard();
-  document.getElementById('gnMsg').innerHTML = '<p class="gn-ok">Guardado. Puedes generar otro.</p>';
-}
-
-// ── Importar / compartir lista ──
-function mcParse(text, pref) {
-  var ok = [], bad = [];
-  String(text || '').split(/\r?\n/).forEach(function (line, i) {
-    var l = line.trim(); if (!l || l[0] === '#') return;
-    var m = l.match(/^([\d\s.\-]+?)\s*(?:[,;\t]\s*(.*))?$/) || l.match(/^(\d{8}|\d{12,13})\s+(.+)$/);
-    if (!m) { bad.push(i + 1); return; }
-    var r = mcResolve(m[1], pref);
-    if (!r.ok) { bad.push(i + 1); return; }
-    var rest = (m[2] || '').trim(), desc = rest, note = '', cut = rest.indexOf(' | ');
-    if (cut >= 0) { desc = rest.slice(0, cut).trim(); note = rest.slice(cut + 3).trim(); }
-    ok.push({ code: r.code, desc: desc.slice(0, 80), note: note.slice(0, 80) });
-  });
-  return { ok: ok, bad: bad };
-}
-function mcOpenImport() {
-  _mcImport = { cat: '' };
-  var h = mcTop('Importar lista') + '<div class="cli-body mc-form">' +
-    '<p class="mc-help">Pega una línea por producto: <b>código, descripción</b>. Puede ser el código de 13 dígitos o el SKU de 8. Para agregar una nota, sepárala con <b>|</b>.</p>' +
-    '<textarea id="mcImpTxt" class="mc-in mc-ta" rows="7" placeholder="2018225079877, TV Samsung 55&quot; Crystal | negro&#10;37331699, Parlante JBL Go 4" oninput="mcImpUpd()"></textarea>' +
-    '<div id="mcImpDep" hidden><div class="mc-lbl">Departamento para los SKU de 8 dígitos</div><div class="chips-row mc-chips">' + mcChips('', 'mcImpCat') + '</div></div>' +
-    '<div id="mcImpRes" class="mc-impres"></div>' +
-    '</div><div class="cli-foot"><button type="button" class="mc-b1 mc-wide" id="mcImpBtn" onclick="mcImpSave()" disabled>' + MC_SVG.download + 'Importar</button></div>';
-  mcSheet(h);
-}
-function mcImpCat(k) { _mcImport.cat = _mcImport.cat === k ? '' : k; mcSetChips('#mcImpDep', _mcImport.cat); mcImpUpd(); }
-function mcImpUpd() {
-  var txt = document.getElementById('mcImpTxt').value;
-  var need = txt.split(/\r?\n/).some(function (l) { var m = l.trim().match(/^([\d\s.\-]+?)\s*(?:[,;\t]|$)/); return m && m[1].replace(/\D/g, '').length === 8; });
-  document.getElementById('mcImpDep').hidden = !need;
-  var p = mcParse(txt, _mcImport.cat ? MC_PREF[_mcImport.cat] : '');
-  _mcImport.parsed = p;
-  var btn = document.getElementById('mcImpBtn');
-  btn.disabled = !p.ok.length;
-  btn.lastChild.textContent = p.ok.length ? 'Importar ' + p.ok.length + (p.ok.length === 1 ? ' código' : ' códigos') : 'Importar';
-  var r = '';
-  if (p.ok.length) r += '<div class="mc-msg ok">' + p.ok.length + (p.ok.length === 1 ? ' código listo' : ' códigos listos') + '</div>';
-  if (p.bad.length) r += '<div class="mc-msg">' + (p.bad.length === 1 ? 'Revisa la línea ' : 'Revisa las líneas ') + p.bad.slice(0, 8).join(', ') + (p.bad.length > 8 ? '…' : '') +
-    (need && !_mcImport.cat ? ' · elige el departamento para los SKU de 8 dígitos' : '') + '</div>';
-  document.getElementById('mcImpRes').innerHTML = r;
-}
-function mcImpSave() {
-  var p = _mcImport.parsed; if (!p || !p.ok.length) return;
-  var all = mcLoad(), nuevos = 0, act = 0;
-  p.ok.forEach(function (n, i) {
-    var ex = all.filter(function (x) { return x.code === n.code; })[0];
-    if (ex) { if (n.desc) ex.desc = n.desc; if (n.note) ex.note = n.note; ex.ts = Date.now(); act++; }
-    else { all.push({ id: 'c' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5), code: n.code, desc: n.desc, note: n.note, cat: mcCatOf(n.code) || (_mcImport.cat || ''), ts: Date.now() }); nuevos++; }
-  });
-  mcSave(all); mcClose(); mcRender();
-  mcToast((nuevos ? nuevos + ' agregados' : '') + (nuevos && act ? ' · ' : '') + (act ? act + ' actualizados' : ''));
-}
-function mcShareList() {
-  var all = mcLoad(); if (!all.length) return;
-  var lines = ['# Mis productos · ' + all.length + (all.length === 1 ? ' producto' : ' productos')];
-  MC_ORDER.concat(['']).forEach(function (k) {
-    all.filter(function (x) { return (x.cat || '') === k; }).forEach(function (x) {
-      lines.push(x.code + ', ' + (x.desc || '') + (x.note ? ' | ' + x.note : ''));
-    });
-  });
-  var text = lines.join('\n');
-  if (navigator.share) { navigator.share({ title: 'Mis productos', text: text }).catch(function () {}); return; }
-  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { mcToast('Lista copiada'); }, function () { mcToast('No se pudo copiar'); });
+  mcToast('Producto agregado');
+  mcPickSel(obj.id);
 }
 
 var MC_SVG = (function () {
   function s(p, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   return {
     barcode: s('<path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/>', 30),
-    chev: '<svg class="mc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     plus: s('<path d="M12 5v14M5 12h14"/>', 20),
     add: '<span class="mc-go">' + s('<path d="M12 5v14M5 12h14"/>', 16) + '</span>',
-    edit: s('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),
-    trash: s('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
-    share: s('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
-    download: s('<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>'),
     check: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20),
     search: s('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>')
   };
 })();
 
-function mcHeadRender() {
-  var h = document.getElementById('mcHead'); if (!h) return;
-  var n = mcLoad().length;
-  var cnt = n ? n + (n === 1 ? ' modelo' : ' modelos') : 'Aún sin modelos';
-  h.innerHTML = '<div class="mc-hd"><span class="mc-mono mc-mono-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M11 5v14M15 5v14M18 5v14M21 5v14" stroke-width="1.6"/><path d="M9 5v14M16.5 5v14" stroke-width="2.6"/></svg></span>' +
-    '<div class="mc-hd-t"><b>Mis productos</b><small>' + cnt + '</small></div>' +
-    '</div><div class="gn-row"><button type="button" class="gn-btn" id="gnBtn" onclick="gnOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M3 5v14M6.5 5v14M10 5v14M13.5 5v14M17 5v8" stroke-width="1.6"/><path d="M8.2 5v14M15.2 5v8" stroke-width="2.6"/><path d="M18 18h4M20 16v4" stroke-width="2"/></svg><span>Generar código de barra con sku</span></button></div>' +
-    (n ? '<div class="mc-vt" role="group" aria-label="Ver como">' +
-      '<button type="button" class="' + (mcVista() === 'lista' ? 'on' : '') + '" aria-pressed="' + (mcVista() === 'lista') + '" onclick="mcSetVista(\'lista\')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lista</button>' +
-      '<button type="button" class="' + (mcVista() === 'libreta' ? 'on' : '') + '" aria-pressed="' + (mcVista() === 'libreta') + '" onclick="mcSetVista(\'libreta\')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke-width="2"/></svg>Libreta</button></div>' : '');
-}
-// v3.40 · Libreta: tus productos como etiquetas (código de barras, código y descripción)
-function mcVista() {
-  var v = safeGet('eg_mc_vista');
-  return v === 'libreta' ? v : 'lista';
-}
-function mcSetVista(v) { safeSet('eg_mc_vista', v); mcRender(); }
-// v3.41 · precio y favoritos en Mis productos
+// v3.41 · precio de los productos guardados
 function mcPrecioTxt(v, dec) {
   var n = +v; if (!(n > 0)) return '';
   var f = fmtEn(dec || n % 1 ? 2 : 0);
@@ -3419,12 +2830,6 @@ function mcPrecioLeer(id) {
   var e = document.getElementById(id); if (!e) return undefined;
   var n = parseFloat((e.value || '').replace(/[^\d.]/g, ''));
   return n > 0 ? Math.round(n * 100) / 100 : undefined;
-}
-function mcFavToggle(id) {
-  var all = mcLoad(), it = all.filter(function (x) { return x.id === id; })[0]; if (!it) return;
-  it.fav = !it.fav; if (!it.fav) delete it.fav;
-  mcSave(all); mcRender();
-  mcToast(it.fav ? 'Agregado a favoritos' : 'Quitado de favoritos');
 }
 var PF_SVG = (function () {
   function s(p, w, sw) { return '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -3500,16 +2905,11 @@ function vtBc(idx, prev) {
   var v = _bcVenta[idx]; if (!v) return null;
   return { precio: v.precio, eg: v.eg, cup: v.cup, d: v.d, tipo: v.tipo, l: v.l, prod: _bcProd ? _bcProd.desc : '', pr: prev || _bcPromo, prev: !!prev && prev !== _bcPromo };
 }
-function vtVg() {
-  var s = _vg.sel, eg = s && s !== 'none', ps = vgPromos(), pr = _vg.promo !== null && _vg.promo >= 0 ? ps[_vg.promo] : null;
-  return { precio: _vg.precio, eg: eg ? s.eg : 0, cup: eg ? s.cup : 0, d: eg ? s.pl.d : 0, tipo: _vg.selTipo || '', l: eg ? s.pl.l : '', prod: _vg.it.desc, pr: pr, prev: false };
-}
 function prPrev() { if (_prIdx < 0 || _prOpen < 0) return null; return promosIdx(_prIdx)[_prOpen] || null; }
 function vtToggle() {
   _vtOpen = !_vtOpen;
   var a = document.getElementById('bcVt'); if (a && _bcIdxOpen >= 0) a.innerHTML = vtHtml(vtBc(_bcIdxOpen));
   var b = document.getElementById('prVt'); if (b) b.innerHTML = vtHtml(vtBc(_prIdx, prPrev()));
-  var c = document.getElementById('vgVt'); if (c && _vg) c.innerHTML = vtHtml(vtVg());
 }
 function prVal(pr) { return pr && pr.precio > 0 ? pr.precio : 0; }
 function prAntes(pr, code) { return pr && pr.antes > 0 ? pr.antes : stPrecioCod(code); }
@@ -3901,173 +3301,7 @@ function hvIr(cat) {
   body.scrollTo({ top: y, behavior: 'smooth' });
 }
 
-// ═══ Vender desde Mis códigos: precio → Extra Garantía → promoción → códigos ═══
-var _vg = null;
-function vgPlanes(cat, precio) {
-  var c = cats[cat]; if (!c) return [];
-  return c.grupos.map(function (g) {
-    var rows = g.planes.map(function (pl) {
-      var eg = precio * pl.t, capped = !!(pl.maxEG && eg > pl.maxEG); if (capped) eg = pl.maxEG;
-      var cup = pl.d > 0 && (!pl.minCupon || precio > pl.minCupon) ? precio * pl.d : 0;
-      var anios = parseInt(pl.l, 10) || 1;
-      var bcs = pl.bc || [], egc = bcs[0], cupc = bcs.filter(function (x, i) { return i > 0 && /cup[oó]n/i.test(x.titulo); })[0];
-      return { pl: pl, eg: eg, capped: capped, cup: cup, total: precio - cup + eg, anios: anios, mes: (eg - cup) / (anios * 12), egc: egc, cupc: cup ? cupc : null };
-    });
-    var best = -1, min = Infinity;
-    rows.forEach(function (r, i) { if (r.mes <= min + 1e-9) { min = r.mes; best = i; } });
-    if (rows.length > 1) rows[best].best = true;
-    return { tipo: g.tipo, rows: rows.slice().reverse() };
-  });
-}
-function vgStart(id) {
-  var it = mcLoad().filter(function (x) { return x.id === id; })[0]; if (!it) return;
-  if (!it.cat || !cats[it.cat]) { mcToast('Elige el departamento de este producto'); mcOpenForm(it.id); return; }
-  _vg = { id: id, it: it, precio: 0, gi: 0, sel: null, promo: null, step: 1, done: {} };
-  vgRender();
-}
-function vgSteps() {
-  var hasPromo = _vg.sel && _vg.sel !== 'none' && vgPromos().length;
-  var names = hasPromo ? ['Plan', 'Promoción', 'Códigos'] : ['Plan', 'Códigos'];
-  var cur = _vg.step === 3 ? names.length : _vg.step;
-  var h = '<div class="vg-steps">';
-  names.forEach(function (n, i) {
-    var st = i + 1 < cur ? 'ok' : i + 1 === cur ? 'on' : '';
-    h += (i ? '<b></b>' : '') + '<span class="' + st + '"><i>' + (i + 1 < cur ? PF_SVG.check : i + 1) + '</i>' + n + '</span>';
-  });
-  return h + '</div>';
-}
-function vgTop(title) {
-  var back = _vg.step > 1;
-  return '<div class="cli-top"><button type="button" class="cli-x" aria-label="' + (back ? 'Atrás' : 'Cerrar') + '" onclick="' + (back ? 'vgBack()' : 'mcOpenView(\'' + _vg.id + '\')') + '">' +
-    (back ? VG_SVG.back : CLI_ICO.x) + '</button><span class="mc-title">' + title + '</span><span class="cli-sp"></span></div>';
-}
-function vgProd() {
-  var it = _vg.it;
-  return '<div class="vg-prod"><span class="ic chip" data-cat="' + it.cat + '">' + mcIcon(it.cat) + '</span><span><b>' + mcEsc(it.desc || 'Sin descripción') + '</b><code>' + it.code + '</code></span></div>';
-}
-function vgPromos() {
-  if (!_vg.sel || _vg.sel === 'none') return [];
-  return promosVigentes(_vg.it.cat, _vg.sel.anios, _vg.selTipo, _vg.precio, _vg.sel.eg - (_vg.sel.cup || 0));
-}
-function vgRender() {
-  var h;
-  if (_vg.step === 1) {
-    var last = _vg.it.lastPrice;
-    h = vgTop('Vender') + '<div class="cli-body mc-form">' + vgSteps() + vgProd() +
-      '<div class="vg-lbl"><label for="vgPrecio">Precio vigente del producto</label>' + (last ? '<button type="button" class="vg-last" onclick="vgUsarUltimo()">Usar S/ ' + cliMoney(last) + '</button>' : '') + '</div>' +
-      '<div class="vg-price"><span>S/</span><input id="vgPrecio" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + (_vg.precio ? cliMoney(_vg.precio) : '') + '" oninput="vgPrecioIn(this)"></div>' +
-      '<div id="vgPlans"></div></div><div class="cli-foot"><button type="button" class="mc-b1 mc-wide" id="vgNext" onclick="vgNext()" disabled>Continuar</button></div>';
-    mcSheet(h);
-    vgPlansRender();
-    if (!_vg.precio) setTimeout(function () { var i = document.getElementById('vgPrecio'); if (i && !last) i.focus(); }, 60);
-  } else if (_vg.step === 2) {
-    var ps = vgPromos();
-    h = vgTop('Vender') + '<div class="cli-body mc-form">' + vgSteps() +
-      '<span class="pv3-plan">' + CLI_ICO.shield16 + 'EG ' + mcEsc(_vg.selTipo) + ' · ' + _vg.sel.pl.l + '</span>' +
-      '<div class="vg-lbl" style="margin-top:14px">Con este plan, elige 1 <small>no acumulables</small></div><div class="vg-plans">';
-    ps.forEach(function (p, i) {
-      var on = _vg.promo === i;
-      h += '<button type="button" class="vg-pr' + (p.foto ? ' ft' : '') + (on ? ' on' : '') + '" onclick="vgPromo(' + i + ')"><span class="vg-rd">' + (on ? PF_SVG.check : '') + '</span>' + promoFoto(p, 'vg-primg') +
-        '<span class="pv2-tx"><span class="pv2-nm">' + mcEsc(p.nombre) + '</span><span class="pv2-pr"><b>' + prTxt(p, 'S/ ') + '</b>' + prTachado(p, p.codigos[_vg.it.cat]) + '</span>' + prStk(p.codigos[_vg.it.cat]) +
-        (p.cond ? '<span class="pv3-tg hoy">' + mcEsc(p.cond) + '</span>' : '') + '</span></button>';
-    });
-    h += '<button type="button" class="vg-pr vg-none' + (_vg.promo === -1 ? ' on' : '') + '" onclick="vgPromo(-1)"><span class="vg-rd">' + (_vg.promo === -1 ? PF_SVG.check : '') + '</span><span class="pv2-nm">Sin promoción</span></button></div></div>' +
-      '<div class="cli-foot"><div id="vgVt">' + vtHtml(vtVg()) + '</div><button type="button" class="mc-b1 mc-wide" onclick="vgGoCodes()"' + (_vg.promo === null ? ' disabled' : '') + '>Ver códigos para caja</button></div>';
-    mcSheet(h);
-    prStkCargar('.vg-plans', function () { if (_vg.step === 2) vgRender(); });
-  } else {
-    vgCodesRender();
-  }
-}
-function vgUsarUltimo() { var i = document.getElementById('vgPrecio'); i.value = cliMoney(_vg.it.lastPrice); vgPrecioIn(i); }
-function vgPrecioIn(el) {
-  var raw = el.value.replace(/[^0-9.]/g, ''), dots = raw.split('.');
-  if (dots.length > 2) raw = dots[0] + '.' + dots.slice(1).join('');
-  var parts = raw.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  el.value = raw ? parts.join('.') : '';
-  var v = parseFloat(raw);
-  _vg.precio = v > 0 ? v : 0;
-  _vg.sel = null; _vg.promo = null;
-  vgPlansRender();
-}
-function vgPlansRender() {
-  var box = document.getElementById('vgPlans'), btn = document.getElementById('vgNext'); if (!box) return;
-  if (!_vg.precio) { box.innerHTML = '<div class="vg-wait">Escribe el precio para ver los planes de Extra Garantía.</div>'; btn.disabled = true; btn.textContent = 'Continuar'; return; }
-  var gs = vgPlanes(_vg.it.cat, _vg.precio);
-  if (_vg.gi >= gs.length) _vg.gi = 0;
-  var h = '';
-  if (gs.length > 1) {
-    h += '<div class="pk-tabs vg-tabs" style="grid-template-columns:repeat(' + gs.length + ',minmax(0,1fr))">' +
-      gs.map(function (g, i) { return '<button type="button" class="pk-tab' + (i === _vg.gi ? ' on' : '') + '" onclick="vgTab(' + i + ')">' + g.tipo + ' · ' + g.rows.length + '</button>'; }).join('') + '</div>';
-  }
-  h += '<div class="vg-plans">';
-  gs[_vg.gi].rows.forEach(function (r, i) {
-    var on = _vg.sel && _vg.sel !== 'none' && _vg.selKey === _vg.gi + ':' + i;
-    h += '<button type="button" class="vg-plan' + (on ? ' on' : '') + '" onclick="vgPick(' + _vg.gi + ',' + i + ')"><span class="vg-rd">' + (on ? PF_SVG.check : '') + '</span>' +
-      '<span class="l"><span class="hd"><span class="pk-head">' + r.pl.l.toUpperCase() + ' · ' + p(r.pl.t) + '</span>' + (r.best ? '<span class="pk-tag pk-tag-best">Mejor valor</span>' : '') + '</span>' +
-      (r.cup ? '<span class="vg-sv">Ahorras S/ ' + cliMoney(r.cup) + ' (−' + p(r.pl.d) + ')</span>' : '<span class="vg-sv no">Sin cupón</span>') + '</span>' +
-      '<span class="r"><b>S/ ' + cliMoney(r.total) + '</b><small>EG S/ ' + cliMoney(r.eg) + (r.capped ? ' (máx)' : '') + '</small></span></button>';
-  });
-  var none = _vg.sel === 'none';
-  h += '<button type="button" class="vg-pr vg-none' + (none ? ' on' : '') + '" onclick="vgPick(-1)"><span class="vg-rd">' + (none ? PF_SVG.check : '') + '</span><span class="pv2-nm">Sin Extra Garantía</span></button></div>';
-  box.innerHTML = h + REF_NOTE;
-  btn.disabled = !_vg.sel;
-  btn.textContent = !_vg.sel ? 'Elige un plan' : none ? 'Continuar sin Extra Garantía' : 'Continuar · ' + _vg.sel.pl.l + ' · S/ ' + cliMoney(_vg.sel.total);
-}
-function vgTab(i) { _vg.gi = i; vgPlansRender(); }
-function vgPick(gi, i) {
-  if (gi < 0) { _vg.sel = 'none'; _vg.selKey = null; }
-  else { var g = vgPlanes(_vg.it.cat, _vg.precio)[gi]; _vg.sel = g.rows[i]; _vg.selTipo = g.tipo; _vg.selKey = gi + ':' + i; }
-  _vg.promo = null;
-  vgPlansRender();
-}
-function vgNext() {
-  if (!_vg.sel) return;
-  var all = mcLoad(), it = all.filter(function (x) { return x.id === _vg.id; })[0];
-  if (it) { it.lastPrice = _vg.precio; mcSave(all); _vg.it = it; }
-  _vg.step = vgPromos().length ? 2 : 3; _vg.done = {};
-  vgRender();
-}
-function vgPromo(i) { _vg.promo = i; vgRender(); }
-function vgGoCodes() { if (_vg.promo === null) return; _vg.step = 3; _vg.done = {}; vgRender(); }
-function vgBack() { _vg.step = _vg.step === 3 && vgPromos().length ? 2 : 1; vgRender(); }
-function vgCodes() {
-  var c = [], s = _vg.sel, ps = vgPromos();
-  if (s && s !== 'none') {
-    if (s.egc) c.push({ t: 'Extra Garantía', d: _vg.selTipo + ' ' + s.pl.l, code: s.egc.cod });
-    if (s.cupc) c.push({ t: s.cupc.titulo, d: 'Descuento por llevar la Extra Garantía', code: s.cupc.cod });
-  }
-  c.push({ t: 'Producto', d: _vg.it.desc || 'Sin descripción', code: _vg.it.code });
-  if (_vg.promo !== null && _vg.promo >= 0 && ps[_vg.promo]) { var pr = ps[_vg.promo]; c.push({ t: 'Promoción', d: pr.nombre + ' · ' + prTxt(pr, 'S/ '), code: pr.codigos[_vg.it.cat], pr: true }); }
-  return c;
-}
-function vgCodesRender() {
-  var h = vgTop('Códigos para caja') + '<div class="cli-body mc-form">' + vgSteps() + '<div class="vg-codes">';
-  vgCodes().forEach(function (c, i) {
-    var d = !!_vg.done[i];
-    h += '<button type="button" class="vg-code' + (c.pr ? ' vg-prc' : '') + (d ? ' done' : '') + '" onclick="vgDone(' + i + ')"><span class="h"><span class="n">' + (d ? PF_SVG.check : i + 1) + '</span><span><b>' + mcEsc(c.t) + '</b><small>' + mcEsc(c.d) + '</small></span>' + bcCopyBtn(c.code, true) + '</span>' +
-      '<span class="bcw">' + buildBarcode(c.code) + '</span></button>';
-  });
-  h += '</div><div class="vg-hint">Toca cada código después de escanearlo para marcarlo.</div>' + REF_NOTE + '</div>' +
-    '<div class="cli-foot"><div id="vgVt">' + vtHtml(vtVg()) + '</div><button type="button" class="mc-b1 mc-wide" onclick="vgFin()">' + VG_SVG.done + 'Nueva venta</button></div>';
-  var old = document.querySelector('#mcSheet .cli-body'), st = old && _vg.keep ? old.scrollTop : 0;
-  mcSheet(h);
-  var nb = document.querySelector('#mcSheet .cli-body'); if (nb) nb.scrollTop = st;
-  _vg.keep = false;
-}
-function vgDone(i) { _vg.done[i] = !_vg.done[i]; _vg.keep = true; vgCodesRender(); }
-function vgFin() { _vg = null; mcClose(); mcRender(); }
-var VG_SVG = (function () {
-  function s(p, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
-  return {
-    back: s('<path d="M15 6l-6 6 6 6"/>', 20),
-    sell: s('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>', 20),
-    done: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20)
-  };
-})();
-
 function switchMode(m){
-  if (m === 'codigos') { mpAbrir(); return; } // v3.44: Mis productos se abre como ventana
   var views = { fisica: 'viewFisica', virtual: 'viewVirtual' };
   var tabs = { fisica: 'modeFisica', virtual: 'modeVirtual' };
   if (!views[m]) m = 'fisica';
@@ -4080,25 +3314,13 @@ function switchMode(m){
   safeSet('eg_mode', m);
   updMini();
 }
-// Si dejan la app en Mis códigos y vuelven después de 5 minutos, regresa a Tienda
-(function () {
-  var oculto = 0;
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { oculto = Date.now(); return; }
-    if (oculto && Date.now() - oculto >= 5 * 60 * 1000 && mpAbierto()) {
-      mcClose(); mpCerrar(); window.scrollTo(0, 0);
-    }
-    oculto = 0;
-  });
-})();
-
 // Storage
 const FAV_KEY = 'eg_fav_cat';
 const LAST_KEY = 'eg_last_cat';
 function safeGet(k){ try{return localStorage.getItem(k);}catch(e){return null;} }
 function safeSet(k,v){ try{localStorage.setItem(k,v);}catch(e){} }
 function safeRemove(k){ try{localStorage.removeItem(k);}catch(e){} }
-safeRemove('eg_perfil');   // v3.85: una sola versión para todos (ya no se elige asesor o promotor)
+safeRemove('eg_perfil'); safeRemove('eg_mc_vista');   // datos de lo que ya no existe: perfil asesor/promotor (v3.85) y vista de Mis productos (v3.86)
 
 // Chip selection
 function applyCat(value, label, el) {
@@ -4272,8 +3494,8 @@ function buildBarcode(code) {
 
 // Splash: solo la primera vez que se abre la app
 window.addEventListener('load', function(){
-  mcChipUpd(); hvChipUpd();
-  var _modo = safeGet('eg_mode'); if (_modo === 'virtual') switchMode(_modo); // Mis códigos no se recuerda: siempre abre en Tienda
+  hvChipUpd();
+  var _modo = safeGet('eg_mode'); if (_modo === 'virtual') switchMode(_modo); // abre en la última pestaña usada (Tienda o Web)
   var sp = document.getElementById('splash');
   if (!sp || document.documentElement.classList.contains('sin-splash')) { if (sp) sp.remove(); return; }
   safeSet('eg_splash_visto', '1');
@@ -4286,7 +3508,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '3.85.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '3.86.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
