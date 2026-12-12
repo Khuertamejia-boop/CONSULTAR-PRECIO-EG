@@ -189,7 +189,7 @@ var PROMOS_EG = [
     foto: PR_FOTO.proy,
     codigos: { computo: '2044373317066', lineablanca: '2044373317066', consolas: '2031374318864', tv: '2031374318864', telefonia: '2031374318864' } },
   // Línea Blanca · noviembre 2026 · gratis según el plan
-  { nombre: 'Hervidor Practika', precio: 0, desde: '2026-11-04', hasta: '2026-11-30',
+  { nombre: 'Hervidor Practika', precio: 0, desde: '2026-11-04', hasta: '2026-12-31',   // reactivado en diciembre
     planes: { 'Reparación': [1, 2] }, cond: 'Con planes Reparación 1 y 2 años.',
     foto: PR_FOTO.hervidor,
     codigos: { lineablanca: '2003376208061' } },
