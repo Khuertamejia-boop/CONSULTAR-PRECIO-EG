@@ -684,6 +684,34 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-in input::placeholder{color:#6b7280}
 .st2-sc{flex:none;height:52px;padding:0 16px;border:0;border-radius:16px;background:#dbe7ff;color:#1d4ed8;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s}
 .st2-sc:active{transform:scale(.97)}
+/* v4.19 · Stock propuesta B: categorías con conteo, lista de tarjetas con foto grande y botón Escanear fijo abajo */
+.cli-body.st2.st3{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.st3-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:2px}
+.st3-cat{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;border-radius:14px;border:1px solid #dde3f0;background:#fff;color:#1f2937;font:inherit;font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer;transition:transform .12s}
+.st3-cat b{font-size:16px;font-weight:800;line-height:1.1}
+.st3-cat.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.st3-cat:disabled{opacity:.45;cursor:default}
+.st3-cat:not(:disabled):active{transform:scale(.96)}
+.st3-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 10px}
+.st3-hd b{min-width:0;font-size:15.5px;font-weight:800;color:#0f1530;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st3-hd span{flex:none;font-size:12.5px;color:#4b5563}
+.st3-list{display:flex;flex-direction:column;gap:10px}
+.st3-row{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px;border:1px solid #e4e8f2;background:#fff;box-shadow:0 6px 18px rgba(15,42,110,.06);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+.st3-row:active{transform:scale(.99)}
+.st3-row .st-ph{width:84px;height:84px;padding:5px;border-radius:16px;background:#fff;border:1px solid #eef0f5}
+.st3-row .st-ph.ic{background:#eef1f8;border-color:#eef1f8}
+.st3-row .st-ph.ic svg{width:48px;height:36px}
+.st3-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st3-row .mk{font-size:11px;font-weight:800;letter-spacing:.3px;color:#1d4ed8;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st3-row .tx b{font-size:14.5px;font-weight:800;line-height:1.25;color:#0f1530;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.st3-row .tx small{font-size:11.5px;color:#6b7280}
+.st3-row .po{font-size:15px;font-weight:800;color:#0f1b4d;white-space:nowrap}
+.st3-row .po small{font-size:11px;font-weight:600;color:#6b7280}
+.st3-mas{display:block;width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid #dde3f0;background:#fff;color:#1d4ed8;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.st3-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,241,248,0),#eef1f8 42%);pointer-events:none}
+.st3-sc{pointer-events:auto;width:100%;max-width:560px;height:58px;margin:0 auto;border:0;border-radius:20px;background:#2563eb;color:#fff;font:inherit;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 28px rgba(37,99,235,.38);cursor:pointer;transition:transform .12s}
+.st3-sc:active{transform:scale(.98)}
+@media (max-width:374px){.st3-cats{gap:6px}.st3-cat{font-size:10.5px}.st3-row .st-ph{width:72px;height:72px}.st3-row{gap:10px}}
 .st2 .st-empty{margin-top:4px;padding:28px 20px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;color:#5b6170}
 .st2 .st-empty svg{color:#1d4ed8}
 .st2 .st-empty b{color:#0f1530}
@@ -1069,7 +1097,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.18.1</div>
+  <div style="margin-top:10px">Versión 4.19.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2079,12 +2107,13 @@ function stAbrir(escanear) {
   var h = '<div class="cli-top st2-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button>' +
     '<span class="st2-cubo">' + ST2_CUBO + '</span><span class="st2-tit"><h2>Stock</h2><small>' + ST2_TIENDA + 'Atocongo</small></span><span class="st2-sp"></span>' +
     '<span class="st2-act" id="stAct"><span>Última actualización:</span><span id="stActF">' + (window.STOCK ? stActual(STOCK) : '') + '</span></span></div>' +
-    '<div class="cli-body egf-body st-body st2"><div class="st2-hero"><div class="st2-q">' +
+    '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st2-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="SKU, código o modelo" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label>' +
-    '<button type="button" class="st2-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear</button></div></div>' +
-    '<div id="stRes">' + stVacio() + '</div>' +
-    '<p class="st-nt" id="stNt"></p></div>';
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca, modelo o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
+    '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
+    '<p class="st-nt" id="stNt"></p></div>' +
+    '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
+  _st.cat = 0;
   mcSheet(h);
   // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
   if (escanear) scAbrir('stock');
@@ -2092,7 +2121,8 @@ function stAbrir(escanear) {
     var f = stFecha(S.fecha);
     var af = document.getElementById('stActF'); if (af) af.textContent = stActual(S);
     document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
-    if (_st.q) { document.getElementById('stQ').value = _st.q; stBuscar(_st.q); }
+    if (_st.q) document.getElementById('stQ').value = _st.q;
+    stBuscar(_st.q || '');   // v4.19: sin búsqueda se ve el catálogo (más stock primero)
   }, function () {
     var sa = document.getElementById('stAct'); if (sa) sa.hidden = true;
     document.getElementById('stRes').innerHTML = '<p class="st-msg err">No se pudo cargar el stock. Revisa tu conexión y vuelve a abrir.</p>';
@@ -2103,10 +2133,32 @@ function stVacio() {
     '<b>Busca un producto</b><span>Escanea la etiqueta o escribe su SKU, código o modelo.</span>' +
     (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<small>En iPhone también puedes mantener presionado el campo y elegir “Escanear texto”.</small>' : '') + '</div>';
 }
-function stBuscar(v) {
-  _st.q = v; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
+// v4.19 · categorías del catálogo de Stock: [nombre, departamentos]
+var ST_CATS = [['Todo', ''], ['Telefonía', 'D191'], ['Audio', 'D103'], ['TV', 'D171'], ['Cómputo', 'D113'], ['Consolas', 'D172'], ['Elec. Menor', 'D123 D502'], ['Peds', 'D122 D489'], ['LB', 'D136'], ['Cuidado', 'D200']];
+function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
+function stCat(i) { _st.cat = i; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
+function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
+function stCard(x) {
+  var a = x[5] || 0, p = stPrecio(x);
+  return '<button type="button" class="st3-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><b>' + mcEsc(x[1]) + '</b><small>SKU ' + x[0] + '</small>' +
+    (p ? '<span class="po"><small>Precio Original </small>S/ ' + poNum(p) + '</span>' : '') + '</span>' +
+    '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
+}
+function stCatalogo(box, arr, tit) {
+  var ci = _st.cat || 0, c = ST_CATS[ci][1], f = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40;
+  var n = function (k) { return k.toLocaleString('en-US'); };
+  box.innerHTML = '<div class="st3-cats">' + ST_CATS.map(function (k, i) {
+      var m = arr.filter(function (x) { return stEnCat(x, k[1]); }).length;
+      return '<button type="button" class="st3-cat' + (i === ci ? ' on' : '') + '"' + (m || i === ci ? '' : ' disabled') + ' onclick="stCat(' + i + ')"><b>' + n(m) + '</b>' + k[0] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="st3-hd"><b>' + tit + (ci ? ' · ' + ST_CATS[ci][0] : '') + '</b><span>' + n(f.length) + (f.length === 1 ? ' producto' : ' productos') + '</span></div>' +
+    (f.length ? '<div class="st3-list">' + f.slice(0, lim).map(stCard).join('') + '</div>' : '<p class="st-msg">No hay resultados en ' + ST_CATS[ci][0] + '. Toca “Todo” para ver los demás.</p>') +
+    (f.length > lim ? '<button type="button" class="st3-mas" onclick="stMas()">Ver más (' + n(f.length - lim) + ')</button>' : '');
+}
+function stBuscar(v, mas) {
+  _st.q = v; if (!mas) _st.lim = 40; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
   var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
-  if (!q) { box.innerHTML = stVacio(); return; }
+  if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Más stock en tienda');
   if (/^\d{13}$/.test(q)) return stCodigo(q, true);
   if (/^\d{8}$/.test(q) && stExhib(q)) return stVer(stExhib(q), '', true, q);
   if (/^\d{8}$/.test(q) && _st.idx[+q]) return stVer(+q, '', true);
@@ -2116,11 +2168,7 @@ function stBuscar(v) {
   var res = STOCK.items.filter(function (x) { return tk.every(function (t) { return x.n.indexOf(t.length > 2 ? t : ' ' + t) >= 0; }); });
   res.sort(function (a, b) { return b[5] - a[5]; });
   if (!res.length) { box.innerHTML = '<p class="st-msg">No encontré “' + mcEsc(v) + '” en el stock de Electro.</p>'; return; }
-  box.innerHTML = '<div class="st-list">' + res.slice(0, 40).map(function (x) {
-    var a = x[5];
-    return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
-      '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
-  }).join('') + '</div>' + (res.length > 40 ? '<p class="st-more">Mostrando 40 de ' + res.length + '. Escribe algo más para afinar.</p>' : '');
+  stCatalogo(box, res, 'Resultados');
 }
 function stCodigo(c, tecleado) {
   stCargar().then(function () {
@@ -3575,7 +3623,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.18.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.19.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
