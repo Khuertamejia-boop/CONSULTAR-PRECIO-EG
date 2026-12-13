@@ -1069,7 +1069,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.17.0</div>
+  <div style="margin-top:10px">Versión 4.18.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1455,7 +1455,7 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D171', 'TELEVISORES', /65M80H/i, 'tvm80h'],
   ['D171', 'TELEVISORES', /75M80H/i, 'tvm80h75'],
   ['D171', 'TELEVISORES', /C65GL4060/i, 'tvsharp'],
-  ['D171', 'TELEVISORES', /HYLED6513/i, 'tvhyundai65'],
+  ['D171', 'TELEVISORES', /HYLED6513/i, 'hytv6513qg'],   // v4.18: foto de Kevin
   ['D171', 'TELEVISORES', /65U6ESG/i, 'tvhisu6'],
   // Motorola: una foto por modelo (todos los colores)
   ['D191', 'CELULARES', /RAZR 70 ULTRA/i, 'motorazr70u'],
@@ -1517,6 +1517,25 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
   ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
   ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
+  // v4.18 · TVs Hyundai (capturas de Kevin)
+  ['D171', '', /^HYUNDAI\b.*HYLED4326QG/i, 'hytv4326qg'],
+  ['D171', '', /^HYUNDAI\b.*(?:HYLED6513QG|2DA 35243006)/i, 'hytv6513qg'],
+  ['D171', '', /^HYUNDAI\b.*HYLED7008QR/i, 'hytv7008qr'],
+  ['D171', '', /^HYUNDAI\b.*HYLED5027QFG/i, 'hytv5027qfg'],
+  ['D171', '', /^HYUNDAI\b.*HYLED3258QR/i, 'hytv3258qr'],
+  ['D171', '', /^HYUNDAI\b.*HYLED4327QR/i, 'hytv4327qr'],
+  ['D171', '', /^HYUNDAI\b.*HYLED5813QG/i, 'hytv5813qg'],
+  // v4.18 · capturas de Kevin: Huawei y Volkano (cámaras, kit creator, teclado, lentes)
+  ['D103', '', /^HUAWEI\b.*FREEBUDS SE 2 BLANC/i, 'hwse2blanco'],
+  ['D103', '', /^HUAWEI\b.*FREEBUDS PRO 5 SAND/i, 'hwpro5sand'],
+  ['D123', '', /^HUAWEI\b.*GT6 +46MM BLACK/i, 'hwgt6negro'],
+  ['D123', '', /^VOLKANO\b.*MINI\sDIGITAL\sCAMERA.*BLACK/i, 'vknanonegro'],
+  ['D123', '', /^VOLKANO\b.*MINI\sDIGITAL\sCAMERA.*WHITE/i, 'vknanoblanco'],
+  ['D123', '', /^VOLKANO\b.*VOLKANO DIGITAL CAMERA BLACK/i, 'vkcamnegro'],
+  ['D123', '', /^VOLKANO\b.*VOLKANO DIGITAL CAMERA PINK/i, 'vkcamrosa'],
+  ['D123', '', /^VOLKANO\b.*CREATOR SERIES/i, 'vkcreator'],
+  ['D123', '', /^VOLKANO\b.*PHANTOM X1/i, 'vkphantomx1'],
+  ['D123', '', /^VOLKANO\b.*VISION SERIES/i, 'vkvision'],
   // v4.17 · Huawei (relojes, audífonos y celulares; imágenes de consumer.huawei.com)
   ['D123', '', /^HUAWEI\b.*BAND 11 PRO\b/i, 'hwband11pronegro'],
   ['D123', '', /^HUAWEI\b.*BAND 11\b.*BLACK/i, 'hwband11negro'],
@@ -1786,6 +1805,23 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  hytv3258qr: 'img/md/hytv3258qr-e86cc975.webp',
+  hytv4326qg: 'img/md/hytv4326qg-3a883e6c.webp',
+  hytv4327qr: 'img/md/hytv4327qr-dba0227c.webp',
+  hytv5027qfg: 'img/md/hytv5027qfg-88b7a085.webp',
+  hytv5813qg: 'img/md/hytv5813qg-43bad046.webp',
+  hytv6513qg: 'img/md/hytv6513qg-023ae9e1.webp',
+  hytv7008qr: 'img/md/hytv7008qr-47fdcce3.webp',
+  hwgt6negro: 'img/md/hwgt6negro-bba33d33.webp',
+  hwpro5sand: 'img/md/hwpro5sand-5399410c.webp',
+  hwse2blanco: 'img/md/hwse2blanco-d8472b62.webp',
+  vkcamnegro: 'img/md/vkcamnegro-4dc826db.webp',
+  vkcamrosa: 'img/md/vkcamrosa-8fa95a06.webp',
+  vkcreator: 'img/md/vkcreator-32151207.webp',
+  vknanoblanco: 'img/md/vknanoblanco-6333e86a.webp',
+  vknanonegro: 'img/md/vknanonegro-f2cfb474.webp',
+  vkphantomx1: 'img/md/vkphantomx1-a9f85794.webp',
+  vkvision: 'img/md/vkvision-28d9faec.webp',
   hwband11morado: 'img/md/hwband11morado-a683e133.webp',
   hwband11negro: 'img/md/hwband11negro-63727256.webp',
   hwband11pronegro: 'img/md/hwband11pronegro-b262f79b.webp',
@@ -3539,7 +3575,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.17.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.18.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
