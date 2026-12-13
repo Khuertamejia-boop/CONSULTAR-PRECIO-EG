@@ -1097,7 +1097,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.19.1</div>
+  <div style="margin-top:10px">Versión 4.20.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1547,6 +1547,19 @@ var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = toda
   ['D191', 'CELULARES', /PHONE \(4A\)/i, 'nothing4a'],
   ['D191', 'CELULARES', /PHONE \(4B\)/i, 'nothing4b'],
   ['D191', 'CELULARES', /PHONE \(3\)/i, 'nothing3'],
+  // v4.20 · capturas de Kevin: Sony WH-CH530, mandos DualSense y PS5 Slim Digital + GT7/Astro Bot
+  ['D103', '', /^SONY\b.*WH-CH530 AZUL/i, 'sonych530azul'],
+  ['D103', '', /^SONY\b.*WH-CH530 NEGRO/i, 'sonych530negro'],
+  ['D103', '', /^SONY\b.*WH-CH530 ROSAD/i, 'sonych530rosa'],
+  ['D103', '', /^SONY\b.*WH-CH530 VERDE/i, 'sonych530verde'],
+  ['D172', '', /DUALSENSE\b.*COSMIC RED/i, 'dsrojo'],
+  ['D172', '', /DUALSENSE\b.*(?:CHROMA PEARL|\bWHITE\b)/i, 'dsperla'],
+  ['D172', '', /DUALSENSE\b.*STARLIGHT BLUE/i, 'dsstarlight'],
+  ['D172', '', /DUALSENSE\b.*GRAY CAMO/i, 'dscamo'],
+  ['D172', '', /DUALSENSE\b.*CHROMA TEAL/i, 'dsteal'],
+  ['D172', '', /DUALSENSE\b.*CHROMA INDIGO/i, 'dsindigo'],
+  ['D172', '', /DUALSENSE\b.*MIDNIGHT BLACK/i, 'dsnegro'],
+  ['D172', '', /PS5 HW\b.*DIGITAL GT7 ASTRO/i, 'ps5slimgt7astro'],
   // v4.18 · TVs Hyundai (capturas de Kevin)
   ['D171', '', /^HYUNDAI\b.*HYLED4326QG/i, 'hytv4326qg'],
   ['D171', '', /^HYUNDAI\b.*(?:HYLED6513QG|2DA 35243006)/i, 'hytv6513qg'],
@@ -1835,6 +1848,18 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  dscamo: 'img/md/dscamo-c8175e0f.webp',
+  dsindigo: 'img/md/dsindigo-0fc90819.webp',
+  dsnegro: 'img/md/dsnegro-1b326dbe.webp',
+  dsperla: 'img/md/dsperla-a5be9137.webp',
+  dsrojo: 'img/md/dsrojo-8e85d0a9.webp',
+  dsstarlight: 'img/md/dsstarlight-deb02657.webp',
+  dsteal: 'img/md/dsteal-5acaa944.webp',
+  ps5slimgt7astro: 'img/md/ps5slimgt7astro-22962d54.webp',
+  sonych530azul: 'img/md/sonych530azul-f9f7f7d3.webp',
+  sonych530negro: 'img/md/sonych530negro-99613df8.webp',
+  sonych530rosa: 'img/md/sonych530rosa-e6a9868a.webp',
+  sonych530verde: 'img/md/sonych530verde-546660f1.webp',
   hytv3258qr: 'img/md/hytv3258qr-e86cc975.webp',
   hytv4326qg: 'img/md/hytv4326qg-3a883e6c.webp',
   hytv4327qr: 'img/md/hytv4327qr-dba0227c.webp',
@@ -3625,7 +3650,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.19.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.20.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
