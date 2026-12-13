@@ -708,6 +708,46 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st3-row .po{font-size:15px;font-weight:800;color:#0f1b4d;white-space:nowrap}
 .st3-row .po small{font-size:11px;font-weight:600;color:#6b7280}
 .st3-mas{display:block;width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid #dde3f0;background:#fff;color:#1d4ed8;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+/* v4.22 · Stock: parte superior nueva (cabecera con logo, buscador redondo, Filtros + Ordenar por y tarjeta de categoría) */
+.cli-top.st4-top{gap:9px;padding:calc(env(safe-area-inset-top) + 12px) 16px 8px}
+.st4-back{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#e2e8f6;color:#111827;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.st4-back:active{transform:scale(.95)}
+.st4-logo{flex:none;height:26px;width:auto;border-radius:4px;display:block}
+.st4-div{flex:none;width:1px;height:38px;background:#cfd6e4}
+.st4-tit{flex:none;display:flex;flex-direction:column;gap:2px}
+.st4-tit h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;color:#0f1530}
+.st4-tit small{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#4b5563;white-space:nowrap}
+.st4-tit small svg{flex:none}
+.st4-act{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border-radius:16px;background:#dcf3e2;color:#14532d;white-space:nowrap}
+.st4-act[hidden]{display:none}
+.st4-act b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:16px}
+.st4-act b::before{content:'';width:8px;height:8px;border-radius:50%;background:#16a34a}
+.st4-act span{padding-left:14px;font-size:10.5px;line-height:14px;color:#374151;font-variant-numeric:tabular-nums}
+.st4-in{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:54px;padding:0 20px;border-radius:999px;border:1px solid #dde3f0;background:#fff;color:#111827;box-shadow:0 4px 14px rgba(15,42,110,.05);cursor:text}
+.st4-in:focus-within{box-shadow:0 0 0 2px #60a5fa}
+.st4-in input{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:#1f2937;font:inherit;font-size:16px;outline:none}
+.st4-in input::placeholder{color:#6b7280}
+.st4-fil{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
+.st4-fbtn{flex:none;display:flex;align-items:center;gap:7px;height:46px;padding:0 12px;border-radius:23px;border:1.5px solid #c7d4f3;background:#fff;color:#1d4ed8;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.st4-fbtn.on{background:#eef3ff}
+.st4-fbtn .cv{transition:transform .15s}.st4-fbtn.on .cv{transform:rotate(180deg)}
+.st4-ord{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:#111827;white-space:nowrap}
+.st4-sel{position:relative;display:flex;align-items:center}
+.st4-sel select{-webkit-appearance:none;appearance:none;height:46px;padding:0 28px 0 11px;border-radius:14px;border:1px solid #e4e8f2;background:#fff;color:#111827;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;box-shadow:0 2px 8px rgba(15,42,110,.04)}
+.st4-sel svg{position:absolute;right:9px;pointer-events:none}
+.st4-cat{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:20px;border:1px solid #e4e8f2;background:#fff;box-shadow:0 6px 18px rgba(15,42,110,.06);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.st4-cat:active{transform:scale(.99)}
+.st4-cat .ic{flex:none;width:56px;height:56px;border-radius:16px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center}
+.st4-cat .ic svg{width:30px;height:30px;color:#fff;stroke:#fff}
+.st4-cat .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st4-cat .tx b{font-size:17px;font-weight:800;color:#0f1530}
+.st4-cat .tx small{font-size:14px;color:#4b5563}
+.st4-cat .cv{flex:none;color:#111827;transition:transform .15s}.st4-cat.on .cv{transform:rotate(90deg)}
+.st4-panel{margin-top:10px}
+.st4-ord .co{display:none}
+@media (max-width:399px){.st4-ord .lg{display:none}.st4-ord .co{display:inline}}
+@media (max-width:389px){.st4-ord .co{display:none}.st4-logo{height:21px}.st4-tit h2{font-size:21px}.cli-top.st4-top{gap:8px}.st4-back{width:40px;height:40px}.st4-act{padding:5px 8px}.st4-act span{padding-left:0}}
+@media (max-width:359px){.st4-div,.st4-logo{display:none}}
 .st3-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,241,248,0),#eef1f8 42%);pointer-events:none}
 .st3-sc{pointer-events:auto;width:100%;max-width:560px;height:58px;margin:0 auto;border:0;border-radius:20px;background:#2563eb;color:#fff;font:inherit;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 28px rgba(37,99,235,.38);cursor:pointer;transition:transform .12s}
 .st3-sc:active{transform:scale(.98)}
@@ -1097,7 +1137,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.21.0</div>
+  <div style="margin-top:10px">Versión 4.22.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1423,6 +1463,7 @@ function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').repla
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
 // v3.83 · "Última actualización" del stock: STOCK.act (fecha y hora de Lima en que se actualizó stock.js, por reporte o ventas).
 // Si falta o es más vieja que el reporte, se muestra solo la fecha del reporte.
+function stActCorta(S) { return stActual(S).replace(/, (\d{2}:\d{2}):\d{2}$/, ' · $1'); }   // v4.22: "12/12/2026 · 16:05"
 function stActual(S) {
   var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/), d = f.split('-');
   if (m && m[1] + '-' + m[2] + '-' + m[3] >= f) return m[3] + '/' + m[2] + '/' + m[1] + ', ' + m[4] + ':' + m[5] + ':' + m[6];
@@ -2131,22 +2172,25 @@ function stIcoProd(x) {
 }
 function stAbrir(escanear) {
   // v3.71 · diseño nuevo: barra azul con el título, buscador sobre la curva y resultados en tarjetas (solo diseño)
-  var h = '<div class="cli-top st2-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button>' +
-    '<span class="st2-cubo">' + ST2_CUBO + '</span><span class="st2-tit"><h2>Stock</h2><small>' + ST2_TIENDA + 'Atocongo</small></span><span class="st2-sp"></span>' +
-    '<span class="st2-act" id="stAct"><span>Última actualización:</span><span id="stActF">' + (window.STOCK ? stActual(STOCK) : '') + '</span></span></div>' +
+  // v4.22 · parte superior nueva: volver, logo Ripley, "Stock · Atocongo" y la píldora verde "Actualizado"
+  var logo = document.querySelector('.logo-img');
+  var h = '<div class="cli-top st2-top st4-top"><button type="button" class="st4-back" aria-label="Volver" onclick="mcClose()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    (logo ? '<img class="st4-logo" src="' + logo.src + '" alt="Ripley"><span class="st4-div"></span>' : '') +
+    '<span class="st4-tit"><h2>Stock</h2><small><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Atocongo</small></span>' +
+    '<span class="st4-act" id="stAct"><b>Actualizado</b><span id="stActF">' + (window.STOCK ? stActCorta(STOCK) : '') + '</span></span></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
-    '<label class="st2-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca, modelo o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
+    '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
-  _st.cat = 0;
+  _st.cat = 0; _st.fo = false; _st.ord = 'rel';
   mcSheet(h);
   // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
   if (escanear) scAbrir('stock');
   stCargar().then(function (S) {
     var f = stFecha(S.fecha);
-    var af = document.getElementById('stActF'); if (af) af.textContent = stActual(S);
+    var af = document.getElementById('stActF'); if (af) af.textContent = stActCorta(S);
     document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
     if (_st.q) document.getElementById('stQ').value = _st.q;
     stBuscar(_st.q || '');   // v4.19: sin búsqueda se ve el catálogo (más stock primero)
@@ -2161,9 +2205,16 @@ function stVacio() {
     (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<small>En iPhone también puedes mantener presionado el campo y elegir “Escanear texto”.</small>' : '') + '</div>';
 }
 // v4.19 · categorías del catálogo de Stock: [nombre, departamentos]
-var ST_CATS = [['Todo', ''], ['Telefonía', 'D191'], ['Audio', 'D103'], ['TV', 'D171'], ['Cómputo', 'D113'], ['Consolas', 'D172'], ['Elec. Menor', 'D123 D502'], ['Peds', 'D122 D489'], ['LB', 'D136'], ['Cuidado', 'D200']];
+var ST_CATS = [['Todo', '', ''], ['Telefonía', 'D191', 'telefonia'], ['Audio', 'D103', 'audio'], ['TV', 'D171', 'tv'], ['Cómputo', 'D113', 'computo'], ['Consolas', 'D172', 'consolas'], ['Elec. Menor', 'D123 D502', 'electronicamenor'], ['Peds', 'D122 D489', 'electro'], ['LB', 'D136', 'lineablanca'], ['Cuidado', 'D200', 'cuidado']];
+var ST_ORD = [['rel', 'Más relevantes'], ['stock', 'Más stock'], ['pmin', 'Menor precio'], ['pmax', 'Mayor precio'], ['az', 'Nombre (A-Z)']];
+function stCatIco(i) {   // v4.22: el mismo icono del chip de la portada; "Todo" lleva la cuadrícula
+  var k = ST_CATS[i][2], e = k && document.querySelector('#chipsRow .chip[data-cat="' + k + '"] .chip-ico');
+  return e ? e.outerHTML : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>';
+}
+function stFiltros() { _st.fo = !_st.fo; stBuscar(_st.q || '', true); }
+function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
-function stCat(i) { _st.cat = i; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
+function stCat(i) { _st.cat = i; _st.fo = false; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
 function stCard(x) {
   var a = x[5] || 0, p = stPrecio(x);
@@ -2172,20 +2223,28 @@ function stCard(x) {
     '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
 }
 function stCatalogo(box, arr, tit) {
-  var ci = _st.cat || 0, c = ST_CATS[ci][1], f = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40;
-  var n = function (k) { return k.toLocaleString('en-US'); };
-  box.innerHTML = '<div class="st3-cats">' + ST_CATS.map(function (k, i) {
+  var ci = _st.cat || 0, c = ST_CATS[ci][1], f = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ord || 'rel';
+  var n = function (k) { return k.toLocaleString('en-US'); }, pr = function (x) { var p = stPrecio(x); return p ? +p : NaN; };
+  if (ord === 'stock') f.sort(function (a, b) { return b[5] - a[5]; });
+  else if (ord === 'pmin' || ord === 'pmax') f.sort(function (a, b) { var pa = pr(a), pb = pr(b); if (isNaN(pa)) return 1; if (isNaN(pb)) return -1; return ord === 'pmin' ? pa - pb : pb - pa; });
+  else if (ord === 'az') f.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), 'es'); });
+  var cv = '<svg class="cv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  box.innerHTML = '<div class="st4-fil"><button type="button" class="st4-fbtn' + (_st.fo ? ' on' : '') + '" aria-expanded="' + !!_st.fo + '" onclick="stFiltros()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Filtros' + (ci ? ' (1)' : '') + cv + '</button>' +
+    '<label class="st4-ord"><span class="lg">Ordenar por:</span><span class="co">Ordenar:</span><span class="st4-sel"><select aria-label="Ordenar por" onchange="stOrden(this.value)">' + ST_ORD.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + cv.replace('class="cv" ', '') + '</span></label></div>' +
+    '<button type="button" class="st4-cat' + (_st.fo ? ' on' : '') + '" onclick="stFiltros()"><span class="ic">' + stCatIco(ci) + '</span><span class="tx"><b>' + (ci ? ST_CATS[ci][0] : 'Todas las categorías') + '</b><small>' + n(f.length) + (f.length === 1 ? ' producto' : ' productos') + '</small></span>' +
+    '<svg class="cv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+    (_st.fo ? '<div class="st4-panel"><div class="st3-cats">' + ST_CATS.map(function (k, i) {
       var m = arr.filter(function (x) { return stEnCat(x, k[1]); }).length;
       return '<button type="button" class="st3-cat' + (i === ci ? ' on' : '') + '"' + (m || i === ci ? '' : ' disabled') + ' onclick="stCat(' + i + ')"><b>' + n(m) + '</b>' + k[0] + '</button>';
-    }).join('') + '</div>' +
-    '<div class="st3-hd"><b>' + tit + (ci ? ' · ' + ST_CATS[ci][0] : '') + '</b><span>' + n(f.length) + (f.length === 1 ? ' producto' : ' productos') + '</span></div>' +
+    }).join('') + '</div></div>' : '') +
+    '<div class="st3-hd"><b>' + tit + '</b><span>' + n(f.length) + (f.length === 1 ? ' producto' : ' productos') + '</span></div>' +
     (f.length ? '<div class="st3-list">' + f.slice(0, lim).map(stCard).join('') + '</div>' : '<p class="st-msg">No hay resultados en ' + ST_CATS[ci][0] + '. Toca “Todo” para ver los demás.</p>') +
     (f.length > lim ? '<button type="button" class="st3-mas" onclick="stMas()">Ver más (' + n(f.length - lim) + ')</button>' : '');
 }
 function stBuscar(v, mas) {
   _st.q = v; if (!mas) _st.lim = 40; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
   var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
-  if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Más stock en tienda');
+  if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Productos disponibles');
   if (/^\d{13}$/.test(q)) return stCodigo(q, true);
   if (/^\d{8}$/.test(q) && stExhib(q)) return stVer(stExhib(q), '', true, q);
   if (/^\d{8}$/.test(q) && _st.idx[+q]) return stVer(+q, '', true);
@@ -3650,7 +3709,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.21.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.22.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
