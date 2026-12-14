@@ -761,6 +761,47 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st5-ord select{-webkit-appearance:none;appearance:none;height:38px;padding:0 30px 0 32px;border-radius:12px;border:1px solid #dbe3f5;background:#fff;color:#1d4ed8;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .st5-ord .cv{position:absolute;right:9px;pointer-events:none}
 @media (max-width:389px){.st5-ord>svg:first-child{display:none}.st5-ord select{padding-left:12px}}
+/* v4.24 · Stock compacto para pantallas bajas o angostas (Android y celulares chicos): todo más ajustado para ver más información */
+@media (max-height:760px),(max-width:374px){
+.cli-top.st4-top{gap:8px;padding:calc(env(safe-area-inset-top) + 6px) 12px 4px}
+.st4-back{width:36px;height:36px}.st4-back svg{width:19px;height:19px}
+.st4-logo{height:20px}.st4-div{height:30px}
+.st4-tit h2{font-size:19px}.st4-tit small{font-size:11.5px}
+.st4-act{padding:4px 8px;border-radius:12px}.st4-act b{font-size:11px;line-height:14px}.st4-act span{padding-left:0;font-size:10px;line-height:13px}
+.st2-hero{padding:0 12px 2px}
+.st4-in{height:44px;padding:0 14px;gap:10px}.st4-in svg{width:18px;height:18px}.st4-in input{font-size:15px}
+.cli-body.st2.st3{gap:8px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.st4-cat{gap:10px;padding:8px 10px;border-radius:16px}
+.st4-cat .ic{width:42px;height:42px;border-radius:12px}.st4-cat .ic svg{width:23px;height:23px}
+.st4-cat .tx b{font-size:15px}.st4-cat .tx small{font-size:12.5px}
+.st5-cat{min-height:70px;padding:7px 2px 6px;border-radius:14px;gap:2px}.st5-cat svg{width:22px;height:22px}.st5-cat b{font-size:11px}.st5-cat small{font-size:10px}
+.st3-hd{margin:12px 2px 8px}.st3-hd b{font-size:14.5px}
+.st5-ord select{height:34px;font-size:12.5px;border-radius:10px}
+.st3-list{gap:8px}
+.st3-row{gap:10px;padding:8px;border-radius:16px}
+#mcSheet .st3-row .st-ph{width:66px;height:66px;padding:4px;border-radius:12px}
+.st3-row .mk{font-size:10px}.st3-row .tx b{font-size:13.5px;line-height:1.22}.st3-row .tx small{font-size:11px}
+.st3-row .po{font-size:14px}.st3-row .po small{font-size:10.5px}
+.st3 .st-n{min-width:50px;padding:4px 6px;border-radius:12px}
+.st2-det .st-back{min-height:30px}
+.st2-det{gap:8px}
+.st2-card{gap:8px;padding:10px;border-radius:18px}
+.st2-prod{gap:10px}
+.st2-ico{width:64px;height:64px;border-radius:14px}.st2-ico.ft img{max-width:56px;max-height:56px}
+.st2-prod .tx{gap:3px}.st2-prod .mk{padding:2px 8px;font-size:10px}
+.st2-det .st2-prod h3{font-size:16px}.st2-prod .sku{font-size:12px}
+.st2 .po-bar{padding:7px 12px;border-radius:12px}.st2 .po-bar span{font-size:13.5px;gap:8px}.st2 .po-bar span svg{width:18px;height:18px}
+.st2 .po-bar b{font-size:24px}.st2 .po-bar b i{font-size:14px}
+.st2-disp{gap:10px;padding:8px 12px;border-radius:14px}
+.st2-disp .n b{font-size:36px}.st2-disp .n span{font-size:14.5px}.st2-disp .n small{font-size:11.5px}
+.st2-disp .ot{gap:5px}.st2-disp .ot b{font-size:16px}.st2-disp .ot>div>span:last-child{font-size:11.5px}
+.st2-disp .ot .ic{width:18px;height:18px}.st2-disp .ot .tt>svg{width:18px;height:18px}
+.st2-det .sa-bc{padding:8px 10px 6px;border-radius:12px}.st2-det .sa-bc .z .bc-svg{max-height:62px}
+.st2-det .sa-bc .f{margin-top:4px;padding-top:6px}.st2-det .sa-bc .bc-copy.sm{height:32px;padding:0 12px;font-size:13px}
+.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:46px;border-radius:14px;font-size:15px}
+#mcSheet .st3-foot{padding:12px 12px calc(10px + env(safe-area-inset-bottom))}
+#mcSheet .st3-sc{height:48px;border-radius:16px;font-size:15px;gap:8px}#mcSheet .st3-sc svg{width:20px;height:20px}
+}
 @media (max-width:374px){.st5-cats{gap:6px}.st5-cat{min-height:78px}.st5-cat svg{width:24px;height:24px}.st5-cat b{font-size:11px}.st5-ord select{font-size:12.5px;padding:0 26px 0 30px}}
 .st4-ord .co{display:none}
 @media (max-width:399px){.st4-ord .lg{display:none}.st4-ord .co{display:inline}}
@@ -1155,7 +1196,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.23.1</div>
+  <div style="margin-top:10px">Versión 4.24.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3724,7 +3765,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.23.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.24.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
