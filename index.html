@@ -1201,7 +1201,8 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .cpc-r{display:flex;align-items:center;gap:10px;padding:9px 12px}
 .cpc-r+.cpc-r{border-top:1px solid #ececf1}
 .cpc-r .a{flex:none;width:56px;font-size:14px}
-.cpc-r .m{flex:1;min-width:0;font-size:12.5px;line-height:16px;color:#3a3a40}
+.cpc-r .m{flex:1;min-width:0;font-size:11.5px;line-height:15px;color:#3a3a40}
+.cpc-r .tt{margin-left:4px}
 .cpc-r .m i{font-style:normal;color:#15803d;white-space:nowrap}
 .cpc-r .m u{text-decoration:none;color:#b45309;white-space:nowrap}
 @media (max-width:389px){.cpc-cats button{height:30px;padding:0 10px;font-size:13px}.cpc-r{gap:8px;padding:9px 10px}.cpc-r .a{width:50px;font-size:13.5px}.cpc-r .m{font-size:11.5px}.cpc-r .tt{font-size:15px}}
@@ -1288,7 +1289,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.31.1</div>
+  <div style="margin-top:10px">Versión 4.31.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3476,9 +3477,8 @@ function cpAbrir() {
 }
 // v4.31 · calculadora: dscto. Cierra puertas sobre el precio vigente y, sobre ese precio, la EG con su cupón de siempre
 // (boleta 16/12: refri S/2,699 → 10% adic. S/2,429.10 → EG 5 años 25% S/607.27 y cupón EG 10% −S/242.91 = S/2,793.46)
-var CP_CALC = [   // [etiqueta, categoría de EG, tipo de dscto., valor, precio mínimo]
-  ['Línea blanca', 'lineablanca', '%', 10, 1299], ['TV', 'tv', '%', 10, 1499], ['Laptops', 'computo', 'S', 100, 1499],
-  ['Celulares', 'telefonia', 'S', 100, 1499], ['Audio', 'audio', '%', 5, 0], ['Hornos', 'electro', '%', 10, 0], ['Secadoras', 'cuidado', '%', 10, 0]
+var CP_CALC = [   // [etiqueta, categoría de EG, tipo de dscto., valor, precio mínimo] · v4.31.2: solo Línea blanca
+  ['Línea blanca', 'lineablanca', '%', 10, 1299]
 ];
 var _cpc = { k: 0, p: '' };
 function cpT2(x) { return Math.floor(x * 100 + 1e-6) / 100; }   // la caja trunca al céntimo (607.275 → 607.27)
@@ -3486,9 +3486,9 @@ function cpCalcCat(i) { _cpc.k = i; cpCalcRender(); }
 function cpCalcPrecio(v) { _cpc.p = v; cpCalcRes(); }
 function cpCalcRender() {
   var box = document.getElementById('cpCalc'); if (!box) return;
-  box.innerHTML = '<div class="cpc-hd"><b>Calculadora</b><span>Precio final con dscto. y Extra Garantía</span></div>' +
-    '<div class="cpc-cats">' + CP_CALC.map(function (c, i) { return '<button type="button" class="' + (i === _cpc.k ? 'on' : '') + '" onclick="cpCalcCat(' + i + ')">' + c[0] + '</button>'; }).join('') + '</div>' +
-    '<label class="cpc-in"><span>S/</span><input type="text" inputmode="decimal" placeholder="Precio vigente" value="' + mcEsc(_cpc.p) + '" oninput="cpCalcPrecio(this.value)" aria-label="Precio vigente del producto"></label>' +
+  box.innerHTML = '<div class="cpc-hd"><b>Calculadora</b><span>Línea blanca · precio final con dscto. y Extra Garantía</span></div>' +
+    (CP_CALC.length < 2 ? '' : '<div class="cpc-cats">' + CP_CALC.map(function (c, i) { return '<button type="button" class="' + (i === _cpc.k ? 'on' : '') + '" onclick="cpCalcCat(' + i + ')">' + c[0] + '</button>'; }).join('') + '</div>') +
+    '<label class="cpc-in" style="margin-top:10px"><span>S/</span><input type="text" inputmode="decimal" placeholder="Precio vigente" value="' + mcEsc(_cpc.p) + '" oninput="cpCalcPrecio(this.value)" aria-label="Precio vigente del producto"></label>' +
     '<div id="cpcRes"></div>';
   cpCalcRes();
 }
@@ -3504,12 +3504,12 @@ function cpCalcRes() {
   if (cat) cat.grupos.forEach(function (g) {
     h += '<div class="cpc-gt">EG ' + g.tipo + '</div><div class="cpc-pl">' + g.planes.map(function (pl) {
       var eg = cpT2(base * pl.t); if (pl.maxEG && eg > pl.maxEG) eg = pl.maxEG;
-      var cu = pl.d >= 0.1 - 1e-9 && (!pl.minCupon || base > pl.minCupon) ? cpT2(base * pl.d) : 0, tot = base - cu + eg;   // v4.31.1: en Cierra puertas solo jala el cupón EG de 10% (el de 5%/7% no)
+      var cu = (aplica ? pl.d >= 0.1 - 1e-9 : pl.d > 0) && (!pl.minCupon || base > pl.minCupon) ? cpT2(base * pl.d) : 0, tot = base - cu + eg;   // v4.31.1: en Cierra puertas solo jala el cupón EG de 10% (el de 5%/7% no)
       var noCu = !cu && pl.d > 0 && pl.d < 0.1 - 1e-9;
       return '<div class="cpc-r"><b class="a">' + pl.l + '</b><span class="m">EG ' + s(eg) + (cu ? '<br><i>Cupón ' + Math.round(pl.d * 100) + '% −' + s(cu) + '</i>' : noCu ? '<br><u>Cupón ' + Math.round(pl.d * 100) + '% no aplica</u>' : '') + '</span><b class="tt">' + s(tot) + '</b></div>';
     }).join('') + '</div>';
   });
-  r.innerHTML = h + '<p class="cpc-nt">La EG se calcula sobre el precio ya descontado. En Cierra puertas solo se suma el cupón EG de 10% (planes de 4 y 5 años); el de 5% no aplica.</p>';
+  r.innerHTML = h + '<p class="cpc-nt">La EG se calcula sobre el precio ya descontado. En Cierra puertas solo se suma el cupón EG de 10% (planes de 4 y 5 años); el de 5% no aplica. Dscto. desde S/1,299.</p>';
 }
 
 function pzCardUpd() {
@@ -3984,7 +3984,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.31.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.31.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
