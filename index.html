@@ -1133,6 +1133,51 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .pk-grid .pk-r3 span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.pk-grid .pk-tog{padding:12px 12px 0}.pk-grid .pk-det{margin:12px 12px 0}.pk-grid .pk-r3{gap:8px;padding:10px 12px 12px}.pk-grid .pk-r2{column-gap:12px}.pk-lbl{font-size:12.5px}.pk-grid .pk-r2 .pk-save{font-size:12.5px;height:28px}.pk-grid .pk-r3 .pk-prm,.pk-grid .pk-r3 .pk-cod{font-size:14px;gap:6px}.pk-grid .pk-tag{font-size:10.5px;padding:4px 8px}.pk-grid .pk-head{font-size:12px}.pk-wrap .pk-tab{font-size:14px}}
 @media (max-width:350px){.pk-grid .pk-r2{grid-template-columns:minmax(0,1.45fr) 1px minmax(0,1fr)}.pk-grid .pk-r3 .pk-prm svg,.pk-grid .pk-r3 .pk-cod svg{display:none}}
+/* v4.28 · fila de dos: Promocionales + Cierra puertas */
+.pz-duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.pz-duo .ios-row{min-height:60px;padding:10px 12px;gap:10px;border-radius:18px}
+.pz-duo .ios-row .ios-ico{width:36px;height:36px;border-radius:11px}
+.pz-duo .ios-row .ios-ico svg{width:20px;height:20px}
+.pz-duo .ios-tx b{font-size:15.5px;line-height:19px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-duo .ios-tx small{font-size:12.5px;line-height:16px;white-space:nowrap}
+.pz-duo .ios-chev{display:none}
+.pz-duo>.ios-row{min-width:0}
+@media (max-width:389px){.pz-duo{gap:10px}.pz-duo .ios-row{padding:10px;gap:8px}.pz-duo .ios-row .ios-ico{width:32px;height:32px;border-radius:10px}.pz-duo .ios-row .ios-ico svg{width:18px;height:18px}.pz-duo .ios-tx b{font-size:14.5px;letter-spacing:-.35px}.pz-duo .ios-tx small{font-size:12px}}
+.ios-ico.roja{background:#fde4e7;color:#c8102e}
+.cp-chip .cp-d{font-weight:700;color:#c8102e}
+/* hoja Cierra puertas */
+.cp-body{padding-bottom:28px}
+.cp-hero{margin:2px 0 14px;padding:16px;border-radius:20px;background:#f6e3d3;text-align:center}
+.cp-fecha{display:inline-block;padding:7px 16px;border-radius:999px;background:#c8102e;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.cp-hero p{margin:9px 0 0;font-size:13px;line-height:17px;color:#5b4636}
+.cp-bc{border-radius:20px;background:#fff;padding:14px 14px 12px;box-shadow:inset 0 0 0 2px #c8102e,0 8px 22px rgba(200,16,46,.12)}
+.cp-bct{margin-bottom:8px;text-align:center;font-size:13.5px;font-weight:800;color:#c8102e;letter-spacing:-.1px}
+.cp-bc .z{display:block;width:100%;padding:0 10px;border:0;background:#fff;cursor:zoom-in}
+.cp-bc .z .bc-svg{display:block;width:100%;height:auto;max-height:130px}
+.cp-bcf{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #f0e6e8}
+.cp-big{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:18px;background:#c8102e;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cp-quien{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.cp-quien span{padding:9px 10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #ececf1;font-size:12.5px;line-height:16px;color:#3a3a40;text-align:center}
+.cp-quien b{display:block;color:#000}
+.cp-h{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.cp-sub{margin:3px 0 10px;font-size:12.5px;color:#6c6c70}
+.cp-list{display:flex;flex-direction:column;gap:10px}
+.cp-of{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;color:#fff}
+.cp-of.r{background:#c8102e}
+.cp-of.m{background:#e6007e}
+.cp-of .n{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#f6e3d3}
+.cp-of .n b{font-size:28px;line-height:30px;font-weight:900;letter-spacing:-1px}
+.cp-of .n small{font-size:11px;font-weight:700;line-height:13px}
+.cp-of .tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cp-of h4{margin:0;font-size:16px;line-height:19px;font-weight:800;letter-spacing:-.2px}
+.cp-of .min{padding:2px 9px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);font-size:12px;font-weight:700}
+.cp-of .cup{padding:3px 9px;border-radius:999px;background:#f6e3d3;color:#3a1d14;font-size:12px}
+.cp-of .cup b{font-weight:800;letter-spacing:.2px}
+.cp-of .tx small{font-size:11.5px;line-height:15px;opacity:.85}
+.cp-ojo{margin-top:16px;padding:12px 14px;border-radius:16px;background:#fff6e5;color:#5c4100;font-size:12.5px;line-height:17px}
+.cp-ojo b{color:#3d2b00}
+.cp-ojo ul{margin:6px 0 0;padding-left:18px}
+.cp-ojo li+li{margin-top:4px}
   </style>
 </head>
 <body>
@@ -1162,7 +1207,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
     <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Web</span></button>
     <span class="mt-thumb" aria-hidden="true"></span>
   </div>
-  <div class="mc-chiprow"><div class="pz-pila" id="pzCard" hidden><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">promociones vigentes</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
+  <div class="mc-chiprow"><div class="pz-pila" id="pzCard" hidden><div class="pz-duo"><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">vigentes · EG</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><button type="button" class="ios-row cp-chip" id="cpChip" onclick="cpAbrir()" hidden><span class="ios-ico roja"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M9 9.5h.01M15 14.5h.01M15.5 9 8.5 15"/></svg></span><span class="ios-tx"><b>Cierra puertas</b><small><span class="cp-d">16 y 17 dic</span></small></span></button></div><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
 
   <div id="viewFisica">
   <div class="card">
@@ -1214,7 +1259,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.27.0</div>
+  <div style="margin-top:10px">Versión 4.28.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3316,9 +3361,9 @@ var _hvOpen = null;
 function hvChipUpd() {
   var c = document.getElementById('hvChip'); if (!c) return;
   var cs = MC_ORDER, n = PROMOS_EG.filter(function (p) { return promoEnFecha(p) && p.codigos && cs.some(function (k) { return p.codigos[k]; }); }).length;
-  document.getElementById('hvChipT').textContent = typeof PROMOS_TITULO === 'string' ? PROMOS_TITULO : 'Promociones';
+  document.getElementById('hvChipT').textContent = 'Promocionales';
   document.getElementById('hvChipN').textContent = n; c.hidden = !n;
-  var cs2 = document.getElementById('hvChipS'); if (cs2) cs2.textContent = n === 1 ? 'promoción vigente' : 'promociones vigentes';
+  var cs2 = document.getElementById('hvChipS'); if (cs2) cs2.textContent = n === 1 ? 'vigente · EG' : 'vigentes · EG';
   egfChipUpd();
 }
 // ── Extra Garantía gratis (v3.42): modelos que ya traen 1 año de Reparación · referencial ──
@@ -3351,9 +3396,44 @@ function egfChipUpd() {
 // v3.75: escudo del título de EG gratis y tarjeta que agrupa Promocionales + EG gratis (se oculta si los dos están ocultos)
 var EGH_ESCUDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
 var EGH_CHEV = '<svg viewBox="0 0 9 15" width="6" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
+// ═══ v4.28 · Cierra puertas 16 y 17 dic (mailing colaboradores): solo lo de Electro + código de barras para caja ═══
+var CP_EAN = '4000011119827', CP_FIN = Date.parse('2026-12-18T00:00:00-05:00');
+function cpVigente() { return Date.now() < CP_FIN; }
+var CP_OFS = [
+  ['S/100', 'de dscto. adicional', 'Laptops y celulares liberados', 'Desde S/1,499', '100TECNO', 'Asus · Lenovo · Acer · HP', 'r'],
+  ['+5%', 'adicional', 'Parlantes y audífonos', '', '5AUDIO', 'JBL · LG · Apple · Sony · Bose · Harman Kardon · Nothing · Volkano', 'm'],
+  ['+10%', 'adicional', 'Televisores', 'Desde S/1,499', '10ELECTRO', 'Samsung · LG · Hisense · Hyundai · TCL · Sharp', 'r'],
+  ['+10%', 'adicional', 'Refrigeradoras, lavadoras y cocinas', 'Desde S/1,299', '10ELECTRO', 'Samsung · Hisense · LG · Electrolux', 'm'],
+  ['+10%', 'adicional', 'Hornos eléctricos y combos', '', '10ELECTRO', 'Thomas · Imaco · Loven', 'r'],
+  ['+10%', 'adicional', 'Secadoras y alisadoras de cabello', '', '10ELECTRO', 'Siegen · Gama', 'm']
+];
+function cpAbrir() {
+  _vc.flat = [{ t: 'Cierra puertas · 16 y 17 dic', cod: CP_EAN }];
+  var h = mcTop('<span class="pr-ttl">Cierra puertas</span>') + '<div class="cli-body mc-form cp-body">' +
+    '<div class="cp-hero"><span class="cp-fecha">16 y 17 de diciembre</span><p>Exclusivo para la familia Ripley · se puede compartir con familiares y amigos</p></div>' +
+    '<div class="cp-bc"><div class="cp-bct">Para compras en tienda: muestra este código en caja</div>' +
+      '<button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(CP_EAN) + '</button>' +
+      '<div class="cp-bcf"><button type="button" class="cp-big" onclick="vcZoom(0)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver en grande</button>' + bcCopyBtn(CP_EAN, true) + '</div></div>' +
+    '<div class="cp-quien"><span><b>Colaborador:</b> presenta tu DNI</span><span><b>Familiar o amigo:</b> muestra el cupón</span></div>' +
+    '<h3 class="cp-h">Descuentos en Electro</h3><p class="cp-sub">Adicional sobre precio vigente · con cualquier medio de pago</p><div class="cp-list">' +
+    CP_OFS.map(function (o) {
+      return '<div class="cp-of ' + o[6] + '"><div class="n"><b>' + o[0] + '</b><small>' + o[1] + '</small></div><div class="tx"><h4>' + o[2] + '</h4>' +
+        (o[3] ? '<span class="min">' + o[3] + '</span>' : '') + '<span class="cup">Cupón web: <b>' + o[4] + '</b></span><small>' + o[5] + '</small></div></div>';
+    }).join('') + '</div>' +
+    '<div class="cp-ojo"><b>Importante</b><ul>' +
+      '<li>No aplica a <b>Extra Garantía</b> ni a operadores telefónicos.</li>' +
+      '<li>No aplica a Ahora o Nunca, productos 2da/2dax, outlets ni ventas al por mayor.</li>' +
+      '<li>Máx. 3 productos por cliente o tarjeta por transacción · solo productos vendidos por Ripley · stock mínimo 3 unidades por producto.</li>' +
+      '<li>El descuento de colaborador y Código R no están activos.</li>' +
+      '<li>En ripley.com y la app: un cupón por compra, máx. 3 usos por cupón.</li>' +
+      '<li>Válido el 16 y 17 de diciembre de 2026 o hasta agotar stock.</li></ul></div>' +
+    REF_NOTE + '</div>';
+  mcSheet(h);
+}
 function pzCardUpd() {
-  var k = document.getElementById('pzCard'), a = document.getElementById('hvChip'), b = document.getElementById('egfChip');
-  if (k) k.hidden = !!((!a || a.hidden) && (!b || b.hidden));
+  var k = document.getElementById('pzCard'), a = document.getElementById('hvChip'), b = document.getElementById('egfChip'), c = document.getElementById('cpChip');
+  if (c) c.hidden = !cpVigente();
+  if (k) k.hidden = !!((!a || a.hidden) && (!b || b.hidden) && (!c || c.hidden));
 }
 var _egf = { pul: 0, cat: '' };
 // Colores de cada marca (sin logos) · iniciales para el cuadrito de la fila
@@ -3821,7 +3901,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.27.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.28.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
