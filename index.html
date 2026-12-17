@@ -1289,7 +1289,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.39.0</div>
+  <div style="margin-top:10px">Versión 4.40.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2630,15 +2630,54 @@ function stFotoPromo(sku) {   // promocionales: su propia foto (PR_FOTO de datos
   }
   return _stPF[sku] || '';
 }
-function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o null
+// v4.40 · solo foto oficial del modelo (img/md/) y de su mismo color; si no, el ícono del área (evita confusiones de color al vender)
+var ST_COLORES = [   // [familia, prueba en la descripción (mayúsculas), prueba en el nombre de la foto]
+  ['naranja', /\bNARAN|\bORANGE\b|\bAZNJA\b|\bNAROS\b/, /naranja/],
+  ['militar', /\bMILIT|\bCAMO\b|\bCAMU/, /milit|camu|camo/],
+  ['celeste', /\bCELES|\bLIGHT\s+BLUE\b|\bSKY\b|\bICE\b/, /celeste|glaciar/],
+  ['rosado', /\bROS[AE]|\bPINK\b/, /rosad|rosa(?!r)/],
+  ['negro', /\bNEGR|\bBLACK\b|\bMIDNIGHT\b|\bONYX\b/, /negro|black/],
+  ['blanco', /\bBLANC|\bWHITE\b|\bMARFIL\b|\bPEARL\b|\bPERLA\b/, /blanco|perla/],
+  ['azul', /\bAZ(UL|OSC|CLA|UGR)?\b|\bBLUE\b|\bINDIGO\b|\bCOBALT\b|\bNAVY\b/, /azul|indigo|cobalt|starlight/],
+  ['rojo', /\bROJ|\bRED\b|\bBURG|\bGRANATE\b/, /rojo|burdeos|volcanic/],
+  ['verde', /\bVERD|\bGREEN\b|\bTEAL\b|\bPISTA|\bVEOSC\b|\bMENTA\b/, /verde|teal|remix|pistacho/],
+  ['morado', /\bMORAD|\bVIOLE|\bPURPLE\b|\bLAVAN|\bLILA\b/, /morado|violeta|lavanda|galactic/],
+  ['marron', /\bMARR|\bCAFE\b|\bBROWN\b|\bBEIGE\b|\bMOKA\b/, /marron|cafe|beige/],
+  ['amarillo', /\bAMARI|\bYELLOW\b/, /amarillo/],
+  ['dorado', /\bDORAD|\bGOLD\b/, /dorado/],
+  ['plata', /\bPLAT[AE]|\bSILVER\b/, /plata/],
+  ['gris', /\bGRIS\b|\bGRAY\b|\bGREY\b|\bGRPEA\b|\bTITANIO\b|\bGRAFITO\b/, /gris|grpea/]
+];
+// fotos compartidas por varios colores: de qué color es la foto
+var ST_FOTO_COLOR = { galaxya17: 'celeste', galaxya27: 'rosado', galaxya57: 'azul', galaxys26: 'negro', galaxys26u: 'morado', galaxys25u: 'negro', watch9: 'plata',
+  motog47: 'azul', motog77: 'marron', matepadair: 'rosado', matepadse11: 'azul', matepad115: 'gris', redmipad2pro: 'gris' };
+function stColor(t, i) { for (var c = 0; c < ST_COLORES.length; c++) if (ST_COLORES[c][i].test(t)) return ST_COLORES[c][0]; return ''; }
+function stFotoKey(x) {
+  var lin = stNorm(x[4]).trim(), t = x[2] + ' ' + x[1], k = ST_FOTO_COD[x[0]] || '';
+  for (var i = 0; i < ST_FOTO_REGLA.length && !k; i++) { var r = ST_FOTO_REGLA[i]; if (r[0] === x[3] && (!r[1] || r[1] === lin) && r[2].test(t)) k = r[3]; }
+  return k || ST_FOTO_LINEA[x[3] + '|' + lin] || ST_FOTO_DEP[x[3]] || '';
+}
+var _stKeyCol = null;   // foto → colores de los productos que la usan
+function stKeyCol() {
+  if (_stKeyCol || !window.STOCK) return _stKeyCol || {};
+  _stKeyCol = {};
+  STOCK.items.forEach(function (y) { var k = stFotoKey(y), c = stColor(String(y[1]).toUpperCase(), 1); if (k && c) (_stKeyCol[k] = _stKeyCol[k] || {})[c] = 1; });
+  return _stKeyCol;
+}
+function stIcoUri(dep) {
+  return ST2_ICO[dep] ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 62">' + ST2_ICO[dep] + '</svg>') : '';
+}
+function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o null (= ícono del área)
   var f = stFotoPromo(x[0]); if (f) return { src: f, pr: 1 };
   if (/PROYECT|PROJECTOR/i.test(x[1]) && typeof PR_FOTO !== 'undefined' && PR_FOTO.proy) return { src: PR_FOTO.proy, pr: 1 };
   var F = window.ST_FOTOS; if (!F) return null;
-  var lin = stNorm(x[4]).trim(), t = x[2] + ' ' + x[1], k = ST_FOTO_COD[x[0]] || '';
-  for (var i = 0; i < ST_FOTO_REGLA.length && !k; i++) { var r = ST_FOTO_REGLA[i]; if (r[0] === x[3] && (!r[1] || r[1] === lin) && r[2].test(t)) k = r[3]; }
-  var kl = ST_FOTO_LINEA[x[3] + '|' + lin] || ST_FOTO_DEP[x[3]];
-  k = k || kl; if (!k || !F[k]) return null;
-  var o = { src: F[k] }; if (/^img\/md\//.test(F[k]) && kl && F[kl]) o.alt = F[kl];   // respaldo sin internet
+  var k = stFotoKey(x); if (!k || !F[k] || !/^img\/md\//.test(F[k])) return null;   // foto referencial (img/st/) → ícono
+  var cp = stColor(String(x[1]).toUpperCase(), 1);
+  if (cp) {
+    var cf = ST_FOTO_COLOR[k] || stColor(k, 2);
+    if (cf ? cf !== cp : Object.keys(stKeyCol()[k] || {}).length > 1) return null;   // foto de otro color → ícono
+  }
+  var o = { src: F[k] }, ic = stIcoUri(x[3]); if (ic) o.alt = ic;   // sin internet: el ícono del área
   return o;
 }
 function fotoAlt(f) { return f && f.alt ? ' data-alt="' + f.alt + '"' : ''; }
@@ -4265,7 +4304,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.39.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.40.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
