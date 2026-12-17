@@ -1289,7 +1289,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.35.0</div>
+  <div style="margin-top:10px">Versión 4.36.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1658,6 +1658,16 @@ var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\b
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde' };
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
+  // v4.36 · capturas de Kevin: Samsung MX-ST40F, funda A36 negra, Watch9 44mm, Jet 60, cocina NX52T7322, microondas MG32 y MS23, lavadora WA40F, A27 negro
+  ['D103', '', /MX-ST40F/i, 'mxst40f'],
+  ['D123', '', /A36\s+5G\s+Silicone\s+Case\s+BLACK/i, 'casea36negro'],
+  ['D123', '', /Watch9\s+44mm/i, 'watch9'],
+  ['D122', '', /STICK\s+JET\s+60/i, 'jet60'],
+  ['D136', '', /NX52T7322/i, 'nx52t7322'],
+  ['D122', '', /MG32DG4524/i, 'mg32dg4524'],
+  ['D122', '', /MS23DG4504/i, 'ms23dg4504'],
+  ['D136', '', /WA40F13E4C/i, 'wa40f13e4c'],
+  ['D191', '', /Galaxy\s+A27\b.*\bNEGRO/i, 'galaxya27negro'],
   // v4.35 · capturas de Kevin: Samsung TV (M70H por tamaño, M80H 55, U8000H, M90H, S85H, S90F, QN70F), Buds Core/4/4 Pro, barras B400F/B650F/Q600H/Q800H y LG S70TY
   ['D171', '', /UN43M70H/i, 'tvm70h43'],
   ['D171', '', /UN50M70H/i, 'tvm70h50'],
@@ -2147,6 +2157,15 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  mxst40f: 'img/md/mxst40f-fc02b381.webp',
+  casea36negro: 'img/md/casea36negro-c61fd7ac.webp',
+  watch9: 'img/md/watch9-0ede798a.webp',
+  jet60: 'img/md/jet60-89eae264.webp',
+  nx52t7322: 'img/md/nx52t7322-7b2452eb.webp',
+  mg32dg4524: 'img/md/mg32dg4524-90949bbb.webp',
+  ms23dg4504: 'img/md/ms23dg4504-42f43b2c.webp',
+  wa40f13e4c: 'img/md/wa40f13e4c-ed9858ed.webp',
+  galaxya27negro: 'img/md/galaxya27negro-88995806.webp',
   tvm70h43: 'img/md/tvm70h43-783e678e.webp',
   tvm70h50: 'img/md/tvm70h50-ef2f83a2.webp',
   tvm70h55: 'img/md/tvm70h55-ba6d0cfb.webp',
@@ -4143,7 +4162,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.35.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.36.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
