@@ -1241,10 +1241,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .st7-vis button{display:flex;align-items:center;justify-content:center;width:32px;height:28px;border:0;border-radius:8px;background:none;color:#8e8e93;cursor:pointer}
 .st7-vis button.on{background:#e8efff;color:#1d4ed8}
 #mcSheet .st7-list{display:flex;flex-direction:column;gap:8px}
-#mcSheet .st7-list .st3-row{gap:10px;padding:8px 10px;border-radius:16px}
-#mcSheet .st7-list .st3-row .st-ph{width:64px;height:64px;padding:4px;border-radius:12px}
-#mcSheet .st7-list .st3-row .st-ph.ic svg{width:40px;height:30px}
-@media (max-width:374px){.st7-grid{gap:8px}.st7-card{padding:7px 8px 9px}.st7-ph{height:92px}.st7-nm{font-size:12.5px;line-height:16px}.st7-pr{font-size:15px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}#mcSheet .st7-list .st3-row .st-ph{width:58px;height:58px}}
+@media (max-width:374px){.st7-grid{gap:8px}.st7-card{padding:7px 8px 9px}.st7-ph{height:92px}.st7-nm{font-size:12.5px;line-height:16px}.st7-pr{font-size:15px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}}
   </style>
 </head>
 <body>
@@ -1326,7 +1323,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.44.0</div>
+  <div style="margin-top:10px">Versión 4.44.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4370,7 +4367,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.44.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.44.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
