@@ -919,12 +919,14 @@ button.st8-disp{cursor:pointer}
 .st2-det .sa-bc .bc-copy.sm{margin:0;height:38px;padding:0 16px;gap:6px;border-color:#bcd0f7;color:#1d4ed8;font-size:14px}
 .st2-det .sa-bc .bc-copy.sm svg{width:16px;height:16px}
 .st2-det .sa-acts{grid-template-columns:1fr 1fr;gap:10px}
-.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:56px;border-radius:16px;font-size:16px}
+.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:44px;border-radius:14px;font-size:15px}
+.st2-det .sa-acts svg{width:17px;height:17px}
 .st2-det .sa-acts .lec{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7}
 .st2-det .sa-acts .web{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7;white-space:nowrap;letter-spacing:-.2px}
 .st2-det .sa-acts .web svg,.st2-det .sa-acts .eg svg{flex:none}
 @media (max-width:389px){.st2-det .sa-acts>a,.st2-det .sa-acts>button{font-size:14.5px;gap:6px}}
-.st2-det .sa-acts .eg{background:#1d4ed8;color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.28)}
+.st2-det .sa-acts .eg{background:#1d4ed8;color:#fff;box-shadow:0 5px 12px rgba(29,78,216,.22)}
+@media (max-height:760px),(max-width:374px){.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:42px;border-radius:13px}}
 @media (max-width:374px){.st2-top h2{font-size:24px}}
 @media (max-width:359px){.st2-top .st2-cubo{display:none}.st2-ico{width:68px;height:68px}.st2-ico svg{width:52px;height:39px}.st2-disp>svg,.st2-disp .dv{display:none}.st2-disp .n b{font-size:42px}}
 /* v3.72 · foto por tipo de producto en la ficha de stock */
@@ -1366,7 +1368,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.45.2</div>
+  <div style="margin-top:10px">Versión 4.45.3</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2972,10 +2974,10 @@ function stVer(sku, code, sinVolver, exhib) {
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
     '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + '</div>' +
     (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') +
-    oc.h +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
+    oc.h +
     stRelacionados(x, oc) + '</div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
@@ -4478,7 +4480,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.45.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.45.3';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
