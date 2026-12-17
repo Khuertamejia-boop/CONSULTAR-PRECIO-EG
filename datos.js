@@ -283,6 +283,7 @@ var EG_GRATIS = [
   { cat: 'computo', sku: '35633632', marca: 'HP', grupo: 'HP', corto: '15-fd0254la · Core i5-1334U 8/512', modelo: '15-fd0254la FHD i5-1334U 08GB 512GB SSD', hasta: '2026-12-31' },
   { cat: 'computo', sku: '36674659', marca: 'Lenovo', grupo: 'Lenovo', corto: 'LOQ 15IRX10 · Core i7 16/512', modelo: 'NB LOQ 15IRX10 I7 16G 512G 11S', hasta: '2026-12-31' },
   { cat: 'computo', sku: '37284163', marca: 'ASUS', grupo: 'ASUS', corto: 'Vivobook 15 X1504VA · Core 5 120U 8/512', modelo: 'X1504VA-E84344W C5-120U/512G PCIE G4 SSD/DDR5 8G', hasta: '2026-12-31' },
+  { cat: 'computo', sku: '37724143', marca: 'ASUS', grupo: 'ASUS', corto: 'Vivobook 15 X1504VA · Core 5 8/512 + mochila y mouse', modelo: 'X1504VA-BQ4454W INTEL CORE 5 8GB 512SSD+BP+MOUSE', desde: '2026-12-17', hasta: '2026-12-31' },
   { cat: 'computo', sku: '37248818', marca: 'Acer', grupo: 'Acer', corto: 'Nitro Lite 16 · Ci5 8/512 · RTX 3050 Rojo', modelo: '16 (165) CI5 (13) 8/512 3050 RED NL16-71G-580G', hasta: '2026-12-31' },
   { cat: 'computo', sku: '35963931', marca: 'Acer', grupo: 'Acer', corto: 'Nitro Lite 16 · Ci5 8/512 · RTX 3050', modelo: 'GM 16 CI5 (13) 8/512 3050 16 (165) NL16-71G-52K', hasta: '2026-12-31' },
   { cat: 'computo', sku: '34746471', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ryzen 5 8/512 · RTX 3050', modelo: 'GM R5 (7) 8/512 3050 15 (144) ANV15-41-R0RX', hasta: '2026-12-31' },
