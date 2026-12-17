@@ -1266,6 +1266,25 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 #mcSheet .st3-sc{height:52px;border-radius:18px;font-size:16px;gap:9px;box-shadow:0 10px 24px rgba(37,99,235,.32)}#mcSheet .st3-sc svg{width:21px;height:21px}
 @media (max-height:760px),(max-width:374px){#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#mcSheet .st3-foot{padding:12px 12px calc(10px + env(safe-area-inset-bottom))}#mcSheet .st3-sc{height:48px;border-radius:16px;font-size:15px}}
 #mcSheet.st-ficha .st3-foot{display:none}
+/* v4.55 · Complementa la venta */
+.st9-x{align-self:stretch;padding:12px 12px 6px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
+.st9-x .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 4px}
+.st9-x .hd b{font-size:15px;color:#0f1530}
+.st9-x .hd small{font-size:12px;color:#8e8e93}
+.st9-x .gr{margin-top:8px}
+.st9-x .gt{display:inline-block;margin:0 0 6px 2px;padding:3px 9px;border-radius:999px;background:#e8efff;color:#1d4ed8;font-size:11.5px;font-weight:800}
+.st9-x .rw{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st9-x .rw::-webkit-scrollbar{display:none}
+.st9-x .c{flex:none;width:118px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px;border-radius:14px;border:1px solid #e4e8f2;background:#fff;font:inherit;color:#0f1530;text-align:left;cursor:pointer}
+.st9-x .c:active{transform:scale(.98)}
+.st9-x .c .im{align-self:stretch;height:76px;margin-bottom:4px;border-radius:10px;background:#f6f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st9-x .c .im img{max-width:92%;max-height:92%;object-fit:contain}
+.st9-x .c .im svg{width:56px;height:42px}
+.st9-x .c .mk{max-width:100%;font-size:10px;font-weight:800;letter-spacing:.3px;color:#8e8e93;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st9-x .c .nm{font-size:12px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;overflow-wrap:anywhere}
+.st9-x .c .pr{font-size:13.5px;font-weight:900;color:#0f1530}
+.st9-x .c small{font-size:11px;font-weight:700;color:#15803d}
+@media (max-width:374px){.st9-x .c{width:108px}.st9-x .c .im{height:68px}}
 #mcSheet.st-ficha .st3 .st-body,#mcSheet.st-ficha .st-body.st3{padding-bottom:24px}
 .st7-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 10px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .st7-chips::-webkit-scrollbar{display:none}
@@ -1376,7 +1395,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.54</div>
+  <div style="margin-top:10px">Versión 4.55</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3149,7 +3168,7 @@ function stCatalogo(box, arr, tit) {
 function stMarca(m) { _st.mrc = m; _st.lim = 40; stBuscar(_st.q || '', true); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stFicha(on) { var m = document.getElementById('mcSheet'); if (m) m.classList.toggle('st-ficha', !!on); }   // v4.45.4: en la ficha no va el botón Escanear
 function stBuscar(v, mas) {
-  stFicha(0);
+  stFicha(0); _st.hist = [];
   _st.q = v; if (!mas) _st.lim = 40; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
   var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
   if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Productos disponibles');
@@ -3167,7 +3186,7 @@ function stBuscar(v, mas) {
 function stCodigo(c, tecleado) {
   stCargar().then(function () {
     var q = document.getElementById('stQ'); if (q && !tecleado) { q.value = c; _st.q = c; }
-    var skuS = String(c).slice(4, 12), sku = parseInt(skuS, 10), ev = stExhib(skuS);
+    var skuS = String(c).slice(4, 12), sku = parseInt(skuS, 10), ev = stExhib(skuS); _st.hist = [];
     if (ev) return stVer(ev, '', true, c);
     if (_st.idx[sku]) return stVer(sku, c, true);
     var box = document.getElementById('stRes'); if (!box) return;
@@ -3231,14 +3250,15 @@ function stOtrosColores(x) {
   var s = []; gr.forEach(function (o) { o.it.forEach(function (i) { if (o.c !== cx) s.push(i[0]); }); });
   var h = '<div class="st8-col"><div class="hd"><b>Otros colores en tienda</b><small>' + gr.length + ' colores</small></div><div class="rw">' + gr.map(function (o) {
     var y = o.top, f = stFotoDe(y), on = o.c === cx, nm = /^sku/.test(o.c) ? 'SKU …' + String(y[0]).slice(-4) : stColorNom(o.c);
-    return '<button type="button" class="c' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : ' onclick="stVer(' + y[0] + ')"') + '><span class="im">' +
+    return '<button type="button" class="c' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : ' onclick="stIr(' + y[0] + ')"') + '><span class="im">' +
       (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span><span>' + nm + '</span><small' + (o.n ? '' : ' class="z"') + '>' + o.n + ' disp.</small></button>';
   }).join('') + '</div></div>';
   return { h: h, mismo: mismo, s: s };
 }
 function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
-  _st.cur = { sku: x[0], code: code || '' };
+  _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
+  var hv = _st.hist && _st.hist.length;
   if (!code) {
     var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
     var r = mcResolve(('00000000' + sku).slice(-8), pref); code = r.ok ? r.code : '';
@@ -3250,13 +3270,13 @@ function stVer(sku, code, sinVolver, exhib) {
   var oc = stOtrosColores(x);
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
-    (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
+    (sinVolver && !hv ? '' : '<button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : 'Resultados') + '</button>') +
     '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + '</div>' +
     (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
-    oc.h +
+    oc.h + stCross(x) +
     stRelacionados(x, oc) + '</div>';
   stFicha(1);
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
@@ -3298,8 +3318,159 @@ function stMini(x) {
 }
 function stFila(x, extra) {
   var a = x[5] || 0;
-  return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
+  return '<button type="button" class="st-row" onclick="stIr(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
     '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
+}
+// ── v4.55 · Complementos para venta cruzada (debajo de "Otros colores") ──
+function stIr(sku) {   // abre otro producto desde la ficha y recuerda el actual para "Volver"
+  _st.hist = _st.hist || [];
+  if (_st.cur) _st.hist.push(_st.cur);
+  stVer(sku);
+}
+function stAtras() {
+  var p = _st.hist && _st.hist.pop();
+  if (p) return stVer(p.sku, p.code, p.sv, p.ex);
+  stBuscar(_st.q);
+}
+function stPulgadas(x) {
+  var t = stNorm(x[1]), rs = [/(\d{2,3})\s*(?:"|''|P\b|PULG)/, /HYLED(\d{2})/, /(?:^|[^\dA-Z])(?:UN|QN|MRN|OLED)?(\d{2,3})(?=[A-Z])/, /C(\d{2})[A-Z]/];
+  for (var i = 0; i < rs.length; i++) { var m = t.match(rs[i]); if (m && +m[1] >= 24 && +m[1] <= 100) return +m[1]; }
+  return 0;
+}
+// Grupos de complementos: n nombre · d departamento(s) · ln prueba de la línea · t/x prueba sobre "marca descripción" (incluir/excluir)
+// b: 1 = primero la misma marca, 2 = solo la misma marca · m: el accesorio debe nombrar el modelo (fundas) · f: filtro especial
+var STX = {
+  carga: { n: 'Cargadores y cables', d: 'D123', t: /CARGADOR|ADAPTER|CHARGER|CHARGING SET|\bCABLE\b|TYPE-C TO|USB TO TYPE/, x: /POWER ?BANK|BATERIA|WATCH|RELOJ/, b: 1 },
+  cargador: { n: 'Cargadores', d: 'D123', t: /CARGADOR|ADAPTER|CHARGER|CHARGING SET/, x: /POWER ?BANK|BATERIA/, b: 1 },
+  cable: { n: 'Cables USB-C', d: 'D123', t: /\bCABLE\b|TYPE-C TO|USB TO TYPE/, x: /CARGADOR|CHARGER|ADAPTER|POWER ?BANK|BATERIA|\bSET\b|HDMI/, b: 1 },
+  power: { n: 'Power banks', d: 'D123', t: /POWER ?BANK|BATERIA EXTERNA/, b: 1 },
+  reloj: { n: 'Smartwatch', d: 'D123', ln: /TELEFONIA/, t: /WATCH|WACTH|\bBAND\b|RELOJ/, b: 1 },
+  funda: { n: 'Fundas', d: 'D123', t: /\bCASE\b|FUNDA|CARCASA/, m: 1 },
+  airtag: { n: 'Accesorios Apple', d: 'D123', t: /AIRTAG/ },
+  audif: { n: 'Audífonos', d: 'D103', ln: /AUDIFONOS/, x: /HYPERX|STINGER|G321|G335|GAMING|GAMER/, b: 1 },
+  protMovil: { n: 'Antivirus móvil', d: 'D113', t: /MOBSEC|WHOCALL/ },
+  mouse: { n: 'Mouse', d: 'D123', t: /MOUSE|MOPUSE/, x: /PAD|COMBO|TECLADO|KEYBOARD|GAMER|GAMING|BLAZE|KRATOS|MS1001/ },
+  mouseGamer: { n: 'Mouse gamer', d: 'D123', t: /BLAZE|KRATOS|MS1001|(?:MOUSE|MOPUSE).*GAMER|GAMER.*MOUSE/, x: /MOUSEPAD/ },
+  teclado: { n: 'Teclados', d: 'D123', t: /TECLADO|KEYBOARD|COMBO/, x: /GAMING|G213|PHANTOM/ },
+  gamerPeri: { n: 'Teclado y mousepad gamer', d: 'D123', t: /G213|PHANTOM|MOUSEPAD/ },
+  mousepad: { n: 'Mousepad', d: 'D123', t: /MOUSEPAD/ },
+  mochila: { n: 'Mochilas', d: ['D113', 'D123'], ln: /ACCESORIOS/, t: /MOCHILA|BACKPACK/, x: /32L|UNDERSEAT/ },
+  segur: { n: 'Antivirus y Office', d: 'D113', ln: /ACCESORIOS|SOFTWARE/, t: /ANTIVIRUS|BITDEFENDER|ESET|KASPERSKY|KAPERSKY|MICROSOFT 365/, x: /MOBSEC|WHOCALL/ },
+  office: { n: 'Microsoft 365', d: 'D113', t: /MICROSOFT 365/ },
+  headPC: { n: 'Audífonos con micrófono', d: ['D123', 'D103'], t: /H390|H111|G335|G321|STINGER/ },
+  headGamer: { n: 'Audífonos gamer', d: ['D123', 'D103', 'D172'], t: /G335|G321|STINGER|PULSE ELITE/ },
+  lapiz: { n: 'Lápiz', d: ['D123', 'D113'], t: /PENCIL|LAPIZ|SMART PEN/, x: /TB\d|MATEPAD|IPAD|PAD 2|INBOX/, b: 2 },
+  tecladoBT: { n: 'Teclados y mouse Bluetooth', d: 'D123', t: /(?:TECLADO|KEYBOARD|MOUSE).*(?:\bBT\b|BLUETOOTH)|\bBT\b.*(?:MOUSE|KEYBOARD|TECLADO)|MK250|PEBBLE|M240|GALENA/, x: /GAMING|GAMER/ },
+  mandos: { n: 'Mandos DualSense', d: 'D172', t: /DUALSENSE|DS ZCT/ },
+  juegosPS5: { n: 'Juegos PS5', d: 'D172', ln: /JUEGOS/, t: /PS5/ },
+  juegosSW: { n: 'Juegos Switch', d: 'D172', ln: /JUEGOS/, t: /SWITCH/ },
+  juegosSW1: { n: 'Juegos Switch', d: 'D172', ln: /JUEGOS/, t: /SWITCH/, x: /SWITCH 2/ },
+  rack: { n: 'Racks para TV', d: 'D171', ln: /ACCESORIOS/, t: /RACK/, f: 'rack' },
+  barra: { n: 'Barras de sonido', d: ['D171', 'D103'], ln: /H\. THEATER|HOME THEATER/, b: 1 },
+  mueble: { n: 'Muebles para TV', d: 'D171', t: /BANCADA/ },
+  limpieza: { n: 'Limpieza de pantalla', d: 'D123', t: /KIT KODE TV|\bLIMP\b/ },
+  microfono: { n: 'Micrófonos', d: 'D123', t: /MICROFONO|INFLUENCER KIT/ },
+  parlante: { n: 'Parlantes', d: 'D103', ln: /PARLANTES/, b: 1 },
+  baseLB: { n: 'Base metálica', d: 'D136', t: /BASE METAL/ },
+  campana: { n: 'Campanas extractoras', d: 'D136', ln: /CAMPANA/ },
+  cafe: { n: 'Café', d: 'D122', t: /CAFE (?:BLEND|EN GRANO|TOSTADO)/ },
+  secador: { n: 'Secadoras', d: 'D200', ln: /SECADORES/, b: 1 },
+  alisador: { n: 'Alisadores', d: 'D200', ln: /ALISADORES/, b: 1 },
+  ondul: { n: 'Rizadores y onduladoras', d: 'D200', ln: /ONDULADORAS/, b: 1 },
+  multi: { n: 'Multistyler', d: 'D200', ln: /MULTISTYLER/, b: 1 }
+};
+// Reglas: qué complementos ofrecer según el producto principal (gana la primera que coincide)
+var ST_CROSS = [
+  { d: 'D172', ln: /CONSOLAS/, t: /PS5/, g: ['mandos', 'juegosPS5', 'headGamer'] },
+  { d: 'D172', ln: /CONSOLAS/, t: /SWITCH 2/, g: ['juegosSW', 'power', 'headGamer'] },
+  { d: 'D172', ln: /CONSOLAS/, t: /SWITCH/, g: ['juegosSW1', 'power', 'headGamer'] },
+  { d: 'D172', ln: /JUEGOS/, t: /PS5/, g: ['mandos', 'juegosPS5', 'headGamer'] },
+  { d: 'D172', ln: /JUEGOS/, t: /SWITCH 2/, g: ['juegosSW'] },
+  { d: 'D172', ln: /JUEGOS/, t: /SWITCH/, g: ['juegosSW1'] },
+  { d: 'D172', t: /DUALSENSE|DS ZCT/, g: ['juegosPS5', 'headGamer', 'cable'] },
+  { d: 'D172', t: /PULSE/, g: ['mandos', 'juegosPS5'] },
+  { d: 'D113', ln: /LAPTOPS/, t: /RTX|NITRO|\bTUF\b|\bLOQ\b|LEGION|VICTUS|\bROG\b|GAMING|GAMER|AN515|ANV15|NL16|FX6\d\d|FA50\d|G61\d/, g: ['mouseGamer', 'headGamer', 'gamerPeri', 'mochila', 'segur'] },
+  { d: 'D113', ln: /LAPTOPS/, g: ['mouse', 'mochila', 'segur', 'teclado', 'headPC'] },
+  { d: 'D113', ln: /TABLETS/, x: /LAPIZ$|BUNDLE LAPIZ/, g: ['lapiz', 'tecladoBT', 'cargador', 'audif', 'protMovil'] },
+  { d: 'D191', t: /MATEPAD|\bPAD\b|TABLET/, g: ['lapiz', 'tecladoBT', 'cargador', 'audif', 'protMovil'] },
+  { d: 'D113', ln: /IMPRESORAS/, g: ['office'] },
+  { d: 'D113', t: /MOCHILA|BACKPACK/, g: ['mouse', 'segur'] },
+  { d: 'D191', ln: /CELULARES/, t: /IPHONE/, g: ['carga', 'audif', 'airtag', 'reloj', 'power', 'protMovil'] },
+  { d: 'D191', ln: /CELULARES/, g: ['carga', 'funda', 'audif', 'reloj', 'power', 'protMovil'] },
+  { d: 'D123', ln: /TELEFONIA/, t: /WATCH|WACTH|\bBAND\b|RELOJ/, g: ['audif', 'power'] },
+  { d: 'D123', t: /POWER ?BANK|BATERIA/, g: ['cable', 'cargador'] },
+  { d: 'D123', t: /CARGADOR|CHARGER|ADAPTER|CHARGING SET/, g: ['cable', 'power'] },
+  { d: 'D123', t: /\bCABLE\b|TYPE-C TO|USB TO TYPE/, g: ['cargador', 'power'] },
+  { d: 'D123', t: /TECLADO|KEYBOARD|COMBO/, g: ['mouse', 'mousepad'] },
+  { d: 'D123', t: /MOUSE|MOPUSE/, g: ['mousepad', 'teclado', 'mochila'] },
+  { d: 'D123', t: /MOCHILA/, x: /32L|UNDERSEAT/, g: ['mouse', 'segur'] },
+  { d: 'D103', ln: /AUDIFONOS/, t: /G321|G335|STINGER|HYPERX|GAMING|GAMER/, g: ['mouseGamer', 'gamerPeri'] },
+  { d: 'D103', ln: /AUDIFONOS/, g: ['carga', 'power'] },
+  { d: 'D103', ln: /PARLANTES/, g: ['power', 'carga'] },
+  { d: ['D103', 'D171'], ln: /HOME THEATER|H\. THEATER/, g: ['mueble', 'rack'] },
+  { d: 'D171', ln: /TELEVISORES/, t: /PROYECT|PROJECTOR/, g: ['parlante'] },
+  { d: 'D171', ln: /TELEVISORES/, g: ['rack', 'barra', 'mueble', 'limpieza'] },
+  { d: 'D136', ln: /COCINAS/, g: ['baseLB', 'campana'] },
+  { d: 'D136', ln: /ENCIMERAS/, g: ['campana'] },
+  { d: 'D136', ln: /LAVADORAS|REFRIGERA/, g: ['baseLB'] },
+  { d: 'D122', ln: /CAFETERAS/, g: ['cafe'] },
+  { d: 'D200', ln: /SECADORES/, g: ['alisador', 'ondul', 'multi'] },
+  { d: 'D200', ln: /ALISADORES/, g: ['secador', 'ondul'] },
+  { d: 'D200', ln: /ONDULADORAS|MULTISTYLER/, g: ['secador', 'alisador'] }
+];
+function stDeIn(d, dep) { return typeof d === 'string' ? d === dep : d.indexOf(dep) >= 0; }
+function stCrossRegla(x) {
+  var t = stNorm(x[2] + ' ' + x[1]), ln = stNorm(x[4]);
+  if (/PROM EXTRAG/.test(ln)) return null;
+  for (var i = 0; i < ST_CROSS.length; i++) {
+    var r = ST_CROSS[i];
+    if (stDeIn(r.d, x[3]) && (!r.ln || r.ln.test(ln)) && (!r.t || r.t.test(t)) && !(r.x && r.x.test(t))) return r;
+  }
+  return null;
+}
+var STX_SOLO = { APPLE: 1 };                 // accesorios de marca que bajan al final si el producto es de otra marca
+var STX_NOCOMP = { APPLE: { SAMSUNG: 1 } };   // relojes que no funcionan con ese celular (Galaxy Watch con iPhone)
+function stCrossGrupo(G, x) {
+  var mk = String(x[2]).split(/\s+/)[0], sg = stSig(x), pul = G.f === 'rack' ? stPulgadas(x) : 0, tx = G.m ? stTok(x) : null;
+  var arr = STOCK.items.filter(function (y) {
+    if (y[5] <= 0 || y[0] === x[0] || !stDeIn(G.d, y[3])) return false;
+    var ln = stNorm(y[4]), t = stNorm(y[2] + ' ' + y[1]);
+    if (/PROM EXTRAG/.test(ln) || /^2DA\b/.test(stNorm(y[1]))) return false;
+    if ((G.ln && !G.ln.test(ln)) || (G.t && !G.t.test(t)) || (G.x && G.x.test(t))) return false;
+    var my = String(y[2]).split(/\s+/)[0];
+    if (G.b === 2 && my !== mk) return false;
+    if (G === STX.reloj && STX_NOCOMP[mk] && STX_NOCOMP[mk][my]) return false;
+    if (sg && stSig(y) === sg) return false;
+    if (tx && !stTok(y).filter(stEsModelo).some(function (k) { return tx.indexOf(k) >= 0; })) return false;
+    if (pul) { var m = stNorm(y[1]).match(/(\d{2})\s*(?:-|A)\s*(\d{2,3})/); if (m && (pul < +m[1] || pul > +m[2])) return false; }
+    return true;
+  });
+  arr.sort(function (a, b) {
+    var pa = String(a[2]).split(/\s+/)[0], pb = String(b[2]).split(/\s+/)[0];
+    var ma = G.b ? (pa === mk ? 2 : STX_SOLO[pa] ? 0 : 1) : 1, mb = G.b ? (pb === mk ? 2 : STX_SOLO[pb] ? 0 : 1) : 1;
+    return (mb - ma) || (b[5] - a[5]);
+  });
+  var ya = {}, out = [];   // un producto por modelo (sus colores se ven al abrirlo)
+  arr.forEach(function (y) { var k = stSig(y) || y[0]; if (!ya[k] && out.length < 10) { ya[k] = 1; out.push(y); } });
+  return out;
+}
+function stNomCross(y) {   // nombre corto para las tarjetas: sin códigos de fábrica ni región
+  return stNomCorto(y).replace(/^PROM\s*-\s*/i, '').replace(/\((?:CFI|SM-|EF-|NEW|LB)[^)]*\)/gi, '')
+    .replace(/\s*-\s*(?:AMER|LATAM|LAT|AME|BES)\b.*$|\s+(?:AMER|AME)\b.*$/i, '').replace(/\s{2,}/g, ' ').trim() || stNomCorto(y);
+}
+function stCross(x) {
+  var r = stCrossRegla(x); if (!r) return '';
+  var gs = r.g.map(function (k) { return { G: STX[k], it: stCrossGrupo(STX[k], x) }; }).filter(function (o) { return o.it.length; });
+  if (!gs.length) return '';
+  return '<div class="st9-x"><div class="hd"><b>Complementa la venta</b><small>Con stock en tienda</small></div>' + gs.map(function (o) {
+    return '<div class="gr"><span class="gt">' + o.G.n + '</span><div class="rw">' + o.it.map(function (y) {
+      var f = stFotoDe(y), p = stPrecio(y), a = y[5] || 0;
+      return '<button type="button" class="c" onclick="stIr(' + y[0] + ')"><span class="im">' +
+        (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span>' +
+        '<span class="mk">' + mcEsc(y[2]) + '</span><span class="nm">' + mcEsc(stNomCross(y)) + '</span>' +
+        (p ? '<b class="pr">S/ ' + poNum(p) + '</b>' : '') + '<small>' + a + ' disp.</small></button>';
+    }).join('') + '</div></div>';
+  }).join('') + '</div>';
 }
 function stRelacionados(x, oc) {
   var ya = {}, h = '', sec = function (t, arr, extra) {
@@ -4760,7 +4931,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.54';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.55';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
