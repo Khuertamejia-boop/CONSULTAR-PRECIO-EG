@@ -1209,14 +1209,14 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .cpc-r .tt{flex:none;font-size:16px;font-weight:800;color:#1c1c1e}
 .cpc-nt{margin:10px 2px 0;font-size:11.5px;line-height:15px;color:#8e8e93}
 /* v4.42 · Stock: escanear arriba, chips de departamento y tarjetas en 2 columnas */
-#mcSheet .st7-sc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:none;height:50px;margin-top:10px;border-radius:16px;font-size:15.5px;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+#mcSheet .st7-sc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:none;height:46px;margin-top:8px;border-radius:16px;font-size:15.5px;box-shadow:0 8px 18px rgba(37,99,235,.25)}
 #mcSheet .st3-foot{display:none}
 #mcSheet .st2-q{display:flex;flex-direction:column;align-items:stretch}
 #mcSheet .st2-q>.st4-in{flex:none;width:100%;box-sizing:border-box}
 #mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:24px}
 .st7-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 10px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .st7-chips::-webkit-scrollbar{display:none}
-.st7-chip{flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.st7-chip{flex:none;height:34px;padding:0 15px;border-radius:18px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .st7-chip.on{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
 .st7-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
 .st7-hd>span{font-size:12.5px;color:#6c6c70;white-space:nowrap}.st7-hd i{font-style:normal}
@@ -1224,21 +1224,19 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .st7-ord{position:relative;display:flex;align-items:center;color:#1c1c1e}
 .st7-ord select{-webkit-appearance:none;appearance:none;height:34px;padding:0 30px 0 12px;border-radius:10px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .st7-ord .cv{position:absolute;right:8px;width:16px;height:16px;pointer-events:none}
-.st7-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.st7-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:8px 10px 12px;border:1px solid #e4e8f2;border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(15,42,110,.06);font:inherit;text-align:left;color:#1c1c1e;cursor:pointer}
-.st7-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.st7-mk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 8px;border-radius:8px;background:#1e3a8a;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
-.st7-u{flex:none;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:11.5px;font-weight:800}
-.st7-u.cero{background:#f2f2f7;color:#8e8e93}
-.st7-ph{display:flex;align-items:center;justify-content:center;height:118px;margin:6px 0 8px}
+.st7-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st7-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:6px 7px 8px;border:1px solid #e4e8f2;border-radius:14px;background:#fff;box-shadow:0 4px 12px rgba(15,42,110,.05);font:inherit;text-align:left;color:#1c1c1e;cursor:pointer}
+.st7-ph{position:relative;display:flex;align-items:center;justify-content:center;height:78px;margin-bottom:5px}
 .st7-ph img{max-width:100%;max-height:100%;object-fit:contain}
-.st7-ph.i .ic{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:22px;background:#f1f5fd}
-.st7-ph.i svg{width:62px;height:46px}
-.st7-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;font-size:14px;line-height:18px;font-weight:800;letter-spacing:-.2px;word-break:break-word}
-.st7-sk{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:#8e8e93}
-.st7-po{margin-top:8px;font-size:11px;color:#1d4ed8;font-weight:600}
-.st7-pr{font-size:17px;font-weight:900;letter-spacing:-.3px}
-@media (max-width:374px){.st7-grid{gap:8px}.st7-card{padding:7px 8px 10px}.st7-ph{height:100px}.st7-nm{font-size:13px;line-height:17px;min-height:34px}.st7-pr{font-size:16px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}}
+.st7-ph.i .ic{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:#f1f5fd}
+.st7-ph.i svg{width:44px;height:33px}
+.st7-u{position:absolute;top:-1px;right:-2px;min-width:20px;padding:2px 6px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;text-align:center;box-shadow:0 0 0 2px #fff}
+.st7-u.cero{background:#f2f2f7;color:#8e8e93}
+.st7-mk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#1e40af;text-transform:uppercase}
+.st7-nm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;margin-top:1px;font-size:12px;line-height:15px;font-weight:700;letter-spacing:-.15px;word-break:break-word}
+.st7-sk{margin-top:2px;font-size:10px;color:#8e8e93}
+.st7-pr{margin-top:3px;font-size:14px;font-weight:900;letter-spacing:-.3px}
+@media (max-width:374px){.st7-grid{gap:6px}.st7-card{padding:5px 6px 7px}.st7-ph{height:70px}.st7-nm{font-size:11.5px;line-height:14px;min-height:28px}.st7-pr{font-size:13px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}}
   </style>
 </head>
 <body>
@@ -1320,7 +1318,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.42.0</div>
+  <div style="margin-top:10px">Versión 4.43.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2766,16 +2764,21 @@ var ST_ORD = [['rel', 'Más relevantes'], ['stock', 'Más stock'], ['pmin', 'Men
 var ST_ICO = ['<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>', '<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>', '<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/>', '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5v4M8 20.5h8"/>', '<rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/>', '<path d="M7.6 8h8.8a4.4 4.4 0 0 1 4.3 5.3l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L13.8 16h-3.6L8 18a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6A4.4 4.4 0 0 1 7.6 8z"/><path d="M8.2 10.8v3M6.7 12.3h3"/><circle cx="15.6" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="17.4" cy="13.3" r=".9" fill="currentColor" stroke="none"/>', '<path d="M9 2.5v4M15 2.5v4M6.5 6.5h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 15.5v2.5a3 3 0 0 0 3 3h3"/>', '<rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5.5" y="8" width="9.5" height="8" rx="1.2"/><circle cx="18.3" cy="9.3" r=".9" fill="currentColor" stroke="none"/><circle cx="18.3" cy="12.3" r=".9" fill="currentColor" stroke="none"/><path d="M17.5 15.5h1.6"/>', '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.3"/><circle cx="8" cy="6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.8" cy="6" r=".9" fill="currentColor" stroke="none"/>', '<path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'];   // v4.23: un icono por categoría, en el orden de ST_CATS
 function stCatIco(i) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ST_ICO[i] + '</svg>'; }
 function stFiltros() { _st.fo = !_st.fo; stBuscar(_st.q || '', true); }
-function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
+function stOrden(v) { _st.ord = v; _st.lim = 45; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
 function stCat(i) { _st.cat = i; _st.fo = false; _st.mrc = ''; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
-function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
-function stCard7(x) {
+function stMas() { _st.lim = (_st.lim || 45) + 45; stBuscar(_st.q || '', true); }
+function stCard7(x) {   // v4.43 · tarjeta compacta (3 por fila)
   var a = x[5] || 0, p = stPrecio(x), f = stFotoDe(x);
   var ph = f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : '<span class="ic">' + stIcoDep(x[3]) + '</span>';
-  return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-top"><span class="st7-mk">' + mcEsc(x[2]) + '</span><span class="st7-u' + (a ? '' : ' cero') + '">' + a + ' uds</span></span>' +
-    '<span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '</span><b class="st7-nm">' + mcEsc(x[1]) + '</b><small class="st7-sk">' + x[0] + ' · ' + mcEsc(stTit(x[4])) + '</small>' +
-    (p ? '<small class="st7-po">Precio Original</small><span class="st7-pr">S/ ' + poNum(p) + '</span>' : '<small class="st7-po">Sin precio en el reporte</small>') + '</button>';
+  return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '<span class="st7-u' + (a ? '' : ' cero') + '">' + a + '</span></span>' +
+    '<span class="st7-mk">' + mcEsc(x[2]) + '</span><b class="st7-nm">' + mcEsc(stNomCorto(x)) + '</b><small class="st7-sk">' + x[0] + '</small>' +
+    (p ? '<span class="st7-pr">S/ ' + poNum(p) + '</span>' : '<small class="st7-sk">Sin precio</small>') + '</button>';
+}
+function stNomCorto(x) {   // sin la marca repetida al inicio ni el sufijo T/U: así cabe el color
+  var m = String(x[2] || '').split(/\s+/)[0], t = String(x[1] || '').replace(/\s+T\/U\s*$/i, '').replace(/[\s.]+$/, '');
+  if (m && t.toUpperCase().indexOf(m.toUpperCase() + ' ') === 0) t = t.slice(m.length + 1);
+  return t.replace(/\s{2,}/g, ' ');
 }
 function stTit(t) { t = String(t || '').toLowerCase(); return t.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }); }
 function stCard(x) {
@@ -2786,7 +2789,7 @@ function stCard(x) {
 }
 function stCatalogo(box, arr, tit) {
   // v4.25: filtros compactos Departamento + Marca (dos selectores en una fila) en lugar de la tarjeta y los botones de categoría
-  var ci = _st.cat || 0, c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ord || 'rel', mrc = _st.mrc || '';
+  var ci = _st.cat || 0, c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 45, ord = _st.ord || 'rel', mrc = _st.mrc || '';
   var f = mrc ? enDep.filter(function (x) { return x[2] === mrc; }) : enDep.slice();
   var n = function (k) { return k.toLocaleString('en-US'); }, pr = function (x) { var p = stPrecio(x); return p ? +p : NaN; };
   if (ord === 'stock') f.sort(function (a, b) { return b[5] - a[5]; });
@@ -2813,9 +2816,9 @@ function stCatalogo(box, arr, tit) {
     (f.length > lim ? '<button type="button" class="st3-mas" onclick="stMas()">Ver más (' + n(f.length - lim) + ')</button>' : '');
   var on = box.querySelector('.st7-chip.on'); if (on && on.scrollIntoView && ci) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
-function stMarca(m) { _st.mrc = m; _st.lim = 40; stBuscar(_st.q || '', true); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
+function stMarca(m) { _st.mrc = m; _st.lim = 45; stBuscar(_st.q || '', true); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stBuscar(v, mas) {
-  _st.q = v; if (!mas) _st.lim = 40; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
+  _st.q = v; if (!mas) _st.lim = 45; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
   var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
   if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Productos disponibles');
   if (/^\d{13}$/.test(q)) return stCodigo(q, true);
@@ -4355,7 +4358,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.42.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.43.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
