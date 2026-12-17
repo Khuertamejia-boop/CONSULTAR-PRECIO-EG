@@ -1289,7 +1289,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.34.0</div>
+  <div style="margin-top:10px">Versión 4.35.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1658,6 +1658,27 @@ var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\b
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde' };
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
+  // v4.35 · capturas de Kevin: Samsung TV (M70H por tamaño, M80H 55, U8000H, M90H, S85H, S90F, QN70F), Buds Core/4/4 Pro, barras B400F/B650F/Q600H/Q800H y LG S70TY
+  ['D171', '', /UN43M70H/i, 'tvm70h43'],
+  ['D171', '', /UN50M70H/i, 'tvm70h50'],
+  ['D171', '', /UN55M70H/i, 'tvm70h55'],
+  ['D171', '', /UN65M70H/i, 'tvm70h65'],
+  ['D171', '', /UN75M70H/i, 'tvm70h75'],
+  ['D171', '', /UN55M80H/i, 'tvm80h55'],
+  ['D171', '', /UN75U8000H/i, 'tvu8000h75'],
+  ['D171', '', /UN100M90H/i, 'tvm90h100'],
+  ['D171', '', /QN55S85H/i, 'tvs85h55'],
+  ['D171', '', /QN65S85H/i, 'tvs85h65'],
+  ['D171', '', /QN77S90F/i, 'tvs90f77'],
+  ['D171', '', /QN65QN70F/i, 'tvqn70f65'],
+  ['D103', '', /BUDS4\s+PRO/i, 'buds4pro'],
+  ['D103', '', /BUDS4\s+NEGRO/i, 'buds4'],
+  ['D103', '', /Galaxy\s+Buds\s+Core\s+Black/i, 'budscore'],
+  ['D171', '', /HW-B400F/i, 'hwb400f'],
+  ['D171', '', /HW-B650F/i, 'hwb650f'],
+  ['D171', '', /HW-Q600H/i, 'hwq600h'],
+  ['D171', '', /HW-Q800H/i, 'hwq800h'],
+  ['D171', '', /^LG\s+S70TY\b/i, 'lgs70ty'],
   // v4.34 · capturas de Kevin: Nintendo (bundles y juegos), JBL Bar 1000 MK2 y LG (NU800, OLED G6, microondas, lavadoras, GS44MPY, S40T, S90TY)
   ['D172', '', /SWITCH\s+OLED\s+BUNDLE\s+SMWONDER/i, 'swoledmario'],
   ['D172', '', /SWITCH\s+1\b.*SMWONDER/i, 'sw1mario'],
@@ -2126,6 +2147,26 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  tvm70h43: 'img/md/tvm70h43-783e678e.webp',
+  tvm70h50: 'img/md/tvm70h50-ef2f83a2.webp',
+  tvm70h55: 'img/md/tvm70h55-ba6d0cfb.webp',
+  tvm70h65: 'img/md/tvm70h65-277a3bac.webp',
+  tvm70h75: 'img/md/tvm70h75-6bfdd32c.webp',
+  tvm80h55: 'img/md/tvm80h55-722fb037.webp',
+  tvu8000h75: 'img/md/tvu8000h75-fa1b3bdb.webp',
+  tvm90h100: 'img/md/tvm90h100-c75628b5.webp',
+  tvs85h55: 'img/md/tvs85h55-4e09a961.webp',
+  tvs85h65: 'img/md/tvs85h65-bf961f57.webp',
+  tvs90f77: 'img/md/tvs90f77-fac39402.webp',
+  tvqn70f65: 'img/md/tvqn70f65-2cb9c720.webp',
+  buds4pro: 'img/md/buds4pro-a5a7f42a.webp',
+  buds4: 'img/md/buds4-7a5b9da0.webp',
+  budscore: 'img/md/budscore-e28d221b.webp',
+  hwb400f: 'img/md/hwb400f-bc913d69.webp',
+  hwb650f: 'img/md/hwb650f-7a0a6316.webp',
+  hwq600h: 'img/md/hwq600h-8d773cca.webp',
+  hwq800h: 'img/md/hwq800h-3e197ee1.webp',
+  lgs70ty: 'img/md/lgs70ty-45502590.webp',
   swoledmario: 'img/md/swoledmario-e10ac7f1.webp',
   sw1mario: 'img/md/sw1mario-09f3bfd6.webp',
   sw2fc27: 'img/md/sw2fc27-032ff02e.webp',
@@ -4102,7 +4143,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.34.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.35.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
