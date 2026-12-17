@@ -1376,7 +1376,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.51</div>
+  <div style="margin-top:10px">Versión 4.51.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4618,12 +4618,13 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.51';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.51.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
 var _toco = false;
-['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { _toco = true; }, { capture: true, passive: true, once: true }); });
+function tocoArmar() { _toco = false; ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { _toco = true; }, { capture: true, passive: true, once: true }); }); }
+tocoArmar();
 function updAplicar() { location.reload(); }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
   var _swTenia = !!navigator.serviceWorker.controller;
@@ -4644,11 +4645,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localh
     navigator.serviceWorker.register('sw.js').then(function (r) { _swReg = r; }).catch(function () {});
     setTimeout(fotosEgPrecargar, 6000);
   });
-  // Al volver a la app revisa si hay versión nueva (como mucho cada 5 minutos)
+  // Al volver a la app: si ya había una versión nueva esperando, se aplica al instante;
+  // si no, revisa si hay una (como mucho cada 30 s) y, si llega antes de que toques la pantalla, se recarga sola (v4.51.1)
   var _swRevisado = Date.now();
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden || !_swReg || Date.now() - _swRevisado < 5 * 60 * 1000) return;
-    _swRevisado = Date.now(); _swReg.update().catch(function () {});
+    if (document.hidden || !_swReg) return;
+    var ub = document.getElementById('updBar'); if (ub && !ub.hidden) return updAplicar();
+    if (Date.now() - _swRevisado < 30 * 1000) return;
+    _swRevisado = Date.now(); tocoArmar(); _swReg.update().catch(function () {});
   });
 }
 // Las fotos por modelo de EG gratis se dejan guardadas para verlas sin internet (el service worker las guarda al pedirlas)
