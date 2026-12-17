@@ -1289,7 +1289,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.38.0</div>
+  <div style="margin-top:10px">Versión 4.39.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1658,6 +1658,26 @@ var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\b
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde' };
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
+  // v4.39 · capturas de Kevin: Infinix (Note 50 Pro, Note 60 Pro, Note Edge, Hot 70 Pro, GT 50 Pro) y Honor (Play 20C, 600e, 600 Pro, X6E, X8E S, 600 Elite) por color
+  ['D191', '', /NOTE\s+50\s+PRO\b.*PLATE/i, 'inote50plata'],
+  ['D191', '', /NOTE\s+50\s+PRO\b.*NEGRO/i, 'inote50negro'],
+  ['D191', '', /NOTE\s+60\s+PRO\b.*GRPEA/i, 'inote60grpea'],
+  ['D191', '', /NOTE\s+60\s+PRO\b.*NEGRO/i, 'inote60negro'],
+  ['D191', '', /NOTE\s+60\s+PRO\b.*CAFE/i, 'inote60cafe'],
+  ['D191', '', /INFINIX\s+NOTE\s+EDGE\b.*NEGRO/i, 'iedgenegro'],
+  ['D191', '', /INFINIX\s+NOTE\s+EDGE\b.*PLATA/i, 'iedgeplata'],
+  ['D191', '', /INFINIX\s+NOTE\s+EDGE\b.*AZNJA/i, 'iedgenaranja'],
+  ['D191', '', /INFINIX\s+NOTE\s+EDGE\b.*AZUL\b/i, 'iedgeazul'],
+  ['D191', '', /HOT\s+70\s+PRO\b.*NEGRO/i, 'ihot70negro'],
+  ['D191', '', /HOT\s+70\s+PRO\b.*AZOSC/i, 'ihot70azul'],
+  ['D191', '', /INFINIX\s+GT\s+50\s+PRO/i, 'igt50pro'],
+  ['D191', '', /HONOR\s+PLAY\s+20C\b.*NEGRO/i, 'hplay20c'],
+  ['D191', '', /HONOR\s+600e\b.*VERDE/i, 'h600everde'],
+  ['D191', '', /HONOR\s+600e\b.*GRIS/i, 'h600egris'],
+  ['D191', '', /HONOR\s+600\s+PRO\b.*NEGRO/i, 'h600pro'],
+  ['D191', '', /HONOR\s+X6E\b.*NEGRO/i, 'hx6e'],
+  ['D191', '', /HONOR\s+X8E\s+S\b/i, 'hx8es'],
+  ['D191', '', /HONOR\s+600\s+ELITE\b/i, 'h600elite'],
   // v4.38 · capturas de Kevin: Oppo por color (A5, A6K, A6C, Find X9 Pro, A6 Pro, A7 Pro, Reno 16, Reno 16F)
   ['D191', '', /OPPO\s+A5\s+5G\b.*VERDE/i, 'oppoa5verde'],
   ['D191', '', /OPPO\s+A5\s+5G\b.*BLANC/i, 'oppoa5blanco'],
@@ -2190,6 +2210,25 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  inote50plata: 'img/md/inote50plata-9a973b31.webp',
+  inote50negro: 'img/md/inote50negro-2c41216a.webp',
+  inote60grpea: 'img/md/inote60grpea-faf64360.webp',
+  inote60negro: 'img/md/inote60negro-ecda82f3.webp',
+  inote60cafe: 'img/md/inote60cafe-cd56ba02.webp',
+  iedgenegro: 'img/md/iedgenegro-b9d7fc8c.webp',
+  iedgeplata: 'img/md/iedgeplata-647ba0fa.webp',
+  iedgenaranja: 'img/md/iedgenaranja-0ffb0ff3.webp',
+  iedgeazul: 'img/md/iedgeazul-4043b819.webp',
+  ihot70negro: 'img/md/ihot70negro-d81b6830.webp',
+  ihot70azul: 'img/md/ihot70azul-c1604d5a.webp',
+  igt50pro: 'img/md/igt50pro-06a297bb.webp',
+  hplay20c: 'img/md/hplay20c-7d10eb67.webp',
+  h600everde: 'img/md/h600everde-4ec32a48.webp',
+  h600egris: 'img/md/h600egris-49ed7d1d.webp',
+  h600pro: 'img/md/h600pro-0cee31b4.webp',
+  hx6e: 'img/md/hx6e-bb48e527.webp',
+  hx8es: 'img/md/hx8es-9d76cca0.webp',
+  h600elite: 'img/md/h600elite-46c10e32.webp',
   oppoa5verde: 'img/md/oppoa5verde-066a9c4d.webp',
   oppoa5blanco: 'img/md/oppoa5blanco-d0feec12.webp',
   oppoa6kceleste: 'img/md/oppoa6kceleste-97e3a4c2.webp',
@@ -4226,7 +4265,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.38.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.39.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
