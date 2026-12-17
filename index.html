@@ -872,8 +872,8 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-det .sa-det{margin-top:0}
 /* v4.45 · ficha compacta de Stock (diseño de Kevin): foto a la izquierda, datos y Precio Original a la derecha, stock en una línea, otros colores */
 .st2-card.st8{gap:10px;padding:12px}
-.st8-top{display:flex;align-items:flex-start;gap:12px}
-.st8-ph{flex:none;width:136px;height:136px;border-radius:18px;background:#f6f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st8-top{display:flex;align-items:center;gap:12px}
+.st8-ph{flex:none;width:150px;height:150px;border-radius:18px;background:#f6f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .st8-ph img{max-width:88%;max-height:88%;object-fit:contain}
 .st8-ph.pr{background:#fff;box-shadow:inset 0 0 0 1px #eef0f5}
 .st8-ph svg{width:84px;height:62px}
@@ -883,9 +883,9 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-det .st8-top h3{margin:0;font-size:18px;font-weight:900;line-height:1.18;letter-spacing:-.2px;color:#0f1530;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .st8-top .cl{font-size:13px;color:#374151}.st8-top .cl b{color:#0f1530}
 .st8-top .sk{font-size:12.5px;color:#8e8e93}
-.st8-top .po{display:flex;flex-direction:column;margin-top:4px;padding-top:6px;border-top:1px solid #eceff5}
-.st8-top .po small{font-size:12px;font-weight:600;color:#6b7280}
-.st8-top .po b{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.6px;color:#0f1530;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st8-top .po{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;padding-top:7px;border-top:1px solid #eceff5}
+.st8-top .po small{width:52px;font-size:11.5px;font-weight:600;line-height:1.15;color:#6b7280}
+.st8-top .po b{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.6px;color:#0f1530;white-space:nowrap;font-variant-numeric:tabular-nums}
 .st8-top .po b i{margin-right:4px;font-style:normal;font-size:17px;letter-spacing:0}
 .st8-disp{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:14px;background:#e9f8ef;border:1px solid #bfe6cd;color:#15803d;font:inherit;text-align:left}
 button.st8-disp{cursor:pointer}
@@ -910,8 +910,8 @@ button.st8-disp{cursor:pointer}
 .st8-col .c span{max-width:100%;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st8-col .c small{font-size:11.5px;font-weight:800;color:#15803d}
 .st8-col .c small.z{color:#8e8e93}
-@media (max-height:760px),(max-width:374px){.st8-ph{width:116px;height:116px}.st2-det .st8-top h3{font-size:16px}.st8-top .po b{font-size:23px}.st8-top .po b i{font-size:13px}.st8-col{padding:10px}}
-@media (max-width:359px){.st8-ph{width:96px;height:96px}.st8-ph svg{width:64px;height:48px}.st8-top{gap:10px}.st8-top .po b{font-size:21px}}
+@media (max-height:760px),(max-width:374px){.st8-ph{width:126px;height:126px}.st2-det .st8-top h3{font-size:16px}.st8-top .po b{font-size:23px}.st8-top .po b i{font-size:13px}.st8-col{padding:10px}}
+@media (max-width:359px){.st8-ph{width:104px;height:104px}.st8-ph svg{width:64px;height:48px}.st8-top{gap:10px}.st8-top .po b{font-size:21px}}
 .st2-det .sa-bc{border-radius:16px;box-shadow:inset 0 0 0 1px #e4e8f2}
 .st2-det .sa-bc .z{padding:0 13px}
 .st2-det .sa-bc .f{justify-content:center}
@@ -1365,7 +1365,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.45</div>
+  <div style="margin-top:10px">Versión 4.45.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2908,7 +2908,7 @@ function st8Top(x) {
   return '<div class="st8-top">' + ph + '<div class="tx">' + (dn ? '<span class="dp">' + dn + '</span>' : '') +
     '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stNomCorto(x)) + '</h3>' +
     (cn ? '<span class="cl">Color: <b>' + cn + '</b></span>' : '') + '<span class="sk">SKU ' + x[0] + '</span>' +
-    (p ? '<span class="po"><small>Precio Original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
+    (p ? '<span class="po"><small>Precio<br>Original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
 }
 function st8Disp(x) {
   var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
@@ -4477,7 +4477,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.45';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.45.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
