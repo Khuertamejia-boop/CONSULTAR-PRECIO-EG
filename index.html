@@ -1208,6 +1208,37 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 @media (max-width:389px){.cpc-cats button{height:30px;padding:0 10px;font-size:13px}.cpc-r{gap:8px;padding:9px 10px}.cpc-r .a{width:50px;font-size:13.5px}.cpc-r .m{font-size:11.5px}.cpc-r .tt{font-size:15px}}
 .cpc-r .tt{flex:none;font-size:16px;font-weight:800;color:#1c1c1e}
 .cpc-nt{margin:10px 2px 0;font-size:11.5px;line-height:15px;color:#8e8e93}
+/* v4.42 · Stock: escanear arriba, chips de departamento y tarjetas en 2 columnas */
+#mcSheet .st7-sc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:none;height:50px;margin-top:10px;border-radius:16px;font-size:15.5px;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+#mcSheet .st3-foot{display:none}
+#mcSheet .st2-q{display:flex;flex-direction:column;align-items:stretch}
+#mcSheet .st2-q>.st4-in{flex:none;width:100%;box-sizing:border-box}
+#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:24px}
+.st7-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 10px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st7-chips::-webkit-scrollbar{display:none}
+.st7-chip{flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.st7-chip.on{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+.st7-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.st7-hd>span{font-size:12.5px;color:#6c6c70;white-space:nowrap}.st7-hd i{font-style:normal}
+@media (max-width:389px){.st7-hd i.w{display:none}}
+.st7-ord{position:relative;display:flex;align-items:center;color:#1c1c1e}
+.st7-ord select{-webkit-appearance:none;appearance:none;height:34px;padding:0 30px 0 12px;border-radius:10px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.st7-ord .cv{position:absolute;right:8px;width:16px;height:16px;pointer-events:none}
+.st7-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st7-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:8px 10px 12px;border:1px solid #e4e8f2;border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(15,42,110,.06);font:inherit;text-align:left;color:#1c1c1e;cursor:pointer}
+.st7-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.st7-mk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 8px;border-radius:8px;background:#1e3a8a;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.st7-u{flex:none;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:11.5px;font-weight:800}
+.st7-u.cero{background:#f2f2f7;color:#8e8e93}
+.st7-ph{display:flex;align-items:center;justify-content:center;height:118px;margin:6px 0 8px}
+.st7-ph img{max-width:100%;max-height:100%;object-fit:contain}
+.st7-ph.i .ic{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:22px;background:#f1f5fd}
+.st7-ph.i svg{width:62px;height:46px}
+.st7-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;font-size:14px;line-height:18px;font-weight:800;letter-spacing:-.2px;word-break:break-word}
+.st7-sk{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:#8e8e93}
+.st7-po{margin-top:8px;font-size:11px;color:#1d4ed8;font-weight:600}
+.st7-pr{font-size:17px;font-weight:900;letter-spacing:-.3px}
+@media (max-width:374px){.st7-grid{gap:8px}.st7-card{padding:7px 8px 10px}.st7-ph{height:100px}.st7-nm{font-size:13px;line-height:17px;min-height:34px}.st7-pr{font-size:16px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}}
   </style>
 </head>
 <body>
@@ -1289,7 +1320,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.41.0</div>
+  <div style="margin-top:10px">Versión 4.42.0</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2705,11 +2736,11 @@ function stAbrir(escanear) {
     '<span class="st4-act" id="stAct"><b>Actualizado</b><span id="stActF">' + (window.STOCK ? stActCorta(STOCK) : '') + '</span></span></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label><button type="button" class="st3-sc st7-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
-    '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
-  _st.cat = 0; _st.fo = false; _st.ord = 'rel'; _st.mrc = '';
+    '';
+  _st.cat = 0; _st.fo = false; _st.ord = 'stock'; _st.mrc = '';
   mcSheet(h);
   // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
   if (escanear) scAbrir('stock');
@@ -2739,6 +2770,14 @@ function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
 function stCat(i) { _st.cat = i; _st.fo = false; _st.mrc = ''; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
+function stCard7(x) {
+  var a = x[5] || 0, p = stPrecio(x), f = stFotoDe(x);
+  var ph = f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : '<span class="ic">' + stIcoDep(x[3]) + '</span>';
+  return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-top"><span class="st7-mk">' + mcEsc(x[2]) + '</span><span class="st7-u' + (a ? '' : ' cero') + '">' + a + ' uds</span></span>' +
+    '<span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '</span><b class="st7-nm">' + mcEsc(x[1]) + '</b><small class="st7-sk">' + x[0] + ' · ' + mcEsc(stTit(x[4])) + '</small>' +
+    (p ? '<small class="st7-po">Precio Original</small><span class="st7-pr">S/ ' + poNum(p) + '</span>' : '<small class="st7-po">Sin precio en el reporte</small>') + '</button>';
+}
+function stTit(t) { t = String(t || '').toLowerCase(); return t.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }); }
 function stCard(x) {
   var a = x[5] || 0, p = stPrecio(x);
   return '<button type="button" class="st3-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><b>' + mcEsc(x[1]) + '</b><small>SKU ' + x[0] + '</small>' +
@@ -2761,13 +2800,18 @@ function stCatalogo(box, arr, tit) {
     var m = arr.filter(function (x) { return stEnCat(x, k[1]); }).length;
     return '<option value="' + i + '"' + (i === ci ? ' selected' : '') + (m || i === ci ? '' : ' disabled') + '>' + (i ? k[0] : 'Todos') + ' (' + n(m) + ')</option>';
   }).join('');
-  box.innerHTML = '<div class="st6-fil">' +
-    '<label class="st6-f' + (ci ? ' on' : '') + '"><small>Departamento</small><select aria-label="Departamento" onchange="stCat(+this.value)">' + deps + '</select>' + cv + '</label>' +
-    '<label class="st6-f' + (mrc ? ' on' : '') + '"><small>Marca</small><select aria-label="Marca" onchange="stMarca(this.value)"><option value="">Todas (' + n(enDep.length) + ')</option>' +
-      marcas.map(function (m) { return '<option value="' + mcEsc(m) + '"' + (m === mrc ? ' selected' : '') + '>' + mcEsc(m) + ' (' + n(cm[m]) + ')</option>'; }).join('') + '</select>' + cv + '</label></div>' +
-    '<div class="st3-hd st5-hd"><span class="st6-t"><b>' + tit + '</b><small>' + n(f.length) + (f.length === 1 ? ' producto' : ' productos') + '</small></span><label class="st5-ord"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg><select aria-label="Ordenar por" onchange="stOrden(this.value)">' + ST_ORD.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + cv + '</label></div>' +
-    (f.length ? '<div class="st3-list">' + f.slice(0, lim).map(stCard).join('') + '</div>' : '<p class="st-msg">No hay resultados con estos filtros. Elige “Todos” o “Todas” para ver los demás.</p>') +
+  // v4.42 · diseño de Kevin: chips de departamento, "Mostrando N de M" + orden y tarjetas en 2 columnas
+  var chips = ST_CATS.map(function (k, i) {
+    var m = i ? arr.filter(function (x) { return stEnCat(x, k[1]); }).length : arr.length;
+    return m || i === ci ? '<button type="button" class="st7-chip' + (i === ci ? ' on' : '') + '" onclick="stCat(' + i + ')">' + (i ? k[0] : 'Todo') + '</button>' : '';
+  }).join('');
+  var vis = Math.min(lim, f.length);
+  box.innerHTML = '<div class="st7-chips" id="st7Chips">' + chips + '</div>' +
+    '<div class="st7-hd"><span>' + (f.length ? 'Mostrando ' + n(vis) + ' de ' + n(f.length) + '<i class="w">' + (f.length === 1 ? ' producto' : ' productos') + '</i>' : tit) + '</span>' +
+    '<label class="st7-ord"><select aria-label="Ordenar" onchange="stOrden(this.value)">' + ST_ORD.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + cv + '</label></div>' +
+    (f.length ? '<div class="st7-grid">' + f.slice(0, lim).map(stCard7).join('') + '</div>' : '<p class="st-msg">No hay resultados en esta categoría. Toca “Todo” para ver los demás.</p>') +
     (f.length > lim ? '<button type="button" class="st3-mas" onclick="stMas()">Ver más (' + n(f.length - lim) + ')</button>' : '');
+  var on = box.querySelector('.st7-chip.on'); if (on && on.scrollIntoView && ci) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function stMarca(m) { _st.mrc = m; _st.lim = 40; stBuscar(_st.q || '', true); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stBuscar(v, mas) {
@@ -4311,7 +4355,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.41.0';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.42.0';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
