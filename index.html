@@ -1267,6 +1267,38 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 @media (max-height:760px),(max-width:374px){#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#mcSheet .st3-foot{padding:12px 12px calc(10px + env(safe-area-inset-bottom))}#mcSheet .st3-sc{height:48px;border-radius:16px;font-size:15px}}
 #mcSheet.st-ficha .st3-foot{display:none}
 /* v4.55 · Complementa la venta */
+/* v4.56 · píldora ámbar, lupa en la ficha, color con punto, SKU copiable, precio en dos líneas, código 8 % más chico */
+.st4-act.viejo{background:#fdf3d4;color:#92400e;box-shadow:inset 0 0 0 1.5px #f2cf73;justify-content:center}
+.st4-act .vj{display:flex;align-items:center;gap:6px;padding:0;font-size:12.5px;font-weight:700;line-height:18px;color:#92400e;font-variant-numeric:tabular-nums}
+.st4-act .vj svg{flex:none;color:#d08700}
+.st4-lupa{display:none;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid #dbe3f5;background:#fff;color:#0f1530;align-items:center;justify-content:center;cursor:pointer}
+#mcSheet.st-ficha .st4-lupa{display:flex}
+#mcSheet.st-ficha .st4-act{margin-left:auto}
+#mcSheet.st-ficha .st2-hero{display:none}
+#mcSheet.st-ficha .cli-top.st4-top{gap:7px}
+#mcSheet.st-ficha .st4-div{display:none}
+#mcSheet.st-ficha .st4-logo{height:21px}
+#mcSheet.st-ficha .st4-act{padding:5px 9px}
+#mcSheet.st-ficha .st4-act .vj{font-size:12px;gap:5px}
+@media (max-width:389px){#mcSheet.st-ficha .st4-logo{display:none}}
+.st8-dot{display:inline-block;flex:none;width:12px;height:12px;margin-right:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,21,48,.25);vertical-align:-1px}
+.st8-top .cs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}
+.st8-top .cs .cl{display:flex;align-items:center;font-size:14px}
+.st8-top .skc{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;background:#f1f3f8;color:#6b7280;font-size:12.5px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.st8-top .skc svg{width:13px;height:13px}
+.st8-top .skc .i2{display:none}.st8-top .skc.ok{background:#e6f6ec;color:#15803d}.st8-top .skc.ok .i1{display:none}.st8-top .skc.ok .i2{display:inline}
+.st8-top .po{flex-direction:column;align-items:flex-start;gap:0;padding-top:8px}
+.st8-top .po small{width:auto;font-size:12.5px;line-height:1.2}
+.st8-top .po b{font-size:29px;line-height:1.15}
+.st8-col .c span{display:flex;align-items:center;justify-content:center}
+.st8-col .c .st8-dot{width:10px;height:10px;margin-right:5px}
+.st8-col .c small.b1{color:#b45309}
+.st8-col .c em{font-style:normal;font-size:10.5px;font-weight:600;color:#6b7280}
+.st2-det .st8-bc .z .bc-svg{width:92%;margin:0 auto;max-height:88px}
+.st2-det .st8-bc .f{justify-content:center;gap:8px}
+.st2-det .st8-bc .bc-copy.amp{margin:0}
+@media (max-height:760px),(max-width:374px){.st2-det .st8-bc .z .bc-svg{max-height:57px}.st8-top .po b{font-size:25px}.st4-lupa{width:36px;height:36px}}
+@media (max-width:359px){.st8-top .po b{font-size:22px}}
 .st9-x{align-self:stretch;padding:12px 12px 6px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
 .st9-x .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 4px}
 .st9-x .hd b{font-size:15px;color:#0f1530}
@@ -1395,7 +1427,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.55</div>
+  <div style="margin-top:10px">Versión 4.56</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1721,6 +1753,26 @@ function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').repla
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
 // v3.83 · "Última actualización" del stock: STOCK.act (fecha y hora de Lima en que se actualizó stock.js, por reporte o ventas).
 // Si falta o es más vieja que el reporte, se muestra solo la fecha del reporte.
+// v4.56 · si el stock no es de hoy, la píldora pasa a ámbar con reloj (avisa que conviene validar)
+function stActDia(S) {
+  var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4}-\d{2}-\d{2})/);
+  return m && m[1] >= f ? m[1] : f;
+}
+function stActHtml(S) {
+  var t = stActCorta(S);
+  if (stActDia(S) >= hoyISO()) return '<b>Actualizado</b><span>' + t + '</span>';
+  return '<span class="vj"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' + t.replace(/\/\d{4}/, '') + '</span>';
+}
+function stActPintar(S) {
+  var a = document.getElementById('stAct'); if (!a) return;
+  a.innerHTML = stActHtml(S); a.classList.toggle('viejo', stActDia(S) < hoyISO());
+  a.title = stActDia(S) < hoyISO() ? 'Stock de días anteriores: valida en sistema' : 'Stock de hoy';
+}
+function stLupa() {   // desde la ficha: vuelve a la lista con el buscador listo para escribir
+  stBuscar(_st.q || '');
+  var q = document.getElementById('stQ'); if (q) { q.focus(); try { q.select(); } catch (e) {} }
+  var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
+}
 function stActCorta(S) { return stActual(S).replace(/, (\d{2}:\d{2}):\d{2}$/, ' · $1'); }   // v4.22: "12/12/2026 · 16:05"
 function stActual(S) {
   var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/), d = f.split('-');
@@ -3076,7 +3128,8 @@ function stAbrir(escanear) {
   var h = '<div class="cli-top st2-top st4-top"><button type="button" class="st4-back" aria-label="Volver" onclick="mcClose()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
     (logo ? '<img class="st4-logo" src="' + logo.src + '" alt="Ripley"><span class="st4-div"></span>' : '') +
     '<span class="st4-tit"><h2>Stock</h2><small><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Atocongo</small></span>' +
-    '<span class="st4-act" id="stAct"><b>Actualizado</b><span id="stActF">' + (window.STOCK ? stActCorta(STOCK) : '') + '</span></span></div>' +
+    '<span class="st4-act" id="stAct">' + (window.STOCK ? stActHtml(STOCK) : '') + '</span>' +
+    '<button type="button" class="st4-lupa" aria-label="Buscar otro producto" onclick="stLupa()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
@@ -3089,7 +3142,7 @@ function stAbrir(escanear) {
   if (escanear) scAbrir('stock');
   stCargar().then(function (S) {
     var f = stFecha(S.fecha);
-    var af = document.getElementById('stActF'); if (af) af.textContent = stActCorta(S);
+    stActPintar(S);
     document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
     if (_st.q) document.getElementById('stQ').value = _st.q;
     stBuscar(_st.q || '');   // v4.19: sin búsqueda se ve el catálogo (más stock primero)
@@ -3202,14 +3255,25 @@ function stColorDe(x) {   // color por la descripción o, si no lo dice (p. ej. 
   var k = stFotoKey(x), F = window.ST_FOTOS || {};
   return k && !ST_FOTO_COLOR[k] && /^img\/md\//.test(F[k] || '') ? stColor(k, 2) : '';
 }
+var ST_COLOR_HEX = { negro: '#111827', blanco: '#ffffff', gris: '#9ca3af', plata: '#cbd5e1', azul: '#2563eb', celeste: '#7dd3fc', rojo: '#dc2626', rosado: '#f472b6',
+  morado: '#8b5cf6', verde: '#22c55e', naranja: '#f97316', amarillo: '#facc15', dorado: '#d4a537', marron: '#a16207', militar: '#4d5d2b' };
+function stColorDot(c) { return ST_COLOR_HEX[c] ? '<i class="st8-dot" style="background:' + ST_COLOR_HEX[c] + '"></i>' : ''; }
+function stTitSinColor(t, c) {   // quita del título las palabras del color que ya se muestra aparte (si hay otro color en el nombre, lo deja igual)
+  if (!c) return t;
+  var ws = t.split(' '), fams = ws.map(function (w) { return stColor(stNorm(w), 1); });
+  if (fams.some(function (f) { return f && f !== c; })) return t;
+  var r = ws.filter(function (w, i) { return fams[i] !== c; }).join(' ').replace(/\s+[-–]\s*$/, '').trim();
+  return r || t;
+}
 function stColorNom(c) { return c === 'marron' ? 'Marrón' : c ? c.charAt(0).toUpperCase() + c.slice(1) : ''; }
 function st8Top(x) {
-  var f = stFotoDe(x), p = stPrecio(x), dn = stDepNom(x[3]), cn = stColorNom(stColorDe(x));
+  var f = stFotoDe(x), p = stPrecio(x), dn = stDepNom(x[3]), cf = stColorDe(x), cn = stColorNom(cf);
   var ph = f ? '<span class="st8-ph' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>' : '<span class="st8-ph">' + stIcoDep(x[3]) + '</span>';
   return '<div class="st8-top">' + ph + '<div class="tx">' + (dn ? '<span class="dp">' + dn + '</span>' : '') +
-    '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stNomCorto(x)) + '</h3>' +
-    (cn ? '<span class="cl">Color: <b>' + cn + '</b></span>' : '') + '<span class="sk">SKU ' + x[0] + '</span>' +
-    (p ? '<span class="po"><small>Precio<br>Original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
+    '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3>' +
+    '<span class="cs">' + (cn ? '<span class="cl">' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
+    '<span class="skc" role="button" tabindex="0" aria-label="Copiar SKU ' + x[0] + '" onclick="bcCopy(event, \'' + x[0] + '\', this)">' + BC_COPY_ICO + '<span data-l="SKU ' + x[0] + '">SKU ' + x[0] + '</span></span></span>' +
+    (p ? '<span class="po"><small>Precio original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
 }
 function st8Disp(x) {
   var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
@@ -3249,9 +3313,10 @@ function stOtrosColores(x) {
   gr.sort(function (a, b) { return (b.c === cx) - (a.c === cx) || b.n - a.n; });
   var s = []; gr.forEach(function (o) { o.it.forEach(function (i) { if (o.c !== cx) s.push(i[0]); }); });
   var h = '<div class="st8-col"><div class="hd"><b>Otros colores en tienda</b><small>' + gr.length + ' colores</small></div><div class="rw">' + gr.map(function (o) {
-    var y = o.top, f = stFotoDe(y), on = o.c === cx, nm = /^sku/.test(o.c) ? 'SKU …' + String(y[0]).slice(-4) : stColorNom(o.c);
+    var y = o.top, f = stFotoDe(y), on = o.c === cx, nm = /^sku/.test(o.c) ? 'SKU …' + String(y[0]).slice(-4) : stColorDot(o.c) + stColorNom(o.c);
+    var nc = o.it.filter(function (i) { return i[5] > 0; }).length;
     return '<button type="button" class="c' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : ' onclick="stIr(' + y[0] + ')"') + '><span class="im">' +
-      (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span><span>' + nm + '</span><small' + (o.n ? '' : ' class="z"') + '>' + o.n + ' disp.</small></button>';
+      (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span><span>' + nm + '</span><small' + (o.n ? (o.n === 1 ? ' class="b1"' : '') : ' class="z"') + '>' + o.n + ' disp.</small>' + (nc > 1 ? '<em>' + nc + ' códigos</em>' : '') + '</button>';
   }).join('') + '</div></div>';
   return { h: h, mismo: mismo, s: s };
 }
@@ -3272,10 +3337,12 @@ function stVer(sku, code, sinVolver, exhib) {
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver && !hv ? '' : '<button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : 'Resultados') + '</button>') +
     '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + '</div>' +
-    (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
+    (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' +
+      '<span class="bc-copy sm" role="button" tabindex="0" aria-label="Copiar EAN ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar EAN">Copiar EAN</span></span>' +
+      '<button type="button" class="bc-copy sm amp" onclick="vcZoom(0)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>Ampliar</span></button></div></div>' : '') +
     oc.h + stCross(x) +
     stRelacionados(x, oc) + '</div>';
   stFicha(1);
@@ -4931,7 +4998,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.55';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.56';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
