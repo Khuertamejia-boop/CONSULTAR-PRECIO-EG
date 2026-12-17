@@ -870,6 +870,48 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-disp.cero>svg{color:#c4161c}
 .st2-disp.cero .dv{background:#f1b2b2}
 .st2-det .sa-det{margin-top:0}
+/* v4.45 · ficha compacta de Stock (diseño de Kevin): foto a la izquierda, datos y Precio Original a la derecha, stock en una línea, otros colores */
+.st2-card.st8{gap:10px;padding:12px}
+.st8-top{display:flex;align-items:flex-start;gap:12px}
+.st8-ph{flex:none;width:136px;height:136px;border-radius:18px;background:#f6f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st8-ph img{max-width:88%;max-height:88%;object-fit:contain}
+.st8-ph.pr{background:#fff;box-shadow:inset 0 0 0 1px #eef0f5}
+.st8-ph svg{width:84px;height:62px}
+.st8-top .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.st8-top .dp{align-self:flex-start;padding:3px 9px;border-radius:999px;background:#e8efff;color:#1d4ed8;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.st8-top .mk{font-size:11px;font-weight:800;letter-spacing:.4px;color:#6b7280;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st2-det .st8-top h3{margin:0;font-size:18px;font-weight:900;line-height:1.18;letter-spacing:-.2px;color:#0f1530;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.st8-top .cl{font-size:13px;color:#374151}.st8-top .cl b{color:#0f1530}
+.st8-top .sk{font-size:12.5px;color:#8e8e93}
+.st8-top .po{display:flex;flex-direction:column;margin-top:4px;padding-top:6px;border-top:1px solid #eceff5}
+.st8-top .po small{font-size:12px;font-weight:600;color:#6b7280}
+.st8-top .po b{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.6px;color:#0f1530;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st8-top .po b i{margin-right:4px;font-style:normal;font-size:17px;letter-spacing:0}
+.st8-disp{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:14px;background:#e9f8ef;border:1px solid #bfe6cd;color:#15803d;font:inherit;text-align:left}
+button.st8-disp{cursor:pointer}
+.st8-disp>svg{flex:none;width:20px;height:20px}
+.st8-disp b{font-size:16px;font-weight:800;white-space:nowrap}
+.st8-disp .o{flex:1;min-width:0;text-align:right;font-size:12px;line-height:1.25;color:#3f6f52}.st8-disp .o span{white-space:nowrap}
+.st8-disp .cv{flex:none;width:16px;height:16px;transition:transform .15s}
+.st8-disp[aria-expanded="true"] .cv{transform:rotate(90deg)}
+.st8-disp.cero{background:#fdecec;border-color:#f6c9c9;color:#c4161c}.st8-disp.cero .o{color:#9b3b3b}
+.st8-det{display:none}.st8-det.on{display:flex}
+.st8-col{align-self:stretch;padding:12px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
+.st8-col .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
+.st8-col .hd b{font-size:15px;color:#0f1530;white-space:nowrap}
+.st8-col .hd small{min-width:0;font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st8-col .rw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st8-col .rw::-webkit-scrollbar{display:none}
+.st8-col .c{flex:none;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:14px;border:1.5px solid #e4e8f2;background:#fff;font:inherit;color:#0f1530;cursor:pointer}
+.st8-col .c.on{border-color:#2563eb;background:#eef4ff;cursor:default}
+.st8-col .c .im{width:60px;height:46px;display:flex;align-items:center;justify-content:center}
+.st8-col .c img{max-width:100%;max-height:100%;object-fit:contain}
+.st8-col .c .im svg{width:52px;height:38px}
+.st8-col .c span{max-width:100%;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st8-col .c small{font-size:11.5px;font-weight:800;color:#15803d}
+.st8-col .c small.z{color:#8e8e93}
+@media (max-height:760px),(max-width:374px){.st8-ph{width:116px;height:116px}.st2-det .st8-top h3{font-size:16px}.st8-top .po b{font-size:23px}.st8-top .po b i{font-size:13px}.st8-col{padding:10px}}
+@media (max-width:359px){.st8-ph{width:96px;height:96px}.st8-ph svg{width:64px;height:48px}.st8-top{gap:10px}.st8-top .po b{font-size:21px}}
 .st2-det .sa-bc{border-radius:16px;box-shadow:inset 0 0 0 1px #e4e8f2}
 .st2-det .sa-bc .z{padding:0 13px}
 .st2-det .sa-bc .f{justify-content:center}
@@ -1323,7 +1365,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.44.1</div>
+  <div style="margin-top:10px">Versión 4.45</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2851,6 +2893,67 @@ function stCodigo(c, tecleado) {
     box.innerHTML = '<div class="st-det"><div class="st-bc">' + buildBarcode(c) + '</div><p class="st-msg">El SKU <b>' + String(c).slice(4, 12) + '</b> no está en el reporte de stock de Electro al ' + stFecha(STOCK.fecha) + '. Puede no tener stock en Atocongo o ser de otra división.</p></div>';
   });
 }
+// v4.45 · ficha compacta de Stock
+var ST8_DEP = { 'LB': 'Línea blanca', 'Peds': 'Electro', 'Elec. Menor': 'Electrónica menor' };
+function stDepNom(d) { for (var i = 1; i < ST_CATS.length; i++) if ((' ' + ST_CATS[i][1] + ' ').indexOf(' ' + d + ' ') >= 0) return ST8_DEP[ST_CATS[i][0]] || ST_CATS[i][0]; return ''; }
+function stColorDe(x) {   // color por la descripción o, si no lo dice (p. ej. Sony /B, /HC), por la foto oficial del modelo
+  var c = stColor(String(x[1]).toUpperCase(), 1); if (c) return c;
+  var k = stFotoKey(x), F = window.ST_FOTOS || {};
+  return k && !ST_FOTO_COLOR[k] && /^img\/md\//.test(F[k] || '') ? stColor(k, 2) : '';
+}
+function stColorNom(c) { return c === 'marron' ? 'Marrón' : c ? c.charAt(0).toUpperCase() + c.slice(1) : ''; }
+function st8Top(x) {
+  var f = stFotoDe(x), p = stPrecio(x), dn = stDepNom(x[3]), cn = stColorNom(stColorDe(x));
+  var ph = f ? '<span class="st8-ph' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>' : '<span class="st8-ph">' + stIcoDep(x[3]) + '</span>';
+  return '<div class="st8-top">' + ph + '<div class="tx">' + (dn ? '<span class="dp">' + dn + '</span>' : '') +
+    '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stNomCorto(x)) + '</h3>' +
+    (cn ? '<span class="cl">Color: <b>' + cn + '</b></span>' : '') + '<span class="sk">SKU ' + x[0] + '</span>' +
+    (p ? '<span class="po"><small>Precio Original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
+}
+function st8Disp(x) {
+  var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
+  var cats_ = [['No disponible', x[7]], ['Reservado por venta', x[8]], ['Reservado', x[9]], ['Asignado', x[10]], ['Dañado', x[11]]].filter(function (c) { return c[1] > 0; });
+  var ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="' + (a ? 'M7 12.5l3.2 3.2L17 9' : 'M8 12h8') + '" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var o = (nd ? '<span>' + nd + ' no disp. ·</span> ' : '') + '<span>' + tot + ' en tienda</span>';
+  var det = nd && cats_.length ? '<div class="sa-det st8-det">' + cats_.map(function (c) { return '<span>' + c[1] + ' ' + c[0].toLowerCase() + '</span>'; }).join('') + '</div>' : '';
+  var cv = '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var in_ = ic + '<b>' + a + (a === 1 ? ' disponible' : ' disponibles') + '</b><span class="o">' + o + '</span>';
+  return det ? '<button type="button" class="st8-disp' + (a ? '' : ' cero') + '" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.nextElementSibling.classList.toggle(\'on\'))">' + in_ + cv + '</button>' + det
+    : '<div class="st8-disp' + (a ? '' : ' cero') + '">' + in_ + '</div>';
+}
+// mismo modelo: el código de modelo del reporte o la misma descripción sin el color (y sin sufijos de color tipo Sony "/B LA")
+function stSig(x) {
+  if (x.sig != null) return x.sig;
+  if (x.dda || /^\s*2DA\b/i.test(x[1])) return (x.sig = '');
+  var tk = stNorm(String(x[1]).replace(/\/[A-Z]{1,2}\s*(LA)?\b/i, ' ')).split(/[^A-Z0-9]+/).filter(function (t) {
+    return t.length > 1 && ST_STOP.indexOf(' ' + t + ' ') < 0 && !/^\d{7,}$/.test(t) && !stColor(t, 1);
+  });
+  var u = tk.filter(function (t, i) { return tk.indexOf(t) === i; }).sort();
+  return (x.sig = u.some(stEsModelo) ? x[2] + '|' + x[3] + '|' + u.join(' ') : '');
+}
+function stOtrosColores(x) {
+  var key = x[12] || x[0], sg = stSig(x);
+  var mod = STOCK.items.filter(function (i) { return i[0] !== x[0] && ((i[12] || i[0]) === key || (sg && stSig(i) === sg)); });
+  var g = {}, ord = [];
+  [x].concat(mod).forEach(function (i) {
+    var c = stColorDe(i) || ('sku' + i[0]);
+    if (!g[c]) { g[c] = { c: c, n: 0, it: [] }; ord.push(c); }
+    g[c].n += i[5] || 0; g[c].it.push(i);
+  });
+  var cx = stColorDe(x) || ('sku' + x[0]);
+  var gr = ord.map(function (c) { return g[c]; }).filter(function (o) { return o.c === cx || o.n > 0; });
+  gr.forEach(function (o) { o.it.sort(function (a, b) { return b[5] - a[5]; }); o.top = o.c === cx ? x : o.it[0]; });
+  var mismo = g[cx].it.filter(function (i) { return i[0] !== x[0]; });
+  if (gr.length < 2) return { h: '', mismo: [], s: [] };
+  gr.sort(function (a, b) { return (b.c === cx) - (a.c === cx) || b.n - a.n; });
+  var s = []; gr.forEach(function (o) { o.it.forEach(function (i) { if (o.c !== cx) s.push(i[0]); }); });
+  var h = '<div class="st8-col"><div class="hd"><b>Otros colores en tienda</b><small>' + gr.length + ' colores</small></div><div class="rw">' + gr.map(function (o) {
+    var y = o.top, f = stFotoDe(y), on = o.c === cx, nm = /^sku/.test(o.c) ? 'SKU …' + String(y[0]).slice(-4) : stColorNom(o.c);
+    return '<button type="button" class="c' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : ' onclick="stVer(' + y[0] + ')"') + '><span class="im">' +
+      (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span><span>' + nm + '</span><small' + (o.n ? '' : ' class="z"') + '>' + o.n + ' disp.</small></button>';
+  }).join('') + '</div></div>';
+  return { h: h, mismo: mismo, s: s };
+}
 function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
   _st.cur = { sku: x[0], code: code || '' };
@@ -2861,16 +2964,18 @@ function stVer(sku, code, sinVolver, exhib) {
   // v3.71 · diseño nuevo: tarjeta con el producto, Precio Original, stock y código para caja
   // v3.71.1: disponibles, no disponibles y total en una sola tarjeta (sin barra ni recuadros que repetían los números)
   _vc.flat = [{ t: x[1], cod: code }];
+  // v4.45 · ficha compacta: foto + datos (color y SKU en líneas aparte) + Precio Original; stock en una línea; código de barras igual que antes
+  var oc = stOtrosColores(x);
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     (sinVolver ? '' : '<button type="button" class="st-back" onclick="stBuscar(_st.q)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resultados</button>') +
-    '<div class="st2-card"><div class="st2-prod">' + stIcoProd(x) + '<div class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(x[1]) + '</h3><span class="sku">SKU ' + x[0] + ' · ' + mcEsc(STOCK.deps[x[3]] || x[3]) + '</span></div></div>' + poBar(stPrecio(x)) +
-    st2Disp(x) +
+    '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) +
     (code ? '<div class="sa-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' + bcCopyBtn(code, true) + '</div></div>' : '') + '</div>' +
+    oc.h +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
-    stRelacionados(x) + '</div>';
+    stRelacionados(x, oc) + '</div>';
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
 // v3.79: bloque verde de stock (disponibles · no disponibles · total), compartido por la ficha de Stock y la de EG gratis
@@ -2913,17 +3018,22 @@ function stFila(x, extra) {
   return '<button type="button" class="st-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
     '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
 }
-function stRelacionados(x) {
+function stRelacionados(x, oc) {
   var ya = {}, h = '', sec = function (t, arr, extra) {
     if (!arr.length) return '';
     arr.forEach(function (i) { ya[i[0]] = 1; });
     return '<div class="st-rel"><h4>' + t + '</h4><div class="st-list">' + arr.map(function (i) { return stFila(i, extra && extra(i)); }).join('') + '</div></div>';
   };
   ya[x[0]] = 1;
-  // 1) mismo modelo (el reporte agrupa los colores con un código de modelo)
-  var key = x[12] || x[0];
-  var col = STOCK.items.filter(function (i) { return i[0] !== x[0] && (i[12] || i[0]) === key; }).sort(function (a, b) { return b[5] - a[5]; });
-  h += sec('Otros colores del mismo modelo', col);
+  // 1) mismo modelo: v4.45 los colores van en la fila "Otros colores en tienda"; aquí solo el mismo color con otro código
+  if (oc && oc.h) {
+    oc.s.forEach(function (s) { ya[s] = 1; });
+    h += sec('Mismo color, otro código', oc.mismo.sort(function (a, b) { return b[5] - a[5]; }));
+  } else {
+    var key = x[12] || x[0];
+    var col = STOCK.items.filter(function (i) { return i[0] !== x[0] && (i[12] || i[0]) === key; }).sort(function (a, b) { return b[5] - a[5]; });
+    h += sec('Otros colores del mismo modelo', col);
+  }
   // 2) unidades "2DA": esta es la 2DA de otro SKU, o este SKU tiene unidades 2DA
   var dd = [];
   if (x.dda && _st.idx[x.dda] && !ya[x.dda]) dd.push(_st.idx[x.dda]);
@@ -4367,7 +4477,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.44.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.45';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
