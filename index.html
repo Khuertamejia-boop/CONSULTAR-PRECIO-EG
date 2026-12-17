@@ -1376,7 +1376,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.48</div>
+  <div style="margin-top:10px">Versión 4.49</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1745,6 +1745,21 @@ var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\b
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde' };
 var ST_FOTO_REGLA = [   // casos dentro de una línea: [depto, línea ('' = todas), prueba sobre "marca descripción", foto]
+  // v4.49 · Xiaomi (parlantes MDZ37/MDZ38, 5W, Redmi Buds y Headphones Neo), Kuzler y Huawei FreeClip 2S plata / FreeArc
+  ['D103', '', /MDZ-?37\b.*GR/i, 'xmmdz37gris'],
+  ['D103', '', /MDZ-?37\b.*(?:NEGRO|BLACK)/i, 'xmmdz37negro'],
+  ['D103', '', /MDZ-?38|SOUND OUTDOOR 30W/i, 'xmoutdoor30wnegro'],
+  ['D103', '', /PORTABLE BLUETOOTH SPEAKER\s*\(5W\)/i, 'xmparlante5w'],
+  ['D103', '', /REDMI HEADPHONES NEO\b.*NEGRO/i, 'redmineonegro'],
+  ['D103', '', /REDMI BUDS 8 ACTIVE\b.*NEGRO/i, 'redmibuds8activenegro'],
+  ['D103', '', /REDMI BUDS 8 LITE\b.*NEGRO/i, 'redmibuds8litenegro'],
+  ['D103', '', /REDMI BUDS 6 PLAY\b.*(?:BLUE|AZUL)/i, 'redmibuds6playazul'],
+  ['D103', '', /^KUZLER\b.*TONEQ-?101/i, 'kztoneq101'],
+  ['D103', '', /^KUZLER\b.*\bBEIGE\b.*GEOFF/i, 'kzgeoffbeige'],
+  ['D103', '', /^KUZLER\b.*STARK-?101/i, 'kzstark101'],
+  ['D103', '', /^KUZLER\b.*ECHOBOOM-?M1/i, 'kzechoboomm1negro'],
+  ['D103', '', /FREECLIP 2S\b.*PLATA/i, 'hwfreeclip2splata'],
+  ['D103', '', /FREEARC\b.*(?:NEGRO|BLACK)/i, 'hwfreearcnegro'],
   // v4.48 · Huawei FreeBuds SE 2/SE 3/Neo/7i/6i, FreeClip 2/2S y Skullcandy
   ['D103', '', /FREEBUDS SE 3\b.*BEIGE/i, 'hwse3beige'],
   ['D103', '', /FREEBUDS SE 3\b.*(?:NEGRO|BLACK)/i, 'hwse3negro'],
@@ -2330,6 +2345,20 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  xmmdz37gris: 'img/md/xmmdz37gris-fd4cba3e.webp',
+  xmmdz37negro: 'img/md/xmmdz37negro-22b37ba8.webp',
+  xmoutdoor30wnegro: 'img/md/xmoutdoor30wnegro-4c018942.webp',
+  xmparlante5w: 'img/md/xmparlante5w-cf41529a.webp',
+  redmineonegro: 'img/md/redmineonegro-e34e9aa2.webp',
+  redmibuds8activenegro: 'img/md/redmibuds8activenegro-3d9dffc2.webp',
+  redmibuds8litenegro: 'img/md/redmibuds8litenegro-3275d4af.webp',
+  redmibuds6playazul: 'img/md/redmibuds6playazul-024b9be5.webp',
+  kztoneq101: 'img/md/kztoneq101-8bddbdae.webp',
+  kzgeoffbeige: 'img/md/kzgeoffbeige-0c414272.webp',
+  kzstark101: 'img/md/kzstark101-1c851671.webp',
+  kzechoboomm1negro: 'img/md/kzechoboomm1negro-d2ceed0f.webp',
+  hwfreeclip2splata: 'img/md/hwfreeclip2splata-6b6a480d.webp',
+  hwfreearcnegro: 'img/md/hwfreearcnegro-4abf6a1c.webp',
   hwse3beige: 'img/md/hwse3beige-e90101b7.webp',
   hwse3negro: 'img/md/hwse3negro-b7285933.webp',
   hwse2negro: 'img/md/hwse2negro-2501ad47.webp',
@@ -4548,7 +4577,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.48';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.49';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
