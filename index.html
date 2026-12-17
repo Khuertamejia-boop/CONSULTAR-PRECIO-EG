@@ -1259,10 +1259,14 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .cpc-nt{margin:10px 2px 0;font-size:11.5px;line-height:15px;color:#8e8e93}
 /* v4.42 · Stock: escanear arriba, chips de departamento y tarjetas en 2 columnas */
 #mcSheet .st7-sc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:none;height:46px;margin-top:8px;border-radius:16px;font-size:15.5px;box-shadow:0 8px 18px rgba(37,99,235,.25)}
-#mcSheet .st3-foot{display:none}
 #mcSheet .st2-q{display:flex;flex-direction:column;align-items:stretch}
 #mcSheet .st2-q>.st4-in{flex:none;width:100%;box-sizing:border-box}
-#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:24px}
+#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#mcSheet .st3-foot{padding:16px 16px calc(12px + env(safe-area-inset-bottom))}
+#mcSheet .st3-sc{height:52px;border-radius:18px;font-size:16px;gap:9px;box-shadow:0 10px 24px rgba(37,99,235,.32)}#mcSheet .st3-sc svg{width:21px;height:21px}
+@media (max-height:760px),(max-width:374px){#mcSheet .st3 .st-body,#mcSheet .st-body.st3{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#mcSheet .st3-foot{padding:12px 12px calc(10px + env(safe-area-inset-bottom))}#mcSheet .st3-sc{height:48px;border-radius:16px;font-size:15px}}
+#mcSheet.st-ficha .st3-foot{display:none}
+#mcSheet.st-ficha .st3 .st-body,#mcSheet.st-ficha .st-body.st3{padding-bottom:24px}
 .st7-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 10px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .st7-chips::-webkit-scrollbar{display:none}
 .st7-chip{flex:none;height:34px;padding:0 15px;border-radius:18px;border:1px solid #dbe3f5;background:#fff;color:#1c1c1e;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -1372,7 +1376,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.45.4</div>
+  <div style="margin-top:10px">Versión 4.45.5</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2788,10 +2792,10 @@ function stAbrir(escanear) {
     '<span class="st4-act" id="stAct"><b>Actualizado</b><span id="stActF">' + (window.STOCK ? stActCorta(STOCK) : '') + '</span></span></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label><button type="button" class="st3-sc st7-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div></div>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
-    '';
+    '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';   // v4.45.5: Escanear fijo abajo (al alcance del pulgar)
   _st.cat = 0; _st.fo = false; _st.ord = 'stock'; _st.mrc = '';
   mcSheet(h);
   // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
@@ -4488,7 +4492,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.45.4';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.45.5';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
