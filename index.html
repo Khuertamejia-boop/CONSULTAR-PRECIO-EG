@@ -1348,6 +1348,41 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .st7-vis button.on{background:#e8efff;color:#1d4ed8}
 #mcSheet .st7-list{display:flex;flex-direction:column;gap:8px}
 @media (max-width:374px){.st7-grid{gap:8px}.st7-card{padding:7px 8px 9px}.st7-ph{height:92px}.st7-nm{font-size:12.5px;line-height:16px}.st7-pr{font-size:15px}.st7-chip{height:34px;padding:0 13px;font-size:13.5px}}
+/* v4.59 · EG gratis: cada grupo es una tarjeta con su cabecera adentro, stock en pastilla y Escanear fijo abajo */
+.egb-sec{background:#fff;border-radius:20px;padding:0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(17,24,39,.06)}
+.egb-sec+.egb-sec{margin-top:16px}
+.egb-sh{align-items:center;justify-content:flex-start;gap:12px;padding:14px 2px 12px;border-bottom:1px solid #e9e9f0}
+.egb-sh .t{flex:1}
+.egb-sh h3{font-size:18.5px;line-height:23px}
+.egb-sh .t span{margin-top:2px;font-size:12.5px;color:#6c6c80}
+.egb-hi{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--c);background:#eef2fb;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.egb-hi svg{width:22px;height:22px}
+.egb-sh .p{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:12px;border-left:1px solid #e9e9f0}
+.egb-sh .p small{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#7a7f9a}
+.egb-sh .p b{margin-top:1px;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.egb-sh.baja{flex-wrap:wrap;row-gap:6px}
+.egb-sh.baja .t{flex-basis:calc(100% - 50px)}
+.egb-sh.baja .p{flex-basis:100%;flex-direction:row;align-items:baseline;justify-content:flex-start;text-align:left;gap:6px;padding-left:50px;border-left:0}
+.egb-sh.baja .p b{margin:0;font-size:17px}
+.egb-rows{margin-top:0;padding:0;border-radius:0;background:transparent;box-shadow:none}
+.egb-st{height:30px;padding:0 11px 0 8px;border-radius:15px;gap:6px;font-size:13px}
+.egb-st svg{flex:none;width:17px;height:17px}
+.egb-st i{margin-left:3px}
+.egb-st.ok{background:#e3f6ea;color:#15803d}
+.egb-st.no{background:#f0f1f5;color:#6b7280}
+.egb-st.ex{background:#fff1d6;color:#b45309}
+.egb-st.cd{background:#e8f0ff;color:#2563eb}
+.egb-st .s{display:none}
+/* nombres largos (TV, laptops, LB): pastilla corta para que el nombre no se parta */
+@media (max-width:430px){.egb-st.c .l{display:none}.egb-st.c .s{display:inline}}
+.egb-r .tx b{overflow-wrap:break-word}
+@media (max-width:380px){.egb-sec{padding:0 11px}.egb-hi{width:34px;height:34px;border-radius:11px}.egb-hi svg{width:20px;height:20px}.egb-sh{gap:10px}.egb-sh.baja .t{flex-basis:calc(100% - 44px)}.egb-sh.baja .p{padding-left:44px}.egb-sh .p b{font-size:17.5px}.egb-st{height:28px;padding:0 9px 0 7px;gap:5px}.egb-st svg{width:15px;height:15px}.egb-st .l{display:none}.egb-st .s{display:inline}}
+.cli-body.egf-body.egf-scb{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.egf-scn{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 44px 12px 14px;border-radius:16px;background:#fff4e5;color:#92400e;font-size:13.5px;line-height:18px}
+.egf-scn b{font-size:15px}
+.egf-scn button{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:15px;background:rgba(146,64,14,.1);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.egf-scn button svg{width:14px;height:14px}
+
   </style>
 </head>
 <body>
@@ -1429,7 +1464,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.58.2</div>
+  <div style="margin-top:10px">Versión 4.59</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3823,6 +3858,7 @@ function eanValido(c) {
 }
 function scMsg(t, modo) {
   if (modo === 'stock') { var r = document.getElementById('stRes'); if (r) r.innerHTML = '<p class="st-msg err">' + mcEsc(t) + '</p>'; return; }
+  if (modo === 'egf') { egfAviso(t); return; }
   var m = document.getElementById('eanMsg'); m.className = 'busca-msg err'; m.textContent = t;
 }
 // v3.61 · Escáner optimizado para Android:
@@ -3848,9 +3884,10 @@ function scVideo(id) {
 function scParar(stream) { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); }
 function scAbrir(modo) {
   if (_sc) return;
-  modo = modo === 'stock' ? 'stock' : '';
+  modo = modo === 'stock' || modo === 'egf' ? modo : '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scMsg('Este navegador no permite usar la cámara. Escribe el código.', modo); return; }
   if (!modo) document.getElementById('scRes').innerHTML = '';
+  if (modo === 'egf') egfAviso('');
   var cam = document.createElement('div'); cam.className = 'sc-cam'; cam.id = 'scCam';
   cam.innerHTML = '<video playsinline muted autoplay></video><div class="sc-dim"></div><div class="sc-frame"><i></i><i></i><i></i><i></i><u></u></div>' +
     '<div class="sc-top"><button type="button" onclick="scCerrar()" aria-label="Cerrar">' + SC_X + '</button><b>Escanear código</b><span class="sc-r">' +
@@ -3952,7 +3989,7 @@ function scLoopNum(st) {
     cs.forEach(function (c) {
       st.hits[c] = (st.hits[c] || 0) + 1;
       // basta una lectura si el código está en el stock; si no, que se repita
-      if (!hit && (st.hits[c] >= 2 || (st.modo === 'stock' && _st.idx && (_st.idx[parseInt(c.slice(4, 12), 10)] || (window.EXHIB_VENTA && EXHIB_VENTA[c.slice(4, 12)]))))) hit = c;
+      if (!hit && (st.hits[c] >= 2 || (st.modo === 'stock' && _st.idx && (_st.idx[parseInt(c.slice(4, 12), 10)] || (window.EXHIB_VENTA && EXHIB_VENTA[c.slice(4, 12)]))) || (st.modo === 'egf' && egfBuscaCod(c)))) hit = c;
     });
     if (hit) return scLeido(st, hit);
     st.t = setTimeout(function () { scLoopNum(st); }, 150);
@@ -4056,6 +4093,11 @@ function scBip(st) {
 function scLeido(st, c) {
   st.vivo = false; scBip(st);
   st.cam.classList.add('ok');
+  if (st.modo === 'egf') {   // v4.59: desde EG gratis → abre el producto si tiene EG gratis
+    document.getElementById('scHint').innerHTML = 'Buscando en EG gratis…<small>' + c + '</small>';
+    setTimeout(function () { scCerrar(); egfScan(c); }, 350);
+    return;
+  }
   if (st.modo === 'stock') {
     document.getElementById('scHint').innerHTML = 'Buscando stock…<small>' + c + '</small>';
     setTimeout(function () { scCerrar(); stCodigo(c); }, 350);
@@ -4097,6 +4139,7 @@ function scCerrar(escribir) {
   if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
   if (st.ac && st.ac.close) setTimeout(function () { try { st.ac.close(); } catch (e) {} }, 300);
   if (st.cam.parentNode) st.cam.parentNode.removeChild(st.cam);
+  if (escribir && st.modo === 'egf') { var v = prompt('Código de barras o SKU'); if (v && v.trim()) egfScan(v.trim()); return; }
   if (escribir) { var q = document.getElementById(st.modo === 'stock' ? 'stQ' : 'eanInput'); if (q) q.focus(); }
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && _sc) scCerrar(); });
@@ -4589,13 +4632,14 @@ var EGF_DEP = {
   computo: { c: '#16A34A', cd: '#4ADE80', i: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>' },
   telefonia: { c: '#0E7490', cd: '#22D3EE', i: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' },
   lineablanca: { c: '#EA580C', cd: '#FB923C', i: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M8 6h.01M11 6h5"/>' },
+  audio: { c: '#DB2777', cd: '#F472B6', i: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="14" r="4"/><path d="M12 6.5h.01"/>' },
   _: { c: '#5856D6', cd: '#A5A3FF', i: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' }
 };
 function egfChips(it) {   // v3.74: etiqueta verde del plan (la del stock la agrega egfRender)
   var plan = egfPlanTxt(_egf.cat), hs = [], todos = it.length > 0;
   it.forEach(function (x) { if (!x.hasta) todos = false; else if (hs.indexOf(x.hasta) < 0) hs.push(x.hasta); });
   var h = todos && hs.length === 1 ? hs[0].split('-') : null;
-  return '<div class="egb-chips" id="egfChips"><span class="egb-chip ok">' + EGB_ESCUDO + mcEsc(plan) + ' gratis' + (h ? ' · hasta ' + h[2] + '/' + h[1] : '') + '</span></div>';
+  return '<div class="egb-chips" id="egfChips"><span class="egb-chip ok">' + (/^Reemplazo/.test(plan) ? EGB_REEMP : EGB_ESCUDO) + mcEsc(plan) + ' gratis' + (h ? ' · hasta ' + h[2] + '/' + h[1] : '') + '</span></div>';
 }
 function egfAbrir() {
   var all = egfItems(); if (!all.length) return;
@@ -4614,8 +4658,10 @@ function egfAbrir() {
   var seg = ps.length > 1 ? '<div class="egf-seg" id="egfSeg" role="group" aria-label="Filtrar por tamaño" style="grid-template-columns:repeat(' + (ps.length + 1) + ',minmax(0,1fr))">' +
     [0].concat(ps).map(function (pu) { var on = _egf.pul === pu; return '<button type="button" class="' + (on ? 'on' : '') + '" data-p="' + pu + '" aria-pressed="' + on + '" onclick="egfPul(+this.dataset.p)">' + (pu ? pu + '″' : 'Todos') + '</button>'; }).join('') + '</div>' : '';
   var h = mcTop('') + '<div class="cli-body egf-body">' +
-    '<h2 class="egf-h1">EG gratis ' + mcEsc(egfTab(_egf.cat)) + '</h2>' + tabs + egfChips(it) + seg + '<div id="egfList"></div></div>';
+    '<h2 class="egf-h1">EG gratis ' + mcEsc(egfTab(_egf.cat)) + '</h2>' + tabs + egfChips(it) + seg + '<div id="egfAviso"></div><div id="egfList"></div></div>' +
+    '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'egf\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
   mcSheet(h);
+  var bd = document.querySelector('#mcSheet .egf-body'); if (bd) bd.classList.add('egf-scb');
   egfRender();
 }
 function egfCat(k) { if (_egf.cat === k) return; _egf.cat = k; _egf.pul = 0; egfAbrir(); }
@@ -4626,6 +4672,8 @@ function egfPul(pu) {
 }
 // v3.74 · EG gratis con diseño de "lista limpia" (propuesta B): sin cajas, círculo de color o de marca y estado con punto
 var EGB_ESCUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+var EGB_REEMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg>';
+var EGB_OKI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.6 12.4l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var EGB_CUBO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 var EGB_AV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17v.01"/></svg>';
 var EGB_CH = '<svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg>';
@@ -4643,9 +4691,9 @@ function egbColor(x) {   // "Galaxy A57 5G Azul oscuro" del grupo "Galaxy A57 5G
 function egbEstado(x, conStock) {
   if (!conStock || !_st.idx) return null;
   var r = _st.idx[+x.sku], d = r ? r[5] || 0 : 0;
-  if (d > 0) return { c: 'ok', t: d + (d === 1 ? ' disponible' : ' disponibles') };
-  if (r && r[6] > 0) return { c: 'ex', t: 'Solo exhibición' };
-  if (x.cdf) return { c: 'cd', t: 'Revisar en CD' };   // v4.30: Línea Blanca que se despacha desde almacén central
+  if (d > 0) return { c: 'ok', t: d + (d === 1 ? ' disponible' : ' disponibles'), ts: d + ' disp.' };
+  if (r && r[6] > 0) return { c: 'ex', t: 'Solo exhibición', ts: 'Exhibición' };
+  if (x.cdf) return { c: 'cd', t: 'Revisar en CD', ts: 'En CD' };   // v4.30: Línea Blanca que se despacha desde almacén central
   return { c: 'no', t: 'Sin stock' };
 }
 function egbPrecioGrupo(g) {   // el precio que más se repite en el modelo
@@ -4689,11 +4737,37 @@ function egfFila(x, est, o) {
   var p = stPrecioSku(x.sku), pr = p && p !== o.pg ? '<span class="pr">Precio Original <b>S/ ' + poNum(p) + '</b></span>' : '';
   return '<button type="button" class="egb-r" onclick="egfDetalle(\'' + x.code + '\')">' + ic +
     '<span class="tx">' + mk + '<b>' + mcEsc(tit) + '</b><code>' + x.code + '</code>' + (x.nota ? '<i class="egb-nt">' + mcEsc(x.nota) + '</i>' : '') + pr + '</span>' +
-    (est ? '<em class="egb-st ' + est.c + '"><i></i>' + est.t + '</em>' : '') + EGB_CH + '</button>';
+    (est ? '<em class="egb-st ' + est.c + (o.color ? '' : ' c') + '">' + (est.c === 'ok' ? EGB_OKI : '<i></i>') + '<span class="l">' + est.t + '</span><span class="s">' + (est.ts || est.t) + '</span></em>' : '') + EGB_CH + '</button>';
 }
-function egbSec(tit, meta, filas, pg) {
-  return '<section class="egb-sec"><div class="egb-sh"><div class="t"><h3>' + tit + '</h3>' + (meta ? '<span>' + meta + '</span>' : '') + '</div>' +
+function egbSec(tit, meta, filas, pg) {   // v4.59: tarjeta con la cabecera adentro (ícono del departamento, nombre y Precio Original)
+  var d = EGF_DEP[_egf.cat] || EGF_DEP._;
+  return '<section class="egb-sec"><div class="egb-sh' + (pg ? ' cp' : '') + '"><span class="egb-hi" style="--c:' + d.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.i + '</svg></span>' +
+    '<div class="t"><h3>' + tit + '</h3>' + (meta ? '<span>' + meta + '</span>' : '') + '</div>' +
     (pg ? '<div class="p"><small>Precio Original</small><b>S/ ' + poNum(pg) + '</b></div>' : '') + '</div><div class="egb-rows">' + filas + '</div></section>';
+}
+// si el nombre del modelo no entra en una línea al lado del precio, el precio baja a una segunda línea
+function egbAjusta(box) {
+  box.querySelectorAll('.egb-sh.cp').forEach(function (sh) {
+    sh.classList.remove('baja'); var h = sh.querySelector('h3');
+    if (h && h.getBoundingClientRect().height > 30) sh.classList.add('baja');
+  });
+}
+// v4.59 · Escanear desde EG gratis
+function egfBuscaCod(c) {
+  c = String(c || '').replace(/\D/g, ''); if (!c) return null;
+  var all = egfItems(), sku = c.length >= 12 ? parseInt(c.slice(4, 12), 10) : parseInt(c, 10);
+  return all.filter(function (y) { return y.code === c; })[0] || all.filter(function (y) { return +y.sku === sku; })[0] || null;
+}
+function egfAviso(t) {
+  var a = document.getElementById('egfAviso'); if (!a) return;
+  a.innerHTML = t ? '<div class="egf-scn" role="status">' + t + '<button type="button" aria-label="Cerrar aviso" onclick="egfAviso(\'\')">' + CLI_ICO.x + '</button></div>' : '';
+}
+function egfScan(c) {
+  var x = egfBuscaCod(c);
+  if (x) { _egf.cat = x.cat; _egf.pul = 0; egfDetalle(x.code); return; }
+  var v = String(c).replace(/\D/g, ''), sku = v.length >= 12 ? parseInt(v.slice(4, 12), 10) : parseInt(v, 10), r = _st.idx ? _st.idx[sku] : null;
+  egfAviso('<b>Sin EG gratis</b><span>' + (r ? mcEsc(stNomCross ? stNomCross(r) : r[1]) + ' · ' : '') + 'SKU ' + mcEsc(String(sku || v)) + ' no está en la lista de EG gratis vigente.</span>');
+  var b = document.querySelector('#mcSheet .egf-body'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' });
 }
 // v3.52: Línea Blanca → separado por dónde hay stock (Atocongo primero, luego CD)
 var EGF_LOC = [
@@ -4707,7 +4781,7 @@ function egfRenderStock(box, it) {
     var g = it.filter(function (x) { return x[L.k] > 0; }).sort(function (a, b) { return (ol(a.grupo) - ol(b.grupo)) || (b[L.k] - a[L.k]) || a.corto.localeCompare(b.corto); });
     if (!g.length) return '';
     return egbSec(mcEsc(L.t), mcEsc((L.x ? L.x + ' · ' : '') + g.length + (g.length === 1 ? ' producto' : ' productos')),
-      g.map(function (x) { var n = x[L.k]; return egfFila(x, { c: 'ok', t: n + (n === 1 ? ' unidad' : ' unidades') }); }).join(''));
+      g.map(function (x) { var n = x[L.k]; return egfFila(x, { c: 'ok', t: n + (n === 1 ? ' unidad' : ' unidades'), ts: n + ' ud' + (n === 1 ? '.' : 's.') }); }).join(''));
   }).join('') || '<p class="egf-none">Sin stock por ahora.</p>';
 }
 var EGF_CON_STOCK = ['computo', 'tv', 'audio', 'telefonia', 'lineablanca'];   // v4.58.2: Audio también   // v3.67: stock disponible al lado de cada producto
@@ -4741,6 +4815,7 @@ function egfRender() {
         : meta([gi[0].marca && gi[0].marca !== g && gi.every(function (y) { return y.marca === gi[0].marca; }) ? gi[0].marca : '', cuenta(gi, ['modelo', 'modelos']), fechaGrupo(gi)]);
       return egbSec(mcEsc(tel ? partes[0] : g), mcEsc(mt), gi.map(function (x) { return egfFila(x, est(x), tel ? { color: true, pg: pg } : null); }).join(''), pg);
     }).join('');
+    egbAjusta(box);
   }
 }
 // promocionales vigentes del departamento (mismo plan de 1 año) debajo de los códigos
@@ -5029,7 +5104,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.58.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.59';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
