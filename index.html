@@ -1039,6 +1039,9 @@ body[data-mode="virtual"] #pzCard{display:none!important}
 @media (max-width:380px){#egfChip .egh-dep{gap:5px;padding:0 4px}#egfChip .egh-dep .nm{font-size:13.5px}#egfChip .egh-dep .n{font-size:16px}}
 @media (max-width:350px){#egfChip .egh-dep{gap:4px;padding:0 3px}#egfChip .egh-dep .nm{font-size:12.5px;gap:3px}#egfChip .egh-dep .n{font-size:15px;line-height:20px}}
 @media (max-width:330px){#egfChip .egh-dep:not(.x) .nm svg{display:none}}
+/* v4.58: con 5 departamentos (TV, Audio, Telefonía, Cómputo, LB) los botones van más justos: sin flecha y letra algo menor */
+#egfChip .egh-deps.cinco{gap:5px}#egfChip .egh-deps.cinco .egh-dep{padding:0 2px}#egfChip .egh-deps.cinco .egh-dep .nm{font-size:13px;letter-spacing:-.3px}#egfChip .egh-deps.cinco .egh-dep .nm svg{display:none}
+@media (max-width:380px){#egfChip .egh-deps.cinco{gap:4px}#egfChip .egh-deps.cinco .egh-dep .nm{font-size:12px}}
 /* v3.79 · ficha de EG gratis: una sola tarjeta como la de Stock, más compacta */
 .egf-card{gap:10px;padding:12px;border-radius:22px}
 .egf-card .st2-prod{gap:12px}
@@ -1426,7 +1429,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.57.1</div>
+  <div style="margin-top:10px">Versión 4.58</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4463,7 +4466,7 @@ function egfItems() {
 }
 // v3.53: una pastilla morada por departamento ("EG gratis TV", "EG gratis Telefonía"…)
 var EGF_PILL = { lineablanca: 'LB' };
-var EGF_PILL_ORDEN = ['tv', 'telefonia', 'computo', 'lineablanca'];
+var EGF_PILL_ORDEN = ['tv', 'audio', 'telefonia', 'computo', 'lineablanca'];
 function egfAbrirCat(k) { _egf.cat = k; _egf.pul = 0; egfAbrir(); }
 function egfChipUpd() {
   var c = document.getElementById('egfChip'); if (!c) return;
@@ -4476,7 +4479,7 @@ function egfChipUpd() {
       '<span class="nm">' + nm + EGH_CHEV + '</span><span class="n">' + n + '</span></button>';
   }).join('');
   c.innerHTML = cs.length ? '<div class="egh-hd"><span class="ios-ico azul">' + EGH_ESCUDO + '</span><span class="ios-tx"><b>Extra garantía gratis</b><small>Plan de 1 año por departamento</small></span>' +
-    '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps' + (cs.length > 3 ? ' muchos' : '') + '" style="--n:' + cs.length + '">' + deps + '</div>' : '';
+    '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps' + (cs.length > 3 ? ' muchos' : '') + (cs.length > 4 ? ' cinco' : '') + '" style="--n:' + cs.length + '">' + deps + '</div>' : '';
   c.hidden = !cs.length;
   pzCardUpd();
 }
@@ -5026,7 +5029,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.57.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.58';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso

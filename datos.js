@@ -193,16 +193,21 @@ var PROMOS_EG = [
     planes: { 'Reparación': [1, 2] }, cond: 'Con planes Reparación 1 y 2 años.',
     foto: PR_FOTO.hervidor,
     codigos: { lineablanca: '2003376208061' } },
-  { nombre: 'Licuadora portátil Taurus', precio: 0, desde: '2026-11-04', hasta: '2026-11-30',
+  { nombre: 'Licuadora portátil Taurus', precio: 0, desde: '2026-11-04', hasta: '2026-12-31',
     planes: { 'Reparación': [3, 4, 5], 'Reemplazo': [1, 2] }, minPrecio: 999, cond: 'Productos desde S/999. Planes Reparación 3, 4 y 5 años. Planes Reemplazo 1 y 2 años.',
     foto: PR_FOTO.licuadora,
     codigos: { lineablanca: '2003376204827' } },
-  { nombre: 'Aspiradora Electrolux', precio: 0, desde: '2026-11-04', hasta: '2026-11-30',
+  { nombre: 'Aspiradora Electrolux', precio: 0, desde: '2026-11-04', hasta: '2026-12-31',
     planes: { 'Reparación': [3, 4, 5], 'Reemplazo': [1, 2] }, minPrecio: 999, cond: 'Productos desde S/999. Planes Reparación 3, 4 y 5 años. Planes Reemplazo 1 y 2 años.',
     foto: PR_FOTO.aspiradora,
     codigos: { lineablanca: '2003376204810' } },
-  // Cómputo · noviembre 2026
-  { nombre: 'MS Office 365 1 año', precio: 79.99, desde: '2026-11-04', hasta: '2026-11-30',
+  // v4.58 · Excel PROMOCIONALES DICIEMBRE: freidora de aire (DPC 107002, 25/11 al 31/12)
+  { nombre: 'Freidora de aire Black Fryer', precio: 49.00, desde: '2026-11-25', hasta: '2026-12-31',
+    planes: { 'Reparación': [3, 4, 5], 'Reemplazo': [1, 2] }, minPrecio: 999, cond: 'Productos desde S/999. Planes Reparación 3, 4 y 5 años. Planes Reemplazo 1 y 2 años.',
+    foto: PR_FOTO.blanco,
+    codigos: { lineablanca: '2003379333289' } },
+  // Cómputo · vigentes hasta el 31/12 según Excel PROMOCIONALES DICIEMBRE
+  { nombre: 'MS Office 365 1 año', precio: 79.99, desde: '2026-11-04', hasta: '2026-12-31',
     foto: PR_FOTO.office,
     codigos: { computo: '2004359497632' } },
   { nombre: 'Antivirus Kaspersky Standard', precio: 49.00, desde: '2026-11-04', hasta: '2026-12-31',
@@ -211,25 +216,32 @@ var PROMOS_EG = [
   { nombre: 'Antivirus Kaspersky Plus 3 dispositivos 1 año', precio: 89.00, desde: '2026-11-04', hasta: '2026-12-31',
     foto: PR_FOTO.kplus,
     codigos: { computo: '2004377060467' } },
-  { nombre: 'Bitdefender Plus 1 PC', precio: 0.00, desde: '2026-11-04', hasta: '2026-12-31',
-    foto: PR_FOTO.bitdef,
-    codigos: { computo: '2004271618320' } },
-  { nombre: 'Monitor portátil Lit', precio: 19.90, desde: '2026-11-04', hasta: '2026-11-30',
+  // Bitdefender gratis (DPC 87383): no aplica en Atocongo según el Excel de diciembre → no se muestra
+  { nombre: 'Monitor portátil Lit', precio: 19.90, desde: '2026-11-04', hasta: '2026-12-31',
     foto: PR_FOTO.monitor,
     codigos: { computo: '2004368959107' } },
-  // TV · rack y bancada repuestos el 07/12 (vigentes hasta el 31/12); el grill quedó vencido el 30/11
-  { nombre: 'Rack brazo soporte', precio: 19.90, desde: '2026-11-04', hasta: '2026-12-31',
-    egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
+  // TV · todos vigentes hasta el 31/12 según Excel PROMOCIONALES DICIEMBRE
+  { nombre: 'Rack brazo soporte Prolink / Ecotek', precio: 19.90, desde: '2026-11-04', hasta: '2026-12-31',
+    egMayorA: 280, cond: 'Extra Garantía mayor a S/280. También aplica el rack Ecotek (SKU 19401523).',
     foto: PR_FOTO.rack,
     codigos: { tv: '2018359052128' } },
-  { nombre: 'Grill parrilla Thomas', precio: 29.90, desde: '2026-11-04', hasta: '2026-11-30',
+  { nombre: 'Grill parrilla Thomas', precio: 29.90, desde: '2026-11-04', hasta: '2026-12-31',
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.grill,
     codigos: { tv: '2019224683331' } },
-  { nombre: 'Bancada Tannen (mueble para TV)', precio: 59.00, desde: '2026-11-04', hasta: '2026-12-31',
+  { nombre: 'Bancada Tannen (mueble para TV)', precio: 29.90, desde: '2026-11-04', hasta: '2026-12-31',
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.bancada,
-    codigos: { tv: '2018371227405' } }
+    codigos: { tv: '2018371227405' } },
+  // Barra de sonido Samsung HW-B400F: precio según el plan (DPC 84500 y 84501)
+  { nombre: 'Barra de sonido Samsung HW-B400F', precio: 49.90, desde: '2026-11-04', hasta: '2026-12-31',
+    planes: { 'Reemplazo': [1, 2] }, cond: 'Con planes Reemplazo 1 y 2 años.',
+    foto: 'img/md/hwb400f-bc913d69.webp',
+    codigos: { tv: '2018369770357' } },
+  { nombre: 'Barra de sonido Samsung HW-B400F', precio: 99.90, desde: '2026-11-04', hasta: '2026-12-31',
+    planes: { 'Reparación': [1, 2, 3, 4, 5] }, cond: 'Con planes Reparación de 1 a 5 años.',
+    foto: 'img/md/hwb400f-bc913d69.webp',
+    codigos: { tv: '2018369770357' } }
 ];
 
 // ═══ EXTRA GARANTÍA GRATIS · el producto ya trae 1 año de Reparación ═══
@@ -278,6 +290,10 @@ var EG_GRATIS = [
   { cat: 'telefonia', sku: '37739909', marca: 'Nothing', plan: 'Reemplazo', grupo: 'Phone (4b) · 128GB 8GB', corto: 'Phone (4b) Azul', modelo: 'NOTHING PHONE (4b) 128GB 8GB AZUL T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37739910', marca: 'Nothing', plan: 'Reemplazo', grupo: 'Phone (4b) · 128GB 8GB', corto: 'Phone (4b) Blanco', modelo: 'NOTHING PHONE (4b) 128GB 8GB BLANC T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37739911', marca: 'Nothing', plan: 'Reemplazo', grupo: 'Phone (4b) · 128GB 8GB', corto: 'Phone (4b) Negro', modelo: 'NOTHING PHONE (4b) 128GB 8GB NEGRO T/U', hasta: '2026-12-31' },
+  // Audio · parlantes Volkano con EG gratis Reemplazo 1 año (DPC 107283, 28/11 al 31/12)
+  { cat: 'audio', sku: '37453006', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Master Series Dual 8 Party Speaker', modelo: 'VOLKANOX MASTER SERIES DUAL 8  PARTY SPEAKER', hasta: '2026-12-31' },
+  { cat: 'audio', sku: '37456956', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Dual 6.5 Party Speaker', modelo: 'VOLKANOX DUAL 6.5 BLUETOOTH PARTY SPEAKER', hasta: '2026-12-31' },
+  { cat: 'audio', sku: '37453004', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'Volkano Speaker VK-FRC006-BK', modelo: 'VOLKANO SPEAKER VK-FRC006-BK', hasta: '2026-12-31' },
   // Cómputo · laptops con EG gratis Reparación 1 año (07/12 al 31/12)
   { cat: 'computo', sku: '36581917', marca: 'HP', grupo: 'HP', corto: '15-fc0276la · Ryzen 7 7730U 16GB 1TB', modelo: '15-fc0276la R7-7730U 16GB 1TB SSD', hasta: '2026-12-31' },
   { cat: 'computo', sku: '35633632', marca: 'HP', grupo: 'HP', corto: '15-fd0254la · Core i5-1334U 8/512', modelo: '15-fd0254la FHD i5-1334U 08GB 512GB SSD', hasta: '2026-12-31' },
