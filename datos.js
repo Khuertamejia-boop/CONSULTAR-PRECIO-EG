@@ -269,6 +269,15 @@ var EG_GRATIS = [
   { cat: 'tv', sku: '37288640', marca: 'Samsung', pulgadas: 55, corto: 'UN55M80HAGXPE', modelo: 'UN55M80HAGXPE', desde: '2026-12-17', hasta: '2026-12-31' },
   { cat: 'tv', sku: '35243005', marca: 'Hyundai', pulgadas: 55, corto: 'HYLED5529QG', modelo: 'HYUNDAI GOOGLE UHD LED TV FRAMELESS HYLED5529QG', desde: '2026-12-17', hasta: '2026-12-31' },
   { cat: 'tv', sku: '35243006', marca: 'Hyundai', pulgadas: 65, corto: 'HYLED6513QG', modelo: 'HYUNDAI GOOGLE UHD LED TV FRAMELESS HYLED6513QG', desde: '2026-12-17', hasta: '2026-12-31' },
+  // TV · lista DPC 108370 (02/12 al 31/12), sigue activa junto a la del 17/12 (confirmado por Kevin el 18/12)
+  { cat: 'tv', sku: '37187491', marca: 'LG', pulgadas: 55, corto: 'OLED55C6 OLED evo', modelo: 'OLED55C6PSA.AWF', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37285158', marca: 'LG', pulgadas: 65, corto: 'OLED65C6 OLED evo', modelo: 'OLED65C6PSA.AWF', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37292390', marca: 'LG', pulgadas: 75, corto: '75QNED70BSA', modelo: '75QNED70BSA.AWF', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37292395', marca: 'LG', pulgadas: 85, corto: '85NU800BPSB', modelo: '85NU800BPSB.AWFQ', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37653703', marca: 'Samsung', pulgadas: 55, corto: 'MRN55R85H Micro RGB', modelo: 'MRN55R85HAGXPE', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37653702', marca: 'Samsung', pulgadas: 65, corto: 'MRN65R85H Micro RGB', modelo: 'MRN65R85HAGXPE', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37594195', marca: 'Samsung', pulgadas: 55, corto: 'QN55S90H OLED', modelo: 'QN55S90HAGXPE', desde: '2026-12-02', hasta: '2026-12-31' },
+  { cat: 'tv', sku: '37288634', marca: 'Samsung', pulgadas: 85, corto: 'QN85QN70H Neo QLED', modelo: 'QN85QN70HAGXPE', desde: '2026-12-02', hasta: '2026-12-31' },
   // Telefonía · Reemplazo 1 año gratis · desde el 24/11 hasta el 31/12/2026
   { cat: 'telefonia', sku: '37103778', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Azul oscuro', modelo: 'Galaxy A57 5G 256GB AZOSC T/U', hasta: '2026-12-13' },
   { cat: 'telefonia', sku: '37103779', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A57 5G · 256GB', corto: 'Galaxy A57 5G Violeta', modelo: 'Galaxy A57 5G 256GB VIOLE T/U', hasta: '2026-12-13' },
