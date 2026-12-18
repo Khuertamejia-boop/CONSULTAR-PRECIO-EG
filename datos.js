@@ -300,9 +300,9 @@ var EG_GRATIS = [
   { cat: 'telefonia', sku: '37739910', marca: 'Nothing', plan: 'Reemplazo', grupo: 'Phone (4b) · 128GB 8GB', corto: 'Phone (4b) Blanco', modelo: 'NOTHING PHONE (4b) 128GB 8GB BLANC T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37739911', marca: 'Nothing', plan: 'Reemplazo', grupo: 'Phone (4b) · 128GB 8GB', corto: 'Phone (4b) Negro', modelo: 'NOTHING PHONE (4b) 128GB 8GB NEGRO T/U', hasta: '2026-12-31' },
   // Audio · parlantes Volkano con EG gratis Reemplazo 1 año (DPC 107283, 28/11 al 31/12)
-  { cat: 'audio', sku: '37453006', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Master Series Dual 8 Party Speaker', modelo: 'VOLKANOX MASTER SERIES DUAL 8  PARTY SPEAKER', hasta: '2026-12-31' },
-  { cat: 'audio', sku: '37456956', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Dual 6.5 Party Speaker', modelo: 'VOLKANOX DUAL 6.5 BLUETOOTH PARTY SPEAKER', hasta: '2026-12-31' },
-  { cat: 'audio', sku: '37453004', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'Volkano Speaker VK-FRC006-BK', modelo: 'VOLKANO SPEAKER VK-FRC006-BK', hasta: '2026-12-31' },
+  { cat: 'audio', sku: '37453006', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Master Dual 8', modelo: 'VOLKANOX MASTER SERIES DUAL 8  PARTY SPEAKER', hasta: '2026-12-31' },
+  { cat: 'audio', sku: '37456956', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'VolkanoX Dual 6.5', modelo: 'VOLKANOX DUAL 6.5 BLUETOOTH PARTY SPEAKER', hasta: '2026-12-31' },
+  { cat: 'audio', sku: '37453004', marca: 'Volkano', plan: 'Reemplazo', grupo: 'Volkano', corto: 'Parlante VK-FRC006-BK', modelo: 'VOLKANO SPEAKER VK-FRC006-BK', hasta: '2026-12-31' },
   // Cómputo · laptops con EG gratis Reparación 1 año (07/12 al 31/12)
   { cat: 'computo', sku: '36581917', marca: 'HP', grupo: 'HP', corto: '15-fc0276la · Ryzen 7 7730U 16GB 1TB', modelo: '15-fc0276la R7-7730U 16GB 1TB SSD', hasta: '2026-12-31' },
   { cat: 'computo', sku: '35633632', marca: 'HP', grupo: 'HP', corto: '15-fd0254la · Core i5-1334U 8/512', modelo: '15-fd0254la FHD i5-1334U 08GB 512GB SSD', hasta: '2026-12-31' },
