@@ -1383,6 +1383,16 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .egf-scn button{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:15px;background:rgba(146,64,14,.1);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .egf-scn button svg{width:14px;height:14px}
 
+/* v4.60 · Complementa la venta: carrusel de borde a borde, ~2.5 tarjetas a la vista, con imán al deslizar */
+.st9-x{overflow:hidden}
+.st9-x .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.st9-x .gh .gt{margin:0}
+.st9-x .gh .ct{display:inline-flex;align-items:center;gap:1px;font-size:11.5px;font-weight:700;color:#8b8fa8;white-space:nowrap}
+.st9-x .rw{margin:0 -12px;padding:0 12px 10px;gap:10px;scroll-snap-type:x mandatory;scroll-padding:0 12px;overscroll-behavior-x:contain}
+.st9-x .rw::after{content:'';flex:0 0 2px}
+.st9-x .c{width:auto;flex:0 0 calc((100% - 24px) / 2.45);max-width:150px;scroll-snap-align:start}
+.st9-x .c .im{height:auto;aspect-ratio:4/3}
+@media (max-width:374px){.st9-x .c{width:auto;flex-basis:calc((100% - 24px) / 2.35)}.st9-x .c .im{height:auto}}
   </style>
 </head>
 <body>
@@ -1464,7 +1474,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.59.1</div>
+  <div style="margin-top:10px">Versión 4.60</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3596,7 +3606,8 @@ function stCross(x) {
   var gs = r.g.map(function (k) { return { G: STX[k], it: stCrossGrupo(STX[k], x) }; }).filter(function (o) { return o.it.length; });
   if (!gs.length) return '';
   return '<div class="st9-x"><div class="hd"><b>Complementa la venta</b><small>Con stock en tienda</small></div>' + gs.map(function (o) {
-    return '<div class="gr"><span class="gt">' + o.G.n + '</span><div class="rw">' + o.it.map(function (y) {
+    var n = o.it.length;   // v4.60: carrusel deslizable; si hay más de 2, la tercera tarjeta asoma cortada y se indica cuántas hay
+    return '<div class="gr"><div class="gh"><span class="gt">' + o.G.n + '</span>' + (n > 2 ? '<small class="ct">' + n + ' opciones · desliza<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></small>' : '') + '</div><div class="rw">' + o.it.map(function (y) {
       var f = stFotoDe(y), p = stPrecio(y), a = y[5] || 0;
       return '<button type="button" class="c" onclick="stIr(' + y[0] + ')"><span class="im">' +
         (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span>' +
@@ -5104,7 +5115,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.59.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.60';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
