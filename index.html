@@ -1438,10 +1438,60 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .egf-top + .cli-body.egf-body{padding-top:4px}
 .egf-top .egf-h1.lg{font-size:21px}
 @media (max-width:380px){.egf-top{gap:10px}.egf-top .egf-h1.lg{font-size:19px}}
+/* v4.77 · pestañas Calcular · Stock · Promociones (barra flotante abajo) */
+body{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+#tabBar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:260;max-width:520px;margin:0 auto;height:64px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(17,24,39,.16)}
+#tabBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;border:0;border-radius:18px;background:transparent;color:#5d6178;font:inherit;font-size:11.5px;font-weight:600;letter-spacing:-.1px;cursor:pointer;transition:background .15s,color .15s}
+#tabBar button svg{width:23px;height:23px;flex:none}
+#tabBar button.on{background:#e8efff;color:#2563eb;font-weight:700}
+#tabBar button:active{transform:scale(.96)}
+html.cli-lock:not(.tab-sheet) #tabBar{display:none}
+body:has(.modal-backdrop.open) #tabBar{display:none}
+.upd{bottom:calc(84px + env(safe-area-inset-bottom))}
+.share-toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+#pzCard,.mc-chiprow,#toolsRow,#viewFisica .st-btn{display:none!important}
+.pz-pr{display:flex;gap:8px;width:100%;align-items:stretch}
+.pz-pr .price-box{flex:1;min-width:0}
+.pz-sc{flex:none;width:60px;border-radius:15px;border:1.5px solid #b8cbf5;background:#f2f6fe;color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;text-decoration:none;letter-spacing:-.1px}
+.pz-sc:active{background:#e2eafc;transform:scale(.97)}
+.hoy-row{display:flex;gap:8px;margin:-4px 0 12px}
+.hoy-row[hidden],body[data-mode="virtual"] .hoy-row{display:none!important}
+.hoy-b{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;height:52px;padding:0 10px 0 8px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(17,24,39,.06);color:#000;font:inherit;text-align:left;cursor:pointer}
+.hoy-b:active{background:#e9e9ee;transform:scale(.985)}
+.hoy-b i{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.hoy-b.e i{background:#e6eeff;color:#2563eb}.hoy-b.p i{background:#ffe5f1;color:#e0117a}
+.hoy-b span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.hoy-b b{font-size:14.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hoy-b small{font-size:12px;color:rgba(60,60,67,.66);white-space:nowrap}
+.hoy-b.e small em{font-style:normal;font-weight:700;color:#2563eb}.hoy-b.p small em{font-style:normal;font-weight:700;color:#e0117a}
+.hoy-b .cv{flex:none;color:#c4c4c7}
+/* hojas que hacen de pestaña: sin X, sin botón de escanear flotante, espacio para la barra */
+#mcSheet.tabbed .cli-x,#mcSheet.tabbed .st4-back,#mcSheet.tabbed .st3-foot{display:none}
+#mcSheet.tabbed .cli-body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.st4-scan,.tb-sc{display:none}
+#mcSheet.tabbed .st2-q{flex-direction:row;align-items:center;gap:8px}
+#mcSheet.tabbed .st2-q>.st4-in{flex:1;width:auto;min-width:0}
+#mcSheet.tabbed .st4-scan,#mcSheet.tabbed .tb-sc{display:flex;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#2563eb;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,99,235,.32);cursor:pointer}
+#mcSheet.tabbed .tb-sc{margin-left:auto;width:40px;height:40px}
+#mcSheet.tabbed .st4-scan:active,#mcSheet.tabbed .tb-sc:active{transform:scale(.95)}
+.tb-pr{flex:none;padding:0 16px 8px}
+.tb-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border-radius:13px;background:rgba(118,118,128,.12)}
+.tb-seg button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:38px;border:0;border-radius:10px;background:transparent;color:#3c3c43;font:inherit;font-size:14px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;cursor:pointer}
+.tb-seg button svg{flex:none;width:17px;height:17px}
+.tb-seg button b{font-weight:800}
+.tb-seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.tb-seg button.on.p{color:#e0117a}.tb-seg button.on.e{color:#2563eb}
+.tb-dep{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;margin-top:8px}
+.tb-dep button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;height:52px;border:0;border-radius:14px;background:#fff;color:#1d4ed8;font:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(17,24,39,.05);cursor:pointer}
+.tb-dep button span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tb-dep button b{font-size:18px;font-weight:800;line-height:1.1}
+.tb-dep button.on{background:#2563eb;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28)}
+.tb-cp{display:flex;align-items:center;gap:8px;width:100%;height:42px;margin-top:8px;padding:0 12px;border:0;border-radius:12px;background:#fde8e8;color:#b42318;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
   </style>
 </head>
 <body>
 <div class="mini-bar" id="miniBar" aria-hidden="true"><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba para cambiar el precio"><span id="miniTxt"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+<nav id="tabBar" aria-label="Secciones"><button type="button" class="on" data-t="calc" aria-current="page" onclick="tabIr('calc')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Calcular</span></button><button type="button" data-t="stock" onclick="tabIr('stock')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Stock</span></button><button type="button" data-t="promos" onclick="tabIr('promos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Promociones</span></button></nav>
 <div class="container">
   <header>
     <span class="logo-wrap"><img class="logo-img" src="data:image/png;base64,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" alt="Ripley Atocongo"/></span>
@@ -1485,7 +1535,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
       <button class="chip" data-cat="computo" data-lbl="Cómputo"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="chip-txt">Cómputo</span></button>
     </div>
     <div class="field field-price">
-      <div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal" aria-label="Precio todo medio de pago"/></div>
+      <div class="pz-pr"><div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal" aria-label="Precio todo medio de pago"/></div><a class="pz-sc" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener" aria-label="Consultar precio con el lector de Ripley"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Precio</span></a></div>
     </div>
     </div>
     <button type="button" class="st-btn" onclick="stAbrir(false)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg><span>Consultar stock al 17/12</span></button>
@@ -1495,6 +1545,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
     </div>
   </div>
 
+  <div class="hoy-row" id="hoyRow" hidden></div>
   <div id="resultados"></div>
   </div>
 
@@ -1519,7 +1570,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.76</div>
+  <div style="margin-top:10px">Versión 4.77</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -3461,11 +3512,12 @@ function stAbrir(escanear) {
     '<button type="button" class="st4-lupa" aria-label="Buscar otro producto" onclick="stLupa()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar por nombre, marca o SKU" aria-label="Buscar en stock" oninput="stBuscar(this.value)"></label></div></div>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca o SKU" aria-label="Buscar por nombre, marca o SKU" oninput="stBuscar(this.value)"></label><button type="button" class="st4-scan" aria-label="Escanear código de barras" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';   // v4.45.5: Escanear fijo abajo (al alcance del pulgar)
   _st.cat = 0; _st.fo = false; _st.ord = 'stock'; _st.mrc = '';
+  _tabNext = 'stock';
   mcSheet(h);
   // v3.60.1: el botón abre directo la cámara; "Ingresar manualmente" vuelve al buscador
   if (escanear) scAbrir('stock');
@@ -4585,12 +4637,85 @@ function mcSheet(html) {
   }
   ov.innerHTML = html; ov.hidden = false;
   document.documentElement.classList.add('cli-lock');
+  // v4.77: Stock y Promociones son pestañas (sin X, con la barra abajo); el resto sigue siendo ventana
+  var t = _tabNext; _tabNext = null;
+  ov.classList.toggle('tabbed', !!t);
+  document.documentElement.classList.toggle('tab-sheet', !!t);
+  _tab = t || 'win';
+  if (t === 'promos') tbPromos(ov);
+  tbPaint();
   return ov;
 }
 function mcClose() {
-  var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); }
+  var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); ov.classList.remove('tabbed'); }
   document.documentElement.classList.remove('cli-lock');
+  document.documentElement.classList.remove('tab-sheet');
   _mcForm = null;
+  _tab = 'calc'; tbPaint();
+}
+// ═══ v4.77 · Pestañas: Calcular (la portada), Stock (hoja de stock) y Promociones (Promocionales + EG gratis) ═══
+var _tab = 'calc', _tabNext = null, _prModo = 'prom';
+function tbPaint() {
+  var b = document.querySelectorAll('#tabBar button');
+  for (var i = 0; i < b.length; i++) { var on = b[i].getAttribute('data-t') === _tab; b[i].classList.toggle('on', on); if (on) b[i].setAttribute('aria-current', 'page'); else b[i].removeAttribute('aria-current'); }
+}
+function tabIr(t) {
+  var ov = document.getElementById('mcSheet');
+  if (t === _tab) {   // volver a tocar la pestaña: arriba, o a la lista si estás en una ficha
+    if (t === 'calc') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (t === 'stock' && ov && ov.classList.contains('st-ficha')) { stAbrir(false); return; }
+    if (t === 'promos' && ov && !ov.querySelector('.tb-pr')) { tbPr(_prModo); return; }
+    var b = ov && ov.querySelector('.cli-body'); if (b) b.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (t === 'calc') { mcClose(); return; }
+  if (t === 'stock') { stAbrir(false); return; }
+  if (t === 'promos') tbPr(_prModo);
+}
+function tbPr(m) {
+  var hay = hvLista().length, egf = egfItems().length;
+  if (m === 'egf' && !egf) m = 'prom';
+  if (m === 'prom' && !hay) m = 'egf';
+  _prModo = m;
+  if (m === 'egf') { if (egf) egfAbrir(); } else if (hay) hvAbrir();
+}
+var TB_ESC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+var TB_SCAN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>';
+function tbPromos(ov) {
+  var top = ov.querySelector('.cli-top'); if (!top) return;
+  var egf = !!ov.querySelector('.egf-top'), hv = !!ov.querySelector('.hv-body');
+  if (!egf && !hv) return;   // ficha de un producto con EG gratis: solo su botón de volver
+  _prModo = egf ? 'egf' : 'prom';
+  var nP = (document.getElementById('hvChipN') || {}).textContent || '', all = egfItems();
+  var h = '<div class="tb-pr"><div class="tb-seg" role="tablist" aria-label="Promociones">' +
+    '<button type="button" role="tab" class="p' + (hv ? ' on' : '') + '" aria-selected="' + hv + '" onclick="tbPr(\'prom\')">' + PR_GIFT + 'Promocionales' + (nP ? ' <b>' + nP + '</b>' : '') + '</button>' +
+    '<button type="button" role="tab" class="e' + (egf ? ' on' : '') + '" aria-selected="' + egf + '" onclick="tbPr(\'egf\')">' + TB_ESC + 'EG gratis' + (all.length ? ' <b>' + all.length + '</b>' : '') + '</button></div>';
+  if (egf) {
+    var cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    if (cs.length > 1) h += '<div class="tb-dep" style="--n:' + cs.length + '">' + cs.map(function (k) {
+      var n = all.filter(function (x) { return x.cat === k; }).length, on = k === _egf.cat;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" onclick="egfCat(\'' + k + '\')"><span>' + mcEsc(EGF_PILL[k] || egfTab(k)) + '</span><b>' + n + '</b></button>';
+    }).join('') + '</div>';
+    top.insertAdjacentHTML('beforeend', '<button type="button" class="tb-sc" aria-label="Escanear código de barras" onclick="scAbrir(\'egf\')">' + TB_SCAN + '</button>');
+  }
+  if (typeof cpVigente === 'function' && cpVigente()) h += '<button type="button" class="tb-cp" onclick="cpAbrir()">Cierra puertas · ver descuentos y código</button>';
+  top.insertAdjacentHTML('afterend', h + '</div>');
+}
+// Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
+var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
+function hoyUpd() {
+  var r = document.getElementById('hoyRow'); if (!r) return;
+  var k = catActual, nE = k ? egfItems().filter(function (x) { return x.cat === k; }).length : 0;
+  if (!nE) { r.hidden = true; r.innerHTML = ''; return; }
+  var g = hvLista().filter(function (x) { return x.cat === k; })[0], nP = g ? g.items.length : 0, dep = mcEsc(hvCorto(k));
+  r.innerHTML = '<button type="button" class="hoy-b e" onclick="hoyIr(\'egf\')"><i>' + TB_ESC.replace('<svg ', '<svg width="20" height="20" ') + '</i><span><b>EG gratis</b><small><em>' + nE + '</em> en ' + dep + '</small></span>' + HOY_CV + '</button>' +
+    (nP ? '<button type="button" class="hoy-b p" onclick="hoyIr(\'prom\')"><i>' + PR_GIFT.replace('width="18" height="18"', 'width="20" height="20"') + '</i><span><b>Promociones</b><small><em>' + nP + '</em> en ' + dep + '</small></span>' + HOY_CV + '</button>' : '');
+  r.hidden = false;
+}
+function hoyIr(m) {
+  var k = catActual;
+  if (m === 'egf') { _egf.cat = k; _egf.pul = 0; _prModo = 'egf'; egfAbrir(); }
+  else { _prModo = 'prom'; hvAbrir(); setTimeout(function () { hvIr(k); }, 60); }
 }
 function mcTop(title) {
   return '<div class="cli-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button><span class="mc-title">' + title + '</span><span class="cli-sp"></span></div>';
@@ -4789,6 +4914,7 @@ function egfChipUpd() {
     '<span class="ios-badge azul" aria-label="' + tot + ' productos en total">' + tot + '</span></div><div class="egh-deps' + (cs.length > 3 ? ' muchos' : '') + (cs.length > 4 ? ' cinco' : '') + '" style="--n:' + cs.length + '">' + deps + '</div>' : '';
   c.hidden = !cs.length;
   pzCardUpd();
+  hoyUpd();
 }
 // v3.75: escudo del título de EG gratis y tarjeta que agrupa Promocionales + EG gratis (se oculta si los dos están ocultos)
 var EGH_ESCUDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
@@ -4926,6 +5052,7 @@ function egfAbrir() {
     '<h2 class="egf-h1' + (egfTab(_egf.cat).length > 10 ? ' lg' : '') + '"><small>EG gratis</small>' + mcEsc(egfTab(_egf.cat)) + '</h2>' + egfChips(it) + '</div>' +
     '<div class="cli-body egf-body">' + tabs + seg + '<div id="egfAviso"></div><div id="egfList"></div></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'egf\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
+  _tabNext = 'promos';
   mcSheet(h);
   var bd = document.querySelector('#mcSheet .egf-body'); if (bd) bd.classList.add('egf-scb');
   egfRender();
@@ -5123,6 +5250,7 @@ function egfDetalle(code) {
     egfPromosHtml(x.cat, eg ? 3 : 2, x.plan) +
     '<p class="egf-nota"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Información referencial. Valida la promoción en caja antes de ofrecerla.</p>' +
     '</div>';
+  _tabNext = 'promos';
   mcSheet(h);
   prStkCargar('.egf-card', function () { egfDetalle(code); });
 }
@@ -5150,6 +5278,7 @@ function hvAbrir(keep) {
     h += '</div></section>';
   });
   h += (fin ? '<p class="pr-foot">Válidas hasta el ' + +fin.slice(8, 10) + '/' + fin.slice(5, 7) + ' o hasta agotar stock.</p>' : '') + REF_NOTE + '</div>';
+  _tabNext = 'promos';
   var sh = mcSheet(h), body = sh.querySelector('.hv-body'); body.scrollTop = st;
   prStkCargar('.hv-body', function () { hvAbrir(true); });
   var r = _hvOpen && document.getElementById('hvr-' + _hvOpen);
@@ -5193,6 +5322,7 @@ function applyCat(value, label, el) {
   for (var i=0;i<chips.length;i++) chips[i].classList.remove('active');
   if (el) el.classList.add('active');
   autoCalc();
+  hoyUpd();
 }
 
 function toggleFav(value, el) {
@@ -5370,7 +5500,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.76';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.77';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
