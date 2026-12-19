@@ -1398,6 +1398,17 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .sg-sku{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:#8b8fa8}
 .sg-cods{padding:6px}.sg-cods .bc-section{border:0;padding:12px 6px}.sg-cods .bc-section+.bc-section{margin-top:6px;padding-top:16px;border-top:1px dashed #dfe2ec;border-radius:0}
 .sg-cod{text-align:center}
+/* v4.62 · Categoría más compacta: cabecera en una línea y chips más bajos; la calculadora queda igual */
+.cat-card .egh-hd{gap:10px}
+.cat-card .egh-hd .ios-ico{width:30px;height:30px;border-radius:9px}
+.cat-card .egh-hd .ios-ico svg{width:17px;height:17px}
+.cat-card .egh-hd .ios-tx{flex:1;display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.cat-card .egh-hd .ios-tx b{font-size:16px;line-height:20px}
+.cat-card .cat-sub{font-size:11.5px;line-height:15px;white-space:nowrap;color:#8b8fa8}
+#chipsRow{gap:7px;margin-top:12px}
+#chipsRow .chip{height:40px;border-radius:11px}
+.cat-card .field-price{margin-top:12px}
+@media (max-width:350px){.cat-card .cat-sub{font-size:0}.cat-card .cat-sub .cat-star{font-size:12px}}
   </style>
 </head>
 <body>
@@ -1432,7 +1443,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
   <div id="viewFisica">
   <div class="card">
     <div class="egh cat-card" role="group" aria-labelledby="catTit">
-    <div class="egh-hd"><span class="ios-ico indigo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="ios-tx"><b id="catTit">Categoría</b><small class="cat-sub">Mantén presionada para fijar tu favorita <span class="cat-star">&#9733;</span></small></span></div>
+    <div class="egh-hd"><span class="ios-ico indigo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="ios-tx"><b id="catTit">Categoría</b><small class="cat-sub">Mantén presionado para fijar <span class="cat-star">&#9733;</span></small></span></div>
     <div class="chips-row" id="chipsRow">
       <button class="chip" data-cat="consolas" data-lbl="Videojuegos / Consolas"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><path d="M15.5 12h.01M18 10.5h.01"/></svg><span class="chip-txt">Consolas</span></button>
       <button class="chip" data-cat="electronicamenor" data-lbl="Electrónica Menor"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><span class="chip-txt">Elec. Menor</span></button>
@@ -1479,7 +1490,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.61.3</div>
+  <div style="margin-top:10px">Versión 4.62</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5131,7 +5142,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.61.3';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.62';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
