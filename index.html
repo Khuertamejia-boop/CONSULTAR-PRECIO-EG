@@ -1487,6 +1487,18 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .tb-dep button b{font-size:18px;font-weight:800;line-height:1.1}
 .tb-dep button.on{background:#2563eb;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28)}
 .tb-cp{display:flex;align-items:center;gap:8px;width:100%;height:42px;margin-top:8px;padding:0 12px;border:0;border-radius:12px;background:#fde8e8;color:#b42318;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* v4.78 · Promociones: selector EG gratis / Promocionales abajo, sin textos de introducción */
+.tb-bot{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:5;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.tb-bot .tb-seg{flex:1;min-width:0;padding:4px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 8px 24px rgba(17,24,39,.14)}
+.tb-bot .tb-seg button{height:44px;border-radius:14px;font-size:14.5px}
+.tb-bot .tb-seg button.on{background:#e8efff;box-shadow:none}
+.tb-bot .tb-seg button.on.p{background:#ffe5f1}
+#mcSheet.tabbed .tb-bot .tb-sc{width:52px;height:52px;margin:0}
+#mcSheet.tabbed.tb-p .cli-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#mcSheet.tabbed .hv-body>.pr-sub,#mcSheet.tabbed .hv-body>.pr-stn{display:none}
+.tb-pr{padding-top:2px}
+.tb-dep{margin-top:0}
+#mcSheet.tabbed #egfAviso:empty{display:none}
   </style>
 </head>
 <body>
@@ -1570,7 +1582,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.77</div>
+  <div style="margin-top:10px">Versión 4.78</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4639,7 +4651,7 @@ function mcSheet(html) {
   document.documentElement.classList.add('cli-lock');
   // v4.77: Stock y Promociones son pestañas (sin X, con la barra abajo); el resto sigue siendo ventana
   var t = _tabNext; _tabNext = null;
-  ov.classList.toggle('tabbed', !!t);
+  ov.classList.toggle('tabbed', !!t); ov.classList.remove('tb-p');
   document.documentElement.classList.toggle('tab-sheet', !!t);
   _tab = t || 'win';
   if (t === 'promos') tbPromos(ov);
@@ -4647,14 +4659,14 @@ function mcSheet(html) {
   return ov;
 }
 function mcClose() {
-  var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); ov.classList.remove('tabbed'); }
+  var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); ov.classList.remove('tabbed'); ov.classList.remove('tb-p'); }
   document.documentElement.classList.remove('cli-lock');
   document.documentElement.classList.remove('tab-sheet');
   _mcForm = null;
   _tab = 'calc'; tbPaint();
 }
 // ═══ v4.77 · Pestañas: Calcular (la portada), Stock (hoja de stock) y Promociones (Promocionales + EG gratis) ═══
-var _tab = 'calc', _tabNext = null, _prModo = 'prom';
+var _tab = 'calc', _tabNext = null, _prModo = 'egf';
 function tbPaint() {
   var b = document.querySelectorAll('#tabBar button');
   for (var i = 0; i < b.length; i++) { var on = b[i].getAttribute('data-t') === _tab; b[i].classList.toggle('on', on); if (on) b[i].setAttribute('aria-current', 'page'); else b[i].removeAttribute('aria-current'); }
@@ -4686,20 +4698,24 @@ function tbPromos(ov) {
   var egf = !!ov.querySelector('.egf-top'), hv = !!ov.querySelector('.hv-body');
   if (!egf && !hv) return;   // ficha de un producto con EG gratis: solo su botón de volver
   _prModo = egf ? 'egf' : 'prom';
+  ov.classList.add('tb-p');
   var nP = (document.getElementById('hvChipN') || {}).textContent || '', all = egfItems();
-  var h = '<div class="tb-pr"><div class="tb-seg" role="tablist" aria-label="Promociones">' +
-    '<button type="button" role="tab" class="p' + (hv ? ' on' : '') + '" aria-selected="' + hv + '" onclick="tbPr(\'prom\')">' + PR_GIFT + 'Promocionales' + (nP ? ' <b>' + nP + '</b>' : '') + '</button>' +
-    '<button type="button" role="tab" class="e' + (egf ? ' on' : '') + '" aria-selected="' + egf + '" onclick="tbPr(\'egf\')">' + TB_ESC + 'EG gratis' + (all.length ? ' <b>' + all.length + '</b>' : '') + '</button></div>';
+  // v4.78: selector abajo, al alcance del pulgar; EG gratis primero
+  var bot = '<div class="tb-bot"><div class="tb-seg" role="tablist" aria-label="Promociones">' +
+    '<button type="button" role="tab" class="e' + (egf ? ' on' : '') + '" aria-selected="' + egf + '" onclick="tbPr(\'egf\')">' + TB_ESC + 'EG gratis' + (all.length ? ' <b>' + all.length + '</b>' : '') + '</button>' +
+    '<button type="button" role="tab" class="p' + (hv ? ' on' : '') + '" aria-selected="' + hv + '" onclick="tbPr(\'prom\')">' + PR_GIFT + 'Promocionales' + (nP ? ' <b>' + nP + '</b>' : '') + '</button></div>' +
+    (egf ? '<button type="button" class="tb-sc" aria-label="Escanear código de barras" onclick="scAbrir(\'egf\')">' + TB_SCAN + '</button>' : '') + '</div>';
+  var h = '';
   if (egf) {
     var cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
     if (cs.length > 1) h += '<div class="tb-dep" style="--n:' + cs.length + '">' + cs.map(function (k) {
       var n = all.filter(function (x) { return x.cat === k; }).length, on = k === _egf.cat;
       return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" onclick="egfCat(\'' + k + '\')"><span>' + mcEsc(EGF_PILL[k] || egfTab(k)) + '</span><b>' + n + '</b></button>';
     }).join('') + '</div>';
-    top.insertAdjacentHTML('beforeend', '<button type="button" class="tb-sc" aria-label="Escanear código de barras" onclick="scAbrir(\'egf\')">' + TB_SCAN + '</button>');
   }
   if (typeof cpVigente === 'function' && cpVigente()) h += '<button type="button" class="tb-cp" onclick="cpAbrir()">Cierra puertas · ver descuentos y código</button>';
-  top.insertAdjacentHTML('afterend', h + '</div>');
+  if (h) top.insertAdjacentHTML('afterend', '<div class="tb-pr">' + h + '</div>');
+  ov.insertAdjacentHTML('beforeend', bot);
 }
 // Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
 var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
@@ -5500,7 +5516,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.77';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.78';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
