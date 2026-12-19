@@ -1449,7 +1449,7 @@ html.cli-lock:not(.tab-sheet) #tabBar{display:none}
 body:has(.modal-backdrop.open) #tabBar{display:none}
 .upd{bottom:calc(84px + env(safe-area-inset-bottom))}
 .share-toast{bottom:calc(92px + env(safe-area-inset-bottom))}
-#pzCard,.mc-chiprow,#toolsRow,#viewFisica .st-btn{display:none!important}
+.mc-chiprow,#toolsRow,#viewFisica .st-btn{display:none!important}
 .pz-pr{display:flex;gap:8px;width:100%;align-items:stretch}
 .pz-pr .price-box{flex:1;min-width:0}
 .pz-sc{flex:none;width:60px;border-radius:15px;border:1.5px solid #b8cbf5;background:#f2f6fe;color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;text-decoration:none;letter-spacing:-.1px}
@@ -1506,6 +1506,27 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 /* v4.80 · borde y sombra exterior marcados: la barra (y el selector de Promociones) se separan siempre del contenido */
 #tabBar{border:1px solid rgba(15,23,42,.14);box-shadow:0 -1px 0 rgba(255,255,255,.7) inset,0 -4px 16px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.10),0 12px 34px rgba(15,23,42,.26)}
 .tb-bot .tb-seg{border:1px solid rgba(15,23,42,.14);box-shadow:0 -4px 14px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.10),0 10px 28px rgba(15,23,42,.22)}
+/* v4.81 · Promociones: portada de la pestaña con 2 tarjetas (EG gratis y Promocionales); cada una abre su ventana */
+#mcSheet #pzCard:not([hidden]){display:flex!important}
+#mcSheet .pz-pila{flex-direction:column-reverse;gap:14px}
+#mcSheet .pz-duo{grid-auto-flow:row;gap:14px}
+#mcSheet .pz-duo .ios-row{min-height:74px;padding:14px 16px 14px 14px;gap:12px;border-radius:20px}
+#mcSheet .pz-duo .ios-row .ios-ico{width:44px;height:44px;border-radius:13px}
+#mcSheet .pz-duo .ios-row .ios-ico svg{width:24px;height:24px}
+#mcSheet .pz-duo .ios-tx b{font-size:17px;line-height:21px}
+#mcSheet .pz-duo .ios-tx small{font-size:13.5px;line-height:17px}
+#mcSheet .pz-duo .ios-chev{display:block;flex:none;color:#c4c4c7}
+.cli-body.tb-hub{background:#eef1f8;padding:8px 16px 0;gap:0}
+.tb-hub-vacio{margin:30px 10px;text-align:center;font-size:14px;color:#6b7280}
+#mcSheet.tabbed .egf-top .egf-h1,#mcSheet.tabbed .egf-top .egf-h1.lg{font-size:22px;line-height:28px;letter-spacing:-.4px}
+#mcSheet.tabbed .egf-top .egf-h1 small{display:inline;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
+#mcSheet.tabbed .egf-top .egf-h1 small::after{content:' · '}
+#mcSheet.tabbed .egf-stk{display:none}
+#mcSheet.tabbed .egf-top{gap:10px;align-items:center}
+.tb-back{display:none}
+#mcSheet.tabbed .tb-back{display:flex;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#e2e8f6;color:#111827;align-items:center;justify-content:center;cursor:pointer}
+#mcSheet.tabbed .tb-back:active{transform:scale(.95)}
+#mcSheet.tabbed .cli-top .mc-title{flex:1;min-width:0;margin-left:10px}
   </style>
 </head>
 <body>
@@ -1589,7 +1610,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.80</div>
+  <div style="margin-top:10px">Versión 4.81</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4654,6 +4675,7 @@ function mcSheet(html) {
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     document.body.appendChild(ov);
   }
+  pzVolver();
   ov.innerHTML = html; ov.hidden = false;
   document.documentElement.classList.add('cli-lock');
   // v4.77: Stock y Promociones son pestañas (sin X, con la barra abajo); el resto sigue siendo ventana
@@ -4666,6 +4688,7 @@ function mcSheet(html) {
   return ov;
 }
 function mcClose() {
+  pzVolver();
   var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); ov.classList.remove('tabbed'); ov.classList.remove('tb-p'); }
   document.documentElement.classList.remove('cli-lock');
   document.documentElement.classList.remove('tab-sheet');
@@ -4683,13 +4706,13 @@ function tabIr(t) {
   if (t === _tab) {   // volver a tocar la pestaña: arriba, o a la lista si estás en una ficha
     if (t === 'calc') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (t === 'stock' && ov && ov.classList.contains('st-ficha')) { stAbrir(false); return; }
-    if (t === 'promos' && ov && !ov.querySelector('.tb-pr')) { tbPr(_prModo); return; }
+    if (t === 'promos' && ov && !ov.querySelector('.tb-hub')) { prHub(); return; }
     var b = ov && ov.querySelector('.cli-body'); if (b) b.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (t === 'calc') { mcClose(); return; }
   if (t === 'stock') { stAbrir(false); return; }
-  if (t === 'promos') tbPr(_prModo);
+  if (t === 'promos') prHub();
 }
 function tbPr(m) {
   var hay = hvLista().length, egf = egfItems().length;
@@ -4703,26 +4726,27 @@ var TB_SCAN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function tbPromos(ov) {
   var top = ov.querySelector('.cli-top'); if (!top) return;
   var egf = !!ov.querySelector('.egf-top'), hv = !!ov.querySelector('.hv-body');
-  if (!egf && !hv) return;   // ficha de un producto con EG gratis: solo su botón de volver
+  if (!egf && !hv) return;   // portada de la pestaña o ficha de EG gratis (esa tiene su propio volver)
   _prModo = egf ? 'egf' : 'prom';
-  ov.classList.add('tb-p');
-  var nP = (document.getElementById('hvChipN') || {}).textContent || '', all = egfItems();
-  // v4.78: selector abajo, al alcance del pulgar; EG gratis primero
-  var bot = '<div class="tb-bot"><div class="tb-seg" role="tablist" aria-label="Promociones">' +
-    '<button type="button" role="tab" class="e' + (egf ? ' on' : '') + '" aria-selected="' + egf + '" onclick="tbPr(\'egf\')">' + TB_ESC + 'EG gratis' + (all.length ? ' <b>' + all.length + '</b>' : '') + '</button>' +
-    '<button type="button" role="tab" class="p' + (hv ? ' on' : '') + '" aria-selected="' + hv + '" onclick="tbPr(\'prom\')">' + PR_GIFT + 'Promocionales' + (nP ? ' <b>' + nP + '</b>' : '') + '</button></div>' +
-    (egf ? '<button type="button" class="tb-sc" aria-label="Escanear código de barras" onclick="scAbrir(\'egf\')">' + TB_SCAN + '</button>' : '') + '</div>';
-  var h = '';
-  if (egf) {
-    var cs = egfCats(all).sort(function (a, b) { var ia = EGF_PILL_ORDEN.indexOf(a), ib = EGF_PILL_ORDEN.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-    if (cs.length > 1) h += '<div class="tb-dep" style="--n:' + cs.length + '">' + cs.map(function (k) {
-      var n = all.filter(function (x) { return x.cat === k; }).length, on = k === _egf.cat;
-      return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" onclick="egfCat(\'' + k + '\')"><span>' + mcEsc(EGF_PILL[k] || egfTab(k)) + '</span><b>' + n + '</b></button>';
-    }).join('') + '</div>';
-  }
-  if (typeof cpVigente === 'function' && cpVigente()) h += '<button type="button" class="tb-cp" onclick="cpAbrir()">Cierra puertas · ver descuentos y código</button>';
-  if (h) top.insertAdjacentHTML('afterend', '<div class="tb-pr">' + h + '</div>');
-  ov.insertAdjacentHTML('beforeend', bot);
+  top.insertAdjacentHTML('afterbegin', '<button type="button" class="tb-back" aria-label="Volver a Promociones" onclick="prHub()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>');
+  if (egf) top.insertAdjacentHTML('beforeend', '<button type="button" class="tb-sc" aria-label="Escanear código de barras" onclick="scAbrir(\'egf\')">' + TB_SCAN + '</button>');
+}
+// v4.81 · portada de la pestaña Promociones: las tarjetas de siempre (EG gratis por departamento y Promocionales)
+function pzVolver() {
+  var k = document.getElementById('pzCard'), home = document.querySelector('.container .mc-chiprow');
+  if (k && home && k.parentNode !== home) home.appendChild(k);
+}
+function prHub() {
+  var pin = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+  var h = '<div class="cli-top st2-top st4-top"><span class="st4-tit"><h2>Promociones</h2><small>' + pin + 'Atocongo</small></span>' +
+    '<span class="st4-act"' + (window.STOCK ? '' : ' hidden') + '>' + (window.STOCK ? stActHtml(STOCK) : '') + '</span></div>' +
+    '<div class="cli-body tb-hub"><div id="tbHubSlot"></div></div>';
+  _tabNext = 'promos';
+  var ov = mcSheet(h), slot = ov.querySelector('#tbHubSlot'), k = document.getElementById('pzCard');
+  if (typeof egfChipUpd === 'function') egfChipUpd();
+  if (!slot) return;
+  if (k && !k.hidden) slot.appendChild(k);
+  else slot.innerHTML = '<p class="tb-hub-vacio">No hay promociones vigentes en este momento.</p>';
 }
 // Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
 var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
@@ -5523,7 +5547,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.80';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.81';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
