@@ -1630,7 +1630,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.83</div>
+  <div style="margin-top:10px">Versión 4.84</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2033,7 +2033,7 @@ var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas,
 var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
-var ST_FOTO_COD = { 27658635: 'imacopgs2016', 27658629: 'imacoeta181', 36158662: 'imacorc22', 31236473: 'imacobls509', 36443605: 'ostergomax', 36915174: 'phsth5020', 37431857: 'imacoblc1500', 31193506: 'phsth1010', 33490596: 'lovenrc1872', 37104493: 'thomas410v', 29840152: 'thomas805vi', 35438731: 'imacoaf6515', 29840151: 'thomas975', 35704395: 'phhr2291', 35438730: 'imacowf2160', 35910505: 'imacoeta1615', 36519580: 'imacoeta2845', 25398038: 'osterblstkag', 34255441: 'osterckstaf6', 36341902: 'thomas7060', 31835218: 'gamagcx', 33387402: 'sgb2806', 36906728: 'sharkflexturq', 37482048: 'taurusalizeion', 37870395: 'sgb3165', 29166072: 'sg3049', 36117849: 'babylissswitch', 36950946: 'sg8555', 36966951: 'sg8440', 37218930: 'babylisspink', 37837168: 'gamagstylelong', 37870392: 'sg2807', 29840130: 'sg3515g', 36117842: 'babylissoptima', 36117843: 'babylissriz25', 36117844: 'babylissriz19', 37870390: 'sg4901', 37973549: 'sg2808', 28037133: 'sg3031', 35959722: 'taurusairstyle', 36966950: 'sg8200', 37837167: 'gamagstyleduo', 29554970: 'sg2805', 30417720: 'sgcombo3005', 35635925: 'phbhc010', 36525001: 'taurusplasmapro', 36950944: 'sg8300', 37110785: 'phbre227', 37110788: 'phbt3617', 37870024: 'mintloopsandia', 15668753: 'sg3025neon', 19593777: 'sg4755', 28488281: 'gamatempomarula', 29613681: 'sgcombo3130', 33387404: 'sgb4758', 36117841: 'babylissnano', 36581972: 'dotmulti7', 36843963: 'dotdt004', 36843968: 'bezelcuerpo', 32127218: 'oneblade1424', 30438035: 'gamagsh987', 37110787: 'phs1881', 37047285: 'sg7215', 37033147: 'onebladepro', 37202520: 'tauruscomboflex', 36862628: 'phbrr454', 36915192: 'phs2885', 37110786: 'phhp6306', 36950945: 'sg7225', 37275561: 'phmg3921', 30883878: 'gamaoasissup', 24890076: 'phbhs376', 33539360: 'gamaiqlite', 33673995: 'gamagblade', 37275560: 'phmg3931', 20442281: 'sg2502', 29304078: 'gamaavocado', 35811934: 'sgb3160', 37028911: 's26violeta', 37063274: 'pebblerosado', 32171172: 'm90', 33643599: 'kuzleremil', 36743616: 'kuzlernova30', 36918173: 'gt6proplata', 37665227: 'airtag2', 35293170: 'slrockplata', 35961302: 'g213', 35961308: 'm240negro', 35961310: 'm170rosado', 37008529: 'm170rosado', 36215057: 'sharp58gl4060', 36918168: 'hwwatch5blanco', 36918172: 'gt6pronegro', 36923060: 'pebblenegro', 37002100: 'airpodspro3', 36991221: 'ch520blanco', 36923064: 'mk250', 36923056: 'm196negro', 35961309: 'm170blanco', 37075559: 'm170negro', 35961311: 'm170azul', 35293173: 'sltwsbudsn', 35293167: 'slevoazul', 36415080: 'slevoceles', 36302803: 'slevoceles', 35293176: 'slpodsgris', 36496682: 'ankc2c240b', 36907048: 'honorw2i', 36013064: 'slpulseblue', 36496674: 'ankbat10k30', 37008530: 'm170azul', 37449044: 'underseatgris', 37449042: 'underseatverde', 37080189: 'slpulseceles', 37080188: 'slpulsevio2', 37449043: 'underseatlila', 36496677: 'anknanopro30b', 37080191: 'slevoazul', 37176686: 'kuzlernomad', 36621326: 'kuzlerurbex', 35961300: 'g335negro', 36923057: 'm196rosado', 37309776: 'sharp50hm6160', 37309777: 'sharp55hm6160', 37080202: 'sltwsbudsn', 37335663: 'band9activen', 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde',
+var ST_FOTO_COD = { 36934476: 'aceral15r4yn', 37895422: 'aceral15r4yn', 37055861: 'aceral16580m', 36128497: 'aceral15r8nw', 34746468: 'aceral167984', 33009871: 'acernitro526m', 37078615: 'tvtclp7l75', 35465406: 'tvtclc6k75', 37895233: 'tvtclp7k65', 35465402: 'tvtclp7k65', 37194827: 'macbookneo', 37160062: 'mbam5', 27658635: 'imacopgs2016', 27658629: 'imacoeta181', 36158662: 'imacorc22', 31236473: 'imacobls509', 36443605: 'ostergomax', 36915174: 'phsth5020', 37431857: 'imacoblc1500', 31193506: 'phsth1010', 33490596: 'lovenrc1872', 37104493: 'thomas410v', 29840152: 'thomas805vi', 35438731: 'imacoaf6515', 29840151: 'thomas975', 35704395: 'phhr2291', 35438730: 'imacowf2160', 35910505: 'imacoeta1615', 36519580: 'imacoeta2845', 25398038: 'osterblstkag', 34255441: 'osterckstaf6', 36341902: 'thomas7060', 31835218: 'gamagcx', 33387402: 'sgb2806', 36906728: 'sharkflexturq', 37482048: 'taurusalizeion', 37870395: 'sgb3165', 29166072: 'sg3049', 36117849: 'babylissswitch', 36950946: 'sg8555', 36966951: 'sg8440', 37218930: 'babylisspink', 37837168: 'gamagstylelong', 37870392: 'sg2807', 29840130: 'sg3515g', 36117842: 'babylissoptima', 36117843: 'babylissriz25', 36117844: 'babylissriz19', 37870390: 'sg4901', 37973549: 'sg2808', 28037133: 'sg3031', 35959722: 'taurusairstyle', 36966950: 'sg8200', 37837167: 'gamagstyleduo', 29554970: 'sg2805', 30417720: 'sgcombo3005', 35635925: 'phbhc010', 36525001: 'taurusplasmapro', 36950944: 'sg8300', 37110785: 'phbre227', 37110788: 'phbt3617', 37870024: 'mintloopsandia', 15668753: 'sg3025neon', 19593777: 'sg4755', 28488281: 'gamatempomarula', 29613681: 'sgcombo3130', 33387404: 'sgb4758', 36117841: 'babylissnano', 36581972: 'dotmulti7', 36843963: 'dotdt004', 36843968: 'bezelcuerpo', 32127218: 'oneblade1424', 30438035: 'gamagsh987', 37110787: 'phs1881', 37047285: 'sg7215', 37033147: 'onebladepro', 37202520: 'tauruscomboflex', 36862628: 'phbrr454', 36915192: 'phs2885', 37110786: 'phhp6306', 36950945: 'sg7225', 37275561: 'phmg3921', 30883878: 'gamaoasissup', 24890076: 'phbhs376', 33539360: 'gamaiqlite', 33673995: 'gamagblade', 37275560: 'phmg3931', 20442281: 'sg2502', 29304078: 'gamaavocado', 35811934: 'sgb3160', 37028911: 's26violeta', 37063274: 'pebblerosado', 32171172: 'm90', 33643599: 'kuzleremil', 36743616: 'kuzlernova30', 36918173: 'gt6proplata', 37665227: 'airtag2', 35293170: 'slrockplata', 35961302: 'g213', 35961308: 'm240negro', 35961310: 'm170rosado', 37008529: 'm170rosado', 36215057: 'sharp58gl4060', 36918168: 'hwwatch5blanco', 36918172: 'gt6pronegro', 36923060: 'pebblenegro', 37002100: 'airpodspro3', 36991221: 'ch520blanco', 36923064: 'mk250', 36923056: 'm196negro', 35961309: 'm170blanco', 37075559: 'm170negro', 35961311: 'm170azul', 35293173: 'sltwsbudsn', 35293167: 'slevoazul', 36415080: 'slevoceles', 36302803: 'slevoceles', 35293176: 'slpodsgris', 36496682: 'ankc2c240b', 36907048: 'honorw2i', 36013064: 'slpulseblue', 36496674: 'ankbat10k30', 37008530: 'm170azul', 37449044: 'underseatgris', 37449042: 'underseatverde', 37080189: 'slpulseceles', 37080188: 'slpulsevio2', 37449043: 'underseatlila', 36496677: 'anknanopro30b', 37080191: 'slevoazul', 37176686: 'kuzlernomad', 36621326: 'kuzlerurbex', 35961300: 'g335negro', 36923057: 'm196rosado', 37309776: 'sharp50hm6160', 37309777: 'sharp55hm6160', 37080202: 'sltwsbudsn', 37335663: 'band9activen', 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde',
   // v4.70: celulares nuevos (S26 FE, S26 Ultra, A37, A57, Oppo A6X, Moto G47), Acer AL16, rizadores y café
   32147175: 'taurusrizador', 36990050: 'gamaxwaves', 37404693: 'santaestela', 37234969: 'oppoa6xgris', 37234970: 'oppoa6xmorado', 37596838: 's26fenegro', 37912173: 's26fenegro', 37103775: 'a37gris', 36934474: 'aceral16', 37028913: 's26unegro', 37665189: 'motog47gris', 37477108: 'a57violeta',
   // v4.69: planchas, cepillos, multistyler, rizador y secadoras (capturas de Kevin 18/12)
@@ -2754,6 +2754,16 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  aceral15r4yn: 'img/md/aceral15r4yn-b81ec39c.webp',
+  aceral16580m: 'img/md/aceral16580m-56e84e9d.webp',
+  aceral15r8nw: 'img/md/aceral15r8nw-2eb7e415.webp',
+  aceral167984: 'img/md/aceral167984-aead1422.webp',
+  acernitro526m: 'img/md/acernitro526m-b4e04a19.webp',
+  tvtclp7l75: 'img/md/tvtclp7l75-02c8ff63.webp',
+  tvtclc6k75: 'img/md/tvtclc6k75-10842e33.webp',
+  tvtclp7k65: 'img/md/tvtclp7k65-3668c73f.webp',
+  macbookneo: 'img/md/macbookneo-e8604b41.webp',
+  mbam5: 'img/md/mbam5-127bfbf8.webp',
   imacopgs2016: 'img/md/imacopgs2016-1dd1d092.webp',
   imacoeta181: 'img/md/imacoeta181-7502bc87.webp',
   imacorc22: 'img/md/imacorc22-736793aa.webp',
@@ -2838,7 +2848,7 @@ var ST_FOTOS = {
   kuzleremil: 'img/md/kuzleremil-4978ce00.webp',
   kuzlernova30: 'img/md/kuzlernova30-dcf79134.webp',
   gt6proplata: 'img/md/gt6proplata-22206b2b.webp',
-  airtag2: 'img/md/airtag2-1229f3dc.webp',
+  airtag2: 'img/md/airtag2-ee78891d.webp',
   slrockplata: 'img/md/slrockplata-9143c3cf.webp',
   g213: 'img/md/g213-e88e8fc2.webp',
   m240negro: 'img/md/m240negro-66d41c76.webp',
@@ -5586,7 +5596,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.83';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.84';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
