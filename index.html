@@ -1423,6 +1423,12 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .sg-pri{display:block;margin-top:2px;font-size:clamp(16px,4.9vw,21px);font-weight:700;line-height:1.2;letter-spacing:-.4px;color:#0f1222;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sg-card .sg-pl:last-of-type{padding-bottom:0}
 .sg-pl .sg-acts{margin-top:4px}
+/* v4.65 · el seguro resalta con su propio color (turquesa): fondo suave, borde marcado y etiqueta "Nuevo" */
+.sg-card{background:linear-gradient(180deg,#e6f6f9 0%,#f4fbfc 55%,#ffffff 100%);border:2px solid #5fb7c7;box-shadow:0 6px 22px rgba(14,116,144,.14)}
+.sg-card .sg-pl{border-top-color:#cfe8ee}
+.sg-card .sg-hdp{background:#0e7490;color:#fff}
+.sg-card .sg-plat{background:#fff;border-color:#9fd2dc}
+.sg-new{display:inline-block;vertical-align:3px;margin-left:4px;padding:2px 8px;border-radius:999px;background:#0e7490;color:#fff;font-size:11px;font-weight:800;font-style:normal;letter-spacing:.3px;line-height:15px}
   </style>
 </head>
 <body>
@@ -1504,7 +1510,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.64</div>
+  <div style="margin-top:10px">Versión 4.65</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1680,7 +1686,7 @@ function sgPlan(anios, tasa, prima, precio, tag, i) {
 }
 function sgCard(precio) {
   var ok = precio <= SG.max, a = precio * SG.anual, b = precio * SG.bianual;
-  return '<div class="sg-card"><div class="sg-hd"><i>' + cliSvg(SG_ICO, 22, 2) + '</i><div><b>Seguro Celular · Daños + Robo</b><small>La Positiva · operado por Insurama</small></div></div>' +
+  return '<div class="sg-card"><div class="sg-hd"><i>' + cliSvg(SG_ICO, 22, 2) + '</i><div><b>Seguro Celular · Daños + Robo <em class="sg-new">Nuevo</em></b><small>La Positiva · operado por Insurama</small></div></div>' +
     (ok ? sgPlan('2 años', SG.bianual, b, precio, 'Ahorra ' + s(2 * a - b), 1) + sgPlan('1 año', SG.anual, a, precio, '', 0)   // v4.64: cada plan con sus propios botones
       : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La capacitación cubre equipos hasta S/ 6,000: confirma la prima antes de ofrecerlo.</p>' + sgBtns(precio)) + '</div>';
 }
@@ -5164,7 +5170,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.64';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.65';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
