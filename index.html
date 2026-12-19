@@ -1429,6 +1429,15 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .sg-card .sg-hdp{background:#0e7490;color:#fff}
 .sg-card .sg-plat{background:#fff;border-color:#9fd2dc}
 .sg-new{display:inline-block;vertical-align:3px;margin-left:4px;padding:2px 8px;border-radius:999px;background:#0e7490;color:#fff;font-size:11px;font-weight:800;font-style:normal;letter-spacing:.3px;line-height:15px}
+/* v4.66 · EG gratis: cabecera compacta en una fila (cerrar, título de 2 líneas y stock a la derecha) */
+.cli-top.egf-top{justify-content:flex-start;gap:12px;padding-bottom:10px}
+.egf-top .egf-h1{flex:1;min-width:0;font-size:24px;line-height:1.1;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egf-top .egf-h1 small{display:block;font-size:12.5px;font-weight:700;letter-spacing:0;color:#16a34a;line-height:15px}
+.egf-top .egf-stk{flex:none;margin:0}
+.egf-top .egf-stk .egb-chip{height:30px;padding:0 10px;font-size:12.5px}
+.egf-top + .cli-body.egf-body{padding-top:4px}
+.egf-top .egf-h1.lg{font-size:21px}
+@media (max-width:380px){.egf-top{gap:10px}.egf-top .egf-h1.lg{font-size:19px}}
   </style>
 </head>
 <body>
@@ -1510,7 +1519,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.65</div>
+  <div style="margin-top:10px">Versión 4.66</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4705,7 +4714,7 @@ function egfChips(it) {   // v3.74: etiqueta verde del plan (la del stock la agr
   var plan = egfPlanTxt(_egf.cat), hs = [], todos = it.length > 0;
   it.forEach(function (x) { if (!x.hasta) todos = false; else if (hs.indexOf(x.hasta) < 0) hs.push(x.hasta); });
   var h = todos && hs.length === 1 ? hs[0].split('-') : null;
-  return '<div class="egb-chips" id="egfChips"><span class="egb-chip ok">' + (/^Reemplazo/.test(plan) ? EGB_REEMP : EGB_ESCUDO) + mcEsc(plan) + ' gratis' + (h ? ' · hasta ' + h[2] + '/' + h[1] : '') + '</span></div>';
+  return '<span class="egb-chips egf-stk" id="egfChips"></span>';   // v4.66: sin etiqueta del plan; aquí va solo el stock, al lado del título
 }
 function egfAbrir() {
   var all = egfItems(); if (!all.length) return;
@@ -4723,8 +4732,10 @@ function egfAbrir() {
   if (ps.indexOf(_egf.pul) < 0) _egf.pul = 0;
   var seg = ps.length > 1 ? '<div class="egf-seg" id="egfSeg" role="group" aria-label="Filtrar por tamaño" style="grid-template-columns:repeat(' + (ps.length + 1) + ',minmax(0,1fr))">' +
     [0].concat(ps).map(function (pu) { var on = _egf.pul === pu; return '<button type="button" class="' + (on ? 'on' : '') + '" data-p="' + pu + '" aria-pressed="' + on + '" onclick="egfPul(+this.dataset.p)">' + (pu ? pu + '″' : 'Todos') + '</button>'; }).join('') + '</div>' : '';
-  var h = mcTop('') + '<div class="cli-body egf-body">' +
-    '<h2 class="egf-h1">EG gratis ' + mcEsc(egfTab(_egf.cat)) + '</h2>' + tabs + egfChips(it) + seg + '<div id="egfAviso"></div><div id="egfList"></div></div>' +
+  // v4.66: cabecera en una sola fila → cerrar · "EG gratis / Departamento" · stock a la derecha
+  var h = '<div class="cli-top egf-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button>' +
+    '<h2 class="egf-h1' + (egfTab(_egf.cat).length > 10 ? ' lg' : '') + '"><small>EG gratis</small>' + mcEsc(egfTab(_egf.cat)) + '</h2>' + egfChips(it) + '</div>' +
+    '<div class="cli-body egf-body">' + tabs + seg + '<div id="egfAviso"></div><div id="egfList"></div></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'egf\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';
   mcSheet(h);
   var bd = document.querySelector('#mcSheet .egf-body'); if (bd) bd.classList.add('egf-scb');
@@ -4862,7 +4873,7 @@ function egfRender() {
   var conStock = EGF_CON_STOCK.indexOf(_egf.cat) >= 0;
   if (conStock && !_st.idx) { stCargar().then(function () { if (document.getElementById('egfList')) egfRender(); }, function () {}); }
   var cc = document.getElementById('egfChips');
-  if (cc) { var ov = cc.querySelector('.st'); if (ov) ov.remove(); if (conStock && _st.idx && window.STOCK) cc.insertAdjacentHTML('beforeend', '<span class="egb-chip st">' + EGB_CUBO + 'Stock Atocongo · ' + stFecha(STOCK.fecha) + '</span>'); }
+  if (cc) { var ov = cc.querySelector('.st'); if (ov) ov.remove(); if (conStock && _st.idx && window.STOCK) cc.insertAdjacentHTML('beforeend', '<span class="egb-chip st">' + EGB_CUBO + 'Stock · ' + stFecha(STOCK.fecha) + '</span>'); }
   var est = function (x) { return egbEstado(x, conStock); };
   var cuenta = function (g, u) { return g.length + ' ' + (g.length === 1 ? u[0] : u[1]); };
   var meta = function (a) { return a.filter(Boolean).join(' · '); };
@@ -5170,7 +5181,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.65';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.66';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
