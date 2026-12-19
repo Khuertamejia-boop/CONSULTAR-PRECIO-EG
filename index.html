@@ -1519,7 +1519,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.68</div>
+  <div style="margin-top:10px">Versión 4.69</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1923,6 +1923,8 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde',
+  // v4.69: planchas, cepillos, multistyler, rizador y secadoras (capturas de Kevin 18/12)
+  24124974: 'gamaeleganceled', 15129567: 'sg4750', 28488282: 'gamabella', 15785287: 'sg4751', 29304077: 'gamaglamourpink', 31352915: 'gamaturboion', 15538087: 'sg3540', 29346021: 'gamaelegance3d', 29994884: 'phbhs515', 37238084: 'dotalisador', 28314065: 'sg3850', 37870026: 'mintmhr019', 37630900: 'uniq12', 37245406: 'uniq6', 36581974: 'sharkflex', 36964475: 'gamamarula', 30438053: 'gamachia25', 33955913: 'sg3180', 36845816: 'sgb5000', 33102971: 'gamaxwide',
   // v4.68: smartwatches, mouse M170, mochila Targus y secadoras (capturas de Kevin 18/12)
   37335661: 'rw5litenegro', 37452985: 'vkswnegro', 37008528: 'm170negro', 37008531: 'm170blanco', 31135828: 'targusintellect', 35837119: 'taurusalize', 21416596: 'gamaeolic', 28807085: 'phbhd351', 25404800: 'gamadiamond', 14726868: 'sg3130', 20013914: 'sg3035', 18721506: 'sg3112', 29766648: 'sg3110', 16010874: 'sg3130m', 34667359: 'phbhd360', 33539361: 'gamaiqrojo',
   // v4.67: Sleve, Logitech H390 y Anker (capturas de Kevin 18/12)
@@ -2639,6 +2641,26 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  dotalisador: 'img/md/dotalisador-71ed0048.webp',
+  gamabella: 'img/md/gamabella-ec122130.webp',
+  gamachia25: 'img/md/gamachia25-909d3408.webp',
+  gamaelegance3d: 'img/md/gamaelegance3d-9f4900ca.webp',
+  gamaeleganceled: 'img/md/gamaeleganceled-11407b6c.webp',
+  gamaglamourpink: 'img/md/gamaglamourpink-151e6501.webp',
+  gamamarula: 'img/md/gamamarula-ebbab3a3.webp',
+  gamaturboion: 'img/md/gamaturboion-1dd4aa52.webp',
+  gamaxwide: 'img/md/gamaxwide-92751d39.webp',
+  mintmhr019: 'img/md/mintmhr019-5bce2196.webp',
+  phbhs515: 'img/md/phbhs515-e4a1710f.webp',
+  sg3180: 'img/md/sg3180-77e53a4b.webp',
+  sg3540: 'img/md/sg3540-196b3d18.webp',
+  sg3850: 'img/md/sg3850-51138c61.webp',
+  sg4750: 'img/md/sg4750-1dabcc19.webp',
+  sg4751: 'img/md/sg4751-6cee0688.webp',
+  sgb5000: 'img/md/sgb5000-2fdc6f14.webp',
+  sharkflex: 'img/md/sharkflex-92e52cde.webp',
+  uniq12: 'img/md/uniq12-7c716c51.webp',
+  uniq6: 'img/md/uniq6-526c30ec.webp',
   gamadiamond: 'img/md/gamadiamond-76a374f8.webp',
   gamaeolic: 'img/md/gamaeolic-bdfa70cc.webp',
   gamaiqrojo: 'img/md/gamaiqrojo-b8b069d9.webp',
@@ -5218,7 +5240,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.68';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.69';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
