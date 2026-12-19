@@ -1554,6 +1554,21 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .rc-x .hd{align-items:center}
 .rc-del{border:0;background:none;padding:4px 2px;font:inherit;font-size:13px;font-weight:700;color:#1d4fc4;cursor:pointer}
 .st9-x .c small.z{color:#b42318}
+/* v4.87 · Despacho a domicilio: etiquetas como las de tienda (blanco hueso, letra condensada, precio en recuadro) */
+.ios-ico.verde{background:#e3f6ea;color:#15803d}
+#mcSheet .egh.dp-hub{padding:14px 14px 12px}
+.dp-ets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dp-et{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:8px 8px 6px;border:1px solid #e2dfd4;border-radius:12px;background:#fbfaf5;box-shadow:0 1px 3px rgba(0,0,0,.08);color:#111;font:inherit;font-family:"DIN Condensed","Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif-condensed,"Helvetica Neue",sans-serif;font-weight:700;font-stretch:condensed;text-align:left;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dp-et:active{transform:scale(.98)}
+.dp-et svg{display:block;width:100%;height:auto;aspect-ratio:106/40}
+.dp-et svg .dg{font-size:8.5px;font-weight:700}
+.dp-et .ds{margin-top:4px;font-size:12.5px;line-height:1.12;letter-spacing:.2px}
+.dp-et .ln{display:flex;justify-content:space-between;gap:4px;margin-top:1px;font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden}
+.dp-et .ds+.ln{margin-top:5px}
+.dp-et .sku{margin:4px 0 3px;text-align:center;font-size:18px;line-height:1;letter-spacing:.6px}
+.dp-et .pr{display:flex;align-items:baseline;gap:12px;padding:3px 7px 1px;border:2px solid #111;font-size:21px;line-height:1.1}
+.dp-et .pr i{font-style:normal}
+.dp-et .oc{margin-top:3px;text-align:center;font-size:10px;letter-spacing:.3px}
   </style>
 </head>
 <body>
@@ -1638,7 +1653,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.86</div>
+  <div style="margin-top:10px">Versión 4.87</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4937,7 +4952,48 @@ function prHub() {
   if (pr) slot.insertAdjacentHTML('beforeend', pr);      // 1° Promocionales por departamento
   if (k && !k.hidden) slot.appendChild(k);                // 2° EG gratis por departamento (la tarjeta de siempre)
   if (!pr && (!k || k.hidden)) slot.innerHTML = '<p class="tb-hub-vacio">No hay promociones vigentes en este momento.</p>';
+  slot.insertAdjacentHTML('beforeend', dpCard());         // 3° v4.87: Despacho a domicilio (siempre visible)
 }
+// ═══ v4.87 · Despacho a domicilio: las etiquetas de costo de envío (D179 Servicios · Fletes Internet), igual que en tienda ═══
+// Toca una etiqueta para ver su código en grande y escanearlo en caja.
+var DP_ETQ = [
+  { code: '2095178279073', sku: '17827907', ds: ['COSTO ENVIO-LIMA PER', 'IFERICO'], pr: '39.90', oc: '(OFC.-03SEP)', nom: 'COSTO ENVIO-LIMA PERIFERICO' },
+  { code: '2095169828044', sku: '16982804', ds: ['COSTO ENVIO-LIMA URB', 'ANO'], pr: '34.90', oc: '(OFC.-15AGO)', nom: 'COSTO ENVIO-LIMA URBANO' }
+];
+var DP_TRUCK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+function dpBarras(code) {   // EAN-13 como en la etiqueta: barras de guarda más largas y los números debajo
+  var L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'],
+    G = ['0100111', '0110011', '0011011', '0100001', '0011101', '0111001', '0000101', '0010001', '0001001', '0010111'],
+    R = ['1110010', '1100110', '1101100', '1000010', '1011100', '1001110', '1010000', '1000100', '1001000', '1110100'],
+    PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+  var d = code.split(''), par = PAR[+d[0]], bits = '101', i, X0 = 8, rc = '', tx = '';
+  for (i = 0; i < 6; i++) bits += (par[i] === 'L' ? L : G)[+d[i + 1]];
+  bits += '01010';
+  for (i = 7; i < 13; i++) bits += R[+d[i]];
+  bits += '101';
+  for (i = 0; i < 95; i++) {
+    if (bits.charAt(i) !== '1') continue;
+    var j = i; while (j + 1 < 95 && bits.charAt(j + 1) === '1') j++;
+    var gu = i < 3 || (i >= 45 && i < 50) || i >= 92;
+    rc += '<rect x="' + (X0 + i) + '" y="0" width="' + (j - i + 1) + '" height="' + (gu ? 37 : 31) + '"/>';
+    i = j;
+  }
+  tx = '<text x="3.5" y="39">' + d[0] + '</text>';
+  for (i = 0; i < 6; i++) tx += '<text x="' + (X0 + 3 + i * 7 + 3.5) + '" y="39">' + d[i + 1] + '</text>';
+  for (i = 0; i < 6; i++) tx += '<text x="' + (X0 + 50 + i * 7 + 3.5) + '" y="39">' + d[i + 7] + '</text>';
+  return '<svg viewBox="0 0 106 40" preserveAspectRatio="none" aria-hidden="true"><g fill="#111">' + rc + '</g><g class="dg" fill="#111" text-anchor="middle">' + tx + '</g></svg>';
+}
+function dpCard() {
+  return '<div class="egh dp-hub" id="dpCard"><div class="egh-hd"><span class="ios-ico verde">' + DP_TRUCK + '</span>' +
+    '<span class="ios-tx"><b>Despacho a domicilio</b><small>Costo de envío · toca para ampliar</small></span></div>' +
+    '<div class="dp-ets">' + DP_ETQ.map(function (e, i) {
+      return '<button type="button" class="dp-et" onclick="dpZoom(' + i + ')" aria-label="' + e.nom + ', S/ ' + e.pr + '. Ver código en grande">' + dpBarras(e.code) +
+        '<span class="ds">' + e.ds[0] + '<br>' + e.ds[1] + '</span>' +
+        '<span class="ln"><span>D179 - SERVICIOS</span><span>(TT)</span></span><span class="ln">L001341 - FLETES INTERNET</span>' +
+        '<span class="sku">' + e.sku + '</span><span class="pr"><i>S/</i><b>' + e.pr + '</b></span><span class="oc">' + e.oc + '</span></button>';
+    }).join('') + '</div></div>';
+}
+function dpZoom(i) { _vc.flat = DP_ETQ.map(function (e) { return { t: e.nom + ' · S/\u00a0' + e.pr, cod: e.code }; }); vcZoom(i); }
 // v4.82 · tarjeta "Promocionales" con un botón por departamento (mismo estilo que EG gratis)
 function prHubPromos() {
   var gs = hvLista(); if (!gs.length) return '';
@@ -5754,7 +5810,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.86';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.87';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
