@@ -1567,7 +1567,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .dp-et .oc{margin-top:3px;text-align:center;font-size:10px;letter-spacing:.3px}
 /* v4.89 · Calcular: sin planes, la calculadora va abajo (los departamentos al alcance del pulgar); con planes sube sola */
 html.calc-abajo .container{display:flex;flex-direction:column;min-height:calc(100vh - 1.25rem - 98px - env(safe-area-inset-bottom));min-height:calc(100dvh - 1.25rem - 98px - env(safe-area-inset-bottom))}
-html.calc-abajo #viewFisica{margin-top:auto}
+html.calc-abajo #viewFisica{margin-top:auto;margin-bottom:auto}   /* v4.91: centrada en el espacio libre, no pegada abajo */
 html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-bottom))}   /* el pie queda debajo, no asoma tras las pestañas */
   </style>
 </head>
@@ -1652,7 +1652,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.90</div>
+  <div style="margin-top:10px">Versión 4.91</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5925,7 +5925,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.90';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.91';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
