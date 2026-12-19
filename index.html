@@ -1566,7 +1566,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .dp-et .ln{display:flex;justify-content:space-between;gap:4px;margin-top:1px;font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden}
 .dp-et .ds+.ln{margin-top:5px}
 .dp-et .sku{margin:4px 0 3px;text-align:center;font-size:18px;line-height:1;letter-spacing:.6px}
-.dp-et .pr{display:flex;align-items:baseline;gap:12px;padding:3px 7px 1px;border:2px solid #111;font-size:21px;line-height:1.1}
+.dp-et .pr{display:flex;align-items:baseline;justify-content:center;gap:12px;padding:3px 7px 1px;border:2px solid #111;font-size:21px;line-height:1.1}
 .dp-et .pr i{font-style:normal}
 .dp-et .oc{margin-top:3px;text-align:center;font-size:10px;letter-spacing:.3px}
   </style>
@@ -1653,7 +1653,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.87</div>
+  <div style="margin-top:10px">Versión 4.88</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5810,7 +5810,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.87';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.88';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
