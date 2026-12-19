@@ -1652,7 +1652,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.89</div>
+  <div style="margin-top:10px">Versión 4.90</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2037,8 +2037,135 @@ var ST2_ICO = {
   D200: '<circle cx="32" cy="24" r="17" fill="#1f2937"/><circle cx="32" cy="24" r="7" fill="#f472b6"/><path d="M47 17h24a5 5 0 0 1 0 14H47z" fill="#374151"/><path d="M26 39h12l-2 21h-8z" fill="#1f2937"/>',
   D489: '<circle cx="17" cy="50" r="8" fill="none" stroke="#1f2937" stroke-width="4"/><circle cx="67" cy="50" r="8" fill="none" stroke="#1f2937" stroke-width="4"/><path d="M17 50h42l8-42h9" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
 };
-function stIcoDep(dep) {
-  return ST2_ICO[dep] ? '<svg viewBox="0 0 84 62" aria-hidden="true">' + ST2_ICO[dep] + '</svg>'
+// v4.90 · Siluetas por línea de producto (mismo estilo que las de departamento: viewBox 84×62, planas, grises + acentos)
+// Se usan cuando el producto no tiene foto. 'DEPTO|LÍNEA' (mayúsculas, sin tildes) → dibujo; algunas líneas miran la descripción.
+var STI = (function () {
+  var W = 'fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"', W2 = 'fill="#d1d5db" stroke="#9ca3af" stroke-width="1.5"', LJ = ' stroke-linejoin="round"';
+  var lav = function (puerta, extra) {
+    return '<rect x="21" y="1" width="42" height="60" rx="5" ' + W + '/><path d="M21 13h42" stroke="#9ca3af" stroke-width="1.5"/>' +
+      '<rect x="26" y="5" width="11" height="4" rx="2" fill="#9ca3af"/><circle cx="56" cy="7" r="2.6" fill="#6b7280"/>' + (extra || '') +
+      '<circle cx="42" cy="37" r="15" fill="#f3f4f6" stroke="#6b7280" stroke-width="3"/>' + puerta;
+  };
+  var caja = '<rect x="18" y="24" width="48" height="34" rx="3" ' + W + '/><rect x="14" y="16" width="56" height="10" rx="3" ' + W2 + '/>' +
+    '<rect x="38" y="16" width="8" height="42" fill="#2563eb"/><path d="M42 16c-5-9-15-8-13-2 1.6 3.6 13 2 13 2zm0 0c5-9 15-8 13-2-1.6 3.6-13 2-13 2z" fill="none" stroke="#2563eb" stroke-width="2.6"/>';
+  var aud = '<path d="M19 40v-8a23 23 0 0 1 46 0v8" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><rect x="13" y="34" width="15" height="24" rx="6" fill="#2563eb"/><rect x="56" y="34" width="15" height="24" rx="6" fill="#2563eb"/><rect x="17" y="38" width="7" height="16" rx="3" fill="#f97316"/><rect x="60" y="38" width="7" height="16" rx="3" fill="#f97316"/>';
+  var G = '<defs><linearGradient id="st2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset=".45" stop-color="#2563eb"/><stop offset=".72" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>';
+  return {
+    lavadora: lav('<circle cx="42" cy="37" r="10" fill="#cbd5e1"/><path d="M33 39c4 4 14 4 18-1" stroke="#60a5fa" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
+    lavaseca: lav('<circle cx="42" cy="37" r="10" fill="#cbd5e1"/><path d="M33 39c4 4 14 4 18-1" stroke="#60a5fa" stroke-width="2.4" fill="none" stroke-linecap="round"/>', '<rect x="40" y="4.5" width="10" height="5" rx="1.2" fill="#2563eb"/>'),
+    secadora: lav('<circle cx="42" cy="37" r="10" fill="#9ca3af"/><path d="M36 33h12M35 37h14M36 41h12" stroke="#e5e7eb" stroke-width="1.6" stroke-linecap="round"/>', '<rect x="40" y="4.5" width="10" height="5" rx="1.2" fill="#f97316"/>'),
+    friobar: '<rect x="27" y="17" width="30" height="44" rx="4" ' + W + '/><rect x="51" y="24" width="2.8" height="12" rx="1.4" fill="#6b7280"/><path d="M30 57h24" stroke="#9ca3af" stroke-width="1.5"/>',
+    congelador: '<rect x="8" y="22" width="68" height="36" rx="4" ' + W + '/><path d="M8 32h68" stroke="#9ca3af" stroke-width="1.5"/><rect x="34" y="34" width="16" height="3" rx="1.5" fill="#6b7280"/><path d="M14 58v3M70 58v3" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>',
+    cocina: '<rect x="20" y="4" width="44" height="5" rx="2" fill="#374151"/><rect x="17" y="9" width="50" height="50" rx="4" ' + W + '/><path d="M17 20h50" stroke="#9ca3af" stroke-width="1.5"/>' +
+      '<circle cx="26" cy="14.5" r="2.4" fill="#6b7280"/><circle cx="34" cy="14.5" r="2.4" fill="#6b7280"/><circle cx="50" cy="14.5" r="2.4" fill="#6b7280"/><circle cx="58" cy="14.5" r="2.4" fill="#6b7280"/>' +
+      '<rect x="24" y="24" width="36" height="2.6" rx="1.3" fill="#6b7280"/><rect x="24" y="29" width="36" height="22" rx="3" fill="#374151"/><path d="M28 47h28" stroke="#f97316" stroke-width="2" opacity=".85"/><path d="M21 59v2M63 59v2" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>',
+    encimera: '<path d="M14 26h56l8 20H6z" fill="#111827"/><path d="M6 46h72v4H6z" fill="#6b7280"/>' +
+      '<ellipse cx="28" cy="31" rx="7" ry="2.4" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="56" cy="31" rx="7" ry="2.4" fill="none" stroke="#9ca3af" stroke-width="2"/>' +
+      '<ellipse cx="25" cy="40" rx="9" ry="3" fill="none" stroke="#f97316" stroke-width="2.4"/><ellipse cx="59" cy="40" rx="9" ry="3" fill="none" stroke="#9ca3af" stroke-width="2"/>',
+    campana: '<rect x="35" y="1" width="14" height="23" ' + W2 + '/><path d="M14 44l14-20h28l14 20z" ' + W + LJ + '/><rect x="11" y="44" width="62" height="6" rx="2" fill="#9ca3af"/><circle cx="30" cy="54" r="1.8" fill="#facc15"/><circle cx="54" cy="54" r="1.8" fill="#facc15"/>',
+    horno: '<rect x="14" y="4" width="56" height="54" rx="4" fill="#1f2937"/><rect x="14" y="4" width="56" height="11" rx="4" fill="#9ca3af"/><circle cx="22" cy="9.5" r="2.4" fill="#4b5563"/><circle cx="62" cy="9.5" r="2.4" fill="#4b5563"/><rect x="36" y="7.5" width="12" height="4" rx="1" fill="#2563eb"/>' +
+      '<rect x="20" y="19" width="44" height="2.6" rx="1.3" fill="#9ca3af"/><rect x="20" y="25" width="44" height="27" rx="3" fill="#374151"/><path d="M24 46h36" stroke="#f97316" stroke-width="2" opacity=".85"/>',
+    arrocera: '<path d="M14 26a28 13 0 0 1 56 0z" ' + W2 + '/><rect x="36" y="9" width="12" height="5" rx="2.5" fill="#6b7280"/><path d="M16 26h52v20a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12z" ' + W + '/>' +
+      '<rect x="34" y="34" width="16" height="9" rx="2" fill="#1f2937"/><circle cx="38.5" cy="38.5" r="1.7" fill="#f97316"/><circle cx="45.5" cy="38.5" r="1.7" fill="#22c55e"/>',
+    aspiradora: '<path d="M50 34c9-5 13-13 13-24" stroke="#6b7280" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M63 10h6l5 46" stroke="#9ca3af" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="54" width="16" height="6" rx="2.5" fill="#1f2937"/>' +
+      '<ellipse cx="32" cy="43" rx="23" ry="14" fill="#1f2937"/><circle cx="31" cy="40" r="7" fill="#2563eb"/><circle cx="31" cy="40" r="3" fill="#93c5fd"/><circle cx="20" cy="55" r="4.5" fill="#6b7280"/><circle cx="44" cy="55" r="4.5" fill="#6b7280"/>',
+    batidora: '<rect x="12" y="56" width="50" height="5" rx="2" fill="#1f2937"/><path d="M50 56V22" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/><rect x="14" y="9" width="46" height="16" rx="8" fill="#1f2937"/><circle cx="53" cy="17" r="2.4" fill="#f97316"/>' +
+      '<path d="M30 25v13" stroke="#9ca3af" stroke-width="3"/><path d="M16 37h30l-4 17H20z" ' + W + LJ + '/>',
+    cafetera: '<rect x="13" y="2" width="56" height="12" rx="3" fill="#1f2937"/><path d="M48 14h21v44H48z" fill="#1f2937"/><circle cx="58.5" cy="40" r="2.2" fill="#f97316"/><rect x="11" y="57" width="60" height="4" rx="2" fill="#111827"/>' +
+      '<path d="M17 28h26v22a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/><path d="M18.6 40h22.8v10a4.6 4.6 0 0 1-4.6 4.6H23.2a4.6 4.6 0 0 1-4.6-4.6z" fill="#7c2d12"/><path d="M43 32h2.5a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H43" fill="none" stroke="#9ca3af" stroke-width="2.4"/><path d="M27 16v8M33 16v8" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/>',
+    ventilador: '<circle cx="42" cy="22" r="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/><path d="M42 6v32M26 22h32M30.7 10.7l22.6 22.6M53.3 10.7 30.7 33.3" stroke="#d1d5db" stroke-width="1"/>' +
+      '<path d="M42 22c-3-8 0-14 5-14s4 9-5 14zm0 0c8-2 13 2 12 6s-9 3-12-6zm0 0c-5 6-12 6-13 2s5-8 13-2z" fill="#2563eb"/><circle cx="42" cy="22" r="3.2" fill="#1f2937"/><rect x="40" y="42" width="4" height="14" fill="#6b7280"/><ellipse cx="42" cy="58" rx="14" ry="3" fill="#1f2937"/>',
+    caja: caja,
+    hervidor: '<path d="M54 22h6a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4h-4" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><path d="M25 25 13 18v6l11 9z" ' + W2 + LJ + '/>' +
+      '<path d="M24 16h28l6 40H18z" ' + W + LJ + '/><path d="M26 16a12 5 0 0 1 24 0z" ' + W2 + '/><rect x="36" y="7" width="4" height="4" rx="1" fill="#1f2937"/><rect x="31" y="28" width="5" height="21" rx="2.5" fill="#93c5fd"/><rect x="16" y="56" width="44" height="5" rx="2" fill="#1f2937"/>',
+    hornito: '<rect x="6" y="12" width="72" height="42" rx="5" fill="#1f2937"/><rect x="11" y="18" width="48" height="30" rx="3" fill="#374151"/><rect x="15" y="21" width="40" height="2.6" rx="1.3" fill="#9ca3af"/>' +
+      '<path d="M15 30h40M15 40h40" stroke="#f97316" stroke-width="2.2" opacity=".9"/><circle cx="68.5" cy="24" r="3.4" fill="#9ca3af"/><circle cx="68.5" cy="34" r="3.4" fill="#9ca3af"/><circle cx="68.5" cy="44" r="3.4" fill="#9ca3af"/><path d="M12 54v4M72 54v4" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>',
+    licuadora: '<path d="M56 10h5a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3h-7" fill="none" stroke="#9ca3af" stroke-width="3"/><path d="M28 5h28l-4 33H32z" fill="#e0ecff" stroke="#9ca3af" stroke-width="1.5"' + LJ + '/>' +
+      '<path d="M30.3 22h23.4l-1.9 16H32.2z" fill="#f97316" opacity=".75"/><rect x="26" y="2" width="32" height="5" rx="2" fill="#1f2937"/><path d="M26 38h32l4 22H22z" fill="#1f2937"/><circle cx="42" cy="49" r="4.5" fill="#9ca3af"/>',
+    coser: '<rect x="10" y="54" width="64" height="6" rx="2" fill="#9ca3af"/><path d="M68 54V20a8 8 0 0 0-8-8H20a6 6 0 0 0-6 6v10h38v26z" ' + W + LJ + '/>' +
+      '<rect x="16" y="28" width="10" height="11" ' + W2 + '/><path d="M21 39v9" stroke="#1f2937" stroke-width="2"/><rect x="30" y="15" width="24" height="4" rx="2" fill="#f472b6"/><circle cx="66" cy="27" r="5" fill="#6b7280"/>',
+    olla: '<rect x="5" y="28" width="12" height="5" rx="2.5" fill="#1f2937"/><rect x="67" y="28" width="12" height="5" rx="2.5" fill="#1f2937"/><path d="M16 24h52v24a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10z" fill="#9ca3af"/>' +
+      '<path d="M22 30v16" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/><path d="M14 24a28 9 0 0 1 56 0z" ' + W2 + '/><rect x="37" y="11" width="10" height="5" rx="2.5" fill="#1f2937"/>',
+    freidora: G + '<path d="M22 4h40a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#1f2937"/><rect x="31" y="10" width="22" height="9" rx="2" fill="url(#st2g)"/>' +
+      '<rect x="21" y="26" width="42" height="28" rx="4" fill="#374151"/><rect x="33" y="35" width="18" height="7" rx="3.5" fill="#9ca3af"/>',
+    plancha: '<path d="M36 26c0-10 6-15 16-15h14c4 0 6 2 6 6v13" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><path d="M8 50c2-14 16-24 40-24h20c4 0 6 3 6 6v18z" ' + W + LJ + '/>' +
+      '<path d="M8 50h66v5H8z" fill="#6b7280"/><circle cx="52" cy="39" r="4.5" fill="#2563eb"/>',
+    procesador: '<rect x="46" y="3" width="10" height="13" rx="2" fill="#e0ecff" stroke="#9ca3af" stroke-width="1.5"/><path d="M20 14h44l-3 26H23z" fill="#e0ecff" stroke="#9ca3af" stroke-width="1.5"' + LJ + '/>' +
+      '<path d="M31 30h22" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/><path d="M42 18v12" stroke="#6b7280" stroke-width="2.4"/><rect x="21" y="40" width="42" height="20" rx="4" fill="#1f2937"/><circle cx="36" cy="50" r="2.6" fill="#f97316"/><circle cx="48" cy="50" r="2.6" fill="#9ca3af"/>',
+    extractor: '<path d="M30 4h24v14H30z" fill="#e0ecff" stroke="#9ca3af" stroke-width="1.5"/><rect x="22" y="16" width="34" height="42" rx="6" fill="#1f2937"/><path d="M56 26h8l-2 8h-6" fill="#374151"/>' +
+      '<path d="M60 36h10l-1 18a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3z" fill="#f97316" opacity=".8" stroke="#9ca3af" stroke-width="1.5"/><circle cx="39" cy="44" r="4" fill="#9ca3af"/>',
+    sandwichera: '<path d="M14 34l4-15h48l4 15z" fill="#374151"/><path d="M24 23h36M22 28h40" stroke="#4b5563" stroke-width="1.6"/><rect x="34" y="13" width="16" height="7" rx="3.5" fill="#1f2937"/><rect x="10" y="33" width="64" height="4" rx="2" fill="#9ca3af"/>' +
+      '<rect x="10" y="37" width="64" height="17" rx="6" fill="#1f2937"/><circle cx="22" cy="45.5" r="2" fill="#f97316"/><circle cx="29" cy="45.5" r="2" fill="#22c55e"/><path d="M16 54v4M68 54v4" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>',
+    tostador: '<rect x="12" y="18" width="60" height="38" rx="10" ' + W + '/><rect x="24" y="12" width="12" height="10" rx="2" fill="#d4a373"/><rect x="44" y="12" width="12" height="10" rx="2" fill="#d4a373"/>' +
+      '<path d="M22 22h40" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/><rect x="64" y="30" width="10" height="4" rx="2" fill="#1f2937"/><circle cx="24" cy="44" r="3" fill="#f97316"/><rect x="14" y="56" width="56" height="4" rx="2" fill="#1f2937"/>',
+    audifonos: aud,
+    earbuds: '<circle cx="28" cy="13" r="8" fill="#1f2937"/><rect x="25.5" y="16" width="5" height="11" rx="2.5" fill="#1f2937"/><circle cx="28" cy="13" r="3" fill="#2563eb"/>' +
+      '<circle cx="56" cy="13" r="8" fill="#1f2937"/><rect x="53.5" y="16" width="5" height="11" rx="2.5" fill="#1f2937"/><circle cx="56" cy="13" r="3" fill="#2563eb"/>' +
+      '<rect x="22" y="30" width="40" height="29" rx="13" ' + W + '/><path d="M22.8 41h38.4" stroke="#9ca3af" stroke-width="1.5"/><circle cx="42" cy="50" r="1.8" fill="#22c55e"/>',
+    parlante: '<ellipse cx="42" cy="55" rx="28" ry="2.6" fill="#d1d5db"/><path d="M74 26c5 0 7 3 7 7s-2 7-7 7" fill="none" stroke="#2563eb" stroke-width="3"/><rect x="6" y="18" width="70" height="32" rx="16" fill="#1f2937"/>' +
+      '<rect x="17" y="22" width="48" height="24" rx="3" fill="#374151"/><path d="M21 28h40M21 34h40M21 40h40" stroke="#4b5563" stroke-width="1.6" stroke-dasharray="1.6 2.4"/><rect x="34" y="31" width="14" height="6" rx="3" fill="#f97316"/>',
+    soundbar: '<rect x="2" y="32" width="58" height="12" rx="6" fill="#1f2937"/><path d="M9 38h44" stroke="#4b5563" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 4.2"/><circle cx="31" cy="38" r="1.6" fill="#2563eb"/>' +
+      '<rect x="64" y="14" width="18" height="44" rx="4" fill="#1f2937"/><circle cx="73" cy="42" r="6" fill="#374151" stroke="#f97316" stroke-width="2"/><circle cx="73" cy="24" r="2.4" fill="#4b5563"/>',
+    impresora: '<path d="M26 3h32v15H26z" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/><rect x="8" y="16" width="68" height="28" rx="5" ' + W + '/><rect x="56" y="22" width="14" height="6" rx="1.5" fill="#2563eb"/><circle cx="60" cy="34" r="2" fill="#22c55e"/><circle cx="66" cy="34" r="2" fill="#9ca3af"/>' +
+      '<path d="M18 44h48l4 12H14z" ' + W2 + LJ + '/><rect x="26" y="40" width="32" height="10" fill="#fff" stroke="#9ca3af" stroke-width="1.2"/><path d="M30 44h18M30 47h12" stroke="#9ca3af" stroke-width="1.2"/>',
+    monitor: G + '<rect x="8" y="2" width="68" height="40" rx="3" fill="#111827"/><rect x="10.5" y="4.5" width="63" height="35" rx="1.5" fill="url(#st2g)"/><path d="M38 42h8l3 12H35z" fill="#6b7280"/><rect x="26" y="54" width="32" height="4" rx="2" fill="#374151"/>',
+    tablet: G + '<rect x="10" y="6" width="64" height="48" rx="6" fill="#111827"/><rect x="14" y="10" width="56" height="40" rx="3" fill="url(#st2g)"/><rect x="77" y="10" width="4" height="40" rx="2" fill="#9ca3af"/>',
+    mouse: '<path d="M42 5c-12 0-18 9-18 20v13c0 11 7 20 18 20s18-9 18-20V25c0-11-6-20-18-20z" fill="#1f2937"/><path d="M42 5v19M24.4 24h35.2" stroke="#4b5563" stroke-width="1.5"/><rect x="40" y="11" width="4" height="9" rx="2" fill="#2563eb"/>',
+    teclado: '<rect x="4" y="18" width="76" height="30" rx="4" fill="#1f2937"/><path d="M11 26h2M17 26h2M23 26h2M29 26h2M35 26h2M41 26h2M47 26h2M53 26h2M59 26h2M65 26h2M71 26h2M13 33h2M19 33h2M25 33h2M31 33h2M37 33h2M43 33h2M49 33h2M55 33h2M61 33h2M67 33h2" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/><path d="M24 40h36" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>',
+    mochila: '<path d="M32 10a10 8 0 0 1 20 0" fill="none" stroke="#1f2937" stroke-width="3.5"/><path d="M22 18a20 9 0 0 1 40 0v36a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#374151"/><rect x="27" y="36" width="30" height="17" rx="4" fill="#1f2937"/><path d="M30 40h24" stroke="#f97316" stroke-width="2"/><path d="M22 24h40" stroke="#1f2937" stroke-width="1.5"/>',
+    software: '<rect x="20" y="4" width="44" height="54" rx="4" fill="#2563eb"/><circle cx="42" cy="27" r="14" fill="#e5e7eb" stroke="#bfdbfe" stroke-width="2"/><circle cx="42" cy="27" r="4" fill="#2563eb"/><path d="M33 21a11 11 0 0 1 7-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M29 48h26M29 53h16" stroke="#bfdbfe" stroke-width="2.4" stroke-linecap="round"/>',
+    cargador: '<path d="M39 37v5c0 7 12 6 16 11s-1 7-4 7" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/><rect x="31" y="2" width="3" height="7" rx="1" fill="#6b7280"/><rect x="44" y="2" width="3" height="7" rx="1" fill="#6b7280"/>' +
+      '<rect x="26" y="7" width="26" height="30" rx="5" ' + W + '/><path d="M41 15l-5 8h4l-1.5 7 5.5-9h-4z" fill="#f97316"/>',
+    cable: '<path d="M17 31c6-13 13-13 17 0s11 13 16 0 11-13 17 0" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/><rect x="3" y="25" width="15" height="12" rx="3" fill="#9ca3af"/><rect x="0" y="28" width="4" height="6" rx="1" fill="#6b7280"/><rect x="66" y="25" width="15" height="12" rx="3" fill="#9ca3af"/><rect x="80" y="28" width="4" height="6" rx="1" fill="#6b7280"/>',
+    reloj: G + '<rect x="32" y="1" width="20" height="60" rx="6" fill="#374151"/><rect x="24" y="13" width="36" height="36" rx="10" fill="#111827"/><rect x="28" y="17" width="28" height="28" rx="7" fill="url(#st2g)"/><rect x="60" y="25" width="3" height="9" rx="1.5" fill="#9ca3af"/>',
+    powerbank: '<rect x="34" y="1" width="16" height="5" rx="2" fill="#6b7280"/><rect x="20" y="4" width="44" height="55" rx="7" fill="#1f2937"/><path d="M45 14l-9 15h7l-2.5 13 10-17h-7z" fill="#f97316"/>' +
+      '<circle cx="33" cy="51" r="1.8" fill="#22c55e"/><circle cx="39" cy="51" r="1.8" fill="#22c55e"/><circle cx="45" cy="51" r="1.8" fill="#22c55e"/><circle cx="51" cy="51" r="1.8" fill="#4b5563"/>',
+    camara: '<rect x="12" y="16" width="60" height="38" rx="7" fill="#1f2937"/><rect x="18" y="11" width="16" height="7" rx="2" fill="#374151"/><circle cx="46" cy="35" r="13" fill="#374151" stroke="#9ca3af" stroke-width="2.5"/><circle cx="46" cy="35" r="6" fill="#2563eb"/><circle cx="20" cy="26" r="2.4" fill="#f97316"/>',
+    soporte: '<rect x="6" y="14" width="16" height="34" rx="3" fill="#6b7280"/><path d="M22 24l18 8 18-8M22 38l18-6" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="56" y="6" width="22" height="50" rx="3" fill="#374151"/><circle cx="14" cy="20" r="1.6" fill="#e5e7eb"/><circle cx="14" cy="42" r="1.6" fill="#e5e7eb"/>',
+    consola: '<rect x="8" y="10" width="68" height="24" rx="5" fill="#1f2937"/><rect x="14" y="20" width="22" height="3" rx="1.5" fill="#2563eb"/><circle cx="67" cy="22" r="2.4" fill="#9ca3af"/>' +
+      '<path d="M30 38h24a9 9 0 0 1 8.7 11.2l-1.6 6.4a3.8 3.8 0 0 1-6.4 1.6L50.5 53h-17l-4.2 4.2a3.8 3.8 0 0 1-6.4-1.6l-1.6-6.4A9 9 0 0 1 30 38z" fill="#374151"/><path d="M31 43v6M28 46h6" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="44" r="2" fill="#2563eb"/><circle cx="56" cy="48" r="2" fill="#f97316"/>',
+    juego: G + '<rect x="22" y="2" width="40" height="58" rx="3" fill="#2563eb"/><rect x="22" y="2" width="40" height="9" rx="3" fill="#1d4ed8"/><rect x="26" y="14" width="32" height="40" rx="2" fill="url(#st2g)"/>',
+    alisador: '<path d="M8 30c-4 0-5 7 0 9" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="22" width="70" height="8" rx="4" fill="#1f2937"/><rect x="8" y="34" width="70" height="8" rx="4" fill="#1f2937"/>' +
+      '<rect x="46" y="29" width="30" height="6" rx="1.5" fill="#f472b6"/><rect x="18" y="24.5" width="10" height="3" rx="1.5" fill="#9ca3af"/>',
+    cortadora: '<rect x="27" y="5" width="30" height="9" rx="2" fill="#9ca3af"/><path d="M30 5V1M34 5V1M38 5V1M42 5V1M46 5V1M50 5V1M54 5V1" stroke="#9ca3af" stroke-width="1.6"/><path d="M29 14h26l-3 44a3 3 0 0 1-3 3H35a3 3 0 0 1-3-3z" fill="#1f2937"/><rect x="39" y="24" width="6" height="11" rx="3" fill="#2563eb"/>',
+    multistyler: '<path d="M30 8h-3M30 14h-3M30 20h-3M30 26h-3M54 8h3M54 14h3M54 20h3M54 26h3" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/><rect x="34" y="2" width="16" height="32" rx="8" fill="#374151"/><rect x="36" y="30" width="12" height="30" rx="6" fill="#1f2937"/><rect x="39.5" y="40" width="5" height="8" rx="2.5" fill="#f472b6"/>',
+    onduladora: '<rect x="10" y="28" width="46" height="7" rx="3.5" fill="#9ca3af"/><path d="M18 26h32" stroke="#374151" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="31.5" r="3.5" fill="#1f2937"/><rect x="54" y="26" width="26" height="11" rx="5.5" fill="#1f2937"/><rect x="62" y="29.5" width="7" height="4" rx="2" fill="#f472b6"/>'
+  };
+})();
+var STI_LIN = {   // línea → silueta (las que no están quedan con la del departamento)
+  'D136|LAVADORAS': 'lavadora', 'D136|LAVASECAS': 'lavaseca', 'D136|SECADORAS': 'secadora', 'D136|COCINAS': 'cocina', 'D136|ENCIMERAS': 'encimera',
+  'D136|CAMPANA CONVENCIONAL': 'campana', 'D136|HORNO EMPOTRABLE': 'horno',
+  'D122|ARROCERAS': 'arrocera', 'D122|ASPIRADORAS': 'aspiradora', 'D122|BATIDORAS': 'batidora', 'D122|CAFETERAS': 'cafetera', 'D122|CLIMATIZACION': 'ventilador',
+  'D122|COMBOS': 'caja', 'D122|HERVIDORES': 'hervidor', 'D122|HORNOS ELECTRICOS': 'hornito', 'D122|LICUADORAS': 'licuadora', 'D122|MAQUINAS DE COSER': 'coser',
+  'D122|OLLAS': 'freidora', 'D122|PLANCHAS': 'plancha', 'D122|PREPARACION ALIMENTOS': 'procesador',
+  'D103|AUDIFONOS': 'audifonos', 'D103|PARLANTES BLUETOOTH': 'parlante', 'D103|HOME THEATER': 'soundbar', 'D171|SISTEMAS H. THEATER': 'soundbar', 'D171|SISTEMAS H THEATER': 'soundbar',
+  'D113|IMPRESORAS': 'impresora', 'D113|MONITORES': 'monitor', 'D113|TABLETS': 'tablet', 'D113|ACCESORIOS': 'mouse', 'D113|SOFTWARE': 'software',
+  'D123|ACCESORIOS COMPUTACION': 'mouse', 'D123|ACCESORIOS TELEFONIA': 'cargador', 'D123|ACCESORIOS': 'cable',
+  'D171|ACCESORIOS': 'soporte', 'D172|CONSOLAS': 'consola', 'D172|JUEGOS': 'juego',
+  'D200|ALISADORES': 'alisador', 'D200|CORTADORAS DE PELO': 'cortadora', 'D200|MULTISTYLER': 'multistyler', 'D200|ONDULADORAS': 'onduladora', 'D200|COMBOS CP': 'caja'
+};
+var STI_DESC = [   // [departamentos, prueba sobre la descripción, silueta]: gana a la de la línea
+  [/D122|D200/, /COMBO|PENTACOMB/, 'caja'],
+  [/D136/, /FRIOBAR|FRIGOBAR|MINIBAR/, 'friobar'], [/D136/, /CONGELADOR/, 'congelador'],
+  [/D122/, /^(?!.*FREIDORA).*\bOLLA\b/, 'olla'], [/D122/, /ARROCERA/, 'arrocera'], [/D122/, /FREIDORA|AIR ?FRYER/, 'freidora'],
+  [/D122/, /EXTRACTOR|EXPRIMIDOR|PRENSADORA|JUGUERA/, 'extractor'], [/D122/, /WAFL|SANDWICH|GRILL|GILL|PARRILLA|CREPERA|DONAS/, 'sandwichera'], [/D122/, /TOSTADOR/, 'tostador'],
+  [/D103|D123|D191/, /^(?!.*(?:PARLANTE|SPEAKER)).*(?:\bBUDS\b|\bTWS\b|EARBUD|AIRPODS|IN-?EAR|TRUE WIRELESS|EARFREE|FREEBUDS|OPEN EAR)/, 'earbuds'],
+  [/D123|D191/, /WATCH|\bBAND\b|RELOJ|\bGT ?\d|SMARTWATCH/, 'reloj'], [/D123|D113/, /POWER ?BANK|BATERIA/, 'powerbank'],
+  [/D123|D113|D172/, /AUDIF|HEADSET|AURICULAR|HEADPHONE|PULSE/, 'audifonos'], [/D123|D113/, /TECLADO|KEYBOARD|KYBD|COMBO/, 'teclado'],
+  [/D123|D113/, /MOCHILA|BACKPACK/, 'mochila'], [/D113/, /ANTIVIRUS|OFFICE|365/, 'software'], [/D123/, /CAMERA|CAMARA|INSTAX|PELICULA/, 'camara'],
+  [/D123/, /\bCABLE\b/, 'cable'], [/D123/, /CARGADOR|CHARGER|ADAPT/, 'cargador'], [/D171/, /RACK|SOPORTE|BRAZO/, 'soporte'],
+  [/D103/, /\bBAR\b|SOUNDBAR|BARRA/, 'soundbar']
+];
+function stiClave(x) {
+  if (!x) return '';
+  var d = String(x[3] || ''), t = stNorm(x[1] + ' ' + x[2]);
+  for (var i = 0; i < STI_DESC.length; i++) if (STI_DESC[i][0].test(d) && STI_DESC[i][1].test(t)) return STI_DESC[i][2];
+  return STI_LIN[d + '|' + stNorm(x[4]).trim()] || '';
+}
+function stIcoDib(dep, x) { var k = stiClave(x); return k && STI[k] ? STI[k] : ST2_ICO[dep] || ''; }   // v4.90: primero la silueta de la línea
+function stIcoDep(dep, x) {
+  var d = stIcoDib(dep, x);
+  return d ? '<svg viewBox="0 0 84 62" aria-hidden="true">' + d + '</svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 }
 // v3.72 · foto realista por tipo de producto en la ficha (ST_FOTOS, img/st/); si no hay foto, queda el ícono dibujado
@@ -3566,8 +3693,9 @@ function stKeyCol() {
   STOCK.items.forEach(function (y) { var k = stFotoKey(y), c = stColor(String(y[1]).toUpperCase(), 1); if (k && c) (_stKeyCol[k] = _stKeyCol[k] || {})[c] = 1; });
   return _stKeyCol;
 }
-function stIcoUri(dep) {
-  return ST2_ICO[dep] ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 62">' + ST2_ICO[dep] + '</svg>') : '';
+function stIcoUri(dep, x) {
+  var d = stIcoDib(dep, x);
+  return d ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 62">' + d + '</svg>') : '';
 }
 function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o null (= ícono del área)
   var f = stFotoPromo(x[0]); if (f) return { src: f, pr: 1 };
@@ -3579,7 +3707,7 @@ function stFotoDe(x) {   // { src, pr: foto de promocional (fondo blanco) } o nu
     var cf = ST_FOTO_COLOR[k] || stColor(k, 2);
     if (cf ? cf !== cp : Object.keys(stKeyCol()[k] || {}).length > 1) return null;   // foto de otro color → ícono
   }
-  var o = { src: F[k] }, ic = stIcoUri(x[3]); if (ic) o.alt = ic;   // sin internet: el ícono del área
+  var o = { src: F[k] }, ic = stIcoUri(x[3], x); if (ic) o.alt = ic;   // sin internet: el ícono del área
   return o;
 }
 function fotoAlt(f) { return f && f.alt ? ' data-alt="' + f.alt + '"' : ''; }
@@ -3588,7 +3716,7 @@ document.addEventListener('error', function (e) { var t = e.target; if (t && t.t
 function stIcoProd(x) {
   var f = stFotoDe(x);
   return f ? '<span class="st2-ico ft' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>'
-    : '<span class="st2-ico">' + stIcoDep(x[3]) + '</span>';
+    : '<span class="st2-ico">' + stIcoDep(x[3], x) + '</span>';
 }
 function stAbrir(escanear) {
   // v3.71 · diseño nuevo: barra azul con el título, buscador sobre la curva y resultados en tarjetas (solo diseño)
@@ -3641,7 +3769,7 @@ function stCat(i) { _st.cat = i; _st.fo = false; _st.mrc = ''; stBuscar(_st.q ||
 function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
 function stCard7(x) {   // v4.43 · tarjeta compacta (3 por fila)
   var a = x[5] || 0, p = stPrecio(x), f = stFotoDe(x);
-  var ph = f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : '<span class="ic">' + stIcoDep(x[3]) + '</span>';
+  var ph = f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : '<span class="ic">' + stIcoDep(x[3], x) + '</span>';
   return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '<span class="st7-u' + (a ? '' : ' cero') + '">' + a + '</span></span>' +
     '<span class="st7-mk">' + mcEsc(x[2]) + '</span><b class="st7-nm">' + mcEsc(stNomCorto(x)) + '</b><small class="st7-sk">' + x[0] + '</small>' +
     (p ? '<span class="st7-pr">S/ ' + poNum(p) + '</span>' : '<small class="st7-sk">Sin precio</small>') + '</button>';
@@ -3848,7 +3976,7 @@ function stTitSinColor(t, c) {   // quita del título las palabras del color que
 function stColorNom(c) { return c === 'marron' ? 'Marrón' : c ? c.charAt(0).toUpperCase() + c.slice(1) : ''; }
 function st8Top(x) {
   var f = stFotoDe(x), p = stPrecio(x), dn = stDepNom(x[3]), cf = stColorDe(x), cn = stColorNom(cf);
-  var ph = f ? '<span class="st8-ph' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>' : '<span class="st8-ph">' + stIcoDep(x[3]) + '</span>';
+  var ph = f ? '<span class="st8-ph' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>' : '<span class="st8-ph">' + stIcoDep(x[3], x) + '</span>';
   return '<div class="st8-top">' + ph + '<div class="tx">' + (dn ? '<span class="dp">' + dn + '</span>' : '') +
     '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3>' +
     '<span class="cs">' + (cn ? '<span class="cl">' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
@@ -3896,7 +4024,7 @@ function stOtrosColores(x) {
     var y = o.top, f = stFotoDe(y), on = o.c === cx, nm = /^sku/.test(o.c) ? 'SKU …' + String(y[0]).slice(-4) : stColorDot(o.c) + stColorNom(o.c);
     var nc = o.it.filter(function (i) { return i[5] > 0; }).length;
     return '<button type="button" class="c' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : ' onclick="stIr(' + y[0] + ')"') + '><span class="im">' +
-      (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span><span>' + nm + '</span><small' + (o.n ? (o.n === 1 ? ' class="b1"' : '') : ' class="z"') + '>' + o.n + ' disp.</small>' + (nc > 1 ? '<em>' + nc + ' códigos</em>' : '') + '</button>';
+      (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3], y)) + '</span><span>' + nm + '</span><small' + (o.n ? (o.n === 1 ? ' class="b1"' : '') : ' class="z"') + '>' + o.n + ' disp.</small>' + (nc > 1 ? '<em>' + nc + ' códigos</em>' : '') + '</button>';
   }).join('') + '</div></div>';
   return { h: h, mismo: mismo, s: s };
 }
@@ -3961,7 +4089,7 @@ function stEsModelo(t) { return /[A-Z]/.test(t) && /\d/.test(t) && !/^\d+(GB|TB|
 function stMini(x) {
   var f = stFotoDe(x);
   return f ? '<span class="st-ph' + (f.pr ? ' pr' : '') + '" aria-hidden="true"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async"></span>'
-    : '<span class="st-ph ic" aria-hidden="true">' + stIcoDep(x[3]) + '</span>';
+    : '<span class="st-ph ic" aria-hidden="true">' + stIcoDep(x[3], x) + '</span>';
 }
 function stFila(x, extra) {
   var a = x[5] || 0;
@@ -4115,7 +4243,7 @@ function stCross(x) {
     return '<div class="gr"><div class="gh"><span class="gt">' + o.G.n + '</span>' + (n > 2 ? '<small class="ct">' + n + ' opciones · desliza<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></small>' : '') + '</div><div class="rw">' + o.it.map(function (y) {
       var f = stFotoDe(y), p = stPrecio(y), a = y[5] || 0;
       return '<button type="button" class="c" onclick="stIr(' + y[0] + ')"><span class="im">' +
-        (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3])) + '</span>' +
+        (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3], y)) + '</span>' +
         '<span class="mk">' + mcEsc(y[2]) + '</span><span class="nm">' + mcEsc(stNomCross(y)) + '</span>' +
         (p ? '<b class="pr">S/ ' + poNum(p) + '</b>' : '') + '<small>' + a + ' disp.</small></button>';
     }).join('') + '</div></div>';
@@ -5797,7 +5925,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.89';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.90';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
