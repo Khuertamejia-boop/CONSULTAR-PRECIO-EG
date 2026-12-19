@@ -1393,6 +1393,11 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 .st9-x .c{width:auto;flex:0 0 calc((100% - 24px) / 2.45);max-width:150px;scroll-snap-align:start}
 .st9-x .c .im{height:auto;aspect-ratio:4/3}
 @media (max-width:374px){.st9-x .c{width:auto;flex-basis:calc((100% - 24px) / 2.35)}.st9-x .c .im{height:auto}}
+.sg-codbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:1.5px solid #cfe7ee;background:#f0f9fb;color:#0e7490;font-size:14.5px;font-weight:700;cursor:pointer}
+.sg-codbtn:active{background:#e0f2f7}
+.sg-sku{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:#8b8fa8}
+.sg-cods{padding:6px}.sg-cods .bc-section{border:0;padding:12px 6px}.sg-cods .bc-section+.bc-section{margin-top:6px;padding-top:16px;border-top:1px dashed #dfe2ec;border-radius:0}
+.sg-cod{text-align:center}
   </style>
 </head>
 <body>
@@ -1474,7 +1479,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.60.3</div>
+  <div style="margin-top:10px">Versión 4.61</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1625,6 +1630,17 @@ function calcular() {
 // ── v3.55 · Seguro Celular (Daños + Robo) · La Positiva, operado por Insurama ──
 // Prima = valor del equipo × tasa (anual 25 %, bianual 35 %). La tabla de capacitación llega hasta S/ 6,000.
 var SG = { anual: 0.25, bianual: 0.35, max: 6000, url: 'https://distribuidor.insurama.pe' };
+// v4.61 · códigos de caja del Seguro Celular Robo + Daño (D191 · L013228 Seguro Celulares)
+var SG_COD = [{ t: '1 año · Anual', sku: '37989382', ean: '2065379893828' }, { t: '2 años · Bianual', sku: '37989383', ean: '2065379893835' }];
+function sgCodHtml() {
+  return SG_COD.map(function (c) { return '<div class="bc-section sg-cod"><div class="bc-subtitle">Seguro Celular Robo + Daño · ' + c.t + '</div>' + buildBarcode(c.ean) + bcCopyBtn(c.ean) + '<small class="sg-sku">SKU ' + c.sku + '</small></div>'; }).join('');
+}
+function sgCodigos() {
+  var box = document.getElementById('bcContent'); if (!box) return;
+  _bcIdxOpen = -1; box.innerHTML = sgCodHtml() + REF_NOTE;
+  var vt = document.getElementById('bcVt'); if (vt) vt.innerHTML = '';
+  document.getElementById('bcBackdrop').classList.add('open'); box.scrollTop = 0;
+}
 var SG_ICO = '<path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><rect x="9.5" y="8" width="5" height="8.5" rx="1"/><path d="M11.5 14.5h1"/>';
 function sgCard(precio) {
   var ok = precio <= SG.max, a = precio * SG.anual, b = precio * SG.bianual;
@@ -1634,7 +1650,8 @@ function sgCard(precio) {
       : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La tabla llega hasta S/ 6,000: cotízalo en la plataforma de Insurama.</p>') +
     '<p class="sg-nt">Solo se contrata al momento de la compra · cliente mayor de 18 años.</p>' +
     '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button>' +
-    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' + sgTabla(precio) + '</div>';
+    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' +
+    '<button type="button" class="sg-codbtn" onclick="sgCodigos()">' + cliSvg('<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M17 6v12M20 6v12"/>', 18, 2) + 'Códigos de caja · 1 año y 2 años</button>' + sgTabla(precio) + '</div>';
 }
 // Tabla oficial de primas por rango (capacitación Insurama): [desde, hasta, anual, bianual]
 var SG_TABLA = [[0,100,13,18],[101,200,38,53],[201,300,63,88],[301,400,88,123],[401,500,113,158],[501,600,138,193],[601,700,163,228],[701,800,188,263],
@@ -1665,6 +1682,7 @@ function sgAbrir(precio) {
   var h = mcTop('') + '<div class="cli-body egf-body sg-body">' +
     '<h2 class="sg-h1">Seguro Celular</h2><p class="sg-sub">Daños + Robo · La Positiva · operado por Insurama</p>' +
     (precio && precio <= SG.max ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(precio * SG.anual) + '</b><small>25% del equipo</small></div><div class="bi"><span>Bianual</span><b>' + s(precio * SG.bianual) + '</b><small>Ahorra ' + s(precio * (2 * SG.anual - SG.bianual)) + '</small></div></div>' : '') +
+    '<h3>Códigos para caja</h3><div class="sg-box sg-cods">' + sgCodHtml() + '</div>' +
     '<h3>Qué cubre</h3><div class="sg-box">' +
       li(ok, '<b>Robo con violencia y hurto</b>') + li(ok, '<b>Pantalla rota</b>') + li(ok, '<b>Daño por líquidos</b>') + li(ok, '<b>Daño accidental</b>') +
       li(ok, '<b>Cobertura internacional 90 días</b> desde el inicio del viaje') + '</div>' +
@@ -5118,7 +5136,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.60.3';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.61';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
