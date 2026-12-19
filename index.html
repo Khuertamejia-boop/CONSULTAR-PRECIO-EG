@@ -1545,6 +1545,8 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .pr-hub .egh-dep{background:#fdf0f6}
 .pr-hub .egh-dep .n{color:#e0117a}
 .pr-hub .egh-dep:active{background:#fbdcea}
+/* v4.83 · título de la ventana de Promocionales como el de EG gratis */
+#mcSheet.tabbed .pr-ttl{min-width:0;font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   </style>
 </head>
 <body>
@@ -1575,7 +1577,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
     <button class="mode-tab" id="modeVirtual" onclick="switchMode('virtual')"><svg class="mt-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Web</span></button>
     <span class="mt-thumb" aria-hidden="true"></span>
   </div>
-  <div class="mc-chiprow"><div class="pz-pila" id="pzCard" hidden><div class="pz-duo"><button type="button" class="ios-row" id="hvChip" onclick="hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">vigentes · EG</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><button type="button" class="ios-row cp-chip" id="cpChip" onclick="cpAbrir()" hidden><span class="ios-ico roja"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M9 9.5h.01M15 14.5h.01M15.5 9 8.5 15"/></svg></span><span class="ios-tx"><b>Cierra puertas</b><small><span class="cp-d">16 y 17 dic</span></small></span></button></div><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
+  <div class="mc-chiprow"><div class="pz-pila" id="pzCard" hidden><div class="pz-duo"><button type="button" class="ios-row" id="hvChip" onclick="_hvDep = null; hvAbrir()" hidden><span class="ios-ico rosa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ios-tx"><b id="hvChipT">Promociones</b><small><span id="hvChipN"></span> <span id="hvChipS">vigentes · EG</span></small></span><svg class="ios-chev" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg></button><button type="button" class="ios-row cp-chip" id="cpChip" onclick="cpAbrir()" hidden><span class="ios-ico roja"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M9 9.5h.01M15 14.5h.01M15.5 9 8.5 15"/></svg></span><span class="ios-tx"><b>Cierra puertas</b><small><span class="cp-d">16 y 17 dic</span></small></span></button></div><div class="egh" id="egfChip" role="group" aria-label="Extra garantía gratis por departamento" hidden></div></div></div>
 
   <div id="viewFisica">
   <div class="card">
@@ -1628,7 +1630,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.82</div>
+  <div style="margin-top:10px">Versión 4.83</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4737,7 +4739,7 @@ function tbPr(m) {
   if (m === 'egf' && !egf) m = 'prom';
   if (m === 'prom' && !hay) m = 'egf';
   _prModo = m;
-  if (m === 'egf') { if (egf) egfAbrir(); } else if (hay) hvAbrir();
+  if (m === 'egf') { if (egf) egfAbrir(); } else if (hay) { _hvDep = null; hvAbrir(); }
 }
 var TB_ESC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
 var TB_SCAN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>';
@@ -4781,7 +4783,7 @@ function prHubPromos() {
     (nP ? '<span class="ios-badge rosa" aria-label="' + nP + ' promocionales vigentes">' + nP + '</span>' : '') + '</div>' +
     '<div class="egh-deps" style="--n:' + Math.min(4, gs.length) + '">' + deps + '</div></div>';
 }
-function prHvIr(k) { _prModo = 'prom'; hvAbrir(); setTimeout(function () { hvIr(k); }, 60); }
+function prHvIr(k) { _prModo = 'prom'; _hvDep = k; hvAbrir(); }
 // Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
 var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
 function hoyUpd() {
@@ -4796,7 +4798,7 @@ function hoyUpd() {
 function hoyIr(m) {
   var k = catActual;
   if (m === 'egf') { _egf.cat = k; _egf.pul = 0; _prModo = 'egf'; egfAbrir(); }
-  else { _prModo = 'prom'; hvAbrir(); setTimeout(function () { hvIr(k); }, 60); }
+  else prHvIr(k);
 }
 function mcTop(title) {
   return '<div class="cli-top"><button type="button" class="cli-x" aria-label="Cerrar" onclick="mcClose()">' + CLI_ICO.x + '</button><span class="mc-title">' + title + '</span><span class="cli-sp"></span></div>';
@@ -5341,15 +5343,18 @@ function hvLista() {
   return out;
 }
 function hvCorto(k) { var ch = document.querySelector('#chipsRow .chip[data-cat="' + k + '"] .chip-txt'); return ch ? ch.textContent : mcCatName(k); }
+var _hvDep = null;   // v4.83: departamento elegido en la pestaña Promociones (null = todos)
 function hvAbrir(keep) {
   var gs = hvLista(); if (!gs.length) return;
+  if (_hvDep) { var gd = gs.filter(function (g) { return g.cat === _hvDep; }); if (gd.length) gs = gd; else _hvDep = null; }
   if (!keep) _hvOpen = null;
   var old = document.querySelector('#mcSheet:not([hidden]) .hv-body'), st = keep && old ? old.scrollTop : 0;
   var fin = PROMOS_EG.filter(promoEnFecha).map(function (x) { return x.hasta || ''; }).sort()[0];
   var titulo = typeof PROMOS_TITULO === 'string' ? PROMOS_TITULO : 'Promociones';
+  if (_hvDep) titulo = 'Promocionales · ' + hvCorto(_hvDep);
   var h = mcTop('<span class="pr-ttl">' + PR_GIFT + mcEsc(titulo) + '</span>') + '<div class="cli-body mc-form hv-body">' +
     '<p class="pr-sub">Con cualquier Extra Garantía del departamento. Cada producto tiene un código distinto por departamento; toca uno para ver su código de barras.</p>' + prStn() +
-    '<div class="hv-nav">' + gs.map(function (g) { return '<button type="button" onclick="hvIr(\'' + g.cat + '\')">' + mcIcon(g.cat) + mcEsc(hvCorto(g.cat)) + '</button>'; }).join('') + '</div>';
+    (_hvDep ? '' : '<div class="hv-nav">' + gs.map(function (g) { return '<button type="button" onclick="hvIr(\'' + g.cat + '\')">' + mcIcon(g.cat) + mcEsc(hvCorto(g.cat)) + '</button>'; }).join('') + '</div>');
   gs.forEach(function (g) {
     h += '<section class="hv-sec" id="hv-' + g.cat + '"><h3 class="hv-h"><span class="chip" data-cat="' + g.cat + '">' + mcIcon(g.cat) + '</span>' + mcEsc(mcCatName(g.cat)) + '<small>' + g.items.length + (g.items.length === 1 ? ' producto' : ' productos') + '</small></h3><div class="pr-list">';
     g.items.forEach(function (x, i) {
@@ -5581,7 +5586,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.82';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.83';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
