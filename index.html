@@ -259,7 +259,7 @@ header .subtitle{white-space:nowrap}
 .pr-pr s{font-size:12px;color:#8b8fa8;white-space:nowrap}
 .pr-foot{margin-top:14px;text-align:center;font-size:12px;color:#8b8fa8}
 /* v3.55: Seguro Celular (Insurama) en Telefonía */
-.sg-card{margin:14px 0 0;padding:16px;border-radius:18px;background:#fff;border:1.5px solid #e2e3ec;display:flex;flex-direction:column;gap:12px}
+.sg-card{margin:0 0 14px;padding:16px;border-radius:18px;background:#fff;border:1.5px solid #e2e3ec;display:flex;flex-direction:column;gap:12px}
 .sg-hd{display:flex;align-items:center;gap:12px}
 .sg-hd i{flex:none;width:40px;height:40px;border-radius:12px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center}
 .sg-hd b{display:block;font-size:17px;font-weight:800;color:#1a1a2e;letter-spacing:-.2px}
@@ -1479,7 +1479,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.61.1</div>
+  <div style="margin-top:10px">Versión 4.61.2</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1541,7 +1541,7 @@ function calcular() {
   if (_pkTab.cat !== key) { _pkTab.cat = key; _pkTab.i = 0; }
   if (_pkTab.i >= cat.grupos.length) _pkTab.i = 0;
   const multi = cat.grupos.length > 1;
-  let html = '<div class="pk-wrap">';
+  let html = (key === 'telefonia' ? sgCard(precio) : '') + '<div class="pk-wrap">';   // v4.61.2: el seguro va encima de los planes
   document.getElementById('miniTxt').innerHTML = '<b>' + s(precio) + '</b> &middot; ' + cat.n;
   if (multi) {
     html += '<div class="pk-tabs" role="tablist" style="grid-template-columns:repeat(' + cat.grupos.length + ',minmax(0,1fr))">';
@@ -1622,7 +1622,7 @@ function calcular() {
     });
     html += '</div></div>';
   });
-  html += '</div>' + (key === 'telefonia' ? sgCard(precio) : '') + REF_NOTE;
+  html += '</div>' + REF_NOTE;
   res.innerHTML = html;
   updMini();
 }
@@ -1648,7 +1648,6 @@ function sgCard(precio) {
     (ok ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(a) + '</b><small>25% del equipo</small></div>' +
       '<div class="bi"><span>Bianual</span><b>' + s(b) + '</b><small>Ahorra ' + s(2 * a - b) + '</small></div></div>'
       : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La capacitación cubre equipos hasta S/ 6,000: confirma la prima antes de ofrecerlo.</p>') +
-    '<p class="sg-nt">Solo se contrata al momento de la compra · cliente mayor de 18 años.</p>' +
     '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgCodigos()">' + cliSvg('<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M17 6v12M20 6v12"/>', 18, 2) + 'Códigos de caja</button>' +
     '<button type="button" class="sg-plat" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button></div></div>';   // v4.61.1: sin tabla de precios ni plataforma Insurama
 }
@@ -5132,7 +5131,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.61.1';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.61.2';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
