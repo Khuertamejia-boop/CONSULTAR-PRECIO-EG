@@ -1519,7 +1519,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.70</div>
+  <div style="margin-top:10px">Versión 4.71</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1922,7 +1922,7 @@ var ST_FOTO_LINEA = {   // 'DEPTO|LÍNEA' como viene en el reporte (mayúsculas,
 var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
-var ST_FOTO_COD = { 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde',
+var ST_FOTO_COD = { 36496682: 'ankc2c240b', 36907048: 'honorw2i', 36013064: 'slpulseblue', 36496674: 'ankbat10k30', 37008530: 'm170azul', 37449044: 'underseatgris', 37449042: 'underseatverde', 37080189: 'slpulseceles', 37080188: 'slpulsevio2', 37449043: 'underseatlila', 36496677: 'anknanopro30b', 37080191: 'slevoazul', 37176686: 'kuzlernomad', 36621326: 'kuzlerurbex', 35961300: 'g335negro', 36923057: 'm196rosado', 37309776: 'sharp50hm6160', 37309777: 'sharp55hm6160', 37080202: 'sltwsbudsn', 37335663: 'band9activen', 36435648: 'vkgranitecel', 36435649: 'vkgraniteverde',
   // v4.70: celulares nuevos (S26 FE, S26 Ultra, A37, A57, Oppo A6X, Moto G47), Acer AL16, rizadores y café
   32147175: 'taurusrizador', 36990050: 'gamaxwaves', 37404693: 'santaestela', 37234969: 'oppoa6xgris', 37234970: 'oppoa6xmorado', 37596838: 's26fenegro', 37912173: 's26fenegro', 37103775: 'a37gris', 36934474: 'aceral16', 37028913: 's26unegro', 37665189: 'motog47gris', 37477108: 'a57violeta',
   // v4.69: planchas, cepillos, multistyler, rizador y secadoras (capturas de Kevin 18/12)
@@ -2643,6 +2643,26 @@ var ST_FOTOS = {
   tvtclc6k65: 'img/md/tvtclc6k65-c488cf1e.webp',
   tvtclc6k85: 'img/md/tvtclc6k85-fa7349a1.webp',
   motobuds: 'img/md/motobuds-e1156e63.webp',
+  ankc2c240b: 'img/md/ankc2c240b-4b3d122f.webp',
+  honorw2i: 'img/md/honorw2i-12bc7bd9.webp',
+  slpulseblue: 'img/md/slpulseblue-20138912.webp',
+  ankbat10k30: 'img/md/ankbat10k30-753b7add.webp',
+  m170azul: 'img/md/m170azul-33ebdf3a.webp',
+  underseatgris: 'img/md/underseatgris-bec69ed8.webp',
+  underseatverde: 'img/md/underseatverde-d939f24f.webp',
+  slpulseceles: 'img/md/slpulseceles-d0bdd307.webp',
+  slpulsevio2: 'img/md/slpulsevio2-609f4815.webp',
+  underseatlila: 'img/md/underseatlila-4f1712cd.webp',
+  anknanopro30b: 'img/md/anknanopro30b-a1d66ac6.webp',
+  slevoazul: 'img/md/slevoazul-e39453cf.webp',
+  kuzlernomad: 'img/md/kuzlernomad-b5c572e0.webp',
+  kuzlerurbex: 'img/md/kuzlerurbex-5e00766e.webp',
+  g335negro: 'img/md/g335negro-609779b1.webp',
+  m196rosado: 'img/md/m196rosado-fcf3bc26.webp',
+  sharp50hm6160: 'img/md/sharp50hm6160-366eb5e3.webp',
+  sharp55hm6160: 'img/md/sharp55hm6160-5798e319.webp',
+  sltwsbudsn: 'img/md/sltwsbudsn-e0599620.webp',
+  band9activen: 'img/md/band9activen-af68d93b.webp',
   a37gris: 'img/md/a37gris-617e2276.webp',
   a57violeta: 'img/md/a57violeta-9b6ace01.webp',
   aceral16: 'img/md/aceral16-bf8253fe.webp',
@@ -3294,7 +3314,7 @@ var ST_COLORES = [   // [familia, prueba en la descripción (mayúsculas), prueb
   ['gris', /\bGRIS\b|\bGRAY\b|\bGREY\b|\bGRPEA\b|\bTITANIO\b|\bGRAFITO\b/, /gris|grpea/]
 ];
 // fotos compartidas por varios colores: de qué color es la foto
-var ST_FOTO_COLOR = { slpodsgris: 'plata', galaxya17: 'celeste', galaxya27: 'rosado', galaxya57: 'azul', galaxys26: 'negro', galaxys26u: 'morado', galaxys25u: 'negro', watch9: 'plata',
+var ST_FOTO_COLOR = { ankc2c240b: 'blanco', slpulseblue: 'celeste', ankbat10k30: 'negro', m170azul: 'azul', underseatgris: 'gris', underseatverde: 'verde', slpulseceles: 'celeste', slpulsevio2: 'morado', underseatlila: 'morado', anknanopro30b: 'blanco', slevoazul: 'azul', g335negro: 'negro', m196rosado: 'rosado', sltwsbudsn: 'negro', band9activen: 'negro', slpodsgris: 'plata', galaxya17: 'celeste', galaxya27: 'rosado', galaxya57: 'azul', galaxys26: 'negro', galaxys26u: 'morado', galaxys25u: 'negro', watch9: 'plata',
   motog47: 'azul', motog77: 'marron', matepadair: 'rosado', matepadse11: 'azul', matepad115: 'gris', redmipad2pro: 'gris' };
 function stColor(t, i) { for (var c = 0; c < ST_COLORES.length; c++) if (ST_COLORES[c][i].test(t)) return ST_COLORES[c][0]; return ''; }
 function stFotoKey(x) {
@@ -5253,7 +5273,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.70';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.71';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
