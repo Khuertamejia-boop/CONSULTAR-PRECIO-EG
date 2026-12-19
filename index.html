@@ -1638,7 +1638,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.85</div>
+  <div style="margin-top:10px">Versión 4.86</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1978,13 +1978,10 @@ function stCargar() {
 }
 function stNorm(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function stFecha(f) { var d = String(f || '').split('-'); return d.length === 3 ? d[2] + '/' + d[1] : f; }
-// v3.83 · "Última actualización" del stock: STOCK.act (fecha y hora de Lima en que se actualizó stock.js, por reporte o ventas).
-// Si falta o es más vieja que el reporte, se muestra solo la fecha del reporte.
+// v4.86 · la píldora de arriba muestra SOLO cuándo se actualizó el stock: fecha del reporte (STOCK.fecha) y la hora en que se guardó
+// ese Excel (STOCK.hora, si la hay). Ya no usa STOCK.act (la hora en que se publicó en la web): parecía stock más nuevo de lo que era.
 // v4.56 · si el stock no es de hoy, la píldora pasa a ámbar con reloj (avisa que conviene validar)
-function stActDia(S) {
-  var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4}-\d{2}-\d{2})/);
-  return m && m[1] >= f ? m[1] : f;
-}
+function stActDia(S) { return String((S && S.fecha) || ''); }
 function stActHtml(S) {
   var t = stActCorta(S);
   if (stActDia(S) >= hoyISO()) return '<b>Actualizado</b><span>' + t + '</span>';
@@ -1993,7 +1990,7 @@ function stActHtml(S) {
 function stActPintar(S) {
   var a = document.getElementById('stAct'); if (!a) return;
   a.innerHTML = stActHtml(S); a.classList.toggle('viejo', stActDia(S) < hoyISO());
-  a.title = stActDia(S) < hoyISO() ? 'Stock de días anteriores: valida en sistema' : 'Stock de hoy';
+  a.title = (stActDia(S) < hoyISO() ? 'Stock de días anteriores: valida en sistema' : 'Stock de hoy') + ' · reporte del ' + stActCorta(S);
 }
 function stLupa() {   // desde la ficha: vuelve a la lista con el buscador listo para escribir
   stBuscar(_st.q || '');
@@ -2002,9 +1999,9 @@ function stLupa() {   // desde la ficha: vuelve a la lista con el buscador listo
 }
 function stActCorta(S) { return stActual(S).replace(/, (\d{2}:\d{2}):\d{2}$/, ' · $1'); }   // v4.22: "12/12/2026 · 16:05"
 function stActual(S) {
-  var f = String((S && S.fecha) || ''), m = String((S && S.act) || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/), d = f.split('-');
-  if (m && m[1] + '-' + m[2] + '-' + m[3] >= f) return m[3] + '/' + m[2] + '/' + m[1] + ', ' + m[4] + ':' + m[5] + ':' + m[6];
-  return d.length === 3 ? d[2] + '/' + d[1] + '/' + d[0] : f;
+  var f = String((S && S.fecha) || ''), d = f.split('-'), h = String((S && S.hora) || '');
+  if (d.length !== 3) return f;
+  return d[2] + '/' + d[1] + '/' + d[0] + (/^\d{2}:\d{2}$/.test(h) ? ', ' + h + ':00' : '');
 }
 var ST2_TIENDA = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 4.8 4.3A1.6 1.6 0 0 1 6.3 3.3h11.4a1.6 1.6 0 0 1 1.5 1l1.6 4.3"/><path d="M3.2 8.6h17.6v1.2a2.6 2.6 0 0 1-4.4 1.9 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.4-1.9z"/><path d="M4.6 12.3V19a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-6.7"/><path d="M9.8 20.8v-4.3a1.4 1.4 0 0 1 1.4-1.4h1.6a1.4 1.4 0 0 1 1.4 1.4v4.3"/></svg>';
 // v3.71 · piezas gráficas de Consultar stock (diseño nuevo)
@@ -3602,7 +3599,7 @@ function stAbrir(escanear) {
   stCargar().then(function (S) {
     var f = stFecha(S.fecha);
     stActPintar(S);
-    document.getElementById('stNt').textContent = 'Stock referencial al ' + f + '. Valida en sistema antes de ofrecer.';
+    document.getElementById('stNt').textContent = 'Stock referencial al ' + stActCorta(S).replace(/\/\d{4}/, '') + '. Valida en sistema antes de ofrecer.';   // v4.86: con la hora del reporte
     if (_st.q) document.getElementById('stQ').value = _st.q;
     stBuscar(_st.q || '');   // v4.19: sin búsqueda se ve el catálogo (más stock primero)
   }, function () {
@@ -5757,7 +5754,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.85';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.86';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
