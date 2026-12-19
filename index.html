@@ -1527,6 +1527,24 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 #mcSheet.tabbed .tb-back{display:flex;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#e2e8f6;color:#111827;align-items:center;justify-content:center;cursor:pointer}
 #mcSheet.tabbed .tb-back:active{transform:scale(.95)}
 #mcSheet.tabbed .cli-top .mc-title{flex:1;min-width:0;margin-left:10px}
+/* v4.82 · Promociones: Promocionales por departamento arriba (mismo estilo que EG gratis), EG gratis abajo; tarjetas más altas */
+#mcSheet #hvChip{display:none!important}
+#mcSheet .pz-duo:has(#cpChip[hidden]){display:none}
+#tbHubSlot{display:flex;flex-direction:column;gap:14px}
+#mcSheet .egh{padding:18px 16px}
+#mcSheet .egh .egh-hd .ios-ico{width:44px;height:44px;border-radius:13px}
+#mcSheet .egh .egh-hd .ios-tx b{font-size:17.5px;line-height:22px}
+#mcSheet .egh .egh-hd .ios-tx{min-width:0}
+#mcSheet .egh .egh-hd .ios-tx small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mcSheet .egh .egh-deps,#mcSheet #egfChip .egh-deps.cinco{gap:8px;margin-top:16px}
+#mcSheet .egh .egh-dep,#mcSheet #egfChip .egh-dep,#mcSheet #egfChip .egh-deps.muchos .egh-dep{flex-direction:column;gap:2px;height:70px;padding:0 3px;border-radius:14px}
+#mcSheet .egh .egh-dep .nm,#mcSheet #egfChip .egh-dep .nm{font-size:13px;letter-spacing:-.25px}
+#mcSheet #egfChip .egh-deps.cinco .egh-dep .nm{font-size:12.5px}
+#mcSheet .egh .egh-dep .n,#mcSheet #egfChip .egh-dep .n{font-size:24px;line-height:28px}
+.ios-badge.rosa{background:#ffe5f1;color:#e0117a}
+.pr-hub .egh-dep{background:#fdf0f6}
+.pr-hub .egh-dep .n{color:#e0117a}
+.pr-hub .egh-dep:active{background:#fbdcea}
   </style>
 </head>
 <body>
@@ -1610,7 +1628,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.81</div>
+  <div style="margin-top:10px">Versión 4.82</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4745,9 +4763,25 @@ function prHub() {
   var ov = mcSheet(h), slot = ov.querySelector('#tbHubSlot'), k = document.getElementById('pzCard');
   if (typeof egfChipUpd === 'function') egfChipUpd();
   if (!slot) return;
-  if (k && !k.hidden) slot.appendChild(k);
-  else slot.innerHTML = '<p class="tb-hub-vacio">No hay promociones vigentes en este momento.</p>';
+  var pr = prHubPromos();
+  if (pr) slot.insertAdjacentHTML('beforeend', pr);      // 1° Promocionales por departamento
+  if (k && !k.hidden) slot.appendChild(k);                // 2° EG gratis por departamento (la tarjeta de siempre)
+  if (!pr && (!k || k.hidden)) slot.innerHTML = '<p class="tb-hub-vacio">No hay promociones vigentes en este momento.</p>';
 }
+// v4.82 · tarjeta "Promocionales" con un botón por departamento (mismo estilo que EG gratis)
+function prHubPromos() {
+  var gs = hvLista(); if (!gs.length) return '';
+  var nP = (document.getElementById('hvChipN') || {}).textContent || '';
+  var deps = gs.map(function (g) {
+    var nm = mcEsc(hvCorto(g.cat)), n = g.items.length;
+    return '<button type="button" class="egh-dep" onclick="prHvIr(\'' + g.cat + '\')" aria-label="Promocionales ' + nm + ': ' + n + '"><span class="nm">' + nm + '</span><span class="n">' + n + '</span></button>';
+  }).join('');
+  return '<div class="egh pr-hub" id="prHubCard"><div class="egh-hd"><span class="ios-ico rosa">' + PR_GIFT.replace('width="18" height="18"', 'width="22" height="22"') + '</span>' +
+    '<span class="ios-tx"><b>Promocionales</b><small>Con EG, por departamento</small></span>' +
+    (nP ? '<span class="ios-badge rosa" aria-label="' + nP + ' promocionales vigentes">' + nP + '</span>' : '') + '</div>' +
+    '<div class="egh-deps" style="--n:' + Math.min(4, gs.length) + '">' + deps + '</div></div>';
+}
+function prHvIr(k) { _prModo = 'prom'; hvAbrir(); setTimeout(function () { hvIr(k); }, 60); }
 // Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
 var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
 function hoyUpd() {
@@ -5547,7 +5581,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.81';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.82';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
