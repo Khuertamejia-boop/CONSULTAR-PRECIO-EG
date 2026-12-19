@@ -1479,7 +1479,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.61.2</div>
+  <div style="margin-top:10px">Versión 4.61.3</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1649,7 +1649,7 @@ function sgCard(precio) {
       '<div class="bi"><span>Bianual</span><b>' + s(b) + '</b><small>Ahorra ' + s(2 * a - b) + '</small></div></div>'
       : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La capacitación cubre equipos hasta S/ 6,000: confirma la prima antes de ofrecerlo.</p>') +
     '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgCodigos()">' + cliSvg('<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M17 6v12M20 6v12"/>', 18, 2) + 'Códigos de caja</button>' +
-    '<button type="button" class="sg-plat" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button></div></div>';   // v4.61.1: sin tabla de precios ni plataforma Insurama
+    '<button type="button" class="sg-plat" onclick="sgAbrir(' + precio + ')">Más información</button></div></div>';   // v4.61.1: sin tabla de precios ni plataforma Insurama
 }
 // Tabla oficial de primas por rango (capacitación Insurama): [desde, hasta, anual, bianual]
 var SG_TABLA = [[0,100,13,18],[101,200,38,53],[201,300,63,88],[301,400,88,123],[401,500,113,158],[501,600,138,193],[601,700,163,228],[701,800,188,263],
@@ -5131,7 +5131,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.61.2';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.61.3';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
