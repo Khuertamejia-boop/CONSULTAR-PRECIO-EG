@@ -1479,7 +1479,7 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.61</div>
+  <div style="margin-top:10px">Versión 4.61.1</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1647,11 +1647,10 @@ function sgCard(precio) {
   return '<div class="sg-card"><div class="sg-hd"><i>' + cliSvg(SG_ICO, 22, 2) + '</i><div><b>Seguro Celular · Daños + Robo</b><small>La Positiva · operado por Insurama</small></div></div>' +
     (ok ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(a) + '</b><small>25% del equipo</small></div>' +
       '<div class="bi"><span>Bianual</span><b>' + s(b) + '</b><small>Ahorra ' + s(2 * a - b) + '</small></div></div>'
-      : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La tabla llega hasta S/ 6,000: cotízalo en la plataforma de Insurama.</p>') +
+      : '<p class="sg-nt"><b>Equipo mayor a S/ 6,000.</b> La capacitación cubre equipos hasta S/ 6,000: confirma la prima antes de ofrecerlo.</p>') +
     '<p class="sg-nt">Solo se contrata al momento de la compra · cliente mayor de 18 años.</p>' +
-    '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button>' +
-    '<a class="sg-plat" href="' + SG.url + '" target="_blank" rel="noopener">Plataforma ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' +
-    '<button type="button" class="sg-codbtn" onclick="sgCodigos()">' + cliSvg('<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M17 6v12M20 6v12"/>', 18, 2) + 'Códigos de caja · 1 año y 2 años</button>' + sgTabla(precio) + '</div>';
+    '<div class="sg-acts"><button type="button" class="sg-ver" onclick="sgCodigos()">' + cliSvg('<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M17 6v12M20 6v12"/>', 18, 2) + 'Códigos de caja</button>' +
+    '<button type="button" class="sg-plat" onclick="sgAbrir(' + precio + ')">Cómo venderlo</button></div></div>';   // v4.61.1: sin tabla de precios ni plataforma Insurama
 }
 // Tabla oficial de primas por rango (capacitación Insurama): [desde, hasta, anual, bianual]
 var SG_TABLA = [[0,100,13,18],[101,200,38,53],[201,300,63,88],[301,400,88,123],[401,500,113,158],[501,600,138,193],[601,700,163,228],[701,800,188,263],
@@ -1710,9 +1709,6 @@ function sgAbrir(precio) {
       qa('¿Quién atiende un robo o un daño?', 'Insurama se encarga de todo, 24/7, 100% online en cliente.insurama.pe.') +
       qa('¿Y si quiero devolverlo?', '15 días de desistimiento. Después se devuelve lo proporcional a los meses no usados.') +
       qa('¿Si cambian mi equipo por garantía?', 'Hay que dar de baja el seguro llamando al 01 705 6337.') + '</div>' +
-    '<h3>En la plataforma</h3><ol class="sg-steps"><li>Ingresa con tu usuario y contraseña</li><li>Clic en “Nueva póliza” → producto “Celular”</li><li>Elige tu tienda y pon el precio del equipo</li>' +
-      '<li>Ingresa los datos del cliente</li><li>Ingresa los datos del equipo (IMEI: *#06#)</li><li>Confirma datos y precio → “Crear póliza”</li></ol>' +
-    '<div class="sg-acts"><a class="sg-ver" href="' + SG.url + '" target="_blank" rel="noopener">Abrir plataforma Insurama ' + cliSvg('<path d="M7 17L17 7M9 7h8v8"/>', 16, 2.2) + '</a></div>' +
     '<h3>Recuerda al cliente</h3><div class="sg-box">' +
       li(ok, 'Le llega un email con el link de su póliza: <b>debe firmarla en tienda</b>.') + li(ok, '<b>Guardar la boleta</b>: la necesita en caso de siniestro (también la recupera en la web de Ripley).') +
       li(ok, 'Siniestros: <b>cliente.insurama.pe</b> con los accesos del email o WhatsApp de bienvenida.') + li(ok, 'En robo: denuncia policial + boleta + bloqueo de IMEI.') + '</div>' +
@@ -5136,7 +5132,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.61';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.61.1';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
