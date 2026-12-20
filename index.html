@@ -1591,6 +1591,11 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 /* v4.94 · Herramientas: títulos de sección (estilo iOS) */
 .tb-sec{margin:2px 6px -6px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#5d6178}
 .tb-sec~.tb-sec{margin-top:10px}
+/* v4.96 · Promociones y Códigos solo en el plan elegido (los demás planes quedan limpios para comparar) */
+.pk:not(.pk-open) .pk-r3{display:none}
+.pk-open .pk-r3{animation:pkBtns .22s ease-out}
+@keyframes pkBtns{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pk-open .pk-r3{animation:none}}
   </style>
 </head>
 <body>
@@ -1674,7 +1679,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.95</div>
+  <div style="margin-top:10px">Versión 4.96</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4358,6 +4363,11 @@ function togglePk(btn) {
   card.classList.toggle('pk-open', abrir);
   card.querySelector('.pk-det').hidden = !abrir;
   btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  // v4.96: Promociones y Códigos solo se ven en el plan elegido; si quedan tapados por las pestañas, sube lo justo
+  if (abrir) requestAnimationFrame(function () {
+    var r = card.getBoundingClientRect(), bajo = window.innerHeight - 112, top = 12;
+    if (r.bottom > bajo) window.scrollBy({ top: Math.min(r.bottom - bajo, r.top - top), behavior: 'smooth' });
+  });
 }
 
 // Detalle modal
@@ -5997,7 +6007,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.95';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.96';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
