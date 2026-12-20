@@ -1601,6 +1601,16 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 .pk-grid .pk-r2 .pk-save-no{padding:0 10px}
 .pk-grid .pk-r2 .pk-save .pk-ok{width:15px;height:15px}
 .pk-grid .pk:not(.pk-open) .pk-tog{padding-bottom:12px}
+/* v4.98 · Despacho: la ventana grande muestra la misma etiqueta, ampliada (≈2.2×) para escanear */
+.vc-full .dp-et.dp-xl{width:min(86vw,360px);padding:18px 18px 14px;border-radius:22px;border-width:1.5px;cursor:default;box-shadow:0 2px 10px rgba(0,0,0,.10)}
+.vc-full .dp-et.dp-xl:active{transform:none}
+.dp-et.dp-xl svg .dg{font-size:8.5px}
+.dp-et.dp-xl .ds{margin-top:9px;font-size:27px;line-height:1.1}
+.dp-et.dp-xl .ln{margin-top:2px;font-size:23.5px}
+.dp-et.dp-xl .ds+.ln{margin-top:11px}
+.dp-et.dp-xl .sku{margin:9px 0 7px;font-size:40px;letter-spacing:1.2px}
+.dp-et.dp-xl .pr{gap:26px;padding:6px 14px 3px;border-width:4px;font-size:46px}
+.dp-et.dp-xl .oc{margin-top:7px;font-size:21px}
   </style>
 </head>
 <body>
@@ -1684,7 +1694,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 4.97</div>
+  <div style="margin-top:10px">Versión 4.98</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1991,7 +2001,7 @@ function vcZoom(i) {
   i = Math.max(0, Math.min(n - 1, i)); _vc.i = i;
   var c = _vc.flat[i], ar = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   f.innerHTML = '<button type="button" class="x" aria-label="Cerrar" onclick="vcZoomX()">' + CLI_ICO.x + '</button>' +
-    '<div class="t">' + mcEsc(c.t) + '</div>' + buildBarcode(c.cod) +
+    (c.h || ('<div class="t">' + mcEsc(c.t) + '</div>' + buildBarcode(c.cod))) +   // v4.98: c.h = contenido propio (etiqueta de despacho)
     (n > 1 ? '<div class="nv"><button type="button" aria-label="Anterior" onclick="vcZoom(' + (i - 1) + ')"' + (i ? '' : ' disabled') + '>' + ar('M15 6l-6 6 6 6') + '</button><span>' + (i + 1) + ' de ' + n + '</span>' +
       '<button type="button" aria-label="Siguiente" onclick="vcZoom(' + (i + 1) + ')"' + (i < n - 1 ? '' : ' disabled') + '>' + ar('M9 6l6 6-6 6') + '</button></div>' : '');
   f.hidden = false;
@@ -5158,14 +5168,16 @@ function dpBarras(code) {   // EAN-13 como en la etiqueta: barras de guarda más
 function dpCard() {
   return '<div class="egh dp-hub" id="dpCard"><div class="egh-hd"><span class="ios-ico verde">' + DP_TRUCK + '</span>' +
     '<span class="ios-tx"><b>Despacho a domicilio</b><small>Costo de envío · toca para ampliar</small></span></div>' +
-    '<div class="dp-ets">' + DP_ETQ.map(function (e, i) {
-      return '<button type="button" class="dp-et" onclick="dpZoom(' + i + ')" aria-label="' + e.nom + ', S/ ' + e.pr + '. Ver código en grande">' + dpBarras(e.code) +
-        '<span class="ds">' + e.ds[0] + '<br>' + e.ds[1] + '</span>' +
-        '<span class="ln"><span>D179 - SERVICIOS</span><span>(TT)</span></span><span class="ln">L001341 - FLETES INTERNET</span>' +
-        '<span class="sku">' + e.sku + '</span><span class="pr"><i>S/</i><b>' + e.pr + '</b></span><span class="oc">' + e.oc + '</span></button>';
-    }).join('') + '</div></div>';
+    '<div class="dp-ets">' + DP_ETQ.map(function (e, i) { return dpEtq(e, i); }).join('') + '</div></div>';
 }
-function dpZoom(i) { _vc.flat = DP_ETQ.map(function (e) { return { t: e.nom + ' · S/\u00a0' + e.pr, cod: e.code }; }); vcZoom(i); }
+function dpEtq(e, i, xl) {   // la etiqueta; xl = versión grande de la ventana (mismo diseño, para escanear en caja)
+  var tag = xl ? 'div' : 'button', at = xl ? ' role="img" aria-label="' + e.nom + ', S/ ' + e.pr + ', código ' + e.code + '"' : ' type="button" onclick="dpZoom(' + i + ')" aria-label="' + e.nom + ', S/ ' + e.pr + '. Ver código en grande"';
+  return '<' + tag + ' class="dp-et' + (xl ? ' dp-xl' : '') + '"' + at + '>' + dpBarras(e.code) +
+    '<span class="ds">' + e.ds[0] + '<br>' + e.ds[1] + '</span>' +
+    '<span class="ln"><span>D179 - SERVICIOS</span><span>(TT)</span></span><span class="ln">L001341 - FLETES INTERNET</span>' +
+    '<span class="sku">' + e.sku + '</span><span class="pr"><i>S/</i><b>' + e.pr + '</b></span><span class="oc">' + e.oc + '</span></' + tag + '>';
+}
+function dpZoom(i) { _vc.flat = DP_ETQ.map(function (e) { return { t: e.nom + ' · S/\u00a0' + e.pr, cod: e.code, h: dpEtq(e, -1, true) }; }); vcZoom(i); }
 // v4.82 · tarjeta "Promocionales" con un botón por departamento (mismo estilo que EG gratis)
 function prHubPromos() {
   var gs = hvLista(); if (!gs.length) return '';
@@ -6012,7 +6024,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '4.97';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '4.98';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
