@@ -1712,7 +1712,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.04</div>
+  <div style="margin-top:10px">Versión 5.05</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5709,12 +5709,23 @@ function egfRender() {
   var est = function (x) { return egbEstado(x, conStock); };
   var cuenta = function (g, u) { return g.length + ' ' + (g.length === 1 ? u[0] : u[1]); };
   var meta = function (a) { return a.filter(Boolean).join(' · '); };
-  // v5.04 · una sola lista de mayor a menor stock (ya no por marca, modelo ni pulgadas): disponibles, luego exhibición, luego el resto
-  var rk = function (x) { var r = conStock && _st.idx && _st.idx[+x.sku]; return r ? [r[5] || 0, r[6] || 0] : [0, 0]; };
-  it.sort(function (a, b) { var ra = rk(a), rb = rk(b); return (rb[0] - ra[0]) || ((rb[1] > 0) - (ra[1] > 0)) || (ord(a.marca) - ord(b.marca)) || a.corto.localeCompare(b.corto); });
-  var hs = hsCat.length < 2 && hsCat[0] && hsCat[0] !== '-' ? 'hasta ' + hsCat[0].slice(8, 10) + '/' + hsCat[0].slice(5, 7) : '';
-  box.innerHTML = it.length ? egbSec(conStock ? 'De mayor a menor stock' : egfTab(_egf.cat), mcEsc(meta([cuenta(it, ['producto', 'productos']), hs])),
-    it.map(function (x) { var e = est(x), h = x.hasta && hsCat.length > 1 ? x.hasta.slice(8, 10) + '/' + x.hasta.slice(5, 7) : ''; return egfFila(h ? Object.assign({}, x, { nota: x.nota ? x.nota + ' · hasta ' + h : 'Hasta ' + h }) : x, e); }).join('')) : '<p class="egf-none">Sin productos.</p>';
+  if (it.some(function (x) { return x.pul; })) {
+    // TV: por pulgadas
+    it.sort(function (a, b) { return (a.pul - b.pul) || (ord(a.marca) - ord(b.marca)) || a.corto.localeCompare(b.corto); });
+    var ps = []; it.forEach(function (x) { if (ps.indexOf(x.pul) < 0) ps.push(x.pul); });
+    box.innerHTML = ps.map(function (pu) { var g = it.filter(function (x) { return x.pul === pu; });
+      return egbSec(pu ? pu + '″' : 'Otros', mcEsc(meta([cuenta(g, ['modelo', 'modelos']), fechaGrupo(g)])), g.map(function (x) { return egfFila(x, est(x)); }).join('')); }).join('');
+  } else {
+    // Celulares: por modelo, con sus colores · Cómputo y otros: por grupo (marca)
+    var tel = _egf.cat === 'telefonia', gs = []; it.forEach(function (x) { var g = x.grupo || x.marca || 'Otros'; if (gs.indexOf(g) < 0) gs.push(g); });
+    box.innerHTML = gs.map(function (g) {
+      var gi = it.filter(function (x) { return (x.grupo || x.marca || 'Otros') === g; }), partes = String(g).split(' · '), pg = tel ? egbPrecioGrupo(gi) : 0;
+      var mt = tel ? meta([gi[0].marca].concat(partes.slice(1), [cuenta(gi, ['color', 'colores']), fechaGrupo(gi)]))
+        : meta([gi[0].marca && gi[0].marca !== g && gi.every(function (y) { return y.marca === gi[0].marca; }) ? gi[0].marca : '', cuenta(gi, ['modelo', 'modelos']), fechaGrupo(gi)]);
+      return egbSec(mcEsc(tel ? partes[0] : g), mcEsc(mt), gi.map(function (x) { return egfFila(x, est(x), tel ? { color: true, pg: pg } : null); }).join(''), pg);
+    }).join('');
+    egbAjusta(box);
+  }
 }
 // promocionales vigentes del departamento (mismo plan de 1 año) debajo de los códigos
 function egfPromosHtml(cat, n0, tipo) {
@@ -6038,7 +6049,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.04';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.05';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
