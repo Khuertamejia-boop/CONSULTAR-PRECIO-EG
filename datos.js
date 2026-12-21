@@ -316,6 +316,8 @@ var EG_GRATIS = [
   { cat: 'computo', sku: '34746471', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ryzen 5 8/512 · RTX 3050', modelo: 'GM R5 (7) 8/512 3050 15 (144) ANV15-41-R0RX', hasta: '2026-12-31' },
   { cat: 'computo', sku: '34746473', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ci5 16GB 1TB · RTX 3050', modelo: 'GM Ci5 (13) 16/1TB 3050 15 (144) ANV15-51-59FX', hasta: '2026-12-31' },
   { cat: 'computo', sku: '34746474', marca: 'Acer', grupo: 'Acer', corto: 'Nitro V 15 · Ci7 16/512 · RTX 3050', modelo: 'GM Ci7 (13) 16/512 3050 W11 15 (144) ANV15-51-735', hasta: '2026-12-31' },
+  // 21/12: nueva EG gratis Reparación 1 año del 21/12 al 31/12
+  { cat: 'computo', sku: '37628033', marca: 'Acer', grupo: 'Acer', corto: 'Aspire Lite 15 · Core Ultra 5 115U 16/512', modelo: 'ULTRA 5 115U/16GB/512GB- AL15-54P-56J6', desde: '2026-12-21', hasta: '2026-12-31' },
   { cat: 'computo', sku: '34746466', marca: 'Acer', grupo: 'Acer', corto: 'Aspire Lite 15 · Ci5 8/512', modelo: 'NB Ci5 (12H) 8/512 W11 15 AL15-71P-53N7', hasta: '2026-12-31' },
   // Línea Blanca · modelos obsoletos y pre obsoletos (stock al 23-24/11: ato = Atocongo, cd = CD Villa El Salvador)
   // v4.30 · Línea Blanca: modelos obsoletos y pre-obsoletos (16 al 20/12) · cdf = se despacha desde CD (si no hay en Atocongo: «Revisar en CD»)
