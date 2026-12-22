@@ -1696,6 +1696,29 @@ html.ic-foco .container{padding-bottom:46vh}
 .sg-acb .sg-gc{margin:2px 0 4px}
 .sg-acb h4{margin:14px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#cf420b}
 @media (prefers-reduced-motion:reduce){.sg-ac summary svg{transition:none}}
+/* v5.25 · pantalla inicial de Calcular: la calculadora de EG es lo principal; el seguro se asoma y hay que deslizar para verlo completo */
+html.eg-ini #viewFisica>.card:first-child{margin-top:var(--egt)}
+html.eg-ini .cat-card .egh-hd .ios-tx b{font-size:calc(16px + 1.5px*var(--egf))}
+html.eg-ini #chipsRow{gap:calc(7px + 3px*var(--egf));margin-top:calc(12px + 4px*var(--egf))}
+html.eg-ini #chipsRow .chip{height:calc(40px + 14px*var(--egf));border-radius:calc(11px + 3px*var(--egf))}
+html.eg-ini .cat-card .field-price{margin-top:calc(12px + 4px*var(--egf))}
+html.eg-ini #precio{height:calc(54px + 12px*var(--egf));font-size:calc(20px + 4px*var(--egf))}
+html.eg-ini .hoy-b{height:calc(52px + 6px*var(--egf))}
+html.eg-ini #icCard{margin-top:calc(14px + var(--egb))}
+@media (min-width:401px){html.eg-ini #chipsRow .chip{font-size:calc(13px + 1px*var(--egf))}}
+html.eg-anim #viewFisica>.card:first-child,html.eg-anim #icCard{transition:margin-top .32s cubic-bezier(.3,.8,.3,1)}
+html.eg-anim #chipsRow,html.eg-anim .cat-card .field-price{transition:margin-top .32s cubic-bezier(.3,.8,.3,1),gap .32s cubic-bezier(.3,.8,.3,1)}
+html.eg-anim #chipsRow .chip{transition:background .25s,color .25s,transform .25s,height .32s cubic-bezier(.3,.8,.3,1)}
+html.eg-anim #precio{transition:border-color .13s,height .32s cubic-bezier(.3,.8,.3,1)}
+#icCard{position:relative}
+.ic-cue{display:none;position:absolute;left:0;right:0;top:-38px;height:32px;align-items:center;justify-content:center;gap:5px;border:0;background:none;color:#5d6178;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .25s}
+html.eg-ini.eg-cue .ic-cue{display:flex}
+.ic-cue svg{color:#cf420b;animation:icFlecha 1.3s ease-in-out 1s 5}
+html.eg-baja .ic-cue{opacity:0;pointer-events:none}
+#icCard.asoma{animation:icAsoma .95s cubic-bezier(.3,.7,.3,1) 1.5s 2}
+@keyframes icFlecha{0%,100%{transform:none}50%{transform:translateY(4px)}}
+@keyframes icAsoma{0%,100%{transform:none}40%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.ic-cue svg,#icCard.asoma{animation:none}html.eg-anim #viewFisica>.card:first-child,html.eg-anim #icCard,html.eg-anim #chipsRow,html.eg-anim .cat-card .field-price,html.eg-anim #chipsRow .chip,html.eg-anim #precio{transition:none}}
   </style>
 </head>
 <body>
@@ -1780,7 +1803,7 @@ html.ic-foco .container{padding-bottom:46vh}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.24</div>
+  <div style="margin-top:10px">Versión 5.25</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5416,11 +5439,11 @@ var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="non
 function hoyUpd() {
   var r = document.getElementById('hoyRow'); if (!r) return;
   var k = catActual, nE = k ? egfItems().filter(function (x) { return x.cat === k; }).length : 0;
-  if (!nE) { r.hidden = true; r.innerHTML = ''; return; }
+  if (!nE) { r.hidden = true; r.innerHTML = ''; egIni(); return; }
   var g = hvLista().filter(function (x) { return x.cat === k; })[0], nP = g ? g.items.length : 0, dep = mcEsc(hvCorto(k));
   r.innerHTML = '<button type="button" class="hoy-b e" onclick="hoyIr(\'egf\')"><i>' + TB_ESC.replace('<svg ', '<svg width="20" height="20" ') + '</i><span><b>EG gratis</b><small><em>' + nE + '</em> en ' + dep + '</small></span>' + HOY_CV + '</button>' +
     (nP ? '<button type="button" class="hoy-b p" onclick="hoyIr(\'prom\')"><i>' + PR_GIFT.replace('width="18" height="18"', 'width="20" height="20"') + '</i><span><b>Promociones</b><small><em>' + nP + '</em> en ' + dep + '</small></span>' + HOY_CV + '</button>' : '');
-  r.hidden = false;
+  r.hidden = false; egIni();
 }
 function hoyIr(m) {
   var k = catActual;
@@ -6016,7 +6039,7 @@ function switchMode(m){
   if (m === 'virtual') buildCupones();
   document.body.setAttribute('data-mode', m); // v3.37.2: en Web no se muestra el botón de promocionales
   safeSet('eg_mode', m);
-  updMini();
+  updMini(); egIni();
 }
 // ═══ v5.12 · Calculadora de seguro Insurama, debajo de la de Extra Garantía ═══
 // Prima = tasa por el valor del equipo (25% 1 año, 35% 2 años), en vivo mientras se escribe. Con los planes de EG en pantalla se oculta.
@@ -6055,15 +6078,53 @@ function icFoco(on) {   // con el teclado abierto, sube la tarjeta lo justo para
     if (r.bottom + 8 > alto) window.scrollBy({ top: Math.min(r.bottom + 8 - alto, r.top - 64), behavior: 'smooth' });
   }, 380);
 }
-function icVis() { var c = document.getElementById('icCard'), r = document.getElementById('resultados'); if (c && r) c.hidden = !!r.querySelector('.pk-wrap'); }
+function icVis() {
+  var c = document.getElementById('icCard'), r = document.getElementById('resultados'); if (!c || !r) return;
+  c.hidden = !!r.querySelector('.pk-wrap'); egIni();
+}
+// v5.25 · sin precio puesto, la calculadora de EG ocupa la pantalla y del seguro solo se asoma el encabezado, por encima de la barra.
+// Al escribir el precio (o con los planes en pantalla) todo sube y vuelve a su tamaño normal.
+var IC_ASOMA = 86, _egAsomo = false;   // px del seguro que quedan a la vista
+function egIni() {
+  var H = document.documentElement, c = document.getElementById('icCard'), vf = document.getElementById('viewFisica'), tb = document.getElementById('tabBar'), pr = document.getElementById('precio');
+  if (!c || !tb || !pr) return;
+  if (c.hidden || document.activeElement === pr) { H.classList.remove('eg-ini'); return; }
+  if (vf.style.display === 'none' || !tb.offsetHeight) return;
+  var ya = H.classList.contains('eg-ini'), an = H.classList.contains('eg-anim'), V = function (k, v) { H.style.setProperty(k, v); };
+  var top = function () { return c.getBoundingClientRect().top + window.pageYOffset; }, meta = tb.getBoundingClientRect().top - IC_ASOMA;
+  H.classList.remove('eg-ini', 'eg-anim'); c.classList.remove('asoma');   // medida natural, sin animar
+  var libre = meta - top() - (document.getElementById('hoyRow').hidden ? 62 : 0);   // la fila EG gratis | Promociones cuenta aunque la categoría no la tenga: así nada salta al cambiar de categoría
+  if (libre < 12) return;
+  var crece = Math.min(74, libre * 0.6), arriba = Math.round((libre - crece) * 0.4), abajo = Math.round(libre - crece - arriba);
+  V('--egf', (crece / 74).toFixed(3)); V('--egt', arriba + 'px'); V('--egb', abajo + 'px');
+  H.classList.toggle('eg-cue', abajo >= 32); H.classList.add('eg-ini');
+  V('--egb', Math.round(abajo + meta - top()) + 'px');   // el borde del seguro queda siempre a la misma altura
+  if (an && !ya) { H.classList.remove('eg-ini'); void c.offsetHeight; H.classList.add('eg-anim', 'eg-ini'); }
+  else { void c.offsetHeight; requestAnimationFrame(function () { H.classList.add('eg-anim'); }); }
+  if (!_egAsomo) { _egAsomo = true; c.classList.add('asoma'); c.addEventListener('animationend', function f(e) { if (e.target === c) { c.classList.remove('asoma'); c.removeEventListener('animationend', f); } }); }
+}
+function icVer() {   // baja hasta ver completo el seguro
+  var c = document.getElementById('icCard').getBoundingClientRect(), t = document.getElementById('tabBar').getBoundingClientRect().top;
+  window.scrollBy({ top: Math.min(c.bottom + 14 - t, c.top - 64), behavior: 'smooth' });
+}
 (function () {
   var c = document.getElementById('icCard'), r = document.getElementById('resultados'); if (!c || !r) return;
-  c.innerHTML = '<div class="sg-hd">' + SG_LOGO + '<span class="sg-ln" aria-hidden="true"></span><div><b>Seguro Celular</b><small>Daños + Robo</small></div>' +
+  c.innerHTML = '<button type="button" class="ic-cue" onclick="icVer()"><span>Desliza y cotiza el seguro</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>' +
+    '<div class="sg-hd">' + SG_LOGO + '<span class="sg-ln" aria-hidden="true"></span><div><b>Seguro Celular</b><small>Daños + Robo</small></div>' +
     '<button type="button" class="ic-inf" onclick="sgAbrir(_ic)">Más info</button></div>' +
     '<label class="ic-in"><span aria-hidden="true">S/</span><input id="icPrecio" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Precio del celular" aria-label="Precio del celular para el seguro Insurama" oninput="icInput(this)" onfocus="icFoco(true)" onblur="icFoco(false)" onkeydown="if(event.key===\'Enter\')this.blur()">' +
     '<button type="button" class="ean-x" id="icX" aria-label="Borrar precio" onclick="icBorrar()" hidden>' + CLI_ICO.x + '</button></label><div id="icRes">' + icRes() + '</div>';
   if (window.MutationObserver) new MutationObserver(icVis).observe(r, { childList: true });
   icVis();
+  var pr = document.getElementById('precio'), ancho = window.innerWidth, tm;
+  pr.addEventListener('focus', function () { clearTimeout(tm); egIni(); });
+  pr.addEventListener('blur', function () { clearTimeout(tm); tm = setTimeout(egIni, 340); });   // espera a que termine el toque: si no, el botón se movería bajo el dedo
+  var rev = function () {   // el teclado y la barra de Safari también cambian el alto: ahí solo se recalcula sin un campo activo y sin haber deslizado
+    var a = document.activeElement; if (window.innerWidth === ancho && (window.pageYOffset > 4 || (a && a.tagName === 'INPUT'))) return;
+    ancho = window.innerWidth; egIni();
+  };
+  window.addEventListener('resize', rev); window.addEventListener('load', rev); window.addEventListener('pageshow', rev);
+  window.addEventListener('scroll', function () { document.documentElement.classList.toggle('eg-baja', window.pageYOffset > 24); }, { passive: true });
 })();
 // Storage
 const FAV_KEY = 'eg_fav_cat';
@@ -6260,7 +6321,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.24';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.25';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
