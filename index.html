@@ -1654,6 +1654,48 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 .ic-p .sg-ver:active{background:#ab3506;transform:scale(.98)}
 .ic-nt{margin:8px 2px 0;font-size:12.5px;line-height:1.35;color:#5d6178}
 html.ic-foco .container{padding-bottom:46vh}
+/* v5.23 · Más información de Insurama: arriba lo que se le muestra al cliente; abajo, en desplegables, lo del asesor */
+.sg-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 16px 16px;border-radius:20px;background:linear-gradient(160deg,#ffe3d5 0%,#fff6f1 62%,#fff 100%);box-shadow:inset 0 0 0 1px #f9d3c2}
+.sg-hero>div{min-width:0}
+.sg-body .sg-hero .sg-logo{width:112px;margin-bottom:10px}
+.sg-body .sg-hero .sg-h1{font-size:clamp(25px,7.6vw,31px);line-height:1.08;text-wrap:balance}
+.sg-hero .sg-h1 em{display:block;font-style:normal;color:#cf420b}
+.sg-hero p{margin:8px 0 0;font-size:15.5px;line-height:1.3;color:#1a1a2e}
+.sg-hero p b{font-weight:800;color:#cf420b;white-space:nowrap}
+.sg-hero small{display:block;text-wrap:balance;margin-top:3px;font-size:12.5px;line-height:1.35;color:#5d6178}
+.sg-dib{flex:none;width:82px;height:auto;margin-right:2px}
+.sg-ts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sg-t{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:13px 13px 14px;border-radius:16px;background:#cf420b;color:#fff}
+.sg-t svg{flex:none;margin:0 0 9px -4px}
+.sg-t b{font-size:clamp(15px,4.1vw,16.5px);font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.sg-t span{margin-top:4px;font-size:13px;line-height:1.35;color:#fff}
+.sg-t.w{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;background:#17171b}
+.sg-t.w svg{grid-row:1/3;margin-bottom:0}
+.sg-t.w b{align-self:end}.sg-t.w span{align-self:start;margin-top:2px}
+.sg-dos{padding:4px 14px;border-radius:16px;background:#fff}
+.sg-dos>div{display:flex;align-items:center;gap:10px;padding:11px 0;font-size:14.5px;line-height:1.35;color:#1a1a2e}
+.sg-dos>div+div{border-top:.5px solid #d8d8dc}
+.sg-dos svg{flex:none}.sg-dos .ok{color:#1e7b34}.sg-dos .no{color:#c4161c}
+.sg-resp{margin:0;font-size:12.5px;line-height:1.4;text-align:center;color:#5d6178}
+.sg-resp span{display:block}
+.sg-resp b{font-weight:700;color:#1a1a2e}
+.sg-body .sg-pr>div:not(.bi){background:#fff}
+.sg-acs{border-radius:16px;background:#fff;overflow:hidden}
+.sg-ac+.sg-ac{border-top:1px solid #ececf2}
+.sg-ac summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:9px 14px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sg-ac summary::-webkit-details-marker{display:none}
+.sg-ac summary:active{background:#fff6f1}
+.sg-ac summary:focus-visible{outline:2px solid #cf420b;outline-offset:-2px}
+.sg-ac summary b{display:block;font-size:15.5px;font-weight:700;color:#1a1a2e}
+.sg-ac summary small{display:block;margin-top:1px;font-size:12.5px;line-height:1.3;color:#5d6178}
+.sg-ac summary svg{flex:none;color:#cf420b;transition:transform .2s}
+.sg-ac[open] summary svg{transform:rotate(180deg)}
+.sg-acb{padding:0 14px 12px}
+.sg-acb .sg-box{padding:0;border-radius:0}
+.sg-acb .sg-box+.sg-box{border-top:.5px solid #d8d8dc}
+.sg-acb .sg-gc{margin:2px 0 4px}
+.sg-acb h4{margin:14px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#cf420b}
+@media (prefers-reduced-motion:reduce){.sg-ac summary svg{transition:none}}
   </style>
 </head>
 <body>
@@ -1738,7 +1780,7 @@ html.ic-foco .container{padding-bottom:46vh}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.22</div>
+  <div style="margin-top:10px">Versión 5.23</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -1944,23 +1986,35 @@ function sgTabla(precio) {
       return '<tr' + (on ? ' class="on"' : '') + '><td>S/ ' + n(r[0]) + ' – ' + n(r[1]) + '</td><td>S/ ' + n(r[2]) + '</td><td>S/ ' + n(r[3]) + '</td></tr>'; }).join('') +
     '</tbody></table><p class="sg-tbn">Primas de ejemplo calculadas sobre el valor medio de cada rango. La prima final es la tasa por el valor del equipo (la que sale arriba).</p></div>';
 }
+function sgTel(d) {   // v5.23: silueta de celular con el dibujo de cada cobertura
+  return '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.8"/><path d="M10.7 18.8h2.6"/>' + d + '</svg>';
+}
 function sgAbrir(precio) {
   var ok = '<svg class="ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var no = '<svg class="no" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var li = function (ic, t) { return '<div class="sg-li">' + ic + '<span>' + t + '</span></div>'; };
   var qa = function (q, r, tag) { return '<div class="sg-q">' + (tag ? '<em>' + tag + '</em>' : '') + '<b>' + q + '</b>' + (r || '') + '</div>'; };
+  var tl = function (ic, t, d, w) { return '<div class="sg-t' + (w ? ' w' : '') + '">' + sgTel(ic) + '<b>' + t + '</b><span>' + d + '</span></div>'; };
+  var ac = function (t, d, c) { return '<details class="sg-ac"><summary><span><b>' + t + '</b><small>' + d + '</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><div class="sg-acb">' + c + '</div></details>'; };
   var h = mcTop('') + '<div class="cli-body egf-body sg-body">' +
-    SG_LOGO + '<h2 class="sg-h1">Seguro Celular</h2><p class="sg-sub">Daños + Robo · La Positiva · operado por Insurama</p>' +
+    '<div class="sg-hero"><div>' + SG_LOGO + '<h2 class="sg-h1">Tu celular <em>protegido</em></h2><p>Cobertura de <b>12 o 24 meses</b></p><small>Según la vigencia que elijas: anual o bianual</small></div>' +
+      '<svg class="sg-dib" viewBox="0 0 84 112" fill="none" aria-hidden="true"><rect x="10" y="4" width="54" height="104" rx="11" fill="#17171b"/><rect x="14.5" y="8.5" width="45" height="95" rx="7" fill="#fff"/><rect x="29" y="12" width="16" height="4.5" rx="2.25" fill="#17171b"/><path d="M54 42l24 9v19c0 14.5-10 25.5-24 30.5-14-5-24-16-24-30.5V51z" fill="#e85d2b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M43.5 70.5l7.5 7.5 14-15" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+    '<div class="sg-ts">' +
+      tl('<path d="M10.8 7.2l2.7 2.8-2.7 2.8"/><path d="M20.4 4.3l1.5-1.7M21 7.3h1.9"/>', 'Daño accidental', 'Caídas, golpes y daños físicos') +
+      tl('<path d="M13.6 5.8l-3.3 3.3 3.6 2.3-3.2 3.9"/>', 'Pantalla rota', 'Pantalla rota o dañada por impacto') +
+      tl('<path d="M12 6.6c1.9 2.2 2.8 3.6 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1.4.9-2.8 2.8-5z"/>', 'Daño por líquidos', 'Inmersión o contacto con líquidos') +
+      tl('<rect x="9.2" y="9.8" width="5.6" height="4.8" rx="1"/><path d="M10.4 9.8V8.5a1.6 1.6 0 0 1 3.2 0v1.3"/>', 'Robo y hurto', 'Robo con violencia y hurto') +
+      tl('<path d="M12 6v8.8M12 9l-3.3 2.5M12 9l3.3 2.5M12 14l-1.5 1.2M12 14l1.5 1.2"/>', 'Cobertura internacional', 'Hasta 90 días desde el inicio de tu viaje', 1) + '</div>' +
+    '<div class="sg-dos"><div>' + ok + '<span>Cubre <b>1 siniestro</b> durante la vigencia</span></div><div>' + no + '<span>No cubre <b>pérdida u olvido</b></span></div></div>' +
     (precio && precio <= SG.max ? '<div class="sg-pr"><div><span>Anual</span><b>' + s(sgPrima(precio, SG.anual)) + '</b><small>25% del equipo</small></div><div class="bi"><span>Bianual</span><b>' + s(sgPrima(precio, SG.bianual)) + '</b><small>Ahorra ' + s(precio * (2 * SG.anual - SG.bianual)) + '</small></div></div>' : '') +
-    '<h3>Códigos para caja</h3><div class="sg-box sg-cods">' + sgCodHtml() + '</div>' +
-    '<h3>Qué cubre</h3><div class="sg-box">' +
-      li(ok, '<b>Robo con violencia y hurto</b>') + li(ok, '<b>Pantalla rota</b>') + li(ok, '<b>Daño por líquidos</b>') + li(ok, '<b>Daño accidental</b>') +
-      li(ok, '<b>Cobertura internacional 90 días</b> desde el inicio del viaje') + '</div>' +
-    '<div class="sg-gc"><b>75%</b><span>Reparación total. En robo o daño irreparable (más del 70% del equipo): <b style="font-size:inherit">Gift Card del 75%</b> del valor pagado, para Telefonía Ripley.</span></div>' +
-    '<h3>No cubre</h3><div class="sg-box">' +
+    '<p class="sg-resp"><span>Cobertura otorgada por <b>La Positiva Seguros</b></span> <span>Operado por <b>Insurama</b></span></p>' +
+    '<h3>Para el asesor</h3><div class="sg-acs">' +
+    ac('Códigos para caja', '1 año y 2 años', '<div class="sg-box sg-cods">' + sgCodHtml() + '</div>') +
+    ac('Condiciones', 'Gift Card del 75% y qué no cubre', '<div class="sg-gc"><b>75%</b><span>Reparación total. En robo o daño irreparable (más del 70% del equipo): <b style="font-size:inherit">Gift Card del 75%</b> del valor pagado, para Telefonía Ripley.</span></div>' +
+      '<h4>No cubre</h4>' + '<div class="sg-box">' +
       li(no, '<b>Pérdida u olvido</b>') + li(no, '<b>Fallas de fábrica</b> (las cubre la garantía del fabricante)') + li(no, '<b>Accesorios</b>: audífonos, cargadores, etc.') +
-      li(no, '<b>Daños estéticos</b> que no afectan el funcionamiento') + li(no, '<b>Daño intencional</b>') + '</div>' +
-    '<h3>Cómo venderlo</h3><div class="sg-box">' +
+      li(no, '<b>Daños estéticos</b> que no afectan el funcionamiento') + li(no, '<b>Daño intencional</b>') + '</div>') +
+    ac('Cómo venderlo', 'Qué decirle a cada cliente y frases de cierre', '<div class="sg-box">' +
       qa('“¿Su celular anterior lo tenía protegido?”', '<span>Si dice <b>sí</b>: “¡Perfecto, entonces ya sabe el valor que tiene. Lo activamos.”<br>Si dice <b>no</b>: “¿Le hubiera ayudado tenerlo?” y empiezas la venta.</span>', 'Pregunta de apertura') + '</div>' +
     '<div class="sg-box">' +
       qa('Le robaron o dañó uno antes', '“Entonces sabes lo que es reparar o comprar uno nuevo. Hoy lo protegemos desde el inicio.”') +
@@ -1969,20 +2023,20 @@ function sgAbrir(precio) {
       qa('Indeciso', '“Solo se puede contratar ahora. Después el equipo ya no puede asegurarse. ¿Lo activamos?”') +
       qa('Ilusionado con su equipo', '“El celular que acabas de elegir merece esta protección: atención 24 h y cualquier siniestro lo reportas 100% online.”') +
       qa('Padre o madre', '“Para que no sea tu problema si a tu hijo se le cae el celular.”') + '</div>' +
-    '<h3>Frases de cierre</h3><div class="sg-box">' +
+      '<h4>Frases de cierre</h4>' + '<div class="sg-box">' +
       ['Lo activamos ahora para que salga protegido.', '¿Lo dejamos activo con el equipo nuevo? Así sale hoy con todo.', 'Es el complemento ideal para el equipo que eligió.',
        'Salga tranquilo hoy, eso no tiene precio.', 'Es la decisión que toma la mayoría de nuestros clientes.', 'Este es un beneficio exclusivo por comprar en Ripley.']
-        .map(function (t) { return '<div class="sg-q">“' + t + '”</div>'; }).join('') + '</div>' +
-    '<h3>Preguntas frecuentes</h3><div class="sg-box">' +
+        .map(function (t) { return '<div class="sg-q">“' + t + '”</div>'; }).join('') + '</div>') +
+    ac('Preguntas frecuentes', 'Siniestros, devolución y cambio por garantía', '<div class="sg-box">' +
       qa('¿Puedo asegurarlo después de salir de la tienda?', 'No. Solo se contrata al momento de la compra del equipo.') +
       qa('¿Cuántos siniestros puedo declarar?', 'Uno durante la vigencia. Una vez gestionado, la cobertura termina.') +
       qa('¿Cubre si me lo roban fuera del Perú?', 'Sí, desde el inicio del viaje y hasta 90 días.') +
       qa('¿Quién atiende un robo o un daño?', 'Insurama se encarga de todo, 24/7, 100% online en cliente.insurama.pe.') +
       qa('¿Y si quiero devolverlo?', '15 días de desistimiento. Después se devuelve lo proporcional a los meses no usados.') +
-      qa('¿Si cambian mi equipo por garantía?', 'Hay que dar de baja el seguro llamando al 01 705 6337.') + '</div>' +
-    '<h3>Recuerda al cliente</h3><div class="sg-box">' +
+      qa('¿Si cambian mi equipo por garantía?', 'Hay que dar de baja el seguro llamando al 01 705 6337.') + '</div>') +
+    ac('Recuerda al cliente', 'Póliza, boleta y qué hacer en un robo', '<div class="sg-box">' +
       li(ok, 'Le llega un email con el link de su póliza: <b>debe firmarla en tienda</b>.') + li(ok, '<b>Guardar la boleta</b>: la necesita en caso de siniestro (también la recupera en la web de Ripley).') +
-      li(ok, 'Siniestros: <b>cliente.insurama.pe</b> con los accesos del email o WhatsApp de bienvenida.') + li(ok, 'En robo: denuncia policial + boleta + bloqueo de IMEI.') + '</div>' +
+      li(ok, 'Siniestros: <b>cliente.insurama.pe</b> con los accesos del email o WhatsApp de bienvenida.') + li(ok, 'En robo: denuncia policial + boleta + bloqueo de IMEI.') + '</div>') + '</div>' +
     REF_NOTE + '</div>';
   mcSheet(h);
 }
@@ -6219,7 +6273,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.22';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.23';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
