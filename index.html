@@ -1574,8 +1574,7 @@ body:has(.modal-backdrop.open) #tabBar{display:none}
 html.calc-abajo .container{display:flex;flex-direction:column;min-height:calc(100vh - 1.25rem - 98px - env(safe-area-inset-bottom));min-height:calc(100dvh - 1.25rem - 98px - env(safe-area-inset-bottom))}
 html.calc-abajo #viewFisica{margin-top:auto;margin-bottom:auto}   /* v4.91: centrada en el espacio libre, no pegada abajo */
 html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-bottom))}   /* el pie queda debajo, no asoma tras las pestañas */
-/* v4.92 · Generar EAN con sku */
-#mcSheet .egh.ean-hub .egh-hd .ios-tx b{font-size:16.5px;letter-spacing:-.3px}   /* v4.93: el título largo entra en una línea */
+/* v4.92 · Generar código de barras */
 .ean-in{display:flex;align-items:center;gap:6px;margin-top:12px;height:50px;padding:0 6px 0 14px;border:1.5px solid #d9dceb;border-radius:14px;background:#fff}
 .ean-in:focus-within{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 .ean-in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:20px;font-weight:700;letter-spacing:1.5px;color:#0f1530}
@@ -1584,6 +1583,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 .ean-x[hidden]{display:none}
 .ean-x svg{width:16px;height:16px}
 .ean-msg{margin:10px 2px 0;font-size:13px;line-height:1.35;color:#5d6178}
+.ean-msg.err{color:#b42318;font-weight:600}
 .ean-prod{display:flex;flex-direction:column;gap:2px;margin:12px 2px 0}
 .ean-prod .mk{font-size:12px;font-weight:800;letter-spacing:.3px;color:#1d4ed8;text-transform:uppercase}
 .ean-prod b{font-size:16px;font-weight:800;line-height:1.25;color:#0f1530}
@@ -1722,7 +1722,7 @@ html.calc-abajo .version-footer{margin-top:calc(98px + env(safe-area-inset-botto
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.09</div>
+  <div style="margin-top:10px">Versión 5.10</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -5123,34 +5123,36 @@ function prHub() {
   if (k && !k.hidden) slot.appendChild(k);                // EG gratis por departamento (la tarjeta de siempre)
   if (!pr && (!k || k.hidden)) slot.insertAdjacentHTML('beforeend', '<p class="tb-hub-vacio">No hay promociones vigentes en este momento.</p>');
   slot.insertAdjacentHTML('beforeend', '<h3 class="tb-sec">Para caja</h3>');
-  slot.insertAdjacentHTML('beforeend', eanCard());        // v4.92: Generar código de barra con sku
+  slot.insertAdjacentHTML('beforeend', eanCard());        // v4.92: Generar código de barras
   slot.insertAdjacentHTML('beforeend', dpCard());         // v4.87: Despacho a domicilio (siempre visible)
 }
-// ═══ v4.92 · Generar EAN con sku: prefijo del departamento + SKU + dígito verificador ═══
+// ═══ v4.92 · Generar código de barras (v5.10: con SKU o con los 13 dígitos) ═══
+// SKU: prefijo del departamento + SKU + dígito verificador. 13 dígitos: se revisa el verificador y se dibuja tal cual.
 // Si el SKU está en el stock de Electro se toma su departamento (y se muestra el producto); si no, se elige el departamento.
 var EAN_ICO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M7.5 5v14M10.5 5v10M13.5 5v14M17 5v10M20 5v14"/><path d="M10 19h1M16.5 19h1"/></svg>';
 var _ean = { sku: '', dep: '', code: '', nom: '' };
 function eanCard() {
   return '<div class="egh ean-hub" id="eanCard"><div class="egh-hd"><span class="ios-ico indigo">' + EAN_ICO + '</span>' +
-    '<span class="ios-tx"><b>Generar código de barra con sku</b><small>Código completo de 13 dígitos para caja</small></span></div>' +
-    '<label class="ean-in"><input id="eanSku" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" enterkeyhint="done" placeholder="Escribe el SKU" aria-label="SKU del producto" value="' + mcEsc(_ean.sku) + '" oninput="eanGen(this.value)" onkeydown="if(event.key===\'Enter\')this.blur()">' +
-    '<button type="button" class="ean-x" aria-label="Borrar SKU" onclick="eanBorrar()"' + (_ean.sku ? '' : ' hidden') + '>' + CLI_ICO.x + '</button></label>' +
+    '<span class="ios-tx"><b>Generar código de barras</b><small>Con el SKU o el código de 13 dígitos</small></span></div>' +
+    '<label class="ean-in"><input id="eanSku" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="SKU o código de 13 dígitos" aria-label="SKU o código de 13 dígitos" value="' + mcEsc(_ean.sku) + '" oninput="eanGen(this.value)" onkeydown="if(event.key===\'Enter\')this.blur()">' +
+    '<button type="button" class="ean-x" aria-label="Borrar" onclick="eanBorrar()"' + (_ean.sku ? '' : ' hidden') + '>' + CLI_ICO.x + '</button></label>' +
     '<div id="eanRes">' + eanRes() + '</div></div>';
 }
 function eanRes() {
   var d = _ean.sku; _ean.code = '';
-  if (d.length < 7) return d ? '<p class="ean-msg">Sigue escribiendo… (el SKU tiene 8 dígitos)</p>' : '';
+  if (d.length < 7) return d ? '<p class="ean-msg">Sigue escribiendo… (SKU: 8 dígitos, código completo: 13)</p>' : '';
+  if (d.length > 8 && d.length < 13) return '<p class="ean-msg">' + (d.length === 12 ? 'Falta 1 dígito' : 'Faltan ' + (13 - d.length) + ' dígitos') + ' para completar los 13.</p>';
   if (!_st.idx) { stCargar().then(eanPintar, function () {}); return '<p class="ean-msg">Buscando en el stock…</p>'; }
-  var x = _st.idx[+d];
-  if (!x && d.length === 7) return '<p class="ean-msg">Sigue escribiendo… (el SKU tiene 8 dígitos)</p>';
+  var full = d.length === 13, x = full ? (d.slice(0, 2) === '20' ? _st.idx[+d.slice(4, 12)] : null) : _st.idx[+d];
+  if (!x && d.length === 7) return '<p class="ean-msg">Sigue escribiendo… (SKU: 8 dígitos, código completo: 13)</p>';
   var pref = x ? (/HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019') : (_ean.dep ? MC_PREF[_ean.dep] : ''), h = '';
   if (x) h = '<div class="ean-prod"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><b>' + mcEsc(stNomCorto(x)) + '</b></div>';
-  else h = '<p class="ean-msg">Este SKU no está en el stock de Electro. Elige su departamento:</p><div class="ean-deps">' +
+  else if (!full) h = '<p class="ean-msg">Este SKU no está en el stock de Electro. Elige su departamento o completa los 13 dígitos:</p><div class="ean-deps">' +
     MC_ORDER.map(function (k) { return '<button type="button" class="ean-dep' + (k === _ean.dep ? ' on' : '') + '" onclick="eanDep(\'' + k + '\')">' + mcEsc(hvCorto(k)) + '</button>'; }).join('') + '</div>';
-  if (!pref) return h;
-  var r = mcResolve(('00000000' + d).slice(-8), pref);
-  if (!r.ok) return h + '<p class="ean-msg">' + mcEsc(r.msg) + '</p>';
-  _ean.code = r.code; _ean.nom = x ? x[1] : 'SKU ' + d + ' · ' + hvCorto(_ean.dep);
+  if (!full && !pref) return h;
+  var r = full ? mcResolve(d) : mcResolve(('00000000' + d).slice(-8), pref);
+  if (!r.ok) return h + '<p class="ean-msg err">' + mcEsc(r.msg) + '</p>';
+  _ean.code = r.code; _ean.nom = x ? x[1] : full ? 'Código de barras' : 'SKU ' + d + ' · ' + hvCorto(_ean.dep);
   return h + '<div class="sa-bc ean-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="eanZoom()">' + buildBarcode(r.code) + '</button><div class="f">' +
     '<span class="bc-copy sm" role="button" tabindex="0" aria-label="Copiar código ' + r.code + '" onclick="bcCopy(event, \'' + r.code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar código">Copiar código</span></span>' +
     (x ? '<button type="button" class="ean-ver" onclick="eanFicha(' + x[0] + ')">Ver ficha</button>' : '') + '</div></div>';
@@ -5160,7 +5162,7 @@ function eanPintar() {
   var xb = document.querySelector('#eanCard .ean-x'); if (xb) xb.hidden = !_ean.sku;
 }
 function eanGen(v) {
-  var d = String(v || '').replace(/\D/g, '').slice(0, 8), i = document.getElementById('eanSku');
+  var d = String(v || '').replace(/\D/g, '').slice(0, 13), i = document.getElementById('eanSku');
   if (i && i.value !== d) i.value = d;
   if (d !== _ean.sku) _ean.dep = '';
   _ean.sku = d; eanPintar();
@@ -6060,7 +6062,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.09';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.10';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
