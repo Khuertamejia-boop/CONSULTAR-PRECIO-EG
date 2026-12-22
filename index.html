@@ -1780,7 +1780,7 @@ html.ic-foco .container{padding-bottom:46vh}
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.23</div>
+  <div style="margin-top:10px">Versión 5.24</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2014,19 +2014,6 @@ function sgAbrir(precio) {
       '<h4>No cubre</h4>' + '<div class="sg-box">' +
       li(no, '<b>Pérdida u olvido</b>') + li(no, '<b>Fallas de fábrica</b> (las cubre la garantía del fabricante)') + li(no, '<b>Accesorios</b>: audífonos, cargadores, etc.') +
       li(no, '<b>Daños estéticos</b> que no afectan el funcionamiento') + li(no, '<b>Daño intencional</b>') + '</div>') +
-    ac('Cómo venderlo', 'Qué decirle a cada cliente y frases de cierre', '<div class="sg-box">' +
-      qa('“¿Su celular anterior lo tenía protegido?”', '<span>Si dice <b>sí</b>: “¡Perfecto, entonces ya sabe el valor que tiene. Lo activamos.”<br>Si dice <b>no</b>: “¿Le hubiera ayudado tenerlo?” y empiezas la venta.</span>', 'Pregunta de apertura') + '</div>' +
-    '<div class="sg-box">' +
-      qa('Le robaron o dañó uno antes', '“Entonces sabes lo que es reparar o comprar uno nuevo. Hoy lo protegemos desde el inicio.”') +
-      qa('Indiferente', '“¿Qué pasaría si se lo robaran o se le cae su equipo? Por eso muchos activan el seguro desde el primer día.”') +
-      qa('Es un regalo', '“El mejor regalo incluye protección.”') +
-      qa('Indeciso', '“Solo se puede contratar ahora. Después el equipo ya no puede asegurarse. ¿Lo activamos?”') +
-      qa('Ilusionado con su equipo', '“El celular que acabas de elegir merece esta protección: atención 24 h y cualquier siniestro lo reportas 100% online.”') +
-      qa('Padre o madre', '“Para que no sea tu problema si a tu hijo se le cae el celular.”') + '</div>' +
-      '<h4>Frases de cierre</h4>' + '<div class="sg-box">' +
-      ['Lo activamos ahora para que salga protegido.', '¿Lo dejamos activo con el equipo nuevo? Así sale hoy con todo.', 'Es el complemento ideal para el equipo que eligió.',
-       'Salga tranquilo hoy, eso no tiene precio.', 'Es la decisión que toma la mayoría de nuestros clientes.', 'Este es un beneficio exclusivo por comprar en Ripley.']
-        .map(function (t) { return '<div class="sg-q">“' + t + '”</div>'; }).join('') + '</div>') +
     ac('Preguntas frecuentes', 'Siniestros, devolución y cambio por garantía', '<div class="sg-box">' +
       qa('¿Puedo asegurarlo después de salir de la tienda?', 'No. Solo se contrata al momento de la compra del equipo.') +
       qa('¿Cuántos siniestros puedo declarar?', 'Uno durante la vigencia. Una vez gestionado, la cobertura termina.') +
@@ -6273,7 +6260,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.23';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.24';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
