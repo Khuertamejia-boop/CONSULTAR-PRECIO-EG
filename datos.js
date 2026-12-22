@@ -221,10 +221,7 @@ var PROMOS_EG = [
     foto: PR_FOTO.monitor,
     codigos: { computo: '2004368959107' } },
   // TV · todos vigentes hasta el 31/12 según Excel PROMOCIONALES DICIEMBRE
-  { nombre: 'Rack brazo soporte Prolink / Ecotek', precio: 19.90, desde: '2026-11-04', hasta: '2026-12-31',
-    egMayorA: 280, cond: 'Extra Garantía mayor a S/280. También aplica el rack Ecotek (SKU 19401523).',
-    foto: PR_FOTO.rack,
-    codigos: { tv: '2018359052128' } },
+  // Rack con brazo Ecotek (2018359052128): retirado el 22/12/2026 a pedido de Kevin
   { nombre: 'Grill parrilla Thomas', precio: 29.90, desde: '2026-11-04', hasta: '2026-12-31',
     egMayorA: 280, cond: 'Extra Garantía mayor a S/280.',
     foto: PR_FOTO.grill,
