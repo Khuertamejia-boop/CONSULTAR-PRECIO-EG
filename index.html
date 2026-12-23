@@ -1752,7 +1752,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .st9-x .c .im{box-shadow:inset 0 0 0 1px #d3dbea}
 /* v5.32 · tarjetas de Stock: marca y unidades en etiquetas visibles, y el código EAN completo */
 .st7-br{flex:0 1 auto;min-width:0;padding:4px 8px;border-radius:7px;background:#2563eb;color:#fff;font-size:11.5px;font-weight:800;line-height:14px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st7-un{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:999px;background:#15803d;color:#fff;font-size:12.5px;font-weight:800;line-height:14px;white-space:nowrap}
+.st7-un{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:999px;background:#cff7dc;color:#0b7a3b;font-size:12.5px;font-weight:800;line-height:14px;white-space:nowrap}
 .st7-un svg{width:14px;height:14px}
 .st7-un.cero{background:#e5e8f0;color:#4b5162}
 .st7-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
@@ -1764,20 +1764,17 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .st7-card .st7-br.lg{font-size:10.5px;letter-spacing:-.1px}
 .st7-card .st7-br.lg+.st7-un{padding:4px 7px}
 .st7-card .st7-br.lg+.st7-un svg{display:none}
-.st7-ean{font-size:13px;color:#5b6170;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.st7-ean b{font-weight:800;color:#1c1c1e}
+.st7-ean{font-size:13px;font-weight:600;color:#4b5162;letter-spacing:.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st7-card .st7-ean{margin-top:3px}
 .st3-row{align-items:stretch}
 .st3-row .st-ph{align-self:center}
 .st3-row .l1{display:flex;align-items:center;gap:7px;margin-bottom:3px}
 .st3-row .l1 .ln{flex:1 1 0;min-width:0;font-size:12px;font-weight:600;color:#5b6170;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st3-row .tx .st7-ean{font-size:13px;color:#5b6170}
-.st3-row .tx .st7-ean b{display:inline;font-size:13px;line-height:inherit;color:#1c1c1e}
 .st-row .tx small .st7-ean{font-size:inherit}
 #mcSheet .st-body.st3{overflow-x:hidden}
 /* v5.32 · alternativas cuando el producto no tiene stock */
 .st9-x.alt .hd{margin-bottom:9px}
-@media (max-width:374px){.st7-card .st7-un{padding:4px 7px}.st7-card .st7-un svg{display:none}.st7-card .st7-br.lg{font-size:10px;padding:4px 5px;letter-spacing:-.2px}.st7-br{font-size:11px;padding:4px 6px}.st7-un{font-size:12px;padding:4px 7px 4px 6px;gap:3px}.st7-ean,.st3-row .tx .st7-ean,.st3-row .tx .st7-ean b{font-size:12.5px}}
+@media (max-width:374px){.st7-card .st7-un{padding:4px 7px}.st7-card .st7-un svg{display:none}.st7-card .st7-br.lg{font-size:10px;padding:4px 5px;letter-spacing:-.2px}.st7-br{font-size:11px;padding:4px 6px}.st7-un{font-size:12px;padding:4px 7px 4px 6px;gap:3px}.st7-ean{font-size:12.5px}}
   </style>
 </head>
 <body>
@@ -1863,7 +1860,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.32</div>
+  <div style="margin-top:10px">Versión 5.33</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4121,9 +4118,7 @@ function stEan(x) {
   if (x.ean == null) { var r = mcResolve(('00000000' + x[0]).slice(-8), stPref(x)); x.ean = r.ok ? r.code : ''; }
   return x.ean;
 }
-function stEanHtml(x) {   // el SKU (8 dígitos) resalta dentro del código
-  var e = stEan(x); return e ? '<span class="st7-ean">' + e.slice(0, 4) + '<b>' + e.slice(4, 12) + '</b>' + e.slice(12) + '</span>' : '<span class="st7-ean">SKU <b>' + x[0] + '</b></span>';
-}
+function stEanHtml(x) { return '<span class="st7-ean">' + (stEan(x) || 'SKU ' + x[0]) + '</span>'; }
 function stMarcaHtml(x) { var m = /^HEWLETT/i.test(x[2]) ? 'HP' : String(x[2]); return '<span class="st7-br' + (m.length > 7 ? ' lg' : '') + '">' + mcEsc(m) + '</span>'; }
 function stUds(x) {
   var a = x[5] || 0;
@@ -6528,7 +6523,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.32';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.33';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
