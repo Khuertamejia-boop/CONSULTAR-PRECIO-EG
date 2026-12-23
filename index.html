@@ -1807,7 +1807,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .hb-ch button{position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 13px;border:1px solid #f3c4dc;border-radius:17px;background:#fff;color:#1c1c1e;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .hb-ch button::after{content:'';position:absolute;inset:-6px -3px}
 .hb-ch button i{font-style:normal;font-weight:800;color:#d10f6f}
-.hb-ch button.on{background:#d10f6f;border-color:#d10f6f;color:#fff}.hb-ch button.on i{color:#fff;opacity:.85}
+.hb-ch button.on{background:#d10f6f;border-color:#d10f6f;color:#fff}.hb-ch button.on i{color:#fff}
 .hb-pr{display:flex;gap:11px;overflow-x:auto;margin:0 -16px;padding:2px 16px 14px;scroll-padding:0 16px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hb-pr .p{position:relative;flex:none;width:146px;display:flex;flex-direction:column;align-items:stretch;padding:0 0 11px;border:1px solid #d5dcea;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(15,42,110,.07);color:#0f1530;font:inherit;text-align:left;overflow:hidden;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .hb-pr .im{display:flex;align-items:center;justify-content:center;height:116px;padding:12px;box-sizing:border-box}
@@ -1848,6 +1848,13 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 @media (max-width:374px){.hb-eg .t{height:100px;padding:11px 12px}.hb-eg .t b{font-size:15.5px}.hb-eg .t img{width:76px;height:64px}.hb-pr .p{width:136px}.pp-card .im{width:100px;height:100px}}
 @media (min-width:700px){.hb-eg{grid-template-columns:repeat(4,1fr)}.hb-pr,.hb-ch{flex-wrap:wrap;overflow:visible}}
 @media (prefers-reduced-motion:reduce){.dp-ac,.dp-tg .cv,.hb-eg .t,.hb-pr .p{transition:none}}
+/* v5.35 · X para borrar la búsqueda de Stock y escribir otra (solo aparece si hay texto) */
+#stQ::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.st4-in .st4-cl{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:#e4e8f2;color:#4b5162;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st4-in .st4-cl::after{content:'';position:absolute;inset:-12px -10px}
+.st4-in .st4-cl svg{width:14px;height:14px}
+.st4-in .st4-cl:active{background:#cfd6e6}
+#stQ:placeholder-shown~.st4-cl{display:none}
   </style>
 </head>
 <body>
@@ -1933,7 +1940,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.34</div>
+  <div style="margin-top:10px">Versión 5.35</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4137,7 +4144,7 @@ function stAbrir(escanear) {
     '<button type="button" class="st4-lupa" aria-label="Buscar otro producto" onclick="stLupa()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca o SKU" aria-label="Buscar por nombre, marca o SKU" oninput="stBuscar(this.value)"></label><button type="button" class="st4-scan" aria-label="Escanear código de barras" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div></div>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca o SKU" aria-label="Buscar por nombre, marca o SKU" oninput="stBuscar(this.value)"><button type="button" class="st4-cl" aria-label="Borrar búsqueda" onmousedown="event.preventDefault()" onclick="stBorrar(event)">' + CLI_ICO.x + '</button></label><button type="button" class="st4-scan" aria-label="Escanear código de barras" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';   // v4.45.5: Escanear fijo abajo (al alcance del pulgar)
@@ -4275,6 +4282,11 @@ function stRetomar() {
     else { _st.lim = t.lim; stBuscar(t.q, true); }
     stPosIr(t.p);
   });
+}
+function stBorrar(e) {   // v5.35: borra el texto, muestra la lista completa y deja el teclado listo para buscar otro
+  if (e) e.preventDefault();
+  var q = document.getElementById('stQ'), b = document.querySelector('#mcSheet .st-body'); if (!q) return;
+  q.value = ''; stBuscar(''); if (b) b.scrollTop = 0; q.focus();
 }
 function stFicha(on) { var m = document.getElementById('mcSheet'); if (m) m.classList.toggle('st-ficha', !!on); }   // v4.45.4: en la ficha no va el botón Escanear
 function stBuscar(v, mas) {
@@ -6664,7 +6676,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.34';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.35';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
