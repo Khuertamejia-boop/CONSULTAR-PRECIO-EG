@@ -1750,6 +1750,34 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .st2 .st-row{border-color:#dde3ef}
 .st8-ph.pr{box-shadow:inset 0 0 0 1px #cfd7e7}
 .st9-x .c .im{box-shadow:inset 0 0 0 1px #d3dbea}
+/* v5.32 · tarjetas de Stock: marca y unidades en etiquetas visibles, y el código EAN completo */
+.st7-br{flex:0 1 auto;min-width:0;padding:4px 8px;border-radius:7px;background:#2563eb;color:#fff;font-size:11.5px;font-weight:800;line-height:14px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st7-un{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:999px;background:#15803d;color:#fff;font-size:12.5px;font-weight:800;line-height:14px;white-space:nowrap}
+.st7-un svg{width:14px;height:14px}
+.st7-un.cero{background:#e5e8f0;color:#4b5162}
+.st7-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.st7-card{padding:9px 9px 11px}
+.st7-card .st7-un{margin-left:auto;padding:4px 7px 4px 6px;font-size:12px;gap:3px}
+.st7-card .st7-un svg{width:13px;height:13px}
+.st7-card .st7-top{gap:4px}
+.st7-card .st7-br{padding:4px 6px;font-size:11px;letter-spacing:0}
+.st7-card .st7-br.lg{font-size:10.5px;letter-spacing:-.1px}
+.st7-card .st7-br.lg+.st7-un{padding:4px 7px}
+.st7-card .st7-br.lg+.st7-un svg{display:none}
+.st7-ean{font-size:13px;color:#5b6170;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st7-ean b{font-weight:800;color:#1c1c1e}
+.st7-card .st7-ean{margin-top:3px}
+.st3-row{align-items:stretch}
+.st3-row .st-ph{align-self:center}
+.st3-row .l1{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.st3-row .l1 .ln{flex:1 1 0;min-width:0;font-size:12px;font-weight:600;color:#5b6170;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st3-row .tx .st7-ean{font-size:13px;color:#5b6170}
+.st3-row .tx .st7-ean b{display:inline;font-size:13px;line-height:inherit;color:#1c1c1e}
+.st-row .tx small .st7-ean{font-size:inherit}
+#mcSheet .st-body.st3{overflow-x:hidden}
+/* v5.32 · alternativas cuando el producto no tiene stock */
+.st9-x.alt .hd{margin-bottom:9px}
+@media (max-width:374px){.st7-card .st7-un{padding:4px 7px}.st7-card .st7-un svg{display:none}.st7-card .st7-br.lg{font-size:10px;padding:4px 5px;letter-spacing:-.2px}.st7-br{font-size:11px;padding:4px 6px}.st7-un{font-size:12px;padding:4px 7px 4px 6px;gap:3px}.st7-ean,.st3-row .tx .st7-ean,.st3-row .tx .st7-ean b{font-size:12.5px}}
   </style>
 </head>
 <body>
@@ -1835,7 +1863,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.31</div>
+  <div style="margin-top:10px">Versión 5.32</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2102,7 +2130,7 @@ function vcAbrir(keep) {
   // todos los códigos del tipo elegido, en orden, para deslizar entre planes en pantalla completa
   _vc.flat = []; var fidx = [];
   var pv = _vc.prod && _vc.prod.cat === k ? _vc.prod : null, pcode = pv ? pv.code : '';
-  if (pv && !pcode) { var px = _st.idx && _st.idx[pv.sku], ppref = px && /HAVIT/i.test(px[2]) ? '2044' : MC_PREF[k] || '2019', pr = mcResolve(('00000000' + pv.sku).slice(-8), ppref); pcode = pr.ok ? pr.code : ''; }
+  if (pv && !pcode) { var px = _st.idx && _st.idx[pv.sku], ppref = px ? stPref(px) : MC_PREF[k] || '2019', pr = mcResolve(('00000000' + pv.sku).slice(-8), ppref); pcode = pr.ok ? pr.code : ''; }
   if (pcode) _vc.flat.push({ t: 'Producto', cod: pcode });
   g.planes.forEach(function (pl, pi) { fidx[pi] = []; (pl.bc || []).forEach(function (c, ci) { fidx[pi].push(_vc.flat.length); _vc.flat.push({ t: (ci ? c.titulo : g.tipo + ' ' + pl.l), cod: c.cod }); }); });
   var lista = g.planes.map(function (pl, pi) {
@@ -4077,11 +4105,35 @@ function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
 function stCat(i) { _st.cat = i; _st.fo = false; _st.mrc = ''; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
 function stMas() { _st.lim = (_st.lim || 40) + 40; stBuscar(_st.q || '', true); }
+// v5.32 · EAN completo del producto. El prefijo sale de los códigos de Promocionales (datos.js) y, si no está ahí, del departamento.
+// Los HAVIT 37331699–37331706 usan 2044; los HAVIT nuevos (terminan en "A") usan el prefijo de su departamento.
+var _stPref = null;
+function stPref(x) {
+  if (!_stPref) {
+    _stPref = {};
+    (typeof PROMOS_EG !== 'undefined' ? PROMOS_EG : []).forEach(function (p) {
+      var c = p.codigos || {}; Object.keys(c).forEach(function (k) { if (/^\d{13}$/.test(c[k])) _stPref[+c[k].slice(4, 12)] = c[k].slice(0, 4); });
+    });
+  }
+  return _stPref[x[0]] || (/HAVIT/i.test(x[2]) && x[0] >= 37331699 && x[0] <= 37331706 ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019');
+}
+function stEan(x) {
+  if (x.ean == null) { var r = mcResolve(('00000000' + x[0]).slice(-8), stPref(x)); x.ean = r.ok ? r.code : ''; }
+  return x.ean;
+}
+function stEanHtml(x) {   // el SKU (8 dígitos) resalta dentro del código
+  var e = stEan(x); return e ? '<span class="st7-ean">' + e.slice(0, 4) + '<b>' + e.slice(4, 12) + '</b>' + e.slice(12) + '</span>' : '<span class="st7-ean">SKU <b>' + x[0] + '</b></span>';
+}
+function stMarcaHtml(x) { var m = /^HEWLETT/i.test(x[2]) ? 'HP' : String(x[2]); return '<span class="st7-br' + (m.length > 7 ? ' lg' : '') + '">' + mcEsc(m) + '</span>'; }
+function stUds(x) {
+  var a = x[5] || 0;
+  return '<span class="st7-un' + (a ? '' : ' cero') + '">' + (a ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>' + a + (a === 1 ? ' ud' : ' uds') : 'Sin stock') + '</span>';
+}
 function stCard7(x) {   // v4.43 · tarjeta compacta (3 por fila)
-  var a = x[5] || 0, p = stPrecio(x), f = stFotoDe(x);
+  var p = stPrecio(x), f = stFotoDe(x);
   var ph = f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : '<span class="ic">' + stIcoDep(x[3], x) + '</span>';
-  return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '<span class="st7-u' + (a ? '' : ' cero') + '">' + a + '</span></span>' +
-    '<span class="st7-mk">' + mcEsc(x[2]) + '</span><b class="st7-nm">' + mcEsc(stNomCorto(x)) + '</b><small class="st7-sk">' + x[0] + '</small>' +
+  return '<button type="button" class="st7-card" onclick="stVer(' + x[0] + ')"><span class="st7-top">' + stMarcaHtml(x) + stUds(x) + '</span><span class="st7-ph' + (f ? '' : ' i') + '">' + ph + '</span>' +
+    '<b class="st7-nm">' + mcEsc(stNomCorto(x)) + '</b>' + stEanHtml(x) +
     (p ? '<span class="st7-pr">S/ ' + poNum(p) + '</span>' : '<small class="st7-sk">Sin precio</small>') + '</button>';
 }
 function stNomCorto(x) {   // sin la marca repetida al inicio ni el sufijo T/U: así cabe el color
@@ -4091,10 +4143,9 @@ function stNomCorto(x) {   // sin la marca repetida al inicio ni el sufijo T/U: 
 }
 function stTit(t) { t = String(t || '').toLowerCase(); return t.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }); }
 function stCard(x) {
-  var a = x[5] || 0, p = stPrecio(x);
-  return '<button type="button" class="st3-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><b>' + mcEsc(x[1]) + '</b><small>SKU ' + x[0] + '</small>' +
-    (p ? '<span class="po"><small>Precio Original </small>S/ ' + poNum(p) + '</span>' : '') + '</span>' +
-    '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
+  var p = stPrecio(x);
+  return '<button type="button" class="st3-row" onclick="stVer(' + x[0] + ')">' + stMini(x) + '<span class="tx"><span class="l1">' + stMarcaHtml(x) + '<span class="ln">' + mcEsc(String(x[4]).replace(/^Prom Extrag.*/i, 'Promocional')) + '</span>' + stUds(x) + '</span><b>' + mcEsc(stNomCorto(x)) + '</b>' + stEanHtml(x) +
+    (p ? '<span class="po"><small>Precio Original </small>S/ ' + poNum(p) + '</span>' : '') + '</span></button>';
 }
 function stCatalogo(box, arr, tit) {
   // v4.25: filtros compactos Departamento + Marca (dos selectores en una fila) en lugar de la tarjeta y los botones de categoría
@@ -4143,6 +4194,20 @@ function stLista() {   // la lista tal como estaba: misma búsqueda, mismos "Ver
   stBuscar(_st.q || '', true);
   stPosIr(igual ? l.p : null);
 }
+function stGuardar() {   // v5.32 · al salir de Stock (a Calcular, Herramientas o una ventana) guarda la lista o la ficha tal como está
+  var m = document.getElementById('mcSheet'); if (_tab !== 'stock' || !m || m.hidden || !_st.idx || !document.getElementById('stRes')) return;
+  _st.tab = { q: _st.q || '', cat: _st.cat, ord: _st.ord, mrc: _st.mrc, lim: _st.lim || 40, p: stPos(), f: m.classList.contains('st-ficha') && _st.cur ? { c: _st.cur, h: (_st.hist || []).slice(), l: _st.lis } : null };
+}
+function stRetomar() {
+  var t = _st.tab; if (!t) return stAbrir(false);
+  _st.q = t.q; stAbrir(false); _st.cat = t.cat; _st.ord = t.ord; _st.mrc = t.mrc;
+  stCargar().then(function () {
+    if (_tab !== 'stock' || !document.getElementById('stRes')) return;
+    if (t.f) { _st.hist = t.f.h; stVer(t.f.c.sku, t.f.c.code, t.f.c.sv, t.f.c.ex); _st.lis = t.f.l; }
+    else { _st.lim = t.lim; stBuscar(t.q, true); }
+    stPosIr(t.p);
+  });
+}
 function stFicha(on) { var m = document.getElementById('mcSheet'); if (m) m.classList.toggle('st-ficha', !!on); }   // v4.45.4: en la ficha no va el botón Escanear
 function stBuscar(v, mas) {
   stFicha(0); _st.hist = [];
@@ -4155,7 +4220,8 @@ function stBuscar(v, mas) {
   // palabras cortas (1–2 letras) deben empezar palabra: “65 u” no trae “365”
   var tk = q.replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
   if (!tk.length || (/^\d+$/.test(q) && dig.length < 3)) { box.innerHTML = '<p class="st-msg">Sigue escribiendo…</p>'; return; }
-  var bq = sbBuscar(q), res = bq.res;   // v4.85: sinónimos de tienda, pulgadas, plurales y errores de tipeo
+  var bq = sbBuscar(q), res = bq.res;
+  if (/^20\d{2,10}$/.test(q)) { var pe = STOCK.items.filter(function (x) { return stEan(x).indexOf(q) === 0 && res.indexOf(x) < 0; }); if (pe.length) { res = bq.fix ? pe : res.concat(pe); bq.fix = ''; } }   // v5.32: también por el inicio del EAN   // v4.85: sinónimos de tienda, pulgadas, plurales y errores de tipeo
   res.sort(function (a, b) { return b[5] - a[5]; });
   if (!res.length) { box.innerHTML = '<p class="st-msg">No encontré “' + mcEsc(v) + '” en el stock de Electro.</p>'; return; }
   stCatalogo(box, res, 'Resultados');
@@ -4375,27 +4441,24 @@ function stVer(sku, code, sinVolver, exhib) {
   if (!document.getElementById('mcSheet').classList.contains('st-ficha')) _st.lis = { q: _st.q || '', lim: _st.lim || 40, cat: _st.cat, ord: _st.ord, mrc: _st.mrc, p: stPos() };   // v5.31
   _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
   var hv = _st.hist && _st.hist.length;
-  if (!code) {
-    var pref = /HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019';
-    var r = mcResolve(('00000000' + sku).slice(-8), pref); code = r.ok ? r.code : '';
-  }
+  if (!code) code = stEan(x);
   // v3.71 · diseño nuevo: tarjeta con el producto, Precio Original, stock y código para caja
   // v3.71.1: disponibles, no disponibles y total en una sola tarjeta (sin barra ni recuadros que repetían los números)
   _vc.flat = [{ t: x[1], cod: code }];
   // v4.45 · ficha compacta: foto + datos (color y SKU en líneas aparte) + Precio Original; stock en una línea; código de barras igual que antes
-  var oc = stOtrosColores(x);
+  var oc = stOtrosColores(x), alt = stAltLista(x, oc), antes = x[5] > 0 ? '' : oc.h + stAltHtml(alt);   // v5.32: sin stock, primero lo que sí se puede vender
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     ('<button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : sinVolver ? 'Volver al stock' : 'Resultados') + '</button>') +   // v5.02: también al escanear
     '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + st8Msi(x) + '</div>' +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
-      '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
+      '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' + antes +
     (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' +
       '<span class="bc-copy sm" role="button" tabindex="0" aria-label="Copiar código ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar código">Copiar código</span></span>' +
       '</div></div>' : '') +
-    oc.h + stCross(x) +
-    stRelacionados(x, oc) + '</div>';
+    (x[5] > 0 ? oc.h : '') + stCross(x) +
+    stRelacionados(x, oc, alt) + '</div>';
   stFicha(1);
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
@@ -4436,7 +4499,7 @@ function stMini(x) {
 }
 function stFila(x, extra) {
   var a = x[5] || 0;
-  return '<button type="button" class="st-row" onclick="stIr(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + x[0] + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
+  return '<button type="button" class="st-row" onclick="stIr(' + x[0] + ')">' + stMini(x) + '<span class="tx"><b>' + mcEsc(x[1]) + '</b><small>' + (extra ? extra + ' · ' : '') + stEanHtml(x) + ' · ' + mcEsc(x[2]) + '</small>' + stPoFila(x) + '</span>' +
     '<span class="st-n' + (a ? '' : ' cero') + '">' + a + '<small>' + (a === 1 ? 'disponible' : 'disponibles') + '</small></span></button>';
 }
 // ── v4.55 · Complementos para venta cruzada (debajo de "Otros colores") ──
@@ -4581,28 +4644,70 @@ function stNomCross(y) {   // nombre corto para las tarjetas: sin códigos de f�
   return stNomCorto(y).replace(/^PROM\s*-\s*/i, '').replace(/\((?:CFI|SM-|EF-|NEW|LB)[^)]*\)/gi, '')
     .replace(/\s*-\s*(?:AMER|LATAM|LAT|AME|BES)\b.*$|\s+(?:AMER|AME)\b.*$/i, '').replace(/\s{2,}/g, ' ').trim() || stNomCorto(y);
 }
+function stCrossCard(y) {   // tarjeta de Complementa la venta (y de Alternativas con stock)
+  var f = stFotoDe(y), p = stPrecio(y), a = y[5] || 0;
+  return '<button type="button" class="c" onclick="stIr(' + y[0] + ')"><span class="im">' +
+    (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3], y)) + '</span>' +
+    '<span class="mk">' + mcEsc(y[2]) + '</span><span class="nm">' + mcEsc(stNomCross(y)) + '</span>' +
+    (p ? '<b class="pr">S/ ' + poNum(p) + '</b>' : '') + '<small>' + a + ' disp.</small></button>';
+}
 function stCross(x) {
   var r = stCrossRegla(x); if (!r) return '';
   var gs = r.g.map(function (k) { return { G: STX[k], it: stCrossGrupo(STX[k], x) }; }).filter(function (o) { return o.it.length; });
   if (!gs.length) return '';
   return '<div class="st9-x"><div class="hd"><b>Complementa la venta</b><small>Con stock en tienda</small></div>' + gs.map(function (o) {
     var n = o.it.length;   // v4.60: carrusel deslizable; si hay más de 2, la tercera tarjeta asoma cortada y se indica cuántas hay
-    return '<div class="gr"><div class="gh"><span class="gt">' + o.G.n + '</span>' + (n > 2 ? '<small class="ct">' + n + ' opciones · desliza<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></small>' : '') + '</div><div class="rw">' + o.it.map(function (y) {
-      var f = stFotoDe(y), p = stPrecio(y), a = y[5] || 0;
-      return '<button type="button" class="c" onclick="stIr(' + y[0] + ')"><span class="im">' +
-        (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async">' : stIcoDep(y[3], y)) + '</span>' +
-        '<span class="mk">' + mcEsc(y[2]) + '</span><span class="nm">' + mcEsc(stNomCross(y)) + '</span>' +
-        (p ? '<b class="pr">S/ ' + poNum(p) + '</b>' : '') + '<small>' + a + ' disp.</small></button>';
-    }).join('') + '</div></div>';
+    return '<div class="gr"><div class="gh"><span class="gt">' + o.G.n + '</span>' + (n > 2 ? '<small class="ct">' + n + ' opciones · desliza<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></small>' : '') + '</div><div class="rw">' + o.it.map(stCrossCard).join('') + '</div></div>';
   }).join('') + '</div>';
 }
-function stRelacionados(x, oc) {
+// v5.32 · sin stock: qué ofrecer en su lugar (mismo tipo de producto, precio parecido y con unidades), de su marca y de otras
+var ST_GAMER = /GAMER|GAMING| RTX| NITRO| LOQ | LEGION| VICTUS| OMEN| TUF | ROG |[ (](?:2050|3050|40[5-9]0|50[5-9]0)[ )]/;
+var ST_TIPO = [['power', /POWER ?BANK|BATERIA EXT/], ['reloj', /WATCH|WACTH|\bBAND\b|RELOJ/], ['funda', /\bCASE\b|FUNDA|CARCASA|BOOK ?COVER/], ['cargador', /CARGADOR|CHARGER|CHARGING|POWER ADAP|ADAPTADOR/], ['cable', /\bCABLE\b|TYPE-C TO|USB TO/],
+  ['tag', /AIRTAG|SMART ?TAG/], ['pelicula', /PELICULA|\bFILM\b/], ['camara', /CAMERA|CAMARA|\bCAM\b/], ['combo', /COMBO|\bMK\d{3}|KIT\b/], ['teclado', /TECLADO|KEYBOA|KYBD/], ['mouse', /MOUSE/], ['pad', /MOUSEPAD|PAD MOUSE/], ['mochila', /MOCHILA|BACKPACK|BPACK|MALETIN/],
+  ['mando', /DUALSENSE|\bDS\b|JOY-?CON|CONTROLLER|MANDO/], ['lapiz', /PENCIL|\bPEN\b/], ['buds', /BUDS|EARBUD|\bTWS\b/], ['freidora', /FREIDOR|FRYER/], ['ventilador', /VENTILADOR/], ['deshum', /DESHUMED/], ['termo', /TERMORADIADOR|CALEFACTOR|\bESTUFA/], ['purif', /PURIFICADOR/],
+  ['espumador', /ESPUMADOR/], ['molinillo', /MOLINILLO/], ['depilador', /DEPILAD/], ['afeitar', /AFEITA|RASURA|ONE ?BLADE|SHAVER/], ['corte', /CLIPPER|CORTAPELO|CORTADOR|CORTA |TRIMMER|MULTIGROOM/]];
+function stTipo(x) {   // tipo dentro de la línea (lo que va después de un “+” es el regalo del bundle)
+  if (x.tp == null) { var t = stNorm(x[1]), i = t.indexOf(' + '); if (i > 8) t = t.slice(0, i); x.tp = x[3] === 'D191' && /MATEPAD/.test(t) ? 'tablet' : ''; for (i = 0; !x.tp && i < ST_TIPO.length; i++) if (ST_TIPO[i][1].test(t)) { x.tp = ST_TIPO[i][0]; break; } }
+  return x.tp;
+}
+function stKg(x) { var m = stNorm(x[1]).match(/(\d{1,2}(?:[.,]\d)?)\s*KG/); return m ? parseFloat(m[1].replace(',', '.')) : 0; }
+function stAltLista(x, oc) {
+  var p = stPrecio(x), ln = stNorm(x[4]).trim(), k = stiClave(x), es2 = function (y) { return y.dda || /^\s*2DA\b/i.test(y[1]); };
+  if (x[5] > 0 || !p || /^PROM/.test(ln)) return [];
+  var tp = stTipo(x), aud = /AUDIFONO/.test(ln), gen = /^ACCESORIO/.test(ln) && !tp, tx = gen ? stTok(x) : null, pul = x[3] === 'D171' ? stPulgadas(x) : 0, kg = stKg(x), gm = ST_GAMER.test(' ' + x.n + ' '), mk = x[2], ya = {}, sg = stSig(x);
+  (oc && oc.s || []).forEach(function (s) { ya[s] = 1; });
+  var L = STOCK.items.filter(function (y) {
+    return y[5] > 0 && y[0] !== x[0] && !ya[y[0]] && y[3] === x[3] && stNorm(y[4]).trim() === ln && (tp && !aud || stiClave(y) === k) && (aud || stTipo(y) === tp) && !es2(y) && stPrecio(y) > 0 &&
+      !((y[12] || y[0]) === (x[12] || x[0]) || (sg && stSig(y) === sg)) && (!gen || stTok(y).some(function (t) { return t.length > 3 && tx.indexOf(t) >= 0; }));
+  }).map(function (y) {
+    var d = Math.abs(Math.log(stPrecio(y) / p)), n = d - (y[2] === mk ? (/APPLE/.test(mk) ? 0.25 : 0.06) : 0), q = pul && stPulgadas(y), g = kg && stKg(y);
+    if (pul) n += q ? Math.abs(q - pul) / 16 : 0.3;
+    if (g) n += Math.abs(Math.log(g / kg)) * 0.6;
+    if (gm !== ST_GAMER.test(' ' + y.n + ' ')) n += 0.25;
+    return { y: y, d: d, n: n };
+  });
+  var cerca = L.filter(function (o) { return o.d <= 0.4; }); if (cerca.length < 3) cerca = L.filter(function (o) { return o.d <= 0.55; });
+  cerca.sort(function (a, b) { return a.n - b.n || b.y[5] - a.y[5]; });
+  var vis = {}, por = {}, uno = [];
+  cerca.forEach(function (o) {   // un solo color por modelo: el que tiene más unidades
+    var c = o.y[12] || stSig(o.y) || o.y[0];
+    if (vis[c]) { if (o.y[5] > vis[c].y[5]) vis[c].y = o.y; } else uno.push(vis[c] = o);
+  });
+  var a = uno.filter(function (o) { por[o.y[2]] = (por[o.y[2]] || 0) + 1; return por[o.y[2]] <= 3; }).slice(0, 8);   // hasta 3 por marca, para que haya variedad
+  if (a.length < 4) uno.forEach(function (o) { if (a.length < 6 && a.indexOf(o) < 0) a.push(o); });
+  return a.map(function (o) { return o.y; });
+}
+function stAltHtml(L) {
+  if (!L.length) return '';
+  return '<div class="st9-x alt"><div class="hd"><b>Alternativas con stock</b><small>' + (L.length > 2 ? L.length + ' opciones · desliza' : 'Precio parecido') + '</small></div><div class="gr"><div class="rw">' + L.map(stCrossCard).join('') + '</div></div></div>';
+}
+function stRelacionados(x, oc, alt) {
   var ya = {}, h = '', sec = function (t, arr, extra) {
     if (!arr.length) return '';
     arr.forEach(function (i) { ya[i[0]] = 1; });
     return '<div class="st-rel"><h4>' + t + '</h4><div class="st-list">' + arr.map(function (i) { return stFila(i, extra && extra(i)); }).join('') + '</div></div>';
   };
-  ya[x[0]] = 1;
+  ya[x[0]] = 1; (alt || []).forEach(function (y) { ya[y[0]] = 1; });
   // 1) mismo modelo: v4.45 los colores van en la fila "Otros colores en tienda"; aquí solo el mismo color con otro código
   if (oc && oc.h) {
     oc.s.forEach(function (s) { ya[s] = 1; });
@@ -5345,7 +5450,7 @@ function mcSheet(html) {
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     document.body.appendChild(ov);
   }
-  pzVolver();
+  pzVolver(); stGuardar();
   ov.innerHTML = html; ov.hidden = false;
   var tt = ov.querySelector('.mc-title, h2, h1'); ov.setAttribute('aria-label', (tt && tt.textContent.trim()) || (ov.querySelector('h2') || {}).textContent || 'Ventana');
   document.documentElement.classList.add('cli-lock');
@@ -5359,7 +5464,7 @@ function mcSheet(html) {
   return ov;
 }
 function mcClose() {
-  pzVolver();
+  pzVolver(); stGuardar();
   var ov = document.getElementById('mcSheet'); if (ov) { ov.hidden = true; ov.classList.remove('st-ficha'); ov.classList.remove('tabbed'); ov.classList.remove('tb-p'); }
   document.documentElement.classList.remove('cli-lock');
   document.documentElement.classList.remove('tab-sheet');
@@ -5382,7 +5487,7 @@ function tabIr(t) {
     return;
   }
   if (t === 'calc') { mcClose(); return; }
-  if (t === 'stock') { stAbrir(false); return; }
+  if (t === 'stock') { stRetomar(); return; }
   if (t === 'promos') prHub();
 }
 function tbPr(m) {
@@ -5449,7 +5554,7 @@ function eanRes() {
   if (!_st.idx) { stCargar().then(eanPintar, function () {}); return '<p class="ean-msg">Buscando en el stock…</p>'; }
   var full = d.length === 13, x = full ? (d.slice(0, 2) === '20' ? _st.idx[+d.slice(4, 12)] : null) : _st.idx[+d];
   if (!x && d.length === 7) return '<p class="ean-msg">Sigue escribiendo… (SKU: 8 dígitos, código completo: 13)</p>';
-  var pref = x ? (/HAVIT/i.test(x[2]) ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019') : (_ean.dep ? MC_PREF[_ean.dep] : ''), h = '';
+  var pref = x ? stPref(x) : (_ean.dep ? MC_PREF[_ean.dep] : ''), h = '';
   if (x) h = '<div class="ean-prod"><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><b>' + mcEsc(stNomCorto(x)) + '</b></div>';
   else if (!full) h = '<p class="ean-msg">Este SKU no está en el stock de Electro. Elige su departamento o completa los 13 dígitos:</p><div class="ean-deps">' +
     MC_ORDER.map(function (k) { return '<button type="button" class="ean-dep' + (k === _ean.dep ? ' on' : '') + '" onclick="eanDep(\'' + k + '\')">' + mcEsc(hvCorto(k)) + '</button>'; }).join('') + '</div>';
@@ -6423,7 +6528,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.31';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.32';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
