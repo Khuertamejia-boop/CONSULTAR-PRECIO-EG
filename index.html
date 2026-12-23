@@ -1940,7 +1940,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.35</div>
+  <div style="margin-top:10px">Versión 5.36</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4176,8 +4176,9 @@ var ST_ICO = ['<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.
 function stCatIco(i) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ST_ICO[i] + '</svg>'; }
 function stFiltros() { _st.fo = !_st.fo; stBuscar(_st.q || '', true); }
 // v4.44 · vista lista (por defecto) o cuadrícula de 2; se recuerda en este celular
-function stVistaAct() { if (!_st.vista) { try { _st.vista = localStorage.getItem('stVista') || 'lista'; } catch (e) { _st.vista = 'lista'; } } return _st.vista; }
-function stVista(v) { _st.vista = v; try { localStorage.setItem('stVista', v); } catch (e) {} stBuscar(_st.q || '', true); }
+// v5.36: cuadrícula por defecto para todos; quien prefiera la lista la elige y se recuerda en su celular
+function stVistaAct() { if (!_st.vista) { try { localStorage.removeItem('stVista'); _st.vista = localStorage.getItem('stVista2') || 'grid'; } catch (e) { _st.vista = 'grid'; } } return _st.vista; }
+function stVista(v) { _st.vista = v; try { localStorage.setItem('stVista2', v); } catch (e) {} stBuscar(_st.q || '', true); }
 function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
 function stCat(i) { _st.cat = i; _st.fo = false; _st.mrc = ''; stBuscar(_st.q || ''); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
@@ -4246,7 +4247,7 @@ function stCatalogo(box, arr, tit) {
   var vis = Math.min(lim, f.length), vg = stVistaAct() === 'grid';
   box.innerHTML = '<div class="st7-chips" id="st7Chips">' + chips + '</div>' +
     '<div class="st7-hd"><span>' + (f.length ? n(vis) + ' de ' + n(f.length) + '<i class="w">' + (f.length === 1 ? ' producto' : ' productos') + '</i>' : tit) + '</span>' +
-    '<span class="st7-tools"><span class="st7-vis" role="group" aria-label="Vista"><button type="button" class="' + (vg ? '' : 'on') + '" aria-label="Ver en lista" aria-pressed="' + !vg + '" onclick="stVista(\'lista\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3" rx=".8"/><rect x="3.5" y="10.5" width="3" height="3" rx=".8"/><rect x="3.5" y="16.5" width="3" height="3" rx=".8"/></svg></button><button type="button" class="' + (vg ? 'on' : '') + '" aria-label="Ver en cuadrícula" aria-pressed="' + vg + '" onclick="stVista(\'grid\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button></span>' +
+    '<span class="st7-tools"><span class="st7-vis" role="group" aria-label="Vista"><button type="button" class="' + (vg ? 'on' : '') + '" aria-label="Ver en cuadrícula" aria-pressed="' + vg + '" onclick="stVista(\'grid\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button><button type="button" class="' + (vg ? '' : 'on') + '" aria-label="Ver en lista" aria-pressed="' + !vg + '" onclick="stVista(\'lista\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3" rx=".8"/><rect x="3.5" y="10.5" width="3" height="3" rx=".8"/><rect x="3.5" y="16.5" width="3" height="3" rx=".8"/></svg></button></span>' +
     '<label class="st7-ord"><select aria-label="Ordenar" onchange="stOrden(this.value)">' + ST_ORD.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + cv + '</label></span></div>' +
     (f.length ? (vg ? '<div class="st7-grid">' + f.slice(0, lim).map(stCard7).join('') + '</div>' : '<div class="st3-list st7-list">' + f.slice(0, lim).map(stCard).join('') + '</div>') : '<p class="st-msg">No hay resultados en esta categoría. Toca “Todo” para ver los demás.</p>') +
     (f.length > lim ? '<button type="button" class="st3-mas" onclick="stMas()">Ver más (' + n(f.length - lim) + ')</button>' : '');
@@ -6676,7 +6677,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.35';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.36';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
