@@ -1855,6 +1855,13 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .st4-in .st4-cl svg{width:14px;height:14px}
 .st4-in .st4-cl:active{background:#cfd6e6}
 #stQ:placeholder-shown~.st4-cl{display:none}
+/* v5.37 · X en el precio de Calcular (solo aparece si hay un precio escrito) */
+.price-box .pz-x{position:absolute;right:9px;top:50%;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:-14px;padding:0;border:0;border-radius:50%;background:#e4e8f2;color:#4b5162;cursor:pointer}
+.price-box .pz-x::after{content:'';position:absolute;inset:-12px -9px}
+.price-box .pz-x svg{width:14px;height:14px}
+.price-box .pz-x:active{background:#cfd6e6}
+#precio:placeholder-shown~.pz-x{display:none}
+#precio:not(:placeholder-shown){padding:0 44px}
   </style>
 </head>
 <body>
@@ -1903,7 +1910,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
       <button class="chip" data-cat="computo" data-lbl="Cómputo"><svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="chip-txt">Cómputo</span></button>
     </div>
     <div class="field field-price">
-      <div class="pz-pr"><div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal" aria-label="Precio todo medio de pago"/></div><a class="pz-sc" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener" aria-label="Consultar precio con el lector de Ripley"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Precio</span></a></div>
+      <div class="pz-pr"><div class="price-box"><span class="price-pre" aria-hidden="true">S/</span><input type="number" id="precio" placeholder="Ej: 1999" min="1" step="0.01" inputmode="decimal" aria-label="Precio todo medio de pago"/><button type="button" class="pz-x" aria-label="Borrar precio" onmousedown="event.preventDefault()" onclick="precioBorrar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><a class="pz-sc" href="https://lector-precios.ripley.com.pe/scan/20058" target="_blank" rel="noopener" aria-label="Consultar precio con el lector de Ripley"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Precio</span></a></div>
     </div>
     </div>
     <button type="button" class="st-btn" onclick="stAbrir(false)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg><span>Consultar stock al 21/12</span></button>
@@ -1940,7 +1947,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.36</div>
+  <div style="margin-top:10px">Versión 5.37</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4144,7 +4151,7 @@ function stAbrir(escanear) {
     '<button type="button" class="st4-lupa" aria-label="Buscar otro producto" onclick="stLupa()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>' +
     '<div class="cli-body egf-body st-body st2 st3"><div class="st2-hero"><div class="st2-q">' +
     '<label class="st4-in"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca o SKU" aria-label="Buscar por nombre, marca o SKU" oninput="stBuscar(this.value)"><button type="button" class="st4-cl" aria-label="Borrar búsqueda" onmousedown="event.preventDefault()" onclick="stBorrar(event)">' + CLI_ICO.x + '</button></label><button type="button" class="st4-scan" aria-label="Escanear código de barras" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div></div>' +
+    '<input type="search" id="stQ" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Nombre, marca o SKU" aria-label="Buscar por nombre, marca o SKU" oninput="stBuscar(this.value)" onkeydown="if(event.key===\'Enter\')this.blur()"><button type="button" class="st4-cl" aria-label="Borrar búsqueda" onmousedown="event.preventDefault()" onclick="stBorrar(event)">' + CLI_ICO.x + '</button></label><button type="button" class="st4-scan" aria-label="Escanear código de barras" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div></div>' +
     '<div id="stRes">' + (window.STOCK && _st.idx ? '' : '<p class="st-msg">Cargando stock…</p>') + '</div>' +
     '<p class="st-nt" id="stNt"></p></div>' +
     '<div class="st3-foot"><button type="button" class="st3-sc" onclick="scAbrir(\'stock\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Escanear código de barras</button></div>';   // v4.45.5: Escanear fijo abajo (al alcance del pulgar)
@@ -4225,7 +4232,9 @@ function stCard(x) {
 }
 function stCatalogo(box, arr, tit) {
   // v4.25: filtros compactos Departamento + Marca (dos selectores en una fila) en lugar de la tarjeta y los botones de categoría
-  var ci = _st.cat || 0, c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ord || 'rel', mrc = _st.mrc || '';
+  // v5.37: si lo buscado no está en el departamento elegido pero sí en otro, muestra "Todo" (el filtro se conserva para la siguiente búsqueda)
+  var ci = _st.cat || 0, otro = ci && stNorm(_st.q || '').trim() && arr.length && !arr.some(function (x) { return stEnCat(x, ST_CATS[ci][1]); }) ? ST_CATS[ci][0] : ''; if (otro) ci = 0;
+  var c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ord || 'rel', mrc = otro ? '' : _st.mrc || '';
   var f = mrc ? enDep.filter(function (x) { return x[2] === mrc; }) : enDep.slice();
   var n = function (k) { return k.toLocaleString('en-US'); }, pr = function (x) { var p = stPrecio(x); return p ? +p : NaN; };
   if (ord === 'stock') f.sort(function (a, b) { return b[5] - a[5]; });
@@ -4245,7 +4254,7 @@ function stCatalogo(box, arr, tit) {
     return m || i === ci ? '<button type="button" class="st7-chip' + (i === ci ? ' on' : '') + '" onclick="stCat(' + i + ')">' + (i ? k[0] : 'Todo') + '</button>' : '';
   }).join('');
   var vis = Math.min(lim, f.length), vg = stVistaAct() === 'grid';
-  box.innerHTML = '<div class="st7-chips" id="st7Chips">' + chips + '</div>' +
+  box.innerHTML = (otro ? '<p class="sb-fix">Nada en <b>' + mcEsc(otro) + '</b>. Mostrando todo</p>' : '') + '<div class="st7-chips" id="st7Chips">' + chips + '</div>' +
     '<div class="st7-hd"><span>' + (f.length ? n(vis) + ' de ' + n(f.length) + '<i class="w">' + (f.length === 1 ? ' producto' : ' productos') + '</i>' : tit) + '</span>' +
     '<span class="st7-tools"><span class="st7-vis" role="group" aria-label="Vista"><button type="button" class="' + (vg ? 'on' : '') + '" aria-label="Ver en cuadrícula" aria-pressed="' + vg + '" onclick="stVista(\'grid\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button><button type="button" class="' + (vg ? '' : 'on') + '" aria-label="Ver en lista" aria-pressed="' + !vg + '" onclick="stVista(\'lista\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3" rx=".8"/><rect x="3.5" y="10.5" width="3" height="3" rx=".8"/><rect x="3.5" y="16.5" width="3" height="3" rx=".8"/></svg></button></span>' +
     '<label class="st7-ord"><select aria-label="Ordenar" onchange="stOrden(this.value)">' + ST_ORD.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ord ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + cv + '</label></span></div>' +
@@ -4284,6 +4293,15 @@ function stRetomar() {
     stPosIr(t.p);
   });
 }
+// v5.37 · el teclado se cierra solo al deslizar los resultados
+(function () {
+  var y = null;
+  document.addEventListener('touchstart', function (e) { y = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    var a = document.activeElement; if (y === null || !a || a.id !== 'stQ') return;
+    if (Math.abs(e.touches[0].clientY - y) > 12 && e.target.closest && e.target.closest('.st-body')) { y = null; a.blur(); }
+  }, { passive: true });
+})();
 function stBorrar(e) {   // v5.35: borra el texto, muestra la lista completa y deja el teclado listo para buscar otro
   if (e) e.preventDefault();
   var q = document.getElementById('stQ'), b = document.querySelector('#mcSheet .st-body'); if (!q) return;
@@ -4520,6 +4538,7 @@ function stOtrosColores(x) {
 function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
   if (!document.getElementById('mcSheet').classList.contains('st-ficha')) _st.lis = { q: _st.q || '', lim: _st.lim || 40, cat: _st.cat, ord: _st.ord, mrc: _st.mrc, p: stPos() };   // v5.31
+  var fo = document.activeElement; if (fo && fo.id === 'stQ') fo.blur();   // v5.37: al abrir la ficha se cierra el teclado
   _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
   var hv = _st.hist && _st.hist.length;
   if (!code) code = stEan(x);
@@ -6473,6 +6492,7 @@ function icVer() {   // baja hasta ver completo el seguro
   if (window.MutationObserver) new MutationObserver(icVis).observe(r, { childList: true });
   icVis();
   var pr = document.getElementById('precio'), ancho = window.innerWidth, tm;
+  precioNuevo(document.getElementById('icPrecio'));   // v5.37
   pr.addEventListener('focus', function () { clearTimeout(tm); egIni(); });
   pr.addEventListener('blur', function () { clearTimeout(tm); tm = setTimeout(egIni, 340); });   // espera a que termine el toque: si no, el botón se movería bajo el dedo
   var rev = function () {   // el teclado y la barra de Safari también cambian el alto: ahí solo se recalcula sin un campo activo y sin haber deslizado
@@ -6571,12 +6591,32 @@ function autoCalc() {
 (function(){
   var inp = document.getElementById('precio');
   document.addEventListener('touchstart', function(e){
-    if (document.activeElement === inp && e.target !== inp) inp.blur();
+    if (document.activeElement === inp && e.target !== inp && !(e.target.closest && e.target.closest('.pz-x'))) inp.blur();
   }, {passive:true});
   inp.addEventListener('keydown', function(e){
     if (e.key === 'Enter') inp.blur();
   });
 })();
+
+// v5.37 · precio nuevo sobre el anterior: el primer toque selecciona todo (lo que escribas reemplaza); un segundo toque pone el cursor donde quieras
+function precioNuevo(inp) {
+  if (!inp) return;
+  var nuevo = false;   // respaldo: si el celular no respeta la selección, el primer número igual reemplaza al precio anterior
+  inp.addEventListener('focus', function () {
+    nuevo = !!inp.value; if (!nuevo) return;
+    setTimeout(function () { if (nuevo && document.activeElement === inp) try { inp.setSelectionRange(0, inp.value.length); } catch (e) {} }, 0);
+  });
+  inp.addEventListener('pointerdown', function () { if (document.activeElement === inp) nuevo = false; });
+  inp.addEventListener('beforeinput', function (e) {
+    if (nuevo && /^insert/.test(e.inputType || '') && inp.selectionStart === inp.selectionEnd) inp.value = '';
+    nuevo = false;
+  });
+}
+function precioBorrar() {
+  var i = document.getElementById('precio'); i.value = '';
+  i.dispatchEvent(new Event('input', { bubbles: true })); i.focus();
+}
+precioNuevo(document.getElementById('precio'));
 
 // Load preference
 function loadCatPreference() {
@@ -6677,7 +6717,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.36';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.37';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
