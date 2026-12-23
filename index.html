@@ -1742,6 +1742,14 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .vc-grid .vc-group.vc-lb .vc-group-title{color:#b4540f}.vc-grid .vc-group.vc-pd .vc-group-title{color:#856808}.vc-grid .vc-group.vc-cp .vc-group-title{color:#1f7a33}
 .tas-av{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fdf3d4;box-shadow:inset 0 0 0 1.5px #f2cf73;color:#7a3a0a;font-size:13.5px;line-height:1.4}
 .tas-av[hidden]{display:none}
+/* v5.31 · bordes más marcados en las tarjetas de productos: los productos blancos ya no se pierden sobre el fondo */
+.st3-row,.st7-card{border-color:#b7c2da}
+.st9-x .c,.st8-col .c:not(.on){border-color:#a9b6d3}
+.st2-card,.st9-x,.st8-col,.st2 .st-list,.st2-det .sa-bc.st8-bc{border-color:#cbd4e6}
+.st3-row .st-ph,.st-ph.pr{border-color:#cfd7e7}
+.st2 .st-row{border-color:#dde3ef}
+.st8-ph.pr{box-shadow:inset 0 0 0 1px #cfd7e7}
+.st9-x .c .im{box-shadow:inset 0 0 0 1px #d3dbea}
   </style>
 </head>
 <body>
@@ -1827,7 +1835,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.30</div>
+  <div style="margin-top:10px">Versión 5.31</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2187,8 +2195,10 @@ function stActPintar(S) {
   a.title = (stActDia(S) < hoyISO() ? 'Stock de días anteriores: valida en sistema' : 'Stock de hoy') + ' · reporte del ' + stActCorta(S);
 }
 function stLupa() {   // desde la ficha: vuelve a la lista con el buscador listo para escribir
+  var rz = (_st.hist && _st.hist[0]) || _st.cur, q = document.getElementById('stQ');
+  if (rz && rz.sv) { _st.q = ''; if (q) q.value = ''; }   // v5.31: tras escanear o escribir un SKU volvía a abrir la misma ficha
   stBuscar(_st.q || '');
-  var q = document.getElementById('stQ'); if (q) { q.focus(); try { q.select(); } catch (e) {} }
+  if (q) { q.focus(); try { q.select(); } catch (e) {} }
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
 function stActCorta(S) { return stActual(S).replace(/, (\d{2}:\d{2}):\d{2}$/, ' · $1'); }   // v4.22: "12/12/2026 · 16:05"
@@ -4117,6 +4127,22 @@ function stCatalogo(box, arr, tit) {
   var on = box.querySelector('.st7-chip.on'); if (on && on.scrollIntoView && ci) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function stMarca(m) { _st.mrc = m; _st.lim = 40; stBuscar(_st.q || '', true); var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0; }
+// v5.31 · Stock recuerda dónde estabas: al volver a Resultados (o a la ficha anterior) queda en el mismo punto
+function stPos() {   // cuánto se ha deslizado: la pantalla y sus filas horizontales
+  var b = document.querySelector('#mcSheet .st-body');
+  return b ? { y: b.scrollTop, x: [].map.call(b.querySelectorAll('.rw, .st7-chips'), function (e) { return e.scrollLeft; }) } : null;
+}
+function stPosIr(p) {
+  var b = document.querySelector('#mcSheet .st-body'); if (!b) return;
+  if (p) [].forEach.call(b.querySelectorAll('.rw, .st7-chips'), function (e, i) { if (p.x[i]) e.scrollLeft = p.x[i]; });
+  b.scrollTop = p ? p.y : 0;
+}
+function stLista() {   // la lista tal como estaba: misma búsqueda, mismos "Ver más" y misma altura
+  var l = _st.lis, igual = l && l.q === (_st.q || '');
+  _st.lim = igual ? l.lim : 40;
+  stBuscar(_st.q || '', true);
+  stPosIr(igual ? l.p : null);
+}
 function stFicha(on) { var m = document.getElementById('mcSheet'); if (m) m.classList.toggle('st-ficha', !!on); }   // v4.45.4: en la ficha no va el botón Escanear
 function stBuscar(v, mas) {
   stFicha(0); _st.hist = [];
@@ -4246,10 +4272,11 @@ function sbBuscar(q) {
 }
 function stCodigo(c, tecleado) {
   stCargar().then(function () {
-    var q = document.getElementById('stQ'); if (q && !tecleado) { q.value = c; _st.q = c; }
+    var q = document.getElementById('stQ'), q0 = _st.q || ''; if (q && !tecleado) { q.value = c; _st.q = c; }
+    var ver = function (s, k, ex) { stVer(s, k, true, ex); if (!tecleado && _st.lis && _st.lis.q === c) _st.lis.q = q0; };   // v5.31: al volver del escáner, la lista queda donde estaba
     var skuS = String(c).slice(4, 12), sku = parseInt(skuS, 10), ev = stExhib(skuS); _st.hist = [];
-    if (ev) return stVer(ev, '', true, c);
-    if (_st.idx[sku]) return stVer(sku, c, true);
+    if (ev) return ver(ev, '', c);
+    if (_st.idx[sku]) return ver(sku, c);
     var box = document.getElementById('stRes'); if (!box) return;
     stFicha(0);
     box.innerHTML = '<div class="st-det"><div class="st-bc">' + buildBarcode(c) + '</div><p class="st-msg">El SKU <b>' + String(c).slice(4, 12) + '</b> no está en el reporte de stock de Electro al ' + stFecha(STOCK.fecha) + '. Puede no tener stock en Atocongo o ser de otra división.</p></div>';
@@ -4345,6 +4372,7 @@ function stOtrosColores(x) {
 }
 function stVer(sku, code, sinVolver, exhib) {
   var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
+  if (!document.getElementById('mcSheet').classList.contains('st-ficha')) _st.lis = { q: _st.q || '', lim: _st.lim || 40, cat: _st.cat, ord: _st.ord, mrc: _st.mrc, p: stPos() };   // v5.31
   _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
   var hv = _st.hist && _st.hist.length;
   if (!code) {
@@ -4414,18 +4442,18 @@ function stFila(x, extra) {
 // ── v4.55 · Complementos para venta cruzada (debajo de "Otros colores") ──
 function stIr(sku) {   // abre otro producto desde la ficha y recuerda el actual para "Volver"
   _st.hist = _st.hist || [];
-  if (_st.cur) _st.hist.push(_st.cur);
+  if (_st.cur) { _st.cur.p = stPos(); _st.hist.push(_st.cur); }
   stVer(sku);
 }
 try { localStorage.removeItem('eg_recientes'); } catch (e) {}   // v4.89: se quitó Vistos recientemente
 function stAtras() {
   var p = _st.hist && _st.hist.pop();
-  if (p) return stVer(p.sku, p.code, p.sv, p.ex);
+  if (p) { stVer(p.sku, p.code, p.sv, p.ex); return stPosIr(p.p); }
   if (_st.cur && _st.cur.sv) {   // v5.02: vino de escanear o de un SKU exacto: vuelve a la lista sin repetir la búsqueda
     _st.q = ''; var i = document.getElementById('stQ'); if (i) i.value = '';
-    return stBuscar('');
+    return stLista();
   }
-  stBuscar(_st.q);
+  stLista();
 }
 function stPulgadas(x) {
   var t = stNorm(x[1]), rs = [/(\d{2,3})\s*(?:"|''|P\b|PULG)/, /HYLED(\d{2})/, /(?:^|[^\dA-Z])(?:UN|QN|MRN|OLED)?(\d{2,3})(?=[A-Z])/, /C(\d{2})[A-Z]/];
@@ -4611,12 +4639,19 @@ function stVender(sku) {
   if (!cats[key]) return;
   if (chip) applyCat(key, chip.getAttribute('data-lbl'), chip); else { catActual = key; autoCalc(); }
   _vc.prod = { sku: x[0], code: (_st.cur && _st.cur.sku === x[0] ? _st.cur.code : ''), desc: x[1], cat: key };
+  var hs = _st.hist || [], raiz = hs[0] || _st.cur;   // v5.31: para volver a la misma ficha y, de ahí, al mismo punto de la lista
+  _vc.prod.p = stPos(); if (raiz && !raiz.sv && _st.lis) _vc.prod.st = { l: _st.lis, h: hs.slice() };
   vcAbrir();
 }
 function stVolver() {
   var p = _vc.prod; _vc.prod = null; if (!p) return;
-  _st.q = ''; stAbrir();
-  stCargar().then(function () { var q = document.getElementById('stQ'); if (q) q.value = p.code || String(p.sku); stVer(p.sku, p.code, true); });
+  var g = p.st; _st.q = g ? g.l.q : ''; stAbrir();
+  if (g) { _st.cat = g.l.cat; _st.ord = g.l.ord; _st.mrc = g.l.mrc; }
+  stCargar().then(function () {
+    if (g) { _st.hist = g.h; stVer(p.sku, p.code); _st.lis = g.l; }
+    else { var q = document.getElementById('stQ'); if (q) q.value = p.code || String(p.sku); stVer(p.sku, p.code, true); }
+    stPosIr(p.p);
+  });
 }
 // ── Íconos de las hojas y formato de soles ──
 function cliSvg(paths, size, sw) {
@@ -5341,7 +5376,7 @@ function tabIr(t) {
   var ov = document.getElementById('mcSheet');
   if (t === _tab) {   // volver a tocar la pestaña: arriba, o a la lista si estás en una ficha
     if (t === 'calc') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    if (t === 'stock' && ov && ov.classList.contains('st-ficha')) { stAbrir(false); return; }
+    if (t === 'stock' && ov && ov.classList.contains('st-ficha')) { var rz = (_st.hist && _st.hist[0]) || _st.cur; if (rz && rz.sv) stAbrir(false); else stLista(); return; }
     if (t === 'promos' && ov && !ov.querySelector('.tb-hub')) { prHub(); return; }
     var b = ov && ov.querySelector('.cli-body'); if (b) b.scrollTo({ top: 0, behavior: 'smooth' });
     return;
@@ -6388,7 +6423,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.30';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.31';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
