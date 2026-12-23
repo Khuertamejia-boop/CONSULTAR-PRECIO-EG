@@ -241,6 +241,30 @@ var PROMOS_EG = [
     codigos: { tv: '2018369770357' } }
 ];
 
+// ═══ MESES SIN INTERESES · Telefonía ═══
+// Excel "MSI DICIEMBRE 2026 TELEFONÍA MÓVIL" (22/12). Fuera de las fechas desaparece sola de la ficha de Stock.
+// regla = marcas que participan por monto de compra (todos sus celulares desde ese precio), sin lista de SKU
+var MSI_TEL = {
+  desde: '2026-12-01', hasta: '2026-12-31',
+  regla: { marca: 'APPLE', minimo: 1499, meses: [4, 10] },
+  planes: [
+    { meses: [4, 10], skus: [
+      35925735, 35925736, 35925737, 36945154, 36047769, 36047770, 36047773, 36047774, 36047775, 36047776, 36047771, 36047772, 37054123, 37054124, 37184393, 37184392, 37315355, 37315357, 37315359, 37315361, 37314532, 37314530, 37385180, 37385181, 37385177, 37385178,   // Motorola
+      37406274, 37477108, 35462782, 35462783,   // Samsung
+      37312417, 37312418, 37312419, 37312430, 37312414, 37312415, 37312429, 37312410, 37312411, 37312412, 37312428, 36905572, 36905573, 36905574, 37111213, 37111214,   // Honor
+      37787533, 37787534, 37118739, 37542447, 37542448, 37540291, 37540292, 37787536, 37787537,   // Oppo
+      37702853, 37702854, 37702855, 37702858, 37702857, 37702859, 37197012, 37197013, 37344560, 37344561, 37344563, 37344564   // Xiaomi
+    ] },
+    { meses: [4, 10, 18], skus: [
+      37596838, 37028913, 37029991, 37028910, 37028911, 35602951, 35602952, 35602953, 35294241, 35294242, 35294243, 36500425, 36500426, 36500427, 37028914,   // Samsung
+      37739900, 37739901, 37739903, 37739904, 37739906, 37739907, 37739909, 37739910, 37739911   // Nothing
+    ] },
+    { meses: [18], skus: [
+      37747969, 37747970, 37747971, 37747972, 37747974, 37747975, 37747976, 37747977, 36542037, 36542035, 36542036   // Apple
+    ] }
+  ]
+};
+
 // ═══ EXTRA GARANTÍA GRATIS · el producto ya trae 1 año de Reparación ═══
 // Vigencia incierta: se muestra hasta que se quite de esta lista. Es referencial: se valida en caja.
 // cat = departamento · marca · pulgadas (TV, agrupa la lista) · grupo (otros dptos., agrupa por modelo) · plan = 'Reparación' (defecto) o 'Reemplazo'

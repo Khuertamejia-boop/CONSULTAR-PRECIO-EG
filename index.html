@@ -896,6 +896,32 @@ button.st8-disp{cursor:pointer}
 .st8-disp[aria-expanded="true"] .cv{transform:rotate(90deg)}
 .st8-disp.cero{background:#fdecec;border-color:#f6c9c9;color:#c4161c}.st8-disp.cero .o{color:#9b3b3b}
 .st8-det{display:none}.st8-det.on{display:flex}
+/* v5.28 · meses sin intereses en la ficha */
+.st8-msi{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:9px 12px;border-radius:14px;background:#f3eeff;border:1px solid #d9cbfb;color:#6325c9;font:inherit;text-align:left;cursor:pointer}
+.st8-msi>svg{flex:none;width:20px;height:20px}
+.st8-msi b{flex:1;min-width:0;font-size:15.5px;font-weight:800;line-height:1.2}
+.st8-msi b span{white-space:nowrap}
+.st8-msi small{flex:none;font-size:12px;color:#6b5a93}
+.st8-msi .cv{width:16px;height:16px;transition:transform .15s}
+.st8-msi[aria-expanded="true"] .cv{transform:rotate(90deg)}
+.msi-p{display:none;text-align:left}.msi-p.on{display:block}
+.msi-in{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:1.5px solid #cbb8f5;border-radius:14px;background:#fff}
+.msi-in:focus-within{border-color:#6325c9;box-shadow:0 0 0 3px rgba(99,37,201,.14)}
+.msi-in span{font-size:16px;font-weight:700;color:#6b6f86}
+.msi-in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:19px;font-weight:700;color:#0f1530;font-variant-numeric:tabular-nums}
+.msi-in input::placeholder{font-size:16px;font-weight:500;color:#767b90}
+.msi-c{display:grid;gap:8px;margin-top:8px}
+.msi-c div{min-width:0;padding:9px 6px;border-radius:14px;background:#f8f5ff;text-align:center}
+.msi-c b{display:block;font-size:12.5px;font-weight:800;color:#6325c9}
+.msi-c span{display:block;margin-top:2px;font-size:clamp(15px,4.3vw,18px);font-weight:900;letter-spacing:-.4px;color:#0f1530;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msi-c span i{font-style:normal;font-size:12px;letter-spacing:0}
+.msi-c span.v{font-size:15px;font-weight:700;color:#767b90}
+.msi-c small{display:block;font-size:12px;color:#5d6178}
+.msi-p p{margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#5d6178}
+.msi-p details{margin:4px 2px 0}
+.msi-p summary{padding:8px 0;font-size:13px;font-weight:700;color:#6325c9;cursor:pointer}
+.msi-p ol{margin:0;padding-left:20px;font-size:13px;line-height:1.5;color:#374151}
+@media (max-width:389px){.st8-msi small{display:none}.st8-msi b{font-size:15px}}
 .st2-det .sa-bc.st8-bc{align-self:stretch;padding:14px 14px 10px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06)}
 .st8-col{align-self:stretch;padding:12px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
 .st8-col .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
@@ -1805,7 +1831,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.27</div>
+  <div style="margin-top:10px">Versión 5.28</div>
   <div class="vigencia">Tasas vigentes a <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4271,6 +4297,37 @@ function st8Disp(x) {
   return det ? '<button type="button" class="st8-disp' + (a ? '' : ' cero') + '" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.nextElementSibling.classList.toggle(\'on\'))">' + in_ + cv + '</button>' + det
     : '<div class="st8-disp' + (a ? '' : ' cero') + '">' + in_ + '</div>';
 }
+// v5.28 · meses sin intereses (MSI_TEL en datos.js): fila bajo el stock; al tocarla se calcula la cuota con el precio de hoy
+function msiDe(x) {   // → { m: [4, 10, 18], min: { 4: 1499, 10: 1499 } } o null
+  var M = window.MSI_TEL; if (!M || !promoEnFecha(M) || x[3] !== 'D191' || /^\s*2DA\b/i.test(x[1])) return null;
+  var m = [], min = {}, r = M.regla;
+  M.planes.forEach(function (p) { if (p.skus.indexOf(x[0]) >= 0) m = m.concat(p.meses); });
+  if (r && x[2] === r.marca && x[4] === 'Celulares' && stPrecio(x) >= r.minimo) r.meses.forEach(function (n) { if (m.indexOf(n) < 0) { m.push(n); min[n] = r.minimo; } });
+  return m.length ? { m: m.sort(function (a, b) { return a - b; }), min: min } : null;
+}
+function msiTxt(m) { return m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' + m[m.length - 1] : String(m[0]); }
+function msiCuotas(q, v) {
+  return q.m.map(function (n) { var no = v > 0 && v < (q.min[n] || 0);
+    return '<div><b>' + n + ' meses</b><span' + (v > 0 && !no ? '' : ' class="v"') + '>' + (no ? 'No aplica' : v > 0 ? '<i>S/</i> ' + cliMoney(Math.round(v * 100 / n) / 100) : '<i>S/</i> –') + '</span><small>' + (no ? 'desde S/ ' + poNum(q.min[n]) : 'al mes') + '</small></div>';
+  }).join('');
+}
+function msiInput(el) {
+  var r = icNum(el.value), x = _st.idx[_st.cur.sku], q = x && msiDe(x);
+  if (el.value !== r.t) { var fin = el.value.length - el.selectionStart; el.value = r.t; try { var pos = Math.max(0, r.t.length - fin); el.setSelectionRange(pos, pos); } catch (e) {} }   // el cursor queda donde estaba
+  if (q) document.getElementById('msiC').innerHTML = msiCuotas(q, r.n);
+}
+function st8Msi(x) {
+  var q = msiDe(x); if (!q) return '';
+  var f = MSI_TEL.hasta.split('-'), cm = Object.keys(q.min);
+  return '<button type="button" class="st8-msi" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.nextElementSibling.classList.toggle(\'on\'))">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h3.5"/></svg>' +
+      '<b>' + msiTxt(q.m) + ' meses <span>sin intereses</span></b><small>Cuotas</small>' +
+      '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+    '<div class="msi-p"><label class="msi-in"><span aria-hidden="true">S/</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Precio de hoy" aria-label="Precio de hoy para calcular las cuotas sin intereses" oninput="msiInput(this)" onkeydown="if(event.key===\'Enter\')this.blur()"></label>' +
+      '<div class="msi-c" id="msiC" style="grid-template-columns:repeat(' + q.m.length + ',minmax(0,1fr))">' + msiCuotas(q, 0) + '</div>' +
+      '<p>' + (cm.length ? msiTxt(cm) + ' meses: en compras desde S/ ' + poNum(q.min[cm[0]]) + '. ' : '') + 'Vigente hasta el ' + f[2] + '/' + f[1] + '. Cuota referencial.</p>' +
+      '<details><summary>¿No salieron los meses sin intereses en la boleta?</summary><ol><li>Toma foto a la boleta impresa.</li><li>Toma foto del DNI.</li><li>Envíalas al Category Manager de Telefonía por Teams, WhatsApp o correo para regularizar.</li></ol></details></div>';
+}
 // mismo modelo: el código de modelo del reporte o la misma descripción sin el color (y sin sufijos de color tipo Sony "/B LA")
 function stSig(x) {
   if (x.sig != null) return x.sig;
@@ -4321,7 +4378,7 @@ function stVer(sku, code, sinVolver, exhib) {
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
     ('<button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : sinVolver ? 'Volver al stock' : 'Resultados') + '</button>') +   // v5.02: también al escanear
-    '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + '</div>' +
+    '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + st8Msi(x) + '</div>' +
     '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
       '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' +
@@ -6325,7 +6382,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.27';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.28';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
