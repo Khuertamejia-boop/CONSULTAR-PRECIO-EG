@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '5.29';
+const VERSION = '5.30';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -56,7 +56,7 @@ function guardarFotos() {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys()
-    .then(function (ks) { return Promise.all(ks.filter(function (k) { return PROPIAS.indexOf(k) < 0; }).map(function (k) { return caches.delete(k); })); })
+    .then(function (ks) { return Promise.all(ks.filter(function (k) { return /^eg-/.test(k) && PROPIAS.indexOf(k) < 0; }).map(function (k) { return caches.delete(k); })); })
     .then(function () { return caches.open(CACHE_FOTOS); })
     .then(function (c) {   // fotos que ya no se usan: fuera
       var vivas = FOTOS.map(function (u) { return new URL(u, self.location).href; });

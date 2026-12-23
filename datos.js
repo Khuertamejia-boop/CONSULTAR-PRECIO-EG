@@ -7,7 +7,7 @@
 // ═════════════════════════════════════════════════════════════════════
 
 // ── FECHA DE VIGENCIA DE LAS TASAS ── actualízala cada vez que cambien las tarifas
-const VIGENCIA_TASAS = '09/26'; // mes/año (MM/AA)
+const TASAS_HASTA = '2026-12-31'; // último día (AAAA-MM-DD). Al pasar esa fecha, Calcular avisa que hay que confirmar las nuevas
 
 const cats = {
   tv: { n:"TV Video", grupos:[
