@@ -141,7 +141,7 @@ var PROMOS_TITULO = 'Promocionales Extra Garantía';   // título de la tarjeta 
 // Fotos de los promocionales: archivos en img/pr/ (JPG de unos 240 px). Para sumar una: guarda el archivo como
 // img/pr/<nombre>-<8 letras de su huella>.jpg, agrégalo aquí y en la lista FOTOS de sw.js (así funciona sin señal).
 var PR_FOTO = {
-  tws: 'img/pr/tws-ccd23f9f.jpg',
+  tws: 'img/pr/tws-aba69274.jpg',
   sk801: 'img/pr/sk801-1ffd1dcc.jpg',
   cargador: 'img/pr/cargador-299bf79c.jpg',
   h633: 'img/pr/h633-f5fa99bd.jpg',

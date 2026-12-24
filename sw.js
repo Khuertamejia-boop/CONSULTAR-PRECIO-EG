@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '5.42';
+const VERSION = '5.43';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -22,7 +22,7 @@ const FOTOS = [
   './img/pr/hervidor-77c1ef46.jpg', './img/pr/kplus-7b8147ff.jpg', './img/pr/kstd-ad669ac3.jpg',
   './img/pr/licuadora-3728e0c4.jpg', './img/pr/monitor-ee7d6b0f.jpg', './img/pr/office-45098345.jpg',
   './img/pr/proy-7862de16.jpg', './img/pr/rack-de6d65aa.jpg', './img/pr/sk801-1ffd1dcc.jpg', './img/pr/sk907-90019875.jpg',
-  './img/pr/tws-ccd23f9f.jpg', './img/pr/watch-0f7ab213.jpg',
+  './img/pr/tws-aba69274.jpg', './img/pr/watch-0f7ab213.jpg',
   // stock
   './img/st/afeitadora-9a917a43.webp', './img/st/airpods-e10696f1.webp', './img/st/audifonos-5e8d09ff.webp',
   './img/st/cafetera-cd677bb2.webp', './img/st/celular-d389f33c.webp', './img/st/consola-8d6b1bf9.webp',
