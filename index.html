@@ -1878,13 +1878,6 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .cq-row .bs small{display:block;font-size:11px;line-height:13px;font-weight:600;color:#3f5fb0}
 .cq-row .bs button:active{transform:scale(.94);background:#1d4ed8;color:#fff}
 .cq-row .bs button:active small{color:#fff}
-.vc-full .t.cq{font-size:22px;line-height:27px}
-.vc-full .t.cq small{display:block;font-size:14px;line-height:19px;font-weight:600;color:#6c6c70}
-.vc-full .cq-c{width:100%;max-width:440px;text-align:center}
-.vc-full .cq-c p{margin:0 0 6px;font-size:15px;font-weight:700;color:#1c1c1e}
-.vc-full .cq-c .bc-svg{display:block;margin:0 auto;max-height:24vh}
-.vc-full .cq-c+.cq-c{padding-top:16px;border-top:1px solid #e5e5ea}
-.vc-full .cq-n{margin:-6px 0 0;max-width:360px;text-align:center;font-size:13px;line-height:18px;color:#6c6c70}
 @media (max-width:374px){.cq-row{padding:9px 10px 10px}.cq-row .gs{gap:10px}.cq-row .bs{gap:4px}.cq-row .cq-t b{font-size:14.5px}}
   </style>
 </head>
@@ -1972,7 +1965,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.41</div>
+  <div style="margin-top:10px">Versión 5.42</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2233,17 +2226,17 @@ function vcBtnUpd() {
       g.planes.map(function (p) { var n = parseInt(p.l, 10) || p.l; return '<button type="button" aria-label="Código ' + mcEsc(g.tipo + ' ' + p.l + ', ' + hvCorto(k)) + '" onclick="cqVer(' + (i++) + ')"><b>' + n + '</b><small>' + (n === 1 ? 'año' : 'años') + '</small></button>'; }).join('') + '</div></div>';
   }).join('') + '</div>';
 }
-function cqVer(i) {   // código en grande: la garantía y, si el plan lo lleva, su cupón. Se desliza entre los años
-  var k = catActual, cat = cats[k]; if (!cat) return;
-  _vc.flat = [];
-  cat.grupos.forEach(function (g) {
-    g.planes.forEach(function (p) {
-      var bc = p.bc || [], nt = p.d > 0 && p.minCupon ? 'El cupón aplica si el producto cuesta más de S/ ' + p.minCupon + '.' : p.maxEG ? 'EG máxima de este plan: S/ ' + p.maxEG.toLocaleString('en-US') + '.' : '';
-      _vc.flat.push({ t: g.tipo + ' ' + p.l, cod: bc[0] ? bc[0].cod : '', h: '<div class="t cq">' + mcEsc(g.tipo + ' ' + p.l) + '<small>' + mcEsc(cat.n) + '</small></div>' +
-        bc.map(function (c, ci) { return '<div class="cq-c"><p>' + (bc.length > 1 ? (ci + 1) + '. ' : '') + (ci ? mcEsc(c.titulo) : 'Extra Garantía') + '</p>' + buildBarcode(c.cod) + '</div>'; }).join('') + (nt ? '<p class="cq-n">' + nt + '</p>' : '') });
-    });
-  });
-  vcZoom(i);
+function cqVer(i) {   // v5.42: la misma ventana "Códigos de barra" de los planes, solo con la garantía y su cupón (sin total)
+  var k = catActual, cat = cats[k], box = document.getElementById('bcContent'); if (!cat || !box) return;
+  var L = []; cat.grupos.forEach(function (g) { g.planes.forEach(function (p) { L.push([g, p]); }); });
+  if (!L[i]) return;
+  var g = L[i][0], p = L[i][1];
+  _bcIdxOpen = -1;
+  box.innerHTML = (p.bc || []).map(function (c, ci) {
+    return '<div class="bc-section"><div class="bc-subtitle">' + mcEsc(ci ? c.titulo : 'EG ' + g.tipo + ' ' + p.l + ' · ' + hvCorto(k)) + '</div>' + buildBarcode(c.cod) + bcCopyBtn(c.cod) + '</div>';
+  }).join('') + (p.d > 0 && p.minCupon ? '<p class="ref-note">El cupón aplica si el producto cuesta más de S/\u00a0' + p.minCupon + '.</p>' : '');
+  document.getElementById('bcVt').innerHTML = '';
+  document.getElementById('bcBackdrop').classList.add('open'); box.scrollTop = 0;
 }
 function vcAbrir(keep) {
   var k = catActual, cat = cats[k]; if (!cat) return;
@@ -6759,7 +6752,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.41';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.42';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
