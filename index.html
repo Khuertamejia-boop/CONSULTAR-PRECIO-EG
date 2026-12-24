@@ -1862,6 +1862,26 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .price-box .pz-x:active{background:#cfd6e6}
 #precio:placeholder-shown~.pz-x{display:none}
 #precio:not(:placeholder-shown){padding:0 44px}
+/* v5.40 · Códigos de garantía sin poner precio: los años del departamento elegido, justo bajo la calculadora */
+.cq-row{display:flex;gap:14px;margin:-4px 0 12px;padding:9px 12px 11px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(15,42,110,.06)}
+.cq-row[hidden],body[data-mode="virtual"] .cq-row{display:none!important}
+.cq-row .g{flex:1 1 0;min-width:0}
+.cq-row .h{display:flex;align-items:center;gap:5px;margin:0 0 6px 1px;font-size:12.5px;line-height:16px;font-weight:700;color:#3c4257;white-space:nowrap}
+.cq-row .h svg{flex:none;width:17px;height:14px;color:#1d4ed8}
+.cq-row .bs{display:flex;gap:6px}
+.cq-row .bs button{flex:1 1 0;min-width:0;height:46px;padding:0;border:0;border-radius:12px;background:#eaf1ff;color:#1d4ed8;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+.cq-row .bs b{display:block;font-size:17px;line-height:19px;font-weight:800;letter-spacing:-.3px}
+.cq-row .bs small{display:block;font-size:11px;line-height:13px;font-weight:600;color:#3f5fb0}
+.cq-row .bs button:active{transform:scale(.94);background:#1d4ed8;color:#fff}
+.cq-row .bs button:active small{color:#fff}
+.vc-full .t.cq{font-size:22px;line-height:27px}
+.vc-full .t.cq small{display:block;font-size:14px;line-height:19px;font-weight:600;color:#6c6c70}
+.vc-full .cq-c{width:100%;max-width:440px;text-align:center}
+.vc-full .cq-c p{margin:0 0 6px;font-size:15px;font-weight:700;color:#1c1c1e}
+.vc-full .cq-c .bc-svg{display:block;margin:0 auto;max-height:24vh}
+.vc-full .cq-c+.cq-c{padding-top:16px;border-top:1px solid #e5e5ea}
+.vc-full .cq-n{margin:-6px 0 0;max-width:360px;text-align:center;font-size:13px;line-height:18px;color:#6c6c70}
+@media (max-width:374px){.cq-row{gap:10px;padding:8px 10px 10px}.cq-row .bs{gap:4px}.cq-row .h{font-size:12px}}
   </style>
 </head>
 <body>
@@ -1921,6 +1941,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
   </div>
 
   <p class="tas-av" id="tasAv" hidden><b>Las tasas de EG vencieron.</b> Confirma las nuevas antes de cotizar.</p>
+  <div class="cq-row" id="cqRow" role="group" aria-label="Códigos de garantía sin precio" hidden></div>
   <div class="hoy-row" id="hoyRow" hidden></div>
   <div id="resultados"></div>
   <div class="sg-card ic-card" id="icCard" hidden></div>
@@ -1947,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.39</div>
+  <div style="margin-top:10px">Versión 5.40</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2195,14 +2216,30 @@ function sgAbrir(precio) {
     REF_NOTE + '</div>';
   mcSheet(h);
 }
-// ── v3.56 · Ver códigos de la categoría sin ingresar precio ──
+// ── v5.40 · Códigos de garantía sin precio: departamento (arriba) + año = código en pantalla ──
 var _vc = { g: 0, open: 0, flat: [], i: 0 };
 function vcBtnUpd() {
-  var b = document.getElementById('vcBtn'); if (!b) return;
-  var v = parseFloat((document.getElementById('precio').value || '').replace(/,/g, ''));
-  var ok = !!(catActual && cats[catActual]) && !(v > 0);
-  b.hidden = !ok;
-  if (ok) document.getElementById('vcCat').textContent = hvCorto(catActual);
+  var b = document.getElementById('cqRow'); if (!b) return;
+  var v = parseFloat((document.getElementById('precio').value || '').replace(/,/g, '')), k = catActual, cat = cats[k], ok = !!cat && !(v > 0);   // con precio, cada plan ya trae su botón Códigos
+  b.hidden = !ok; if (!ok || b.getAttribute('data-k') === k) return;
+  var i = 0, tot = cat.grupos.reduce(function (n, g) { return n + g.planes.length; }, 0);
+  b.setAttribute('data-k', k);
+  b.innerHTML = cat.grupos.map(function (g, gi) {
+    return '<div class="g" style="flex-grow:' + (tot > 4 ? g.planes.length : 1) + '"><p class="h">' + (gi ? '' : '<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2v16M6.5 2v16M10 2v16M14.5 2v16M18 2v16M22 2v16"/></svg>') + (gi ? '' : 'Códigos ') + mcEsc(g.tipo) + '</p><div class="bs">' +
+      g.planes.map(function (p) { var n = parseInt(p.l, 10) || p.l; return '<button type="button" aria-label="Código ' + mcEsc(g.tipo + ' ' + p.l + ', ' + hvCorto(k)) + '" onclick="cqVer(' + (i++) + ')"><b>' + n + '</b><small>' + (n === 1 ? 'año' : 'años') + '</small></button>'; }).join('') + '</div></div>';
+  }).join('');
+}
+function cqVer(i) {   // código en grande: la garantía y, si el plan lo lleva, su cupón. Se desliza entre los años
+  var k = catActual, cat = cats[k]; if (!cat) return;
+  _vc.flat = [];
+  cat.grupos.forEach(function (g) {
+    g.planes.forEach(function (p) {
+      var bc = p.bc || [], nt = p.d > 0 && p.minCupon ? 'El cupón aplica si el producto cuesta más de S/ ' + p.minCupon + '.' : p.maxEG ? 'EG máxima de este plan: S/ ' + p.maxEG.toLocaleString('en-US') + '.' : '';
+      _vc.flat.push({ t: g.tipo + ' ' + p.l, cod: bc[0] ? bc[0].cod : '', h: '<div class="t cq">' + mcEsc(g.tipo + ' ' + p.l) + '<small>' + mcEsc(cat.n) + '</small></div>' +
+        bc.map(function (c, ci) { return '<div class="cq-c"><p>' + (bc.length > 1 ? (ci + 1) + '. ' : '') + (ci ? mcEsc(c.titulo) : 'Extra Garantía') + '</p>' + buildBarcode(c.cod) + '</div>'; }).join('') + (nt ? '<p class="cq-n">' + nt + '</p>' : '') });
+    });
+  });
+  vcZoom(i);
 }
 function vcAbrir(keep) {
   var k = catActual, cat = cats[k]; if (!cat) return;
@@ -5810,7 +5847,7 @@ function prHvIr(k) { _prModo = 'prom'; _hvDep = k; hvAbrir(); }
 // Fila "Hoy en …" de la calculadora: solo si el departamento tiene EG gratis
 var HOY_CV = '<svg class="cv" viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 1.6 7.4 7.5l-5.8 5.9"/></svg>';
 function hoyUpd() {
-  tasasAviso();
+  tasasAviso(); vcBtnUpd();
   var r = document.getElementById('hoyRow'); if (!r) return;
   var k = catActual, nE = k ? egfItems().filter(function (x) { return x.cat === k; }).length : 0;
   if (!nE) { r.hidden = true; r.innerHTML = ''; egIni(); return; }
@@ -6467,13 +6504,14 @@ function egIni() {
   var ya = H.classList.contains('eg-ini'), an = H.classList.contains('eg-anim'), V = function (k, v) { H.style.setProperty(k, v); };
   var top = function () { return c.getBoundingClientRect().top + window.pageYOffset; }, meta = tb.getBoundingClientRect().top - IC_ASOMA;
   H.classList.remove('eg-ini', 'eg-anim'); c.classList.remove('asoma');   // medida natural, sin animar
-  var libre = meta - top() - (document.getElementById('hoyRow').hidden ? 62 : 0);   // la fila EG gratis | Promociones cuenta aunque la categoría no la tenga: así nada salta al cambiar de categoría
+  var falta = (document.getElementById('hoyRow').hidden ? 62 : 0) + (document.getElementById('cqRow').hidden ? 96 : 0);   // v5.40: también se reserva la fila de códigos; si no, al elegir la primera categoría los botones se movían bajo el dedo
+  var libre = meta - top() - falta;   // la fila EG gratis | Promociones cuenta aunque la categoría no la tenga: así nada salta al cambiar de categoría
   if (libre < 12) return;
   var crece = Math.min(74, libre * 0.6), arriba = Math.round((libre - crece) * 0.4), abajo = Math.round(libre - crece - arriba);
   V('--egf', (crece / 74).toFixed(3)); V('--egt', arriba + 'px'); V('--egb', abajo + 'px');
   H.classList.add('eg-ini');
   var fin = Math.round(abajo + meta - top()); V('--egb', fin + 'px');   // el borde del seguro queda siempre a la misma altura
-  H.classList.toggle('eg-cue', fin - (document.getElementById('hoyRow').hidden ? 66 : 0) >= 28);   // flechas: solo si hay espacio
+  H.classList.toggle('eg-cue', fin - (falta ? falta + 4 : 0) >= 28);   // flechas: solo si hay espacio
   if (an && !ya) { H.classList.remove('eg-ini'); void c.offsetHeight; H.classList.add('eg-anim', 'eg-ini'); }
   else { void c.offsetHeight; requestAnimationFrame(function () { H.classList.add('eg-anim'); }); }
   if (!_egAsomo) { _egAsomo = true; c.classList.add('asoma'); c.addEventListener('animationend', function f(e) { if (e.target === c) { c.classList.remove('asoma'); c.removeEventListener('animationend', f); } }); }
@@ -6717,7 +6755,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.39';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.40';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
