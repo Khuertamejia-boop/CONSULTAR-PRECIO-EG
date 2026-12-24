@@ -1865,10 +1865,13 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 /* v5.40 · Códigos de garantía sin poner precio: los años del departamento elegido, justo bajo la calculadora */
 .cq-row{margin:-4px 0 12px;padding:10px 12px 11px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(15,42,110,.06)}
 .cq-row[hidden],body[data-mode="virtual"] .cq-row{display:none!important}
-.cq-row .cq-t{display:flex;align-items:center;gap:7px;margin:0 1px 7px}
-.cq-row .cq-t svg{flex:none;width:19px;height:16px;color:#1d4ed8}
-.cq-row .cq-t b{flex:none;font-size:15px;line-height:19px;font-weight:700;letter-spacing:-.2px;color:#0f1530}
-.cq-row .cq-t span{flex:1;min-width:0;text-align:right;font-size:12px;line-height:16px;color:#5d6178;white-space:nowrap}
+.cq-row .cq-t{display:flex;align-items:center;gap:10px;margin:0 1px 8px}
+.cq-row.sin .cq-t{margin-bottom:0}
+.cq-row .cq-t svg{flex:none;width:26px;height:22px;color:#1d4ed8}
+.cq-row .cq-t div{flex:1;min-width:0}
+.cq-row .cq-t b{display:block;font-size:15.5px;line-height:19px;font-weight:700;letter-spacing:-.2px;color:#0f1530}
+.cq-row .cq-t span{display:block;font-size:12.5px;line-height:16px;color:#5d6178;white-space:nowrap}
+.cq-row .cq-t i{font-style:normal;font-weight:700;color:#1d4ed8}
 .cq-row .gs{display:flex;gap:14px}
 .cq-row .g{flex:1 1 0;min-width:0}
 .cq-row .h{margin:0 0 4px 1px;font-size:12px;line-height:15px;font-weight:600;color:#4b5162;white-space:nowrap}
@@ -1938,7 +1941,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
   </div>
 
   <p class="tas-av" id="tasAv" hidden><b>Las tasas de EG vencieron.</b> Confirma las nuevas antes de cotizar.</p>
-  <div class="cq-row" id="cqRow" role="group" aria-label="Códigos de garantía" hidden></div>
+  <div class="cq-row" id="cqRow" role="group" aria-label="Ver códigos de garantía" hidden></div>
   <div class="hoy-row" id="hoyRow" hidden></div>
   <div id="resultados"></div>
   <div class="sg-card ic-card" id="icCard" hidden></div>
@@ -1965,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.43</div>
+  <div style="margin-top:10px">Versión 5.44</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2217,11 +2220,15 @@ function sgAbrir(precio) {
 var _vc = { g: 0, open: 0, flat: [], i: 0 };
 function vcBtnUpd() {
   var b = document.getElementById('cqRow'); if (!b) return;
-  var v = parseFloat((document.getElementById('precio').value || '').replace(/,/g, '')), k = catActual, cat = cats[k], ok = !!cat && !(v > 0);   // con precio, cada plan ya trae su botón Códigos
-  b.hidden = !ok; if (!ok || b.getAttribute('data-k') === k) return;
+  var v = parseFloat((document.getElementById('precio').value || '').replace(/,/g, '')), k = catActual, cat = cats[k], ok = !(v > 0);   // con precio, cada plan ya trae su botón Códigos
+  b.hidden = !ok; if (!ok || b.getAttribute('data-k') === (cat ? k : '-')) return;
+  // v5.44: el subtítulo dice el paso que toca: primero la categoría; con categoría, cuál es y elegir los años
+  var tit = function (t) { return '<div class="cq-t"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2v16M6.5 2v16M10 2v16M14.5 2v16M18 2v16M22 2v16"/></svg><div><b>Ver códigos de garantía</b><span>' + t + '</span></div></div>'; };
+  b.classList.toggle('sin', !cat);
+  if (!cat) { b.setAttribute('data-k', '-'); b.innerHTML = tit('Selecciona una categoría'); return; }
   var i = 0, tot = cat.grupos.reduce(function (n, g) { return n + g.planes.length; }, 0);
   b.setAttribute('data-k', k);
-  b.innerHTML = '<div class="cq-t"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2v16M6.5 2v16M10 2v16M14.5 2v16M18 2v16M22 2v16"/></svg><b>Códigos de garantía</b><span>Toca un año para verlo</span></div><div class="gs">' + cat.grupos.map(function (g) {
+  b.innerHTML = tit('Categoría: <i>' + mcEsc(hvCorto(k)) + '</i> · Elige los años') + '<div class="gs">' + cat.grupos.map(function (g) {
     return '<div class="g" style="flex-grow:' + (tot > 4 ? g.planes.length : 1) + '"><p class="h">' + mcEsc(g.tipo) + '</p><div class="bs">' +
       g.planes.map(function (p) { var n = parseInt(p.l, 10) || p.l; return '<button type="button" aria-label="Código ' + mcEsc(g.tipo + ' ' + p.l + ', ' + hvCorto(k)) + '" onclick="cqVer(' + (i++) + ')"><b>' + n + '</b><small>' + (n === 1 ? 'año' : 'años') + '</small></button>'; }).join('') + '</div></div>';
   }).join('') + '</div>';
@@ -6501,7 +6508,8 @@ function egIni() {
   var ya = H.classList.contains('eg-ini'), an = H.classList.contains('eg-anim'), V = function (k, v) { H.style.setProperty(k, v); };
   var top = function () { return c.getBoundingClientRect().top + window.pageYOffset; }, meta = tb.getBoundingClientRect().top - IC_ASOMA;
   H.classList.remove('eg-ini', 'eg-anim'); c.classList.remove('asoma');   // medida natural, sin animar
-  var falta = (document.getElementById('hoyRow').hidden ? 62 : 0) + (document.getElementById('cqRow').hidden ? 120 : 0);   // v5.40: también se reserva la fila de códigos; si no, al elegir la primera categoría los botones se movían bajo el dedo
+  var cq = document.getElementById('cqRow'), cqH = window.innerWidth <= 374 ? 127 : 129;   // alto de la tarjeta con sus años
+  var falta = (document.getElementById('hoyRow').hidden ? 62 : 0) + (cq.hidden ? cqH + 8 : Math.max(0, cqH - cq.offsetHeight));   // v5.40/5.44: también se reserva lo que le falta a la tarjeta de códigos; si no, al elegir la primera categoría los botones se movían bajo el dedo
   var libre = meta - top() - falta;   // la fila EG gratis | Promociones cuenta aunque la categoría no la tenga: así nada salta al cambiar de categoría
   if (libre < 12) return;
   var crece = Math.min(74, libre * 0.6), arriba = Math.round((libre - crece) * 0.4), abajo = Math.round(libre - crece - arriba);
@@ -6752,7 +6760,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.43';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.44';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
