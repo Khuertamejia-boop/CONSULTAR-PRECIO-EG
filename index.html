@@ -1882,6 +1882,51 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 .cq-row .bs button:active{transform:scale(.94);background:#1d4ed8;color:#fff}
 .cq-row .bs button:active small{color:#fff}
 @media (max-width:374px){.cq-row{padding:9px 10px 10px}.cq-row .gs{gap:10px}.cq-row .bs{gap:4px}.cq-row .cq-t b{font-size:14.5px}}
+/* v5.69 · Stock y barra de pestañas un poco más compactos (pedido de Kevin: en Android quedaba ajustado). El buscador sigue en 16 px: con menos, el iPhone hace zoom al tocarlo */
+#tabBar{height:58px;padding:5px;border-radius:22px}
+#tabBar button{gap:2px;border-radius:17px;font-size:11.5px}
+#tabBar button svg{width:21px;height:21px}
+.tb-bot{bottom:calc(76px + env(safe-area-inset-bottom))}
+#mcSheet.tabbed .cli-body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+#mcSheet.tabbed.st-ficha .st-body.st3{padding-bottom:calc(84px + env(safe-area-inset-bottom))}   /* la nota del final de la ficha quedaba detrás de la barra */
+.st7-chips{gap:7px;margin:2px -16px 8px}
+.st7-chip{height:32px;padding:0 13px;font-size:13px}
+.st7-hd{margin-bottom:8px}
+.st7-hd>span:first-child{font-size:12px}
+.st7-ord select{height:32px;padding:0 28px 0 11px;font-size:12.5px}
+.st7-vis button{width:31px;height:26px}
+.st7-grid{gap:9px}
+.st7-card{padding:8px 9px 9px;border-radius:15px}
+.st7-top{margin-bottom:6px}
+.st7-card .st7-un{font-size:11.5px}
+.st7-ph{height:94px;margin-bottom:5px}
+.st7-nm{min-height:32px;font-size:13px;line-height:16px}
+.st7-ean{font-size:12.5px}
+.st7-card .st7-ean{margin-top:2px}
+.st7-pr{margin-top:3px;font-size:15px}
+@media (min-width:375px) and (min-height:761px){
+.cli-top.st4-top{padding:calc(env(safe-area-inset-top) + 10px) 16px 6px}
+.cli-body.st2.st3{gap:10px}
+.st4-in{height:48px;padding:0 17px;gap:11px}.st4-in svg{width:20px;height:20px}
+#mcSheet.tabbed .st4-scan{width:42px;height:42px}
+.st3-row{gap:11px;padding:9px;border-radius:18px}
+.st3-row .st-ph{width:76px;height:76px;border-radius:14px}
+.st3-row .tx b{font-size:14px}.st3-row .po{font-size:14.5px}
+}
+@media (min-width:390px) and (min-height:761px){.st4-logo{height:24px}.st4-tit h2{font-size:22px}}
+@media (max-height:760px),(max-width:374px){
+.st4-in{height:42px}
+#mcSheet.tabbed .st4-scan{width:40px;height:40px}
+.st7-ph{height:86px}
+}
+@media (max-width:374px){
+.st7-grid{gap:8px}
+.st7-card{padding:7px 8px 8px}
+.st7-chip{padding:0 12px}
+.st7-nm{min-height:30px;font-size:12.5px;line-height:15px}
+.st7-ean{font-size:12px}
+.st7-pr{font-size:14.5px}
+}
   </style>
 </head>
 <body>
@@ -1968,7 +2013,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.68</div>
+  <div style="margin-top:10px">Versión 5.69</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -7115,7 +7160,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.68';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.69';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
