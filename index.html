@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.56</div>
+  <div style="margin-top:10px">Versión 5.57</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2523,6 +2523,8 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
+  // v5.57: séptima tanda con más stock (capturas de Kevin 25/12)
+  36126372: 'thtk50', 37218932: 'bbstyleswitch', 27653699: 'brotherbm2800', 37792693: 'imcp4010', 33919183: 'imrc36', 37648234: 'ninjapro47', 37648233: 'ninjaflex104', 37648227: 'ninjajugofrio', 37075483: 'ostrc15ske', 36542735: 'ostrc12blk', 37075482: 'ostperfectbrew', 36121936: 'ostpyg1312', 37677345: 'ostultracrisp10', 21005238: 'ostsm2885', 37775669: 'taurustricombo', 34354491: 'taurussweet', 19281441: 'th2206', 26168180: 'th2230', 16721791: 'th130',
   // v5.56: sexta tanda de 20 con más stock (capturas de Kevin 25/12)
   36117839: 'bbwetdry', 36721510: 'dotwave', 36313646: 'elxeqp40', 36127171: 'elxstk12', 27406195: 'elxemdo20', 35951248: 'imiecmg1570', 38013348: 'imcombofreilic', 34283275: 'imheb55r', 37137795: 'mideamaf854', 37648232: 'ninjacrispi', 37648235: 'ninjadoublestack', 37648238: 'ninjafoodixl', 37648237: 'ninjadualbrew', 37648228: 'ninjaprocesador', 28788349: 'ostblstkagrrd', 37597413: 'ostquietpro', 33041510: 'tauruscitrus600', 34540961: 'th8832', 17638780: 'th2540', 14424175: 'th120',
   // v5.55: quinta tanda con más stock (capturas de Kevin 25/12)
@@ -4123,6 +4125,25 @@ var ST_FOTOS = {
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
+  thtk50: 'img/md/thtk50-a2298fea.webp',
+  bbstyleswitch: 'img/md/bbstyleswitch-5fecc66d.webp',
+  brotherbm2800: 'img/md/brotherbm2800-37ccba02.webp',
+  imcp4010: 'img/md/imcp4010-363c832f.webp',
+  imrc36: 'img/md/imrc36-17377f14.webp',
+  ninjapro47: 'img/md/ninjapro47-a5c862d2.webp',
+  ninjaflex104: 'img/md/ninjaflex104-1de60a2b.webp',
+  ninjajugofrio: 'img/md/ninjajugofrio-af5f2be4.webp',
+  ostrc15ske: 'img/md/ostrc15ske-2b6c592d.webp',
+  ostrc12blk: 'img/md/ostrc12blk-fea2e169.webp',
+  ostperfectbrew: 'img/md/ostperfectbrew-5567b1e8.webp',
+  ostpyg1312: 'img/md/ostpyg1312-ea73955a.webp',
+  ostultracrisp10: 'img/md/ostultracrisp10-1fb8c5c2.webp',
+  ostsm2885: 'img/md/ostsm2885-af98f494.webp',
+  taurustricombo: 'img/md/taurustricombo-c462cd4d.webp',
+  taurussweet: 'img/md/taurussweet-bddc20be.webp',
+  th2206: 'img/md/th2206-b77e6ec9.webp',
+  th2230: 'img/md/th2230-a7512fb9.webp',
+  th130: 'img/md/th130-30cc88fd.webp',
   bbwetdry: 'img/md/bbwetdry-957a9730.webp',
   dotwave: 'img/md/dotwave-0a77a675.webp',
   elxeqp40: 'img/md/elxeqp40-eb3b4cf1.webp',
@@ -6901,7 +6922,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.56';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.57';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
