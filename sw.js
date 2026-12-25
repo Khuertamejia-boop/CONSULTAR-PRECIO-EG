@@ -9,7 +9,7 @@
 // IMPORTANTE: sube VERSION en cada publicación (también si solo cambia
 // datos.js o stock.js). Si agregas una foto, súmala a FOTOS.
 // ═════════════════════════════════════════════════════════════════════
-const VERSION = '5.54';
+const VERSION = '5.55';
 const CACHE = 'eg-' + VERSION;          // app, datos y stock de esta versión
 const CACHE_FOTOS = 'eg-fotos';         // fotos con huella: se quedan entre versiones
 const CACHE_LIB = 'eg-lib-1';           // lectores de códigos y de texto (lib/): no cambian
@@ -18,7 +18,7 @@ const ARCHIVOS = ['./', './index.html', './datos.js', './stock.js', './manifest.
 const FOTOS = [
   // promocionales
   './img/pr/aspiradora-5788c8b2.jpg', './img/pr/bancada-745844ef.jpg', './img/pr/bitdef-55df59f5.jpg',
-  './img/pr/cargador-299bf79c.jpg', './img/pr/combo-2507b783.jpg', './img/pr/grill-2cc0b396.jpg', './img/pr/h633-f5fa99bd.jpg',
+  './img/pr/blackfryer-bc89a52b.jpg', './img/pr/cargador-299bf79c.jpg', './img/pr/combo-2507b783.jpg', './img/pr/grill-2cc0b396.jpg', './img/pr/h633-f5fa99bd.jpg',
   './img/pr/hervidor-77c1ef46.jpg', './img/pr/kplus-7b8147ff.jpg', './img/pr/kstd-ad669ac3.jpg',
   './img/pr/licuadora-3728e0c4.jpg', './img/pr/monitor-ee7d6b0f.jpg', './img/pr/office-45098345.jpg',
   './img/pr/proy-7862de16.jpg', './img/pr/rack-de6d65aa.jpg', './img/pr/sk801-1ffd1dcc.jpg', './img/pr/sk907-90019875.jpg',

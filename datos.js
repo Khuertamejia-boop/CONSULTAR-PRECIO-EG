@@ -148,6 +148,7 @@ var PR_FOTO = {
   watch: 'img/pr/watch-0f7ab213.jpg',
   sk907: 'img/pr/sk907-90019875.jpg',
   combo: 'img/pr/combo-2507b783.jpg',
+  blackfryer: 'img/pr/blackfryer-bc89a52b.jpg',
   aspiradora: 'img/pr/aspiradora-5788c8b2.jpg',
   kplus: 'img/pr/kplus-7b8147ff.jpg',
   kstd: 'img/pr/kstd-ad669ac3.jpg',
@@ -204,7 +205,7 @@ var PROMOS_EG = [
   // v4.58 · Excel PROMOCIONALES DICIEMBRE: freidora de aire (DPC 107002, 25/11 al 31/12)
   { nombre: 'Freidora de aire Black Fryer', precio: 49.00, desde: '2026-11-25', hasta: '2026-12-31',
     planes: { 'Reparación': [3, 4, 5], 'Reemplazo': [1, 2] }, minPrecio: 999, cond: 'Productos desde S/999. Planes Reparación 3, 4 y 5 años. Planes Reemplazo 1 y 2 años.',
-    foto: PR_FOTO.blanco,
+    foto: PR_FOTO.blackfryer,
     codigos: { lineablanca: '2003379333289' } },
   // Cómputo · vigentes hasta el 31/12 según Excel PROMOCIONALES DICIEMBRE
   { nombre: 'MS Office 365 1 año', precio: 79.99, desde: '2026-11-04', hasta: '2026-12-31',
