@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.62</div>
+  <div style="margin-top:10px">Versión 5.63</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2309,7 +2309,7 @@ function vcZoomX() { var f = document.getElementById('vcFull'); if (f) f.hidden 
 // ── v3.58 · Stock referencial Electro (stock.js se carga solo al abrir) ──
 var ST_DEP_CAT = { D103: 'audio', D113: 'computo', D122: 'electro', D123: 'electronicamenor', D136: 'lineablanca', D171: 'tv', D172: 'consolas', D191: 'telefonia', D200: 'cuidado', D489: 'electro', D502: 'electronicamenor' };
 var _st = { idx: null, q: '' };
-var ST_EXCLUIR = /^(?:DURACELL|GEN[EÉ]RICO|RIMAC|HALION|MAXELL|HOCO|UGREEN|NEXTEL|BASEUS)\b/i;   // v4.19.1 Duracell, v4.20.1 marca Genérico, v4.47 Rimac Seguros, Halion, Maxell y Hoco, v4.47.1 Ugreen y Nextel, v4.60.1 Baseus: Kevin pidió quitarlos del stock (se prueba sobre "marca descripción")
+var ST_EXCLUIR = /^(?:DURACELL|GEN[EÉ]RICO|RIMAC|HALION|MAXELL|HOCO|UGREEN|NEXTEL|BASEUS|HYGGE)\b/i;   // v4.19.1 Duracell, v4.20.1 marca Genérico, v4.47 Rimac Seguros, Halion, Maxell y Hoco, v4.47.1 Ugreen y Nextel, v4.60.1 Baseus, v5.63 Hygge: Kevin pidió quitarlos del stock (se prueba sobre "marca descripción")
 function stCargar() {
   if (stCargar._p) return stCargar._p;
   stCargar._p = new Promise(function (ok, ko) {
@@ -2525,7 +2525,7 @@ var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\b
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
   // v5.62: tecnología (capturas de Kevin 25/12)
-  35425278: 'hytv3259qg', 37579321: 'hygge17promax', 37895235: 'tvqn55q8f', 37895234: 'lg65ua7300', 37895224: 'sonych720nnegro', 36991227: 'sonych720nnegro', 36296792: 'echodot5azul', 30393769: 'instaxpeliculax20', 37008002: 'samsungta25negro', 33836093: 'jbltune770negro', 37254218: 'galaxyfit3rosado', 29645320: 'sonyxm5negro', 29645321: 'sonyxm5plata', 37388516: 'galaxya27rosado', 37054120: 'motog77negro', 37289624: 'nubianeo5gtnegro', 37186906: 'jblgo4rojo', 34658081: 'jblgo4rojo', 36202681: 'budscoreblanco', 35837878: 'oled65g5',
+  35425278: 'hytv3259qg', 37895235: 'tvqn55q8f', 37895234: 'lg65ua7300', 37895224: 'sonych720nnegro', 36991227: 'sonych720nnegro', 36296792: 'echodot5azul', 30393769: 'instaxpeliculax20', 37008002: 'samsungta25negro', 33836093: 'jbltune770negro', 37254218: 'galaxyfit3rosado', 29645320: 'sonyxm5negro', 29645321: 'sonyxm5plata', 37388516: 'galaxya27rosado', 37054120: 'motog77negro', 37289624: 'nubianeo5gtnegro', 37186906: 'jblgo4rojo', 34658081: 'jblgo4rojo', 36202681: 'budscoreblanco', 35837878: 'oled65g5',
   // v5.61: undécima tanda con más stock (capturas de Kevin 25/12)
   31878528: 'lovenea7000', 33897333: 'lovenglasskeder', 33935946: 'lovenhorno60', 37433044: 'loventorre40', 37405282: 'mabehmm09', 21005236: 'ostju407', 32970519: 'soleturbomax', 34354490: 'tauruss165', 37585570: 'taurusslowjuicer', 37482083: 'tauruspowermix', 35457989: 'th9170b', 37252799: 'hwrunner2freearc', 37671948: 'hwcargador100w', 37082617: 'hwwatchd2negro', 36923058: 'logim196blanco', 37310565: 'elxefh10', 36918884: 'hisensers3p558', 309117: 'induramacei902', 37717621: 'lggt32bpy', 37339163: 'solecosol036',
   // v5.60: décima tanda con más stock (capturas de Kevin 25/12)
@@ -4137,7 +4137,6 @@ var ST_FOTOS = {
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
   hytv3259qg: 'img/md/hytv3259qg-c873d5bc.webp',
-  hygge17promax: 'img/md/hygge17promax-306d8b58.webp',
   tvqn55q8f: 'img/md/tvqn55q8f-ad66e094.webp',
   lg65ua7300: 'img/md/lg65ua7300-1f75316a.webp',
   sonych720nnegro: 'img/md/sonych720nnegro-c7d61e1e.webp',
@@ -7032,7 +7031,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.62';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.63';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
