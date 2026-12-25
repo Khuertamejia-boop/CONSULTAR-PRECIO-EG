@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.60</div>
+  <div style="margin-top:10px">Versión 5.61</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2255,7 +2255,7 @@ function vcAbrir(keep) {
   // todos los códigos del tipo elegido, en orden, para deslizar entre planes en pantalla completa
   _vc.flat = []; var fidx = [];
   var pv = _vc.prod && _vc.prod.cat === k ? _vc.prod : null, pcode = pv ? pv.code : '';
-  if (pv && !pcode) { var px = _st.idx && _st.idx[pv.sku], ppref = px ? stPref(px) : MC_PREF[k] || '2019', pr = mcResolve(('00000000' + pv.sku).slice(-8), ppref); pcode = pr.ok ? pr.code : ''; }
+  if (pv && !pcode) { var px = _st.idx && _st.idx[pv.sku], pr = px ? null : mcResolve(('00000000' + pv.sku).slice(-8), MC_PREF[k] || '2019'); pcode = px ? stEan(px) : pr.ok ? pr.code : ''; }
   if (pcode) _vc.flat.push({ t: 'Producto', cod: pcode });
   g.planes.forEach(function (pl, pi) { fidx[pi] = []; (pl.bc || []).forEach(function (c, ci) { fidx[pi].push(_vc.flat.length); _vc.flat.push({ t: (ci ? c.titulo : g.tipo + ' ' + pl.l), cod: c.cod }); }); });
   var lista = g.planes.map(function (pl, pi) {
@@ -2325,6 +2325,7 @@ function stCargar() {
         _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + x[0]).replace(/[^A-Z0-9]+/g, ' ') + ' ';
         var m = /^\s*2DA\s+(\d{6,8})/i.exec(x[1]); if (m) { x.dda = +m[1]; (_st.dda[x.dda] = _st.dda[x.dda] || []).push(x); }
       });
+      if (typeof EAN_FIJO !== 'undefined') for (var ef in EAN_FIJO) if (_st.idx[ef]) _st.idx[+EAN_FIJO[ef].slice(4, 12)] = _st.idx[ef];   // v5.61: al escanear ese código también se encuentra
     }
     return S;
   });
@@ -2523,6 +2524,8 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
+  // v5.61: undécima tanda con más stock (capturas de Kevin 25/12)
+  31878528: 'lovenea7000', 33897333: 'lovenglasskeder', 33935946: 'lovenhorno60', 37433044: 'loventorre40', 37405282: 'mabehmm09', 21005236: 'ostju407', 32970519: 'soleturbomax', 34354490: 'tauruss165', 37585570: 'taurusslowjuicer', 37482083: 'tauruspowermix', 35457989: 'th9170b', 37252799: 'hwrunner2freearc', 37671948: 'hwcargador100w', 37082617: 'hwwatchd2negro', 36923058: 'logim196blanco', 37310565: 'elxefh10', 36918884: 'hisensers3p558', 309117: 'induramacei902', 37717621: 'lggt32bpy', 37339163: 'solecosol036',
   // v5.60: décima tanda con más stock (capturas de Kevin 25/12)
   37080203: 'slevexbudsplata', 37648223: 'ninjabn750', 37648239: 'ninjawoodfire', 36168080: 'ostem5502', 37885403: 'ostperfectsuper', 37142827: 'osttv42', 37201924: 'ostmngr4s', 34428457: 'th965', 37499476: 'samsungwatch9negro', 14902944: 'elxerd50', 34672177: 'elxeaf31rojo', 37747972: 'iphone18proglaciar', 37747969: 'iphone18pronegro', 36843969: 'bezelbhr007', 28299116: 'revlonsalontit', 37080199: 'slevestudio2negro', 23078827: 'elxeas31', 29849150: 'elxecm25', 34283276: 'imheb88r', 34334854: 'loven3en1',
   // v5.59: novena tanda con más stock (capturas de Kevin 25/12)
@@ -4131,6 +4134,26 @@ var ST_FOTOS = {
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
+  lovenea7000: 'img/md/lovenea7000-4f6fb849.webp',
+  lovenglasskeder: 'img/md/lovenglasskeder-b0fde005.webp',
+  lovenhorno60: 'img/md/lovenhorno60-e2cbece6.webp',
+  loventorre40: 'img/md/loventorre40-5202e034.webp',
+  mabehmm09: 'img/md/mabehmm09-51b0ea2c.webp',
+  ostju407: 'img/md/ostju407-1a339ae5.webp',
+  soleturbomax: 'img/md/soleturbomax-f73e1f45.webp',
+  tauruss165: 'img/md/tauruss165-fcb94ad6.webp',
+  taurusslowjuicer: 'img/md/taurusslowjuicer-0fb6e246.webp',
+  tauruspowermix: 'img/md/tauruspowermix-c276aa0b.webp',
+  th9170b: 'img/md/th9170b-12e47ad8.webp',
+  hwrunner2freearc: 'img/md/hwrunner2freearc-70d869cf.webp',
+  hwcargador100w: 'img/md/hwcargador100w-84b459c4.webp',
+  hwwatchd2negro: 'img/md/hwwatchd2negro-fe61162b.webp',
+  logim196blanco: 'img/md/logim196blanco-303f21ea.webp',
+  elxefh10: 'img/md/elxefh10-2670fdc2.webp',
+  hisensers3p558: 'img/md/hisensers3p558-6cca83a4.webp',
+  induramacei902: 'img/md/induramacei902-617aebb5.webp',
+  lggt32bpy: 'img/md/lggt32bpy-e0c9061c.webp',
+  solecosol036: 'img/md/solecosol036-5b15c794.webp',
   slevexbudsplata: 'img/md/slevexbudsplata-7b475905.webp',
   ninjabn750: 'img/md/ninjabn750-0fb2b4e6.webp',
   ninjawoodfire: 'img/md/ninjawoodfire-ba1ec106.webp',
@@ -4472,6 +4495,7 @@ function stPref(x) {
   return (typeof EAN_PREF !== 'undefined' && EAN_PREF[x[0]]) || _stPref[x[0]] || (/HAVIT/i.test(x[2]) && x[0] >= 37331699 && x[0] <= 37331706 ? '2044' : MC_PREF[ST_DEP_CAT[x[3]]] || '2019');
 }
 function stEan(x) {
+  if (typeof EAN_FIJO !== 'undefined' && EAN_FIJO[x[0]]) return EAN_FIJO[x[0]];
   if (x.ean == null) { var r = mcResolve(('00000000' + x[0]).slice(-8), stPref(x)); x.ean = r.ok ? r.code : ''; }
   return x.ean;
 }
@@ -4710,7 +4734,7 @@ function stCodigo(c, tecleado) {
     var ver = function (s, k, ex) { stVer(s, k, true, ex); if (!tecleado && _st.lis && _st.lis.q === c) _st.lis.q = q0; };   // v5.31: al volver del escáner, la lista queda donde estaba
     var skuS = String(c).slice(4, 12), sku = parseInt(skuS, 10), ev = stExhib(skuS); _st.hist = [];
     if (ev) return ver(ev, '', c);
-    if (_st.idx[sku]) return ver(sku, c);
+    if (_st.idx[sku]) return ver(_st.idx[sku][0], c);
     var box = document.getElementById('stRes'); if (!box) return;
     stFicha(0);
     box.innerHTML = '<div class="st-det"><div class="st-bc">' + buildBarcode(c) + '</div><p class="st-msg">El SKU <b>' + String(c).slice(4, 12) + '</b> no está en el reporte de stock de Electro al ' + stFecha(STOCK.fecha) + '. Puede no tener stock en Atocongo o ser de otra división.</p></div>';
@@ -6006,7 +6030,7 @@ function eanRes() {
   else if (!full) h = '<p class="ean-msg">Este SKU no está en el stock de Electro. Elige su departamento o completa los 13 dígitos:</p><div class="ean-deps">' +
     MC_ORDER.map(function (k) { return '<button type="button" class="ean-dep' + (k === _ean.dep ? ' on' : '') + '" onclick="eanDep(\'' + k + '\')">' + mcEsc(hvCorto(k)) + '</button>'; }).join('') + '</div>';
   if (!full && !pref) return h;
-  var r = full ? mcResolve(d) : mcResolve(('00000000' + d).slice(-8), pref);
+  var r = full ? mcResolve(d) : x && stEan(x) ? { ok: true, code: stEan(x) } : mcResolve(('00000000' + d).slice(-8), pref);
   if (!r.ok) return h + '<p class="ean-msg err">' + mcEsc(r.msg) + '</p>';
   _ean.code = r.code; _ean.nom = x ? x[1] : full ? 'Código de barras' : 'SKU ' + d + ' · ' + hvCorto(_ean.dep);
   return h + '<div class="sa-bc ean-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="eanZoom()">' + buildBarcode(r.code) + '</button><div class="f">' +
@@ -6988,7 +7012,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.60';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.61';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso

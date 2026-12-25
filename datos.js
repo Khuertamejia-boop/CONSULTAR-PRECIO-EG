@@ -275,6 +275,10 @@ var EG_GRATIS_PLAN = 'Reparación 1 año';
 // ── Prefijo del código de barras por producto (v5.50) ─────────────────
 // Productos cuyo código no empieza con el prefijo de su departamento (visto en el cartel de tienda).
 // Formato: SKU: 'prefijo de 4 dígitos' (el dígito final se calcula solo)
+// Productos antiguos (SKU de 6 dígitos) cuyo código no sigue la fórmula: aquí va completo, visto en Ripley.com
+var EAN_FIJO = {
+  309117: '2003091170001'   // Campana Indurama CEI-902CRP
+};
 var EAN_PREF = {
   36202680: '2065'   // Samsung Galaxy Buds Core negro: 2065362026806
 };
