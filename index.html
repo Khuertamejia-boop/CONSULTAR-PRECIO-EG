@@ -401,12 +401,6 @@ header .subtitle{white-space:nowrap}
 .sa-bc .z .bc-svg{display:block;width:100%;height:auto;max-height:96px}
 .sa-bc .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid #eeeef2}
 .sa-bc .f small{font-size:12.5px;font-weight:600;color:#6e6e73}
-.sa-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
-.sa-acts>a,.sa-acts>button{height:52px;border:0;border-radius:15px;font:inherit;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;transition:transform .12s}
-.sa-acts>a:active,.sa-acts>button:active{transform:scale(.97)}
-.sa-acts .lec{background:#e9e9ee;color:#0e7490}
-.sa-acts .eg{background:#2563eb;color:#fff}
-.sa-acts>:only-child{grid-column:1/-1}
 .ref-note{margin:16px auto 0;max-width:330px;text-align:center;font-size:12px;line-height:1.45;color:#686c84}
 .pr-foot+.ref-note{margin-top:4px}
 /* v3.23 · Ventana de Códigos compacta: título y Cerrar siempre visibles */
@@ -815,9 +809,6 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-disp .n b{font-size:36px}.st2-disp .n span{font-size:14.5px}.st2-disp .n small{font-size:12px}
 .st2-disp .ot{gap:5px}.st2-disp .ot b{font-size:16px}.st2-disp .ot>div>span:last-child{font-size:12px}
 .st2-disp .ot .ic{width:18px;height:18px}.st2-disp .ot .tt>svg{width:18px;height:18px}
-.st2-det .sa-bc{padding:8px 10px 6px;border-radius:12px}.st2-det .sa-bc .z .bc-svg{max-height:62px}
-.st2-det .sa-bc .f{margin-top:4px;padding-top:6px}.st2-det .sa-bc .bc-copy.sm{height:32px;padding:0 12px;font-size:13px}
-.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:46px;border-radius:14px;font-size:15px}
 #mcSheet .st3-foot{padding:12px 12px calc(10px + env(safe-area-inset-bottom))}
 #mcSheet .st3-sc{height:48px;border-radius:16px;font-size:15px;gap:8px}#mcSheet .st3-sc svg{width:20px;height:20px}
 }
@@ -874,41 +865,73 @@ body[data-mode="virtual"] #egfChip{display:none!important}
 .st2-disp.cero>svg{color:#c4161c}
 .st2-disp.cero .dv{background:#f1b2b2}
 .st2-det .sa-det{margin-top:0}
-/* v4.45 · ficha compacta de Stock (diseño de Kevin): foto a la izquierda, datos y Precio Original a la derecha, stock en una línea, otros colores */
-.st2-card.st8{gap:10px;padding:12px}
-.st8-top{display:flex;align-items:center;gap:12px}
-.st8-ph{flex:none;width:150px;height:150px;border-radius:18px;background:#f6f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.st8-ph img{max-width:88%;max-height:88%;object-fit:contain}
-.st8-ph.pr{background:#fff;box-shadow:inset 0 0 0 1px #eef0f5}
-.st8-ph svg{width:84px;height:62px}
-.st8-top .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.st8-top .dp{align-self:flex-start;padding:3px 9px;border-radius:999px;background:#e8efff;color:#1d4ed8;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.st8-top .mk{font-size:12px;font-weight:800;letter-spacing:.4px;color:#6b7280;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st2-det .st8-top h3{margin:0;font-size:18px;font-weight:900;line-height:1.18;letter-spacing:-.2px;color:#0f1530;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.st8-top .cl{font-size:13px;color:#374151}.st8-top .cl b{color:#0f1530}
-.st8-top .sk{font-size:12.5px;color:#6e6e73}
-.st8-top .po{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;padding-top:7px;border-top:1px solid #eceff5}
-.st8-top .po small{width:52px;font-size:12px;font-weight:600;line-height:1.15;color:#6b7280}
-.st8-top .po b{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.6px;color:#0f1530;white-space:nowrap;font-variant-numeric:tabular-nums}
-.st8-top .po b i{margin-right:4px;font-style:normal;font-size:17px;letter-spacing:0}
-.st8-disp{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:14px;background:#e9f8ef;border:1px solid #bfe6cd;color:#15803d;font:inherit;text-align:left}
-button.st8-disp{cursor:pointer}
-.st8-disp>svg{flex:none;width:20px;height:20px}
-.st8-disp b{font-size:16px;font-weight:800;white-space:nowrap}
-.st8-disp .o{flex:1;min-width:0;text-align:right;font-size:12px;line-height:1.25;color:#3f6f52}.st8-disp .o span{white-space:nowrap}
-.st8-disp .cv{flex:none;width:16px;height:16px;transition:transform .15s}
-.st8-disp[aria-expanded="true"] .cv{transform:rotate(90deg)}
-.st8-disp.cero{background:#fdecec;border-color:#f6c9c9;color:#c4161c}.st8-disp.cero .o{color:#9b3b3b}
-.st8-det{display:none}.st8-det.on{display:flex}
+/* v5.71 · ficha única de Stock: la foto mide lo mismo que el precio y el nombre empieza donde empieza el stock; código de barras con Copiar y los dos botones en la misma tarjeta */
+.st-bk{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st-bk .dp{flex:none;height:24px;padding:0 11px;border-radius:12px;background:#dfe9ff;color:#1d4ed8;font-size:11.5px;line-height:24px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.fu{--c:clamp(106px,calc(36.5vw - 9px),148px);--g:10px;--r:15px;--n:28px;display:flex;flex-direction:column;gap:var(--g);padding:12px;border:1px solid #cbd4e6;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(15,42,110,.08)}
+.fu button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fu .f1,.fu .f3{display:flex;gap:var(--g)}
+.fu .ph{flex:none;display:flex;align-items:center;justify-content:center;width:var(--c);min-height:var(--c);border-radius:var(--r);background:#f4f6fb;overflow:hidden}
+.fu .ph.pr{background:#fff;box-shadow:inset 0 0 0 1px #cfd7e7}
+.fu .ph img{max-width:90%;max-height:calc(var(--c) - 14px);object-fit:contain}
+.fu .ph svg{width:84px;height:62px}
+.fu .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:8px 0 1px 4px}
+.fu .mk{display:block;font-size:12px;line-height:15px;font-weight:800;letter-spacing:.4px;color:#5b6170;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fu h3{margin:4px 0 0;font-size:18px;line-height:21px;font-weight:800;letter-spacing:-.3px;color:#0f1530;overflow-wrap:anywhere}
+.fu .cs{display:flex;align-items:center;gap:9px;color:#0f1530}
+.fu .cl{display:flex;align-items:center;font-size:13.5px;white-space:nowrap}
+.fu .skc{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 9px;border-radius:14px;background:#f1f3f8;color:#4b5162;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fu .skc svg{width:14px;height:14px}
+.fu .skc em{font-style:normal}
+.fu .skc.ok{background:#e6f6ec;color:#15713a}
+.fu .i2,.fu .ok .i1{display:none}.fu .ok .i2{display:inline}
+.fu .f2{display:grid;grid-template-columns:var(--c) minmax(0,1fr);gap:var(--g)}
+.fu .f2>*{padding:9px 13px 8px;border-radius:var(--r)}
+.fu .f2>:only-child{grid-column:1/-1}
+.fu .f2 small{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;line-height:15px;font-weight:600;white-space:nowrap}
+.fu .f2 b{display:flex;align-items:baseline;font-size:var(--n);line-height:calc(var(--n) + 4px);font-weight:900;letter-spacing:-.6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fu .f2 i{font-style:normal}
+.fu .po{padding-right:6px;background:#f4f6fb;color:#0f1530}
+.fu .po small{color:#5b6170}
+.fu .po i{margin-right:3px;font-size:.58em;letter-spacing:0}
+.fu .po .lg{font-size:calc(var(--n) - 5px)}
+.fu .di{background:#e7f7ed;color:#15713a}
+.fu .di small,.fu .dt{color:#2f6b47}
+.fu .di b{gap:6px}
+.fu .di i{font-size:13px;font-weight:700;letter-spacing:-.1px}
+.fu .cv{flex:none;width:14px;height:14px;transition:transform .15s}
+.fu .dt{display:none;margin-top:7px;padding-top:7px;border-top:1px solid #c3e6cf;font-size:12.5px;line-height:18px;font-weight:600;white-space:nowrap}
+.fu .dt span{display:flex;align-items:center;gap:7px}
+.fu .dt span::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.fu .di[aria-expanded="true"] .dt{display:block}.fu .di[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.fu .di.cero{background:#fdecec;color:#c4161c}.fu .cero small,.fu .cero .dt{color:#9b2c2c}.fu .cero .dt{border-color:#f3c5c5}
+.fu .bc{flex:1;min-width:0;padding:10px 4px 6px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px #dfe4ef}
+.fu .bc svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+.fu .cp{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--r);background:#f2f6fe;box-shadow:inset 0 0 0 1.5px #b8cbf5;color:#2563eb;font-size:12px;font-weight:700}
+.fu .cp svg{width:20px;height:20px}
+.fu .cp.ok{background:#e9f8ef;box-shadow:inset 0 0 0 1.5px #a9dcbc;color:#15713a}
+.fu .f4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.fu .f4>*{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.2px;text-decoration:none;white-space:nowrap}
+.fu .f4>:only-child{grid-column:1/-1}
+.fu .f4 svg{flex:none;width:18px;height:18px}
+.fu .web{color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7}
+.fu .eg{background:#1d4ed8;color:#fff;box-shadow:0 5px 12px rgba(29,78,216,.22)}
+.fu .bc,.fu .cp,.fu .f4>*{transition:transform .12s}.fu .bc:active,.fu .cp:active,.fu .f4>:active{transform:scale(.97)}
+@media (max-width:419px){.fu{--n:26px}.fu .cs{gap:8px}.fu .cl{font-size:13px}.fu .cl~.skc em{display:none}.fu .bc{padding-left:2px;padding-right:2px}.fu .cp{width:54px}.fu .f4>*{gap:6px;font-size:14.5px;letter-spacing:-.3px}}
+@media (max-width:389px){.fu{--n:25px}.fu .cs{gap:7px}.fu .cl{font-size:12.5px}.fu .di i{font-size:12.5px}.fu .f4>*{font-size:14px}}
+@media (max-width:374px){.fu{--g:8px;--r:14px;--n:24px;padding:10px;border-radius:20px}.fu .ph img{max-height:calc(var(--c) - 12px)}.fu .tx{gap:6px;padding:6px 0 0 3px}.fu .cl .st8-dot{margin-right:4px}.fu .skc{height:26px;padding:0 8px;font-size:12px}.fu .f2>*{padding:8px 10px 6px}.fu .po{padding-right:5px}.fu .di b{gap:5px}.fu .di i{font-size:12px}.fu .f4>*{gap:5px;height:44px;font-size:13px}.fu .f4 svg{width:16px;height:16px}}
+@media (max-width:345px){.fu{--n:21px}.fu .cl{font-size:12px}.fu .skc{gap:4px;padding:0 8px 0 7px;font-size:11.5px}.fu .cl~.skc .i1{display:none}.fu .cl~.skc{padding:0 8px}.fu .di i{font-size:11.5px;letter-spacing:-.2px}.fu .f4{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}.fu .f4 svg{width:15px;height:15px}}
+@media (min-width:800px){.fu{display:grid;grid-template-columns:minmax(0,1fr) 320px}.fu .f1,.fu .f2{grid-column:1}.fu .f3,.fu .f4{grid-column:2}.fu .f3{grid-row:1}.fu .f4{grid-row:2}.fu .f4>*{gap:5px;height:auto;font-size:13.5px}.fu .st8-msi{grid-column:1/-1}}   /* celular de costado y PC: el código pasa a la derecha */
+@media (min-width:900px){.fu{grid-template-columns:minmax(0,1fr) 360px}.fu .f4>*{gap:7px;font-size:15px}}
 /* v5.28 · meses sin intereses en la ficha (informativo) */
-.st8-msi{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:14px;background:#f3eeff;border:1px solid #d9cbfb;color:#6325c9;text-align:left}
+.st8-msi{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border-radius:13px;background:#f3eeff;color:#6325c9;text-align:left}
 .st8-msi>svg{flex:none;width:20px;height:20px}
 .st8-msi b{flex:1;min-width:0;font-size:15.5px;font-weight:800;line-height:1.2}
 .st8-msi b span{white-space:nowrap}
 .st8-msi small{flex:none;font-size:12px;color:#6b5a93;white-space:nowrap}
 @media (max-width:399px){.st8-msi b{font-size:14.5px;letter-spacing:-.2px}.st8-msi small{font-size:11.5px}}
+@media (min-width:375px) and (max-width:383px){.st8-msi{gap:7px}.st8-msi b{font-size:14px;letter-spacing:-.3px}}
 @media (max-width:374px){.st8-msi small{display:none}}
-.st2-det .sa-bc.st8-bc{align-self:stretch;padding:14px 14px 10px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06)}
 .st8-col{align-self:stretch;padding:12px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
 .st8-col .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
 .st8-col .hd b{font-size:15px;color:#0f1530;white-space:nowrap}
@@ -923,26 +946,8 @@ button.st8-disp{cursor:pointer}
 .st8-col .c span{max-width:100%;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st8-col .c small{font-size:12px;font-weight:800;color:#15803d}
 .st8-col .c small.z{color:#6e6e73}
-@media (max-height:760px),(max-width:374px){.st2-det .sa-bc.st8-bc{padding:10px 10px 8px;border-radius:18px}.st8-ph{width:126px;height:126px}.st2-det .st8-top h3{font-size:16px}.st8-top .po b{font-size:23px}.st8-top .po b i{font-size:13px}.st8-col{padding:10px}}
-@media (max-width:359px){.st8-ph{width:104px;height:104px}.st8-ph svg{width:64px;height:48px}.st8-top{gap:10px}.st8-top .po b{font-size:21px}}
-.st2-det .sa-bc{border-radius:16px;box-shadow:inset 0 0 0 1px #e4e8f2}
-.st2-det .sa-bc .z{padding:0 13px}
-.st2-det .sa-bc .f{justify-content:center}
-.st2-det .sa-bc .bc-copy.sm{margin:0;height:38px;padding:0 16px;gap:6px;border-color:#bcd0f7;color:#1d4ed8;font-size:14px}
-.st2-det .sa-bc .bc-copy.sm svg{width:16px;height:16px}
-.st2-det .st8-bc .f{margin-top:4px;padding-top:7px}
-.st2-det .st8-bc .bc-copy.sm{height:30px;padding:0 12px;gap:5px;font-size:13px}
-.st2-det .st8-bc .bc-copy.sm svg{width:14px;height:14px}
+@media (max-height:760px),(max-width:374px){.st8-col{padding:10px}}
 #mcSheet.st-ficha .st7-sc{display:none}
-.st2-det .sa-acts{grid-template-columns:1fr 1fr;gap:10px}
-.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:44px;border-radius:14px;font-size:15px}
-.st2-det .sa-acts svg{width:17px;height:17px}
-.st2-det .sa-acts .lec{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7}
-.st2-det .sa-acts .web{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7;white-space:nowrap;letter-spacing:-.2px}
-.st2-det .sa-acts .web svg,.st2-det .sa-acts .eg svg{flex:none}
-@media (max-width:389px){.st2-det .sa-acts>a,.st2-det .sa-acts>button{font-size:14.5px;gap:6px}}
-.st2-det .sa-acts .eg{background:#1d4ed8;color:#fff;box-shadow:0 5px 12px rgba(29,78,216,.22)}
-@media (max-height:760px),(max-width:374px){.st2-det .sa-acts>a,.st2-det .sa-acts>button{height:42px;border-radius:13px}}
 @media (max-width:374px){.st2-top h2{font-size:24px}}
 @media (max-width:359px){.st2-top .st2-cubo{display:none}.st2-ico{width:68px;height:68px}.st2-ico svg{width:52px;height:39px}.st2-disp>svg,.st2-disp .dv{display:none}.st2-disp .n b{font-size:42px}}
 /* v3.72 · foto por tipo de producto en la ficha de stock */
@@ -1297,22 +1302,11 @@ header .subtitle{margin-top:1px;font-size:13px;font-weight:400;line-height:17px;
 #mcSheet.st-ficha .st4-act .vj{font-size:12px;gap:5px}
 @media (max-width:389px){#mcSheet.st-ficha .st4-logo{display:none}}
 .st8-dot{display:inline-block;flex:none;width:12px;height:12px;margin-right:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,21,48,.25);vertical-align:-1px}
-.st8-top .cs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}
-.st8-top .cs .cl{display:flex;align-items:center;font-size:14px}
-.st8-top .skc{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;background:#f1f3f8;color:#6b7280;font-size:12.5px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
-.st8-top .skc svg{width:13px;height:13px}
-.st8-top .skc .i2{display:none}.st8-top .skc.ok{background:#e6f6ec;color:#15803d}.st8-top .skc.ok .i1{display:none}.st8-top .skc.ok .i2{display:inline}
-.st8-top .po{flex-direction:column;align-items:flex-start;gap:0;padding-top:8px}
-.st8-top .po small{width:auto;font-size:12.5px;line-height:1.2}
-.st8-top .po b{font-size:29px;line-height:1.15}
 .st8-col .c span{display:flex;align-items:center;justify-content:center}
 .st8-col .c .st8-dot{width:10px;height:10px;margin-right:5px}
 .st8-col .c small.b1{color:#b45309}
 .st8-col .c em{font-style:normal;font-size:11.5px;font-weight:600;color:#6b7280}
-.st2-det .st8-bc .z .bc-svg{width:92%;margin:0 auto;max-height:88px}
-.st2-det .st8-bc .f{justify-content:center;gap:8px}
-@media (max-height:760px),(max-width:374px){.st2-det .st8-bc .z .bc-svg{max-height:57px}.st8-top .po b{font-size:25px}.st4-lupa{width:36px;height:36px}}
-@media (max-width:359px){.st8-top .po b{font-size:22px}}
+@media (max-height:760px),(max-width:374px){.st4-lupa{width:36px;height:36px}}
 .st9-x{align-self:stretch;padding:12px 12px 6px;border-radius:20px;background:#fff;border:1px solid #e4e8f2;box-shadow:0 8px 24px rgba(15,42,110,.06);text-align:left}
 .st9-x .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 4px}
 .st9-x .hd b{font-size:15px;color:#0f1530}
@@ -1734,21 +1728,19 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 @keyframes icAsoma{0%,100%{transform:none}40%{transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.ic-cue path,#icCard.asoma{animation:none}.ic-cue path{opacity:.8}html.eg-anim #viewFisica>.card:first-child,html.eg-anim #icCard,html.eg-anim #chipsRow,html.eg-anim .cat-card .field-price,html.eg-anim #chipsRow .chip,html.eg-anim #precio{transition:none}}
 /* v5.30 · áreas de toque de al menos 44 px sin cambiar cómo se ven los botones */
-.ic-inf,.st7-vis button,.bc-copy,.st8-top .skc,.ic-p .sg-ver,.share-btn{position:relative}
-.ic-inf::after,.st7-vis button::after,.bc-copy::after,.st8-top .skc::after,.ic-p .sg-ver::after,.mode-tabs .mode-tab::after,.share-btn::after{content:'';position:absolute;inset:-8px 0}
+.ic-inf,.st7-vis button,.bc-copy,.fu .skc,.ic-p .sg-ver,.share-btn{position:relative}
+.ic-inf::after,.st7-vis button::after,.bc-copy::after,.fu .skc::after,.ic-p .sg-ver::after,.mode-tabs .mode-tab::after,.share-btn::after{content:'';position:absolute;inset:-8px 0}
 .ic-inf::after{inset:-9px -12px -9px -10px}
 .mode-tabs .mode-tab::after,.ic-p .sg-ver::after,.share-btn::after{inset:-4px 0}
-.st8-top .skc{color:#5d6472}
 .vc-grid .vc-group.vc-lb .vc-group-title{color:#b4540f}.vc-grid .vc-group.vc-pd .vc-group-title{color:#856808}.vc-grid .vc-group.vc-cp .vc-group-title{color:#1f7a33}
 .tas-av{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fdf3d4;box-shadow:inset 0 0 0 1.5px #f2cf73;color:#7a3a0a;font-size:13.5px;line-height:1.4}
 .tas-av[hidden]{display:none}
 /* v5.31 · bordes más marcados en las tarjetas de productos: los productos blancos ya no se pierden sobre el fondo */
 .st3-row,.st7-card{border-color:#b7c2da}
 .st9-x .c,.st8-col .c:not(.on){border-color:#a9b6d3}
-.st2-card,.st9-x,.st8-col,.st2 .st-list,.st2-det .sa-bc.st8-bc{border-color:#cbd4e6}
+.st2-card,.st9-x,.st8-col,.st2 .st-list{border-color:#cbd4e6}
 .st3-row .st-ph,.st-ph.pr{border-color:#cfd7e7}
 .st2 .st-row{border-color:#dde3ef}
-.st8-ph.pr{box-shadow:inset 0 0 0 1px #cfd7e7}
 .st9-x .c .im{box-shadow:inset 0 0 0 1px #d3dbea}
 /* v5.32 · tarjetas de Stock: marca y unidades en etiquetas visibles, y el código EAN completo */
 .st7-br{flex:0 1 auto;min-width:0;padding:4px 8px;border-radius:7px;background:#2563eb;color:#fff;font-size:11.5px;font-weight:800;line-height:14px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2021,7 +2013,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.70</div>
+  <div style="margin-top:10px">Versión 5.71</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -4915,26 +4907,50 @@ function stTitSinColor(t, c) {   // quita del título las palabras del color que
   return r || t;
 }
 function stColorNom(c) { return c === 'marron' ? 'Marrón' : c ? c.charAt(0).toUpperCase() + c.slice(1) : ''; }
-function st8Top(x) {
-  var f = stFotoDe(x), p = stPrecio(x), dn = stDepNom(x[3]), cf = stColorDe(x), cn = stColorNom(cf);
-  var ph = f ? '<span class="st8-ph' + (f.pr ? ' pr' : '') + '"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async"></span>' : '<span class="st8-ph">' + stIcoDep(x[3], x) + '</span>';
-  return '<div class="st8-top">' + ph + '<div class="tx">' + (dn ? '<span class="dp">' + dn + '</span>' : '') +
-    '<span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(x[4]) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3>' +
-    '<span class="cs">' + (cn ? '<span class="cl">' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
-    '<span class="skc" role="button" tabindex="0" aria-label="Copiar SKU ' + x[0] + '" onclick="bcCopy(event, \'' + x[0] + '\', this)">' + BC_COPY_ICO + '<span data-l="SKU ' + x[0] + '">SKU ' + x[0] + '</span></span></span>' +
-    (p ? '<span class="po"><small>Precio original</small><b><i>S/</i>' + poNum(p) + '</b></span>' : '') + '</div></div>';
+// v5.71 · ficha única: foto y nombre · precio y stock · código de barras con Copiar · Ver en Ripley.com y Vender con EG
+function stFu(x, code) {
+  var f = stFotoDe(x), p = stPrecio(x), cf = stColorDe(x), cn = stColorNom(cf), a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a), pt = p ? poNum(p) : '';
+  var det = !nd ? [] : [['no disponible', 'no disponibles', x[7]], ['reservado por venta', 'reservados por venta', x[8]], ['reservado', 'reservados', x[9]], ['asignado', 'asignados', x[10]], ['dañado', 'dañados', x[11]]].filter(function (c) { return c[2] > 0; });
+  var st = '<small>Stock disponible' + (det.length ? '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : '') + '</small><b>' + a + '<i>' + (nd ? 'de ' + tot + ' ' : '') + 'en tienda</i></b>';
+  var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  return '<div class="fu">' +
+    '<div class="f1"><span class="ph' + (f && f.pr ? ' pr' : '') + '">' + (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async">' : stIcoDep(x[3], x)) + '</span>' +
+      '<div class="tx"><div><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(String(x[4]).replace(/^Prom Extrag.*/i, 'Promocional').replace(/^(Accesorios) (Telefonia|Computacion)$/i, '$1')) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3></div>' +
+      '<div class="cs">' + (cn ? '<span class="cl">' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
+      '<button type="button" class="skc" aria-label="Copiar SKU ' + x[0] + '" onclick="bcCopy(event, \'' + x[0] + '\', this)">' + BC_COPY_ICO + '<span><em>SKU </em><span data-l="' + x[0] + '">' + x[0] + '</span></span></button></div></div></div>' +
+    '<div class="f2">' + (p ? '<div class="po"><small>Precio original</small><b' + (pt.length > 7 ? ' class="lg"' : '') + '><i>S/</i>' + pt + '</b></div>' : '') +
+      (det.length ? '<button type="button" class="di' + (a ? '' : ' cero') + '" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.getAttribute(\'aria-expanded\') !== \'true\')">' + st +
+        '<span class="dt">' + det.map(function (c) { return '<span>' + c[2] + ' ' + c[c[2] > 1 ? 1 : 0] + '</span>'; }).join('') + '</span></button>' : '<div class="di' + (a ? '' : ' cero') + '">' + st + '</div>') + '</div>' +
+    st8Msi(x) +
+    (code ? '<div class="f3"><button type="button" class="bc" aria-label="Ver código en grande" onclick="vcZoom(0)">' + stBarras(code) + '</button>' +
+      '<button type="button" class="cp" aria-label="Copiar código ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar">Copiar</span></button></div>' : '') +
+    '<div class="f4">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' + ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>') + 'Ver en Ripley.com</a>' : '') +
+      '<button type="button" class="eg" onclick="stVender(' + x[0] + ')">' + ico('<path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>') + 'Vender con EG</button></div></div>';
 }
-function st8Disp(x) {
-  var a = x[5] || 0, tot = x[6] || 0, nd = Math.max(0, tot - a);
-  var cats_ = [['No disponible', x[7]], ['Reservado por venta', x[8]], ['Reservado', x[9]], ['Asignado', x[10]], ['Dañado', x[11]]].filter(function (c) { return c[1] > 0; });
-  var ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="' + (a ? 'M7 12.5l3.2 3.2L17 9' : 'M8 12h8') + '" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var o = (nd ? '<span>' + nd + ' no disp. ·</span> ' : '') + '<span>' + tot + ' en tienda</span>';
-  var det = nd && cats_.length ? '<div class="sa-det st8-det">' + cats_.map(function (c) { return '<span>' + c[1] + ' ' + c[0].toLowerCase() + '</span>'; }).join('') + '</div>' : '';
-  var cv = '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  var in_ = ic + '<b>' + a + (a === 1 ? ' disponible' : ' disponibles') + '</b><span class="o">' + o + '</span>';
-  return det ? '<button type="button" class="st8-disp' + (a ? '' : ' cero') + '" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.nextElementSibling.classList.toggle(\'on\'))">' + in_ + cv + '</button>' + det
-    : '<div class="st8-disp' + (a ? '' : ' cero') + '">' + in_ + '</div>';
+// el nombre toma el tamaño más grande que entra junto a la foto sin partir palabras; precio y stock solo se achican si no caben en su recuadro
+var _fuW = 0;
+function stFuAjustar() {
+  var n = document.querySelector('#stRes .fu'), h = n && n.querySelector('h3'), ph = n && n.querySelector('.ph'); if (!h || !n.offsetWidth) return;
+  var T = innerWidth < 375 ? [[19, 22, 2], [17, 20, 2], [16, 19, 3], [15, 18, 4], [14, 17, 4]] : [[22, 25, 2], [20, 23, 2], [18, 21, 3], [17, 20, 4], [16, 19, 4]];   // [letra, interlineado, líneas]
+  var alto = parseFloat(getComputedStyle(ph).minHeight) + 1, entra = function () {
+    for (var i = 0; i < T.length; i++) {
+      h.style.fontSize = T[i][0] + 'px'; h.style.lineHeight = T[i][1] + 'px';
+      if (Math.round(h.offsetHeight / T[i][1]) <= T[i][2] && h.scrollWidth <= h.clientWidth + 1 && ph.parentNode.offsetHeight <= alto) return true;
+    }
+  };
+  _fuW = innerWidth; h.style.overflowWrap = 'normal';
+  if (!entra()) {   // “LICU+HERV+OLLA+EXPR+PLAN”: puede cortarse después de un “+”; si ni así entra, la fila crece y no se pierde nada
+    h.innerHTML = h.innerHTML.replace(/\+(?!<)/g, '+<wbr>');
+    if (!entra()) h.style.overflowWrap = '';
+  }
+  var k = n.querySelector('.mk'); k.style.letterSpacing = k.style.fontSize = '';   // marca · línea: se junta un poco antes de cortarse con “…”
+  if (k.scrollWidth > k.clientWidth) k.style.letterSpacing = '0'; if (k.scrollWidth > k.clientWidth) k.style.fontSize = '11px';
+  [].forEach.call(n.querySelectorAll('.f2 b'), function (b) {
+    b.style.fontSize = '';
+    for (var z = parseFloat(getComputedStyle(b).fontSize); b.scrollWidth > b.clientWidth && z > 14; z--) b.style.fontSize = z - 1 + 'px';
+  });
 }
+window.addEventListener('resize', function () { if (innerWidth !== _fuW) stFuAjustar(); });   // al girar el celular
 // v5.28 · meses sin intereses (MSI_TEL en datos.js): fila informativa bajo el stock (v5.29: sin cuotas, porque en la web solo hay precio de etiqueta)
 function msiDe(x) {   // → [4, 10, 18] o null
   var M = window.MSI_TEL; if (!M || !promoEnFecha(M) || x[3] !== 'D191' || /^\s*2DA\b/i.test(x[1])) return null;
@@ -4991,24 +5007,14 @@ function stVer(sku, code, sinVolver, exhib) {
   _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
   var hv = _st.hist && _st.hist.length;
   if (!code) code = stEan(x);
-  // v3.71 · diseño nuevo: tarjeta con el producto, Precio Original, stock y código para caja
-  // v3.71.1: disponibles, no disponibles y total en una sola tarjeta (sin barra ni recuadros que repetían los números)
   _vc.flat = [{ t: x[1], cod: code }];
-  // v4.45 · ficha compacta: foto + datos (color y SKU en líneas aparte) + Precio Original; stock en una línea; código de barras igual que antes
-  var oc = stOtrosColores(x), alt = stAltLista(x, oc), antes = x[5] > 0 ? '' : oc.h + stAltHtml(alt);   // v5.32: sin stock, primero lo que sí se puede vender
+  var oc = stOtrosColores(x), alt = stAltLista(x, oc), dn = stDepNom(x[3]);
+  // v5.71: todo el producto en una tarjeta; debajo, otros colores, alternativas (solo si está agotado, v5.32), complementos y relacionados
   box.innerHTML = '<div class="st-det sa st2-det">' +
     (exhib ? '<div class="st-exh">Escaneaste el código de <b>exhibición</b> ' + mcEsc(exhib) + '. Para vender usa este:</div>' : '') +
-    ('<button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : sinVolver ? 'Volver al stock' : 'Resultados') + '</button>') +   // v5.02: también al escanear
-    '<div class="st2-card st8">' + st8Top(x) + st8Disp(x) + st8Msi(x) + '</div>' +
-    '<div class="sa-acts">' + (code ? '<a class="web" href="https://simple.ripley.com.pe/search/' + code + '" target="_blank" rel="noopener">' +
-      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Ver en Ripley.com</a>' : '') +
-      '<button type="button" class="eg" onclick="stVender(' + x[0] + ')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Vender con EG</button></div>' + antes +
-    (code ? '<div class="sa-bc st8-bc"><button type="button" class="z" aria-label="Ver código en grande" onclick="vcZoom(0)">' + buildBarcode(code) + '</button><div class="f">' +
-      '<span class="bc-copy sm" role="button" tabindex="0" aria-label="Copiar código ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar código">Copiar código</span></span>' +
-      '</div></div>' : '') +
-    (x[5] > 0 ? oc.h : '') + stCross(x) +
-    stRelacionados(x, oc, alt) + '</div>';
-  stFicha(1);
+    '<div class="st-bk"><button type="button" class="st-back" onclick="stAtras()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (hv ? 'Volver' : sinVolver ? 'Volver al stock' : 'Resultados') + '</button>' + (dn ? '<span class="dp">' + dn + '</span>' : '') + '</div>' +   // v5.02: también al escanear
+    stFu(x, code) + oc.h + stAltHtml(alt) + stCross(x) + stRelacionados(x, oc, alt) + '</div>';
+  stFicha(1); stFuAjustar();
   var b = document.querySelector('#mcSheet .st-body'); if (b) b.scrollTop = 0;
 }
 // v3.79: bloque verde de stock (disponibles · no disponibles · total), compartido por la ficha de Stock y la de EG gratis
@@ -7130,7 +7136,7 @@ function bcCopy(e, code, el) {
   }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, viejo); else viejo();
 }
-function buildBarcode(code) {
+function eanBits(code) {   // EAN-13: las 95 barras (1) y espacios (0)
   var L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],
       G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'],
       R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'],
@@ -7139,8 +7145,21 @@ function buildBarcode(code) {
   for(i=0;i<6;i++) bits += (par[i]==='L'?L:G)[+d[i+1]];
   bits += '01010';
   for(i=7;i<13;i++) bits += R[+d[i]];
-  bits += '101';
-  var W=220,H=70,PAD=8,TH=12,bw=(W-PAD*2)/95,x=PAD,rects='';
+  return bits + '101';
+}
+// v5.71 · dibujo de la ficha de Stock: barras guía largas y los números entre ellas; más bajo que buildBarcode y casi igual de ancho
+function stBarras(code) {
+  var b = eanBits(code), u = 2.7, p = '', t = '', i, j, n = function (x, c) { t += '<text x="' + ((11 + x) * u).toFixed(1) + '" y="64.1">' + c + '</text>'; };
+  for (i = 0; i < 95; i = j) {
+    for (j = i + 1; j < 95 && b.charAt(j) === b.charAt(i);) j++;
+    if (b.charAt(i) === '1') p += 'M' + ((11 + i) * u).toFixed(2) + ' 0h' + ((j - i) * u).toFixed(2) + 'v' + (i < 3 || (i > 44 && i < 50) || i > 91 ? 59 : 52) + 'h-' + ((j - i) * u).toFixed(2) + 'z';
+  }
+  n(-5.5, code.charAt(0));
+  for (i = 0; i < 6; i++) { n(6.5 + i * 7, code.charAt(i + 1)); n(53.5 + i * 7, code.charAt(i + 7)); }
+  return '<svg viewBox="0 0 305.1 66" aria-hidden="true"><rect width="305.1" height="66" fill="#fff"/><path d="' + p + '" fill="#0b0f1f"/><g font-size="13" font-weight="600" text-anchor="middle" fill="#0b0f1f">' + t + '</g></svg>';
+}
+function buildBarcode(code) {
+  var d=code.split(''), bits=eanBits(code), i, W=220,H=70,PAD=8,TH=12,bw=(W-PAD*2)/95,x=PAD,rects='';
   for(i=0;i<bits.length;i++){
     if(bits[i]==='1') rects += '<rect x="'+x.toFixed(1)+'" y="0" width="'+(bw+0.1).toFixed(1)+'" height="'+(H-TH)+'"/>';
     x += bw;
@@ -7168,7 +7187,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.70';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.71';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
