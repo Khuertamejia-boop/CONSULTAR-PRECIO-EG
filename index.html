@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.65</div>
+  <div style="margin-top:10px">Versión 5.66</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2524,6 +2524,8 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
+  // v5.66: TV en exhibición (capturas de Kevin 25/12)
+  37078612: 'tcl98p8l', 36196552: 'hytv7503qmg', 35928587: 'tvhiss7n55', 35900517: 'tvqn55qn70f', 35976215: 'lgqned8555', 37288643: 'tvu8000h65', 37312230: 'tvhisu7e55', 36080758: 'lgqned8255', 37312229: 'tvhisu6e55', 37200083: 'tvhisqd5sv65', 35928581: 'tvhisu6qv65', 36215056: 'sharp50gl4060', 36440442: 'hytv5029qfg', 36923391: 'tvhisq4sv50', 36983773: 'tvh500032', 36549947: 'hwb750f', 36243411: 'lgsh5a',
   // v5.65: Electrónica Menor en exhibición (capturas de Kevin 25/12)
   35992423: 'hwwatch5negro', 37082623: 'hwwatch5negro', 35992425: 'hwwatch5morado', 37672458: 'hwgt7proamarillo', 36495592: 'hwgt6protitanio', 35879438: 'hwgt5pronegro', 35879433: 'hwgt5problanco', 36101750: 'hwfit4pronegro', 36918170: 'hwfit4proazul', 36206936: 'hwfit4proazul', 35879441: 'hwfit3negro', 29116740: 'hwtripodecf15r', 37499511: 'watch9beige', 36747849: 'instaxmini12azul', 35879437: 'hwgt5protitanio', 34879021: 'belkin20w', 35992424: 'hwwatch5blanco', 36495589: 'hwgt6morado',
   // v5.64: últimos con stock para venta y tecnología en exhibición (capturas de Kevin 25/12)
@@ -4140,6 +4142,23 @@ var ST_FOTOS = {
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
+  tcl98p8l: 'img/md/tcl98p8l-974aa9ad.webp',
+  hytv7503qmg: 'img/md/hytv7503qmg-2c4e54f3.webp',
+  tvhiss7n55: 'img/md/tvhiss7n55-f492d8be.webp',
+  tvqn55qn70f: 'img/md/tvqn55qn70f-b73e523c.webp',
+  lgqned8555: 'img/md/lgqned8555-8c0dd744.webp',
+  tvu8000h65: 'img/md/tvu8000h65-62109f56.webp',
+  tvhisu7e55: 'img/md/tvhisu7e55-bb69072a.webp',
+  lgqned8255: 'img/md/lgqned8255-74d0d85c.webp',
+  tvhisu6e55: 'img/md/tvhisu6e55-564b84f6.webp',
+  tvhisqd5sv65: 'img/md/tvhisqd5sv65-cdc45a21.webp',
+  tvhisu6qv65: 'img/md/tvhisu6qv65-9a22a46b.webp',
+  sharp50gl4060: 'img/md/sharp50gl4060-03e8267a.webp',
+  hytv5029qfg: 'img/md/hytv5029qfg-727a21a7.webp',
+  tvhisq4sv50: 'img/md/tvhisq4sv50-bb3c9080.webp',
+  tvh500032: 'img/md/tvh500032-028c3a46.webp',
+  hwb750f: 'img/md/hwb750f-0daa8183.webp',
+  lgsh5a: 'img/md/lgsh5a-a86a110a.webp',
   hwwatch5negro: 'img/md/hwwatch5negro-b77542f7.webp',
   hwwatch5morado: 'img/md/hwwatch5morado-6e889b1b.webp',
   hwgt7proamarillo: 'img/md/hwgt7proamarillo-d5bb3d2a.webp',
@@ -7067,7 +7086,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.65';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.66';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
