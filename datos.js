@@ -280,7 +280,10 @@ var EAN_FIJO = {
   309117: '2003091170001'   // Campana Indurama CEI-902CRP
 };
 var EAN_PREF = {
-  36202680: '2065'   // Samsung Galaxy Buds Core negro: 2065362026806
+  36202680: '2065',  // Samsung Galaxy Buds Core negro: 2065362026806
+  35304409: '2065',  // Kuzler Geoff-101 negro: 2065353044093 (Ripley.com)
+  35304412: '2065',  // Kuzler Geoff-101 beige: 2065353044123 (confirmado por Kevin)
+  35293166: '2065'   // Sleve Pulse ANC azul: 2065352931660 (Ripley.com)
 };
 
 // ── Exhibición → Venta (v3.63) ───────────────────────────────────────

@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.66</div>
+  <div style="margin-top:10px">Versión 5.67</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2524,6 +2524,8 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
+  // v5.67: Audio en exhibición (capturas de Kevin 25/12)
+  35957824: 'lgxl7t', 37099604: 'mxst50f', 31578530: 'jblboombox3milit', 37036770: 'hwpro5azul', 36988917: 'hwfreeclip2celeste', 35879411: 'hwpro4negro', 35992417: 'hwbuds6negro', 35992418: 'hwbuds6morado', 36827252: 'hw7irosado', 36233978: 'hwfreearcverde', 36233979: 'hwfreearcgris', 35879407: 'hw6imorado', 35293166: 'slpulseazul', 37080200: 'slevestudio2rojo', 35360902: 'redmibuds6playnegro', 35304409: 'kzgeoffnegro',
   // v5.66: TV en exhibición (capturas de Kevin 25/12)
   37078612: 'tcl98p8l', 36196552: 'hytv7503qmg', 35928587: 'tvhiss7n55', 35900517: 'tvqn55qn70f', 35976215: 'lgqned8555', 37288643: 'tvu8000h65', 37312230: 'tvhisu7e55', 36080758: 'lgqned8255', 37312229: 'tvhisu6e55', 37200083: 'tvhisqd5sv65', 35928581: 'tvhisu6qv65', 36215056: 'sharp50gl4060', 36440442: 'hytv5029qfg', 36923391: 'tvhisq4sv50', 36983773: 'tvh500032', 36549947: 'hwb750f', 36243411: 'lgsh5a',
   // v5.65: Electrónica Menor en exhibición (capturas de Kevin 25/12)
@@ -4142,6 +4144,22 @@ var ST_FOTOS = {
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
+  lgxl7t: 'img/md/lgxl7t-b47fd1f7.webp',
+  mxst50f: 'img/md/mxst50f-76495b5f.webp',
+  jblboombox3milit: 'img/md/jblboombox3milit-5e711e13.webp',
+  hwpro5azul: 'img/md/hwpro5azul-068c4c90.webp',
+  hwfreeclip2celeste: 'img/md/hwfreeclip2celeste-8bcb6904.webp',
+  hwpro4negro: 'img/md/hwpro4negro-47514fbe.webp',
+  hwbuds6negro: 'img/md/hwbuds6negro-341c07ab.webp',
+  hwbuds6morado: 'img/md/hwbuds6morado-9b155882.webp',
+  hw7irosado: 'img/md/hw7irosado-b7f1baeb.webp',
+  hwfreearcverde: 'img/md/hwfreearcverde-d074092f.webp',
+  hwfreearcgris: 'img/md/hwfreearcgris-1a2bb954.webp',
+  hw6imorado: 'img/md/hw6imorado-0679f421.webp',
+  slpulseazul: 'img/md/slpulseazul-1f299bb4.webp',
+  slevestudio2rojo: 'img/md/slevestudio2rojo-cce11e01.webp',
+  redmibuds6playnegro: 'img/md/redmibuds6playnegro-4f4abeb2.webp',
+  kzgeoffnegro: 'img/md/kzgeoffnegro-1b384941.webp',
   tcl98p8l: 'img/md/tcl98p8l-974aa9ad.webp',
   hytv7503qmg: 'img/md/hytv7503qmg-2c4e54f3.webp',
   tvhiss7n55: 'img/md/tvhiss7n55-f492d8be.webp',
@@ -7086,7 +7104,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.66';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.67';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
