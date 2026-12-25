@@ -1968,7 +1968,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 
 <div class="version-footer">
   <button class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <div style="margin-top:10px">Versión 5.61</div>
+  <div style="margin-top:10px">Versión 5.62</div>
   <div class="vigencia">Tasas vigentes hasta el <span id="vigenciaTasas"></span></div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
@@ -2524,10 +2524,12 @@ var ST_FOTO_DEP = { D172: 'mando' };   // todo el departamento con la misma foto
 var ST_OVER = /\bWH[-1U]|HEADPHONE|OVER ?EAR|\bOE\b|ON[- ]?EAR|HEADSET|GAMING|\bTUNE ?[5-7]\d\d|\bLIVE ?[5-7]\d\d|TOUR ONE|\bSTUDIO\b|VXH\d|CLOUD STINGER/i;   // audífonos de diadema (lo demás en Audífonos es inalámbrico de oído)
 // v4.10 · mismo texto y distinto color: foto por código de producto
 var ST_FOTO_COD = {
+  // v5.62: tecnología (capturas de Kevin 25/12)
+  35425278: 'hytv3259qg', 37579321: 'hygge17promax', 37895235: 'tvqn55q8f', 37895234: 'lg65ua7300', 37895224: 'sonych720nnegro', 36991227: 'sonych720nnegro', 36296792: 'echodot5azul', 30393769: 'instaxpeliculax20', 37008002: 'samsungta25negro', 33836093: 'jbltune770negro', 37254218: 'galaxyfit3rosado', 29645320: 'sonyxm5negro', 29645321: 'sonyxm5plata', 37388516: 'galaxya27rosado', 37054120: 'motog77negro', 37289624: 'nubianeo5gtnegro', 37186906: 'jblgo4rojo', 34658081: 'jblgo4rojo', 36202681: 'budscoreblanco', 35837878: 'oled65g5',
   // v5.61: undécima tanda con más stock (capturas de Kevin 25/12)
   31878528: 'lovenea7000', 33897333: 'lovenglasskeder', 33935946: 'lovenhorno60', 37433044: 'loventorre40', 37405282: 'mabehmm09', 21005236: 'ostju407', 32970519: 'soleturbomax', 34354490: 'tauruss165', 37585570: 'taurusslowjuicer', 37482083: 'tauruspowermix', 35457989: 'th9170b', 37252799: 'hwrunner2freearc', 37671948: 'hwcargador100w', 37082617: 'hwwatchd2negro', 36923058: 'logim196blanco', 37310565: 'elxefh10', 36918884: 'hisensers3p558', 309117: 'induramacei902', 37717621: 'lggt32bpy', 37339163: 'solecosol036',
   // v5.60: décima tanda con más stock (capturas de Kevin 25/12)
-  37080203: 'slevexbudsplata', 37648223: 'ninjabn750', 37648239: 'ninjawoodfire', 36168080: 'ostem5502', 37885403: 'ostperfectsuper', 37142827: 'osttv42', 37201924: 'ostmngr4s', 34428457: 'th965', 37499476: 'samsungwatch9negro', 14902944: 'elxerd50', 34672177: 'elxeaf31rojo', 37747972: 'iphone18proglaciar', 37747969: 'iphone18pronegro', 36843969: 'bezelbhr007', 28299116: 'revlonsalontit', 37080199: 'slevestudio2negro', 23078827: 'elxeas31', 29849150: 'elxecm25', 34283276: 'imheb88r', 34334854: 'loven3en1',
+  37080203: 'slevexbudsplata', 37648223: 'ninjabn750', 37648239: 'ninjawoodfire', 36168080: 'ostem5502', 37885403: 'ostperfectsuper', 37142827: 'osttv42', 37201924: 'ostmngr4s', 34428457: 'th965', 37499476: 'samsungwatch9negro', 37499472: 'samsungwatch9negro', 14902944: 'elxerd50', 34672177: 'elxeaf31rojo', 37747972: 'iphone18proglaciar', 37747969: 'iphone18pronegro', 36843969: 'bezelbhr007', 28299116: 'revlonsalontit', 37080199: 'slevestudio2negro', 23078827: 'elxeas31', 29849150: 'elxecm25', 34283276: 'imheb88r', 34334854: 'loven3en1',
   // v5.59: novena tanda con más stock (capturas de Kevin 25/12)
   34854157: 'taurusbp53', 33812090: 'taurusdofles', 30524649: 'th1022c', 32957499: 'th75n01', 32605191: 'th48n', 23268230: 'solco049', 37747971: 'iphone18proburdeos', 37870025: 'mintloop', 37641016: 'sonyult3000', 27653702: 'brothercs6000', 29253825: 'elxerg23', 36870515: 'elxerg23', 30348814: 'imje1084', 37792678: 'imrc18700', 37365842: 'imap9035', 37137793: 'mideammdf07', 37648229: 'ninjacreami', 37677346: 'ostergomaxcrema', 37043838: 'ostpx9200', 37677347: 'ostpn04', 35619407: 'phep2231',
   // v5.58: octava tanda con más stock (capturas de Kevin 25/12)
@@ -4134,6 +4136,24 @@ var ST_FOTOS = {
   lapnl16580g: 'img/md/lapnl16580g-ee73db2c.webp',
   lapx1504va: 'img/md/lapx1504va-dcf342e2.webp',
   th165del: 'img/md/th165del-0bdbf7dc.webp',
+  hytv3259qg: 'img/md/hytv3259qg-c873d5bc.webp',
+  hygge17promax: 'img/md/hygge17promax-306d8b58.webp',
+  tvqn55q8f: 'img/md/tvqn55q8f-ad66e094.webp',
+  lg65ua7300: 'img/md/lg65ua7300-1f75316a.webp',
+  sonych720nnegro: 'img/md/sonych720nnegro-c7d61e1e.webp',
+  echodot5azul: 'img/md/echodot5azul-20abbb11.webp',
+  instaxpeliculax20: 'img/md/instaxpeliculax20-5d449336.webp',
+  samsungta25negro: 'img/md/samsungta25negro-0a2df4da.webp',
+  jbltune770negro: 'img/md/jbltune770negro-54121c6d.webp',
+  galaxyfit3rosado: 'img/md/galaxyfit3rosado-881d47ec.webp',
+  sonyxm5negro: 'img/md/sonyxm5negro-daebc7a4.webp',
+  sonyxm5plata: 'img/md/sonyxm5plata-e9ef7e1c.webp',
+  galaxya27rosado: 'img/md/galaxya27rosado-867c266c.webp',
+  motog77negro: 'img/md/motog77negro-66826cf4.webp',
+  nubianeo5gtnegro: 'img/md/nubianeo5gtnegro-c2cca892.webp',
+  jblgo4rojo: 'img/md/jblgo4rojo-f8c6214f.webp',
+  budscoreblanco: 'img/md/budscoreblanco-5e36ffa9.webp',
+  oled65g5: 'img/md/oled65g5-865ce5c3.webp',
   lovenea7000: 'img/md/lovenea7000-4f6fb849.webp',
   lovenglasskeder: 'img/md/lovenglasskeder-b0fde005.webp',
   lovenhorno60: 'img/md/lovenhorno60-e2cbece6.webp',
@@ -4378,7 +4398,7 @@ var ST_COLORES = [   // [familia, prueba en la descripción (mayúsculas), prueb
   ['naranja', /\bNARAN|\bORANGE\b|\bAZNJA\b|\bNAROS\b/, /naranja/],
   ['militar', /\bMILIT|\bCAMO\b|\bCAMU/, /milit|camu|camo/],
   ['celeste', /\bCELES|\bLIGHT\s+BLUE\b|\bSKY\b|\bICE\b/, /celeste|glaciar/],
-  ['rosado', /\bROS[AE]|\bPINK\b/, /rosad|rosa(?!r)/],
+  ['rosado', /\bROS[AE]|\bPINK\b|\bA27\b.*\bPISTA/, /rosad|rosa(?!r)/],
   ['negro', /\bNEGR|\bBLACK\b|\bMIDNIGHT\b|\bONYX\b/, /negro|black/],
   ['blanco', /\bBLANC|\bWHITE\b|\bMARFIL\b|\bPEARL\b|\bPERLA\b/, /blanco|perla/],
   ['azul', /\bAZ(UL|OSC|CLA|UGR)?\b|\bBLUE\b|\bINDIGO\b|\bCOBALT\b|\bNAVY\b/, /azul|indigo|cobalt|starlight/],
@@ -4753,7 +4773,7 @@ var ST_COLOR_HEX = { negro: '#111827', blanco: '#ffffff', gris: '#9ca3af', plata
 function stColorDot(c) { return ST_COLOR_HEX[c] ? '<i class="st8-dot" style="background:' + ST_COLOR_HEX[c] + '"></i>' : ''; }
 function stTitSinColor(t, c) {   // quita del título las palabras del color que ya se muestra aparte (si hay otro color en el nombre, lo deja igual)
   if (!c) return t;
-  var ws = t.split(' '), fams = ws.map(function (w) { return stColor(stNorm(w), 1); });
+  var ws = t.split(' '), fams = ws.map(function (w) { return c === 'rosado' && w === 'PISTA' ? c : stColor(stNorm(w), 1); });   // Galaxy A27 "PISTA" = rosado
   if (fams.some(function (f) { return f && f !== c; })) return t;
   var r = ws.filter(function (w, i) { return fams[i] !== c; }).join(' ').replace(/\s+[-–]\s*$/, '').trim();
   return r || t;
@@ -7012,7 +7032,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.61';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.62';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso

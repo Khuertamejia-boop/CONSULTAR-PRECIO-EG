@@ -321,7 +321,7 @@ var EG_GRATIS = [
   { cat: 'telefonia', sku: '37103775', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Gris', modelo: 'Galaxy A37 5G 256GB GRIS T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37103776', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A37 5G · 256GB', corto: 'Galaxy A37 5G Violeta', modelo: 'Galaxy A37 5G 256GB VIOLE T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37388517', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Negro', modelo: 'Galaxy A27 256GB 5G NEGRO T/U', hasta: '2026-12-31' },
-  { cat: 'telefonia', sku: '37388516', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Pistacho', modelo: 'Galaxy A27 256GB 5G PISTA T/U', hasta: '2026-12-31' },
+  { cat: 'telefonia', sku: '37388516', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Rosado', modelo: 'Galaxy A27 256GB 5G PISTA T/U', hasta: '2026-12-31' },
   { cat: 'telefonia', sku: '37596836', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy A27 5G · 256GB', corto: 'Galaxy A27 5G Rosado', modelo: 'Galaxy A27 256GB 5G ROSAD T/U', hasta: '2026-12-31' },
   // 20/12: Kevin reactiva las Samsung (vencían el 13/12) hasta el 31/12 y suma el Galaxy S26 FE 128GB con 1 año gratis
   { cat: 'telefonia', sku: '37596838', marca: 'Samsung', plan: 'Reemplazo', grupo: 'Galaxy S26 FE · 128GB', corto: 'Galaxy S26 FE Negro', modelo: 'GALAXY S26FE 128GB NEGRO T/U', hasta: '2026-12-31' },
