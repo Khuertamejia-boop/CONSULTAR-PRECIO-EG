@@ -699,33 +699,36 @@ header .subtitle{white-space:nowrap}
 .fu{--c:clamp(106px,calc(36.5vw - 9px),148px);--g:10px;--r:15px;--n:28px;display:flex;flex-direction:column;gap:var(--g);padding:12px;border:1px solid #cbd4e6;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(15,42,110,.08)}
 .fu button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .fu .f1,.fu .f3{display:flex;gap:var(--g)}
-.fu .ph{flex:none;display:flex;align-items:center;justify-content:center;width:var(--c);min-height:var(--c);border-radius:var(--r);background:#f4f6fb;overflow:hidden}
-.fu .ph.pr{background:#fff;box-shadow:inset 0 0 0 1px #cfd7e7}
-.fu .ph img{max-width:90%;max-height:calc(var(--c) - 14px);object-fit:contain}
+.fu .fp{flex:none;display:flex;flex-direction:column;width:var(--c);min-height:calc(var(--c) + var(--g) + var(--n) + 36px);border-radius:var(--r);background:#f4f6fb;overflow:hidden}
+.fu .fp.pr{background:#fff;box-shadow:inset 0 0 0 1px #cfd7e7}
+.fu .fd{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--g)}
+.fu .ph{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-top:4px}
+.fu .ph img{max-width:92%;max-height:calc(var(--c) - 6px);object-fit:contain}
 .fu .ph svg{width:84px;height:62px}
 .fu .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:8px 0 1px 4px}
 .fu .mk{display:block;font-size:12px;line-height:15px;font-weight:800;letter-spacing:.4px;color:#5b6170;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fu h3{margin:4px 0 0;font-size:18px;line-height:21px;font-weight:800;letter-spacing:-.3px;color:#0f1530;overflow-wrap:anywhere}
-.fu .cs{display:flex;align-items:center;gap:9px;color:#0f1530}
-.fu .cl{display:flex;align-items:center;font-size:13.5px;white-space:nowrap}
+.fu h3{margin:4px 0 0;font-size:18px;line-height:21px;font-weight:800;letter-spacing:-.3px;color:#0f1530;overflow-wrap:anywhere;text-wrap:balance}
+.fu .cs{display:flex;flex-direction:column;align-items:flex-start;gap:5px;color:#0f1530}
+.fu .cl{display:flex;align-items:center;font-size:14px;line-height:20px;white-space:nowrap}
+.fu .cl em{margin-right:7px;font-style:normal;font-weight:600;color:#4b5162}
 .fu .skc{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 9px;border-radius:14px;background:#f1f3f8;color:#4b5162;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fu .skc svg{width:14px;height:14px}
+.fu.jun .cs{flex-direction:row;align-items:center;gap:9px}.fu.jun .cl em,.fu.jun .cl~.skc em{display:none}
 .fu .skc em{font-style:normal}
 .fu .skc.ok{background:#e6f6ec;color:#15713a}
 .fu .i2,.fu .ok .i1{display:none}.fu .ok .i2{display:inline}
-.fu .f2{display:grid;grid-template-columns:var(--c) minmax(0,1fr);gap:var(--g)}
-.fu .f2>*{padding:9px 13px 8px;border-radius:var(--r)}
-.fu .f2>:only-child{grid-column:1/-1}
-.fu .f2 small{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;line-height:15px;font-weight:600;white-space:nowrap}
-.fu .f2 b{display:flex;align-items:baseline;font-size:var(--n);line-height:calc(var(--n) + 4px);font-weight:900;letter-spacing:-.6px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.fu .f2 i{font-style:normal}
-.fu .po{padding-right:6px;background:#f4f6fb;color:#0f1530}
+.fu .po,.fu .di{padding:9px 13px 8px;border-radius:var(--r)}
+.fu .po small,.fu .di small{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;line-height:15px;font-weight:600;white-space:nowrap}
+.fu .po b,.fu .di b{display:flex;align-items:baseline;font-size:var(--n);line-height:calc(var(--n) + 4px);font-weight:900;letter-spacing:-.6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fu .po i,.fu .di i{font-style:normal}
+.fu .po{padding:4px 6px 8px 13px;color:#0f1530}
 .fu .po small{color:#5b6170}
 .fu .po i{margin-right:3px;font-size:.58em;letter-spacing:0}
 .fu .po .lg{font-size:calc(var(--n) - 5px)}
 .fu .di{background:#e7f7ed;color:#15713a}
 .fu .di small,.fu .dt{color:#2f6b47}
 .fu .di b{gap:6px}
+.fu .po b,.fu .di b{height:calc(var(--n) + 8px)}
 .fu .di i{font-size:13px;font-weight:700;letter-spacing:-.1px}
 .fu .cv{flex:none;width:14px;height:14px;transition:transform .15s}
 .fu .dt{display:none;margin-top:7px;padding-top:7px;border-top:1px solid #c3e6cf;font-size:12.5px;line-height:18px;font-weight:600;white-space:nowrap}
@@ -745,11 +748,11 @@ header .subtitle{white-space:nowrap}
 .fu .web{color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #bcd0f7}
 .fu .eg{background:#1d4ed8;color:#fff;box-shadow:0 5px 12px rgba(29,78,216,.22)}
 .fu .bc,.fu .cp,.fu .f4>*{transition:transform .12s}.fu .bc:active,.fu .cp:active,.fu .f4>:active{transform:scale(.97)}
-@media (max-width:419px){.fu{--n:26px}.fu .cs{gap:8px}.fu .cl{font-size:13px}.fu .cl~.skc em{display:none}.fu .bc{padding-left:2px;padding-right:2px}.fu .cp{width:54px}.fu .f4>*{gap:6px;font-size:14.5px;letter-spacing:-.3px}}
-@media (max-width:389px){.fu{--n:25px}.fu .cs{gap:7px}.fu .cl{font-size:12.5px}.fu .di i{font-size:12.5px}.fu .f4>*{font-size:14px}}
-@media (max-width:374px){.fu{--g:8px;--r:14px;--n:24px;padding:10px;border-radius:20px}.fu .ph img{max-height:calc(var(--c) - 12px)}.fu .tx{gap:6px;padding:6px 0 0 3px}.fu .cl .st8-dot{margin-right:4px}.fu .skc{height:26px;padding:0 8px;font-size:12px}.fu .f2>*{padding:8px 10px 6px}.fu .po{padding-right:5px}.fu .di b{gap:5px}.fu .di i{font-size:12px}.fu .f4>*{gap:5px;height:44px;font-size:13px}.fu .f4 svg{width:16px;height:16px}}
-@media (max-width:345px){.fu{--n:21px}.fu .cl{font-size:12px}.fu .skc{gap:4px;padding:0 8px 0 7px;font-size:11.5px}.fu .cl~.skc .i1{display:none}.fu .cl~.skc{padding:0 8px}.fu .di i{font-size:11.5px;letter-spacing:-.2px}.fu .f4{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}.fu .f4 svg{width:15px;height:15px}}
-@media (min-width:800px){.fu{display:grid;grid-template-columns:minmax(0,1fr) 320px}.fu .f1,.fu .f2{grid-column:1}.fu .f3,.fu .f4{grid-column:2}.fu .f3{grid-row:1}.fu .f4{grid-row:2}.fu .f4>*{gap:5px;height:auto;font-size:13.5px}.fu .st8-msi{grid-column:1/-1}}   /* celular de costado y PC: el código pasa a la derecha */
+@media (max-width:419px){.fu{--n:26px}.fu .bc{padding-left:2px;padding-right:2px}.fu .cp{width:54px}.fu .f4>*{gap:6px;font-size:14.5px;letter-spacing:-.3px}}
+@media (max-width:389px){.fu{--n:25px}.fu .cl{font-size:13px}.fu .di i{font-size:12.5px}.fu .f4>*{font-size:14px}}
+@media (max-width:374px){.fu{--g:8px;--r:14px;--n:24px;padding:10px;border-radius:20px}.fu .tx{gap:6px;padding:6px 0 0 3px}.fu .cl .st8-dot{margin-right:4px}.fu .skc{height:26px;padding:0 8px;font-size:12px}.fu .di{padding:8px 10px 6px}.fu .po{padding:3px 5px 6px 10px}.fu .fp{min-height:calc(var(--c) + var(--g) + var(--n) + 33px)}.fu .di b{gap:5px}.fu .di i{font-size:12px}.fu .f4>*{gap:5px;height:44px;font-size:13px}.fu .f4 svg{width:16px;height:16px}}
+@media (max-width:345px){.fu{--n:21px}.fu .cl{font-size:12.5px}.fu .skc{gap:4px;padding:0 8px;font-size:11.5px}.fu.jun .cl~.skc .i1{display:none}.fu .di i{font-size:11.5px;letter-spacing:-.2px}.fu .f4{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}.fu .f4 svg{width:15px;height:15px}}
+@media (min-width:800px){.fu{display:grid;grid-template-columns:minmax(0,1fr) 320px}.fu .f1{grid-column:1;grid-row:1/3}.fu .f3,.fu .f4{grid-column:2}.fu .f3{grid-row:1}.fu .f4{grid-row:2}.fu .f4>*{gap:5px;height:auto;font-size:13.5px}.fu .st8-msi{grid-column:1/-1}}   /* celular de costado y PC: el código pasa a la derecha */
 @media (min-width:900px){.fu{grid-template-columns:minmax(0,1fr) 360px}.fu .f4>*{gap:7px;font-size:15px}}
 /* v5.28 · meses sin intereses en la ficha (informativo) */
 .st8-msi{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border-radius:13px;background:#f3eeff;color:#6325c9;text-align:left}
@@ -1705,7 +1708,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 <!-- pie de Herramientas (prHub lo copia al final de esa pestaña) -->
 <div class="hm-pie" id="pie" hidden>
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 5.73. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 5.74. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -4601,13 +4604,13 @@ function stFu(x, code) {
   var st = '<small>Stock disponible' + (det.length ? '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : '') + '</small><b>' + a + '<i>' + (nd ? 'de ' + tot + ' ' : '') + 'en tienda</i></b>';
   var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   return '<div class="fu">' +
-    '<div class="f1"><span class="ph' + (f && f.pr ? ' pr' : '') + '">' + (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async">' : stIcoDep(x[3], x)) + '</span>' +
-      '<div class="tx"><div><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(stLinea(x)) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3></div>' +
-      '<div class="cs">' + (cn ? '<span class="cl">' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
-      '<button type="button" class="skc" aria-label="Copiar SKU ' + x[0] + '" onclick="bcCopy(event, \'' + x[0] + '\', this)">' + BC_COPY_ICO + '<span><em>SKU </em><span data-l="' + x[0] + '">' + x[0] + '</span></span></button></div></div></div>' +
-    '<div class="f2">' + (p ? '<div class="po"><small>Precio original</small><b' + (pt.length > 7 ? ' class="lg"' : '') + '><i>S/</i>' + pt + '</b></div>' : '') +
+    '<div class="f1"><div class="fp' + (f && f.pr ? ' pr' : '') + '"><span class="ph">' + (f ? '<img src="' + f.src + '"' + fotoAlt(f) + ' alt="" draggable="false" decoding="async">' : stIcoDep(x[3], x)) + '</span>' +
+      (p ? '<div class="po"><small>Precio original</small><b' + (pt.length > 7 ? ' class="lg"' : '') + '><i>S/</i>' + pt + '</b></div>' : '') + '</div>' +
+      '<div class="fd"><div class="tx"><div><span class="mk">' + mcEsc(x[2]) + ' · ' + mcEsc(stLinea(x)) + '</span><h3>' + mcEsc(stTitSinColor(stNomCorto(x), cf)) + '</h3></div>' +
+      '<div class="cs">' + (cn ? '<span class="cl"><em>Color:</em>' + stColorDot(cf) + '<b>' + cn + '</b></span>' : '') +
+      '<button type="button" class="skc" aria-label="Copiar SKU ' + x[0] + '" onclick="bcCopy(event, \'' + x[0] + '\', this)">' + '<span><em>SKU: </em><span data-l="' + x[0] + '">' + x[0] + '</span></span>' + BC_COPY_ICO + '</button></div></div>' +
       (det.length ? '<button type="button" class="di' + (a ? '' : ' cero') + '" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', this.getAttribute(\'aria-expanded\') !== \'true\')">' + st +
-        '<span class="dt">' + det.map(function (c) { return '<span>' + c[2] + ' ' + c[c[2] > 1 ? 1 : 0] + '</span>'; }).join('') + '</span></button>' : '<div class="di' + (a ? '' : ' cero') + '">' + st + '</div>') + '</div>' +
+        '<span class="dt">' + det.map(function (c) { return '<span>' + c[2] + ' ' + c[c[2] > 1 ? 1 : 0] + '</span>'; }).join('') + '</span></button>' : '<div class="di' + (a ? '' : ' cero') + '">' + st + '</div>') + '</div></div>' +
     st8Msi(x) +
     (code ? '<div class="f3"><button type="button" class="bc" aria-label="Ver código en grande" onclick="vcZoom(0)">' + stBarras(code) + '</button>' +
       '<button type="button" class="cp" aria-label="Copiar código ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar">Copiar</span></button></div>' : '') + egTira(x) +
@@ -4617,22 +4620,25 @@ function stFu(x, code) {
 // el nombre toma el tamaño más grande que entra junto a la foto sin partir palabras; precio y stock solo se achican si no caben en su recuadro
 var _fuW = 0;
 function stFuAjustar() {
-  var n = document.querySelector('#stRes .fu'), h = n && n.querySelector('h3'), ph = n && n.querySelector('.ph'); if (!h || !n.offsetWidth) return;
+  var n = document.querySelector('#stRes .fu'), h = n && n.querySelector('h3'), fp = n && n.querySelector('.fp'); if (!h || !n.offsetWidth) return;
   var T = innerWidth < 375 ? [[19, 22, 2], [17, 20, 2], [16, 19, 3], [15, 18, 4], [14, 17, 4]] : [[22, 25, 2], [20, 23, 2], [18, 21, 3], [17, 20, 4], [16, 19, 4]];   // [letra, interlineado, líneas]
-  var alto = parseFloat(getComputedStyle(ph).minHeight) + 1, entra = function () {
-    for (var i = 0; i < T.length; i++) {
+  if (!n.querySelector('.cl')) T[0][2] = T[1][2] = 3;   // sin color sobra una línea: el nombre la usa y se lee más grande
+  var di = n.querySelector('.di'), ab = di && di.getAttribute('aria-expanded') === 'true'; if (ab) di.setAttribute('aria-expanded', 'false');
+  var alto = parseFloat(getComputedStyle(fp).minHeight) + 1, entra = function (k) {
+    for (var i = 0; i < k; i++) {
       h.style.fontSize = T[i][0] + 'px'; h.style.lineHeight = T[i][1] + 'px';
-      if (Math.round(h.offsetHeight / T[i][1]) <= T[i][2] && h.scrollWidth <= h.clientWidth + 1 && ph.parentNode.offsetHeight <= alto) return true;
+      if (Math.round(h.offsetHeight / T[i][1]) <= T[i][2] && h.scrollWidth <= h.clientWidth + 1 && fp.parentNode.offsetHeight <= alto) return true;
     }
   };
-  _fuW = innerWidth; h.style.overflowWrap = 'normal';
-  if (!entra()) {   // “LICU+HERV+OLLA+EXPR+PLAN”: puede cortarse después de un “+”; si ni así entra, la fila crece y no se pierde nada
-    h.innerHTML = h.innerHTML.replace(/\+(?!<)/g, '+<wbr>');
-    if (!entra()) h.style.overflowWrap = '';
-  }
+  _fuW = innerWidth; h.style.overflowWrap = 'normal'; n.classList.remove('jun');
+  if (!entra(5)) { n.classList.add('jun'); if (!entra(5)) {   // nombre muy largo: color y SKU se juntan en una línea para no achicar la letra
+    h.innerHTML = h.innerHTML.replace(/\+(?!<)/g, '+<wbr>');   // “LICU+HERV+OLLA+EXPR+PLAN”: puede cortarse después de un “+”; si ni así entra, la fila crece y no se pierde nada
+    if (!entra(5)) h.style.overflowWrap = '';
+  } }
+  if (ab) di.setAttribute('aria-expanded', 'true');
   var k = n.querySelector('.mk'); k.style.letterSpacing = k.style.fontSize = '';   // marca · línea: se junta un poco antes de cortarse con “…”
   if (k.scrollWidth > k.clientWidth) k.style.letterSpacing = '0'; if (k.scrollWidth > k.clientWidth) k.style.fontSize = '11px';
-  [].forEach.call(n.querySelectorAll('.f2 b'), function (b) {
+  [].forEach.call(n.querySelectorAll('.po b, .di b'), function (b) {
     b.style.fontSize = '';
     for (var z = parseFloat(getComputedStyle(b).fontSize); b.scrollWidth > b.clientWidth && z > 14; z--) b.style.fontSize = z - 1 + 'px';
   });
@@ -6554,7 +6560,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.73';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.74';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
