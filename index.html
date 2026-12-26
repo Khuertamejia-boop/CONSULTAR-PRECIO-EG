@@ -1711,7 +1711,7 @@ html.eg-baja .ic-cue{opacity:0;pointer-events:none}html.eg-baja .ic-cue path{ani
 <!-- pie de Herramientas (prHub lo copia al final de esa pestaña) -->
 <div class="hm-pie" id="pie" hidden>
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 5.77. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 5.78. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -5678,11 +5678,10 @@ function egVig(k) {   // toda la campaña vigente: primero lo que más unidades 
   var n = function (x) { var r = _st.idx && _st.idx[+x.sku]; return !r ? 0 : r[5] > 0 ? r[5] + 1 : r[6] > 0 ? 1 : 0; };
   return egfItems().filter(function (x) { return !k || x.cat === k; }).sort(function (a, b) { return n(b) - n(a); });
 }
-function egMarcas(k) {   // [[marca, sus modelos], …]: primero la marca con más modelos; en TV, cada marca de menor a mayor pulgada
-  var M = [], i = {};
-  egVig(k).forEach(function (x) { if (!(x.marca in i)) { i[x.marca] = M.length; M.push([x.marca, []]); } M[i[x.marca]][1].push(x); });
-  if (k === 'tv') M.forEach(function (m) { m[1].sort(function (a, b) { return a.pul - b.pul; }); });
-  return M.sort(function (a, b) { return b[1].length - a[1].length || a[0].localeCompare(b[0]); });
+function egGrupos(k) {   // [[grupo, sus modelos], …]: TV por pulgadas, de menor a mayor (v5.78); los demás por marca, primero la que tiene más modelos
+  var M = [], i = {}, tv = k === 'tv';
+  egVig(k).forEach(function (x) { var n = tv && x.pul ? x.pul + '″' : x.marca; if (!(n in i)) { i[n] = M.length; M.push([n, []]); } M[i[n]][1].push(x); });
+  return M.sort(function (a, b) { return tv ? a[1][0].pul - b[1][0].pul : b[1].length - a[1].length || a[0].localeCompare(b[0]); });
 }
 function egCats() { return HM_ORD.filter(function (k) { return egVig(k).length; }); }
 function egLinea(x) { return egfItems().some(function (y) { var r = _st.idx[+y.sku]; return r && r[3] === x[3] && r[4] === x[4]; }); }   // ¿hay modelos de esa línea con EG gratis?
@@ -5815,14 +5814,14 @@ function hmVer(v, k, y) {   // k: departamento · y: punto al que se vuelve
   else _hm.pd = k && prVig(k).length ? k : '';
   _tabNext = 'promos';
   var ov = mcSheet('<div class="cli-top hm-top"><div class="bk"><button type="button" class="st-back" onclick="prHub()">' + HM_ATR + 'Herramientas</button><span id="hmLf"></span></div><h2>' + (v === 'eg' ? 'Extra garantía gratis' : 'Promocionales') + '</h2>' +
-    '<div class="hm-ch' + (v === 'eg' ? '' : ' r') + '" id="hmLc" role="group" aria-label="Departamento"></div><div class="hm-seg" id="hmLs" role="group" aria-label="Marca" hidden></div></div><div class="cli-body hm-l"><div class="st7-grid" id="hmLg"></div>' + REF_NOTE + '</div>');
+    '<div class="hm-ch' + (v === 'eg' ? '' : ' r') + '" id="hmLc" role="group" aria-label="Departamento"></div><div class="hm-seg" id="hmLs" role="group" aria-label="Filtrar" hidden></div></div><div class="cli-body hm-l"><div class="st7-grid" id="hmLg"></div>' + REF_NOTE + '</div>');
   hmPinta(); hmVe(document.getElementById('hmLc')); ov.querySelector('.hm-l').scrollTop = y || 0;
   if (!_st.idx) stCargar().then(function () { if (document.getElementById('hmLg')) hmPinta(); }, function () {});
 }
 function hmPinta() {
   var g = document.getElementById('hmLg'), c = document.getElementById('hmLc'), s = document.getElementById('hmLs'), x = c.scrollLeft, L, S = [];
   if (_hm.v === 'eg') {
-    var M = egMarcas(_hm.cat); S = M.map(function (m) { return m[0]; }); L = egVig(_hm.cat);   // v5.77: por departamento y, dentro, por marca
+    var M = egGrupos(_hm.cat); S = M.map(function (m) { return m[0]; }); L = egVig(_hm.cat);   // v5.77: por departamento y, dentro, por marca (TV por pulgadas)
     if (S.indexOf(_hm.sub) < 0) _hm.sub = '';
     c.innerHTML = hmChips(egCats().map(function (k) { return [k, hvCorto(k), egVig(k).length]; }), _hm.cat, 'hmCat($)');
     g.innerHTML = M.filter(function (m) { return !_hm.sub || m[0] === _hm.sub; }).map(function (m) {
@@ -6591,7 +6590,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '5.77';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '5.78';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
