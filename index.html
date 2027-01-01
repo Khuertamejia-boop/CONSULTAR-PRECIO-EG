@@ -1592,8 +1592,7 @@ html.eg-ini #egCard h2{font-size:calc(16px + 1.5px*var(--egf))}
 .hm-l .st7-nm{min-height:0;flex:1}
 .hm-l .rs{color:#c40d67}.hm-l .rs s{margin-left:6px;font-size:12px;font-weight:500;letter-spacing:0;color:#6b7280}
 .st7-un.ex{padding:4px 9px;background:#fff0d6;color:#8a4b00}
-.eg-dp{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12.5px;line-height:16px;font-weight:700;color:#1d4ed8}.eg-dp svg{flex:none;width:15px;height:15px}
-.hm-ss{display:flex;align-items:center;gap:10px;margin-top:10px}.hm-ss .eg-dp{margin:0;font-size:13.5px}
+.hm-ss{display:flex;align-items:center;gap:10px;margin-top:10px}.hm-ss .st7-pf{margin:0}
 @media (max-width:345px){.hm-l .st7-card .st7-br{font-size:10px;padding:4px;letter-spacing:-.2px}}
 .hm-mk{display:flex;align-items:baseline;gap:8px;margin:12px 3px 0;font-size:18px;line-height:22px;font-weight:800;color:#0f1530}.hm-mk:first-child{margin-top:4px}.hm-mk small{font-size:13px;font-weight:600;color:#5b6170}
 /* ficha abierta desde la lista de EG gratis */
@@ -1785,7 +1784,7 @@ html.eg-ini .cat-card .field-price{margin-top:calc(12px + 1px*var(--egf))}
 .cd-t{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 6px;border-radius:7px;background:#e9eefb;color:#27407e;font-size:11px;line-height:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cd-t svg{width:13px;height:13px}
 .cd-t.n{background:#f1f2f6;color:#5b6170}
-.st3-row .st7-pf{margin-top:0}
+.st3-row .st7-pf{margin-top:0}.st3-row .st7-pf .cd-t{margin-left:auto}
 /* botón junto al lector de códigos */
 #mcSheet.tabbed .st2-q{padding-top:5px}
 .sg-bt{display:none}
@@ -1981,7 +1980,7 @@ body:has(.sg-b:not([hidden])) .share-toast{bottom:calc(88px + env(safe-area-inse
 
 <div class="hm-pie" id="pie">
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 6.50. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 6.51. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -6207,8 +6206,8 @@ var SG_F = [['t', 'En tienda'], ['c', 'Solo en CD']];   // v6.43: En tienda es l
 var SG_MARCAS = 'SAMSUNG|APPLE|LENOVO|ASUS|HEWLETT PACKARD|LG|SONY|JBL|ACER|XIAOMI|MOTOROLA|HISENSE|TCL|HONOR|OPPO|HUAWEI|IMACO|OSTER|THOMAS|VOLKANO|NOTHING|HAVIT|HYUNDAI|TAURUS|GAMA|NINJA|SIEGEN|PHILIPS|ELECTROLUX|LOVEN|EPSON|INFINIX|SHARP|BABYLISS PRO|LIT|SLEVE MOBILE|SOLE|MABE|DOT|SHARK|INDURAMA|NINTENDO|LOGITECH|MICROSOFT|ECOTEK|ANKER|KASPERSKY|CANON|BROTHER|VOLKANO X|KITCHEN AID|BEZEL|MINT|MIDEA|CMF|REVLON|KUZLER|CAEMMUN|TARGUS|SANTA ESTELA|FUJIFILM|PRACTIKA|PROLINK|BELKIN|OURA RING|BOSE|DREAME|BOSCH|ROWENTA|KRUPS|NESPRESSO|SEGWAY|PLAYSEAT|THRUSTMASTER|WAP|MOZA|RAYBAN'.split('|');
 function sgMil(n) { return n.toLocaleString('en-US'); }
 function sgUd(n, a, b) { return sgMil(n) + ' ' + (n === 1 ? a : b); }
-function cdTag(x) {   // etiqueta CD de las tarjetas de Stock
-  var c = stCD(x);
+function cdTag(x, n) {   // etiqueta CD de las tarjetas de Stock · n: unidades, si el producto solo está en el CD
+  var c = n || stCD(x);
   return c === null ? '' : '<span class="cd-t' + (c ? '' : ' n') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M7.5 20v-7h9v7M7.5 16.5h9"/></svg>CD ' + sgMil(c) + '</span>';
 }
 function sgLee() {
@@ -6642,13 +6641,17 @@ function hmPinta() {
 function hmCat(k) { if (_hm.v === 'eg') { _hm.cat = k; _hm.sub = ''; } else _hm.pd = _hm.pd === k ? '' : k; hmPinta(); hmVe(document.getElementById('hmLc')); document.querySelector('#mcSheet .hm-l').scrollTop = 0; }
 function hmSub(t) { _hm.sub = t; hmPinta(); hmVe(document.getElementById('hmLs')); document.querySelector('#mcSheet .hm-l').scrollTop = 0; }
 function hmImg(f) { return f ? '<span class="st7-ph"><img src="' + f.src + '"' + fotoAlt(f) + ' alt="" loading="lazy" decoding="async"></span>' : '<span class="st7-ph i"><span class="ic">' + PR_GIFT + '</span></span>'; }
-// v5.88: lo que no hay en tienda dice "Sin stock"; solo en TV, si no quedan unidades para vender, se indica revisar vía despacho
-function egDp(x) { return x.cat === 'tv' ? '<span class="eg-dp">' + DP_TRUCK + 'Revisa vía despacho</span>' : ''; }
+// v6.51: en los TV con EG gratis se ve el stock del CD con la misma etiqueta de la pestaña Stock, también si el TV ya no figura en tienda (antes decía "Revisa vía despacho")
+function egCD(x, h) {   // h: el precio, que va a la izquierda
+  if (x.cat !== 'tv' || !_st.idx || !window.STOCK_CD) return h || '';
+  var r = _st.idx[+x.sku], c = r ? null : (STOCK_CD.x || []).filter(function (i) { return i[0] === +x.sku; })[0];
+  return '<span class="st7-pf">' + (h || '') + cdTag(r || [+x.sku], c && c[5]) + '</span>';
+}
 function egCarta(x) {   // v5.87: la misma fila de la lista de Stock
   var r = _st.idx && _st.idx[+x.sku], y = egFila(x), p = r ? stPrecio(r) : 0;
   return '<button type="button" class="st3-row" onclick="egVer(' + (+x.sku) + ')">' + stMini(y) + '<span class="tx"><span class="l1">' + stMarcaHtml(y) + '<span class="ln">' + mcEsc(y[4]) + '</span>' +
     (r && r[5] > 0 ? stUds(r) : !_st.idx ? '' : r && r[6] > 0 ? '<span class="st7-un ex">Exhibición</span>' : stUds(y)) + '</span><b>' + mcEsc(x.corto) + '</b><span class="st7-ean">' + (r ? stEan(r) : x.code) + '</span>' +
-    (p ? '<span class="po"><small>Precio Original </small>S/ ' + poNum(p) + '</span>' : '') + (_st.idx && !(r && r[5] > 0) ? egDp(x) : '') + '</span></button>';
+    egCD(x, p ? '<span class="po"><small>Precio Original </small>S/ ' + poNum(p) + '</span>' : '') + '</span></button>';
 }
 function prCarta(o) {
   var p = o[1], c = p.codigos[_hm.pd || prDeps(p)[0]], r = _st.idx && _st.idx[+c.slice(4, 12)], m = prMarca(p) || (r ? r[2] : 'Promo');
@@ -6659,7 +6662,7 @@ function egVer(sku) {   // desde la lista de EG gratis: la ficha de Stock o, si 
   if (_st.idx && _st.idx[sku]) return hmFicha(sku);
   var x = egDe(sku), e = egCod(sku); if (!x) return;
   _vc.flat = [{ t: x.corto, cod: x.code }].concat(e ? [e] : []);
-  hoja(x.marca + ' ' + x.corto, (_st.idx ? '' : window.STOCK_CIF ? 'Para ver las unidades, ingresa la clave en la pestaña Stock. ' : 'No se pudo cargar el stock, revísalo en sistema. ') + (x.hasta ? 'EG gratis hasta el ' + stFecha(x.hasta) : ''), (_st.idx ? '<div class="hm-ss">' + stUds(egFila(x)) + egDp(x) + '</div>' : '') + '<div class="hm-r">' + hmBarra(x.code, 'vcZoom(0)') + (e ? hmEgB('vcZoom(1)') : '') + hmIr(x.code) + '</div>');
+  hoja(x.marca + ' ' + x.corto, (_st.idx ? '' : window.STOCK_CIF ? 'Para ver las unidades, ingresa la clave en la pestaña Stock. ' : 'No se pudo cargar el stock, revísalo en sistema. ') + (x.hasta ? 'EG gratis hasta el ' + stFecha(x.hasta) : ''), (_st.idx ? '<div class="hm-ss">' + stUds(egFila(x)) + egCD(x) + '</div>' : '') + '<div class="hm-r">' + hmBarra(x.code, 'vcZoom(0)') + (e ? hmEgB('vcZoom(1)') : '') + hmIr(x.code) + '</div>');
 }
 // ── La misma ficha de Stock, sin salir de la lista de EG gratis ──
 function hmFicha(sku, o) {   // o: para volver al mismo punto desde los promocionales
@@ -7386,7 +7389,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '6.50';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '6.51';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
