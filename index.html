@@ -755,30 +755,35 @@ header .subtitle{white-space:nowrap}
 @media (max-width:345px){.fu .cdp b{gap:4px}.fu .cdp small,.fu .di small{font-size:12px;letter-spacing:-.15px}.fu .cdp svg{width:14px;height:14px}.fu .cdp b{font-size:13px;letter-spacing:0}.fu .cl{font-size:12.5px;letter-spacing:-.1px}.fu .cl em{margin-right:4px}.fu .di i{font-size:11.5px;letter-spacing:-.2px}.fu .f4{grid-template-columns:minmax(0,1fr)}.fu .f4>*{font-size:14px}}
 @media (min-width:800px){.fu{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:var(--g)}.fu .f1{grid-column:1;grid-row:1/3}.fu .f3,.fu .f4{grid-column:2}.fu .f3{grid-row:1;display:flex;flex-direction:column}.fu .bc{flex:1}.fu .f4{grid-row:2}.fu .f4>*{gap:4px;height:auto;font-size:13px}.fu .f4 svg{width:16px;height:16px}.fu .st8-msi{grid-column:1/-1}}   /* celular de costado y PC: el código pasa a la derecha */
 @media (min-width:900px){.fu{grid-template-columns:minmax(0,1fr) 360px}.fu .f4>*{gap:7px;font-size:14.5px}.fu .f4 svg{width:18px;height:18px}}
-/* v6.05 · ficha con QR (QR_MARCAS en datos.js): el QR en la columna de la foto y los dos botones en la del nombre; la EG gratis va debajo, en su propia tarjeta rosada */
+/* v6.05 · ficha con QR (QR_MARCAS en datos.js): el QR en la columna de la foto y los dos botones en la del nombre; con EG gratis van los dos QR lado a lado y los botones debajo (.f2q) */
 .fu .fq{display:flex;align-items:center;gap:14px;margin:0 2px;padding:16px 0 4px;border-top:var(--ln)}
 .fu .qr{flex:none;display:flex;align-items:center;justify-content:center;width:var(--c)}
 .qr svg{display:block;width:105px;height:105px}   /* 5 puntos por cuadrito: se dibuja nítido */
-.qr:active,.egk .lk:active{opacity:.6}
+.qr:active,.fu .lkp:active{opacity:.6}
 .fu .fq .f4{flex:1;min-width:0;grid-template-columns:minmax(0,1fr);gap:9px}
 .fu .fq .f4>*{gap:8px;height:48px;font-size:15.5px}
-.egk{display:flex;justify-content:space-between;gap:12px;padding:18px 28px;border:1px solid #f6bfd6;border-radius:26px;background:#ffecf4;color:#9d0a54;box-shadow:0 10px 30px rgba(157,10,84,.09)}
-.egk button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.egk .te{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;margin:-4px 0}
-.egk b{font-size:19px;line-height:23px;font-weight:800;letter-spacing:-.2px}
-.egk small{margin-top:4px;font-size:13px;line-height:17px;font-weight:600;color:#7d2249}
-.egk .lk{position:relative;display:flex;align-items:center;gap:3px;margin-top:auto;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
-.egk .lk::after{content:'';position:absolute;inset:-12px -14px}   /* zona para tocar */
-.egk .lk svg{width:14px;height:14px}
-.egk .qr{flex:none;align-self:center}
+/* v6.50 · dos códigos del mismo tamaño, cada uno en su recuadro: el del producto en blanco y el de la EG gratis en rosado */
+.fu .f2q{display:grid;grid-template-columns:var(--c) 138px;justify-content:space-between;margin:0 2px;padding-top:12px;border-top:var(--ln)}
+.fu .f2q .q{display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 2px 11px;border:1px solid #d5dcea;border-radius:18px;text-align:center;color:#3b4152;transition:transform .12s}
+.fu .f2q .q:active{transform:scale(.98)}
+.fu .f2q svg{display:block;width:105px;height:105px}
+.fu .f2q b{margin-top:11px;font-size:14px;line-height:18px;font-weight:800;letter-spacing:-.2px}
+.fu .f2q small{margin-top:1px;font-size:12.5px;line-height:16px;font-weight:600;color:#5e5e63}
+.fu .f2q .q:first-child{border-color:transparent}
+.fu .f2q .g{border-color:#f6bfd6;background:#ffecf4;color:#9d0a54}.fu .f2q .g small{color:#7d2249}
+.fu .f2q+.f4,.fu .lkp+.f4{margin-top:10px}
+.fu .lkp{display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;margin-top:4px;color:#9d0a54;font-size:14px;font-weight:700}.fu .lkp svg{width:14px;height:14px}.fu .lkp+.f4{margin-top:2px}
+@media (max-width:374px){.fu .f2q{padding-top:10px}.fu .f2q .q{padding:12px 4px 9px;border-radius:15px}.fu .f2q svg{width:94.5px;height:94.5px}.fu .f2q b{margin-top:9px}.fu .f2q small{font-size:12px}}
+@media (max-width:345px){.fu .f2q{grid-template-columns:var(--c) 126px}.fu .f2q svg{width:84px;height:84px}}
+@media (min-width:800px){.fu .f2q{grid-column:2;grid-row:1/2;margin:0;padding:0 0 0 14px;border-top:0;border-left:var(--ln)}.fu .f2q~.f4>*{height:42px}}
 @media (max-width:389px){.fu .fq .f4>*{gap:6px;font-size:14.5px}}
-@media (max-width:374px){.fu .fq{gap:11px;padding-top:12px}.qr svg{width:94.5px;height:94.5px}.fu .fq .f4{gap:8px}.fu .fq .f4>*{height:44px;font-size:14.5px}.egk{gap:8px;padding:16px 18px;border-radius:20px}}
-@media (max-width:345px){.qr svg{width:84px;height:84px}.fu .fq .f4>*{gap:5px;font-size:13px}.egk{padding:15px}.egk b{font-size:18px;line-height:22px}}
-@media (min-width:800px){.fu .fq{gap:20px;grid-column:2;grid-row:1/3;margin:0;padding:0 6px 0 20px;border-top:0;border-left:var(--ln)}.fu .qr{width:auto}.fu .fq .f4>*{gap:4px;font-size:13px}.egk{justify-content:flex-start;gap:48px}.egk .te{flex:none}}   /* celular de costado y PC: el QR y los botones pasan a la derecha */
+@media (max-width:374px){.fu .fq{gap:11px;padding-top:12px}.qr svg{width:94.5px;height:94.5px}.fu .fq .f4{gap:8px}.fu .fq .f4>*{height:44px;font-size:14.5px}}
+@media (max-width:345px){.qr svg{width:84px;height:84px}.fu .fq .f4>*{gap:5px;font-size:13px}}
+@media (min-width:800px){.fu .fq{gap:20px;grid-column:2;grid-row:1/3;margin:0;padding:0 6px 0 20px;border-top:0;border-left:var(--ln)}.fu .qr{width:auto}.fu .fq .f4>*{gap:4px;font-size:13px}}   /* celular de costado y PC: el QR y los botones pasan a la derecha */
 @media (min-width:900px){.fu .fq .f4>*{gap:8px;font-size:15.5px}}
-/* v6.08 · planes de Extra garantía desplegados debajo del producto: una tarjeta por plan, con los colores de Calcular; mientras están abiertos se guarda la tarjeta rosada, que ya sale como el año gratis */
+/* v6.08 · planes de Extra garantía desplegados debajo del producto: una tarjeta por plan, con los colores de Calcular */
 .pl{display:flex;flex-direction:column;gap:9px;color:#0f1530;font-variant-numeric:tabular-nums;animation:plAbre .24s ease-out}
-.pl+.egk{display:none}
+
 @keyframes plAbre{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .pl button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pl .t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 2px 6px}
@@ -1976,7 +1981,7 @@ body:has(.sg-b:not([hidden])) .share-toast{bottom:calc(88px + env(safe-area-inse
 
 <div class="hm-pie" id="pie">
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 6.49. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 6.50. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -5033,7 +5038,7 @@ function stColorVer(x) {   // color para mostrar: { n: nombre, d: circulito }
   return e ? { n: e[0], d: '<i class="st8-dot" style="background:' + e[1] + '"></i>' } : { n: stColorNom(c), d: stColorDot(c) };
 }
 // v5.71 · ficha única: foto, nombre y código del producto · precio y stock · código de barras y debajo Copiar · Ver en Ripley.com y Añadir Extra garantía
-// v6.05 · con QR (stQR): el QR junto a los dos botones y, si incluye EG gratis, otra tarjeta debajo con el QR de la garantía
+// v6.05 · con QR (stQR): el QR junto a los dos botones. v6.50: si incluye EG gratis, el QR del producto y el de la garantía lado a lado, y los botones debajo
 // v6.35 · CD: unidades disponibles en el centro de distribución (sin asignado ni reservado). null = sin dato del CD; la ficha muestra solo la tienda
 function stCD(x) { var c = window.STOCK_CD; return c && c.u ? (c.u[x[0]] || 0) : null; }
 function stLinea(x) { return String(x[4]).replace(/^Prom Extrag.*/i, 'Promocional').replace(/^(Accesorios) (Telefonia|Computacion)$/i, '$1'); }
@@ -5060,7 +5065,8 @@ function stFu(x, code) {
         '<span class="dt">' + dt.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></button>' : '<div class="di' + (hay ? '' : ' cero') + '">' + st + '</div>') + '</div></div>' +
     st8Msi(x) +
     (code && stQR(x) ?
-      '<div class="fq"><button type="button" class="qr" aria-label="Ver el código de barras en grande" onclick="vcZoom(0)">' + qrSvg(code) + '</button>' + f4 + '</div></div>' + egTarjeta(x) :
+      (egCod(x[0]) ? egPar(x, code) + f4 + '</div>' :
+      '<div class="fq"><button type="button" class="qr" aria-label="Ver el código de barras en grande" onclick="vcZoom(0)">' + qrSvg(code) + '</button>' + f4 + '</div></div>') :
       (code ? '<div class="f3"><button type="button" class="bc" aria-label="Ver código en grande" onclick="vcZoom(0)">' + stBarras(code) + '</button>' +
         '<button type="button" class="cp" aria-label="Copiar código ' + code + '" onclick="bcCopy(event, \'' + code + '\', this)">' + BC_COPY_ICO + '<span data-l="Copiar código">Copiar código</span></button></div>' : '') + egTira(x) + f4 + '</div>');
 }
@@ -6671,12 +6677,11 @@ function prVolver() {
   var o = _hm.pv; _hm.pv = null;
   if (!o || !o.sku) mcClose(); else if (o.t === 'stock') stRetomar(); else hmFicha(o.sku, { h: o.h, code: o.code, p: o.p, pl: o.pl });
 }
-function egTarjeta(x) {   // v6.05 · en las fichas con QR, la EG gratis va en su propia tarjeta, con el QR de la garantía al lado contrario del QR del producto
-  var e = egCod(x[0]); if (!e) return '';
-  var g = e.g, n = prVig(g.cat).length;
-  return '<div class="egk"><div class="te"><b>Incluye 1 año<br>de EG gratis</b><small>' + mcEsc(g.plan) + (!(x[5] > 0) && g.cat === 'tv' ? ' · revisa&nbsp;vía&nbsp;despacho' : g.hasta ? ' · hasta&nbsp;el&nbsp;' + stFecha(g.hasta) : '') + '</small>' +
-    (n ? '<button type="button" class="lk" onclick="prIr(\'' + g.cat + '\')">' + n + (n === 1 ? ' promocional' : ' promocionales') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' : '') + '</div>' +
-    '<button type="button" class="qr" aria-label="Ver el código de barras de la EG gratis en grande" onclick="vcZoom(1)">' + qrSvg(e.cod) + '</button></div>';
+function egPar(x, code) {   // v6.50 · equipos con EG gratis: el QR del producto y, a su derecha, el de su garantía con lo que cubre debajo
+  var e = egCod(x[0]), g = e.g, n = prVig(g.cat).length;
+  return '<div class="f2q"><button type="button" class="q" aria-label="Ver el código del producto en grande" onclick="vcZoom(0)">' + qrSvg(code) + '<b>Producto</b></button>' +
+    '<button type="button" class="q g" aria-label="Ver el código de la Extra garantía gratis en grande" onclick="vcZoom(1)">' + qrSvg(e.cod) + '<b>' + mcEsc(g.plan) + '<br>1 año gratis</b><small>' + (!(x[5] > 0) && g.cat === 'tv' ? 'Revisa vía despacho' : g.hasta ? 'Hasta el ' + stFecha(g.hasta) : 'Extra garantía') + '</small></button></div>' +
+    (n ? '<button type="button" class="lkp" onclick="prIr(\'' + g.cat + '\')">' + n + (n === 1 ? ' promocional' : ' promocionales') + ' de ' + mcEsc(hvCorto(g.cat)) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' : '');
 }
 function egTira(x) {   // franja de la ficha: el equipo incluye EG gratis; abre con su código a la vista (v5.85) y se puede cerrar
   var e = egCod(x[0]); if (!e) return '';
@@ -7381,7 +7386,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '6.49';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '6.50';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
