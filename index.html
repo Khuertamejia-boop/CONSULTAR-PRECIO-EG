@@ -773,6 +773,16 @@ header .subtitle{white-space:nowrap}
 .fu .f2q .g{border-color:#f6bfd6;background:#ffecf4;color:#9d0a54}.fu .f2q .g small{color:#7d2249}
 .fu .f2q+.f4,.fu .lkp+.f4{margin-top:10px}
 .fu .lkp{display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;margin-top:4px;color:#9d0a54;font-size:14px;font-weight:700}.fu .lkp svg{width:14px;height:14px}.fu .lkp+.f4{margin-top:2px}
+/* v6.52 · con 0 o 1 en tienda: los códigos de despacho, en barras para no confundirlos con los QR */
+.fu .dpq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:12px 2px 0;padding-top:11px;border-top:var(--ln)}
+.fu .dpq .h{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:14px;line-height:18px;font-weight:700;color:#15713a}.fu .dpq .h svg{width:19px;height:19px}
+.fu .dpq button{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px;min-width:0;padding:10px 10px 8px;border:1px solid #d5dcea;border-radius:14px;color:#3b4152;transition:transform .12s}
+.fu .dpq button:active{transform:scale(.98)}
+.fu .dpq button svg{display:block;width:100%;height:auto;aspect-ratio:106/36}.fu .dpq button svg .dg{font-size:8.5px;font-weight:600}
+.fu .dpq b{margin-top:6px;font-size:13px;line-height:17px;font-weight:700;letter-spacing:-.2px}.fu .dpq small{font-size:13px;line-height:17px;font-weight:600;color:#5e5e63}
+.fu .dpq+.f4{margin-top:12px}
+@media (max-width:425px){.fu .dpq b{width:100%}}
+@media (min-width:800px){.fu .dpq{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(2,minmax(0,210px))}}
 @media (max-width:374px){.fu .f2q{padding-top:10px}.fu .f2q .q{padding:12px 4px 9px;border-radius:15px}.fu .f2q svg{width:94.5px;height:94.5px}.fu .f2q b{margin-top:9px}.fu .f2q small{font-size:12px}}
 @media (max-width:345px){.fu .f2q{grid-template-columns:var(--c) 126px}.fu .f2q svg{width:84px;height:84px}}
 @media (min-width:800px){.fu .f2q{grid-column:2;grid-row:1/2;margin:0;padding:0 0 0 14px;border-top:0;border-left:var(--ln)}.fu .f2q~.f4>*{height:42px}}
@@ -1592,7 +1602,6 @@ html.eg-ini #egCard h2{font-size:calc(16px + 1.5px*var(--egf))}
 .hm-l .st7-nm{min-height:0;flex:1}
 .hm-l .rs{color:#c40d67}.hm-l .rs s{margin-left:6px;font-size:12px;font-weight:500;letter-spacing:0;color:#6b7280}
 .st7-un.ex{padding:4px 9px;background:#fff0d6;color:#8a4b00}
-.hm-ss{display:flex;align-items:center;gap:10px;margin-top:10px}.hm-ss .st7-pf{margin:0}
 @media (max-width:345px){.hm-l .st7-card .st7-br{font-size:10px;padding:4px;letter-spacing:-.2px}}
 .hm-mk{display:flex;align-items:baseline;gap:8px;margin:12px 3px 0;font-size:18px;line-height:22px;font-weight:800;color:#0f1530}.hm-mk:first-child{margin-top:4px}.hm-mk small{font-size:13px;font-weight:600;color:#5b6170}
 /* ficha abierta desde la lista de EG gratis */
@@ -1980,7 +1989,7 @@ body:has(.sg-b:not([hidden])) .share-toast{bottom:calc(88px + env(safe-area-inse
 
 <div class="hm-pie" id="pie">
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 6.51. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 6.52. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -5039,7 +5048,7 @@ function stColorVer(x) {   // color para mostrar: { n: nombre, d: circulito }
 // v5.71 · ficha única: foto, nombre y código del producto · precio y stock · código de barras y debajo Copiar · Ver en Ripley.com y Añadir Extra garantía
 // v6.05 · con QR (stQR): el QR junto a los dos botones. v6.50: si incluye EG gratis, el QR del producto y el de la garantía lado a lado, y los botones debajo
 // v6.35 · CD: unidades disponibles en el centro de distribución (sin asignado ni reservado). null = sin dato del CD; la ficha muestra solo la tienda
-function stCD(x) { var c = window.STOCK_CD; return c && c.u ? (c.u[x[0]] || 0) : null; }
+function stCD(x) { var c = window.STOCK_CD; return c && c.u ? (c.u[x[0]] || x.cd || 0) : null; }
 function stLinea(x) { return String(x[4]).replace(/^Prom Extrag.*/i, 'Promocional').replace(/^(Accesorios) (Telefonia|Computacion)$/i, '$1'); }
 function stFu(x, code) {
   var ean = code || stEan(x) || String(x[0]);
@@ -5147,13 +5156,13 @@ function stOtrosColores(x) {
   return { h: h, mismo: mismo, s: s };
 }
 function stVer(sku, code, sinVolver, exhib) {
-  var x = _st.idx && _st.idx[sku], box = document.getElementById('stRes'); if (!x || !box) return;
+  var x = stDe(sku), box = document.getElementById('stRes'); if (!x || !box) return;
   if (!document.getElementById('mcSheet').classList.contains('st-ficha')) _st.lis = { q: _st.q || '', ar: _st.ar, lim: _st.lim || 40, cat: _st.cat, ord: _st.ord, mrc: _st.mrc, p: stPos() };   // v5.31
   var fo = document.activeElement; if (fo && fo.id === 'stQ') fo.blur();   // v5.37: al abrir la ficha se cierra el teclado
   _st.sg = ''; _st.cur = { sku: x[0], code: code || '', sv: !!sinVolver, ex: exhib || '' };
   var hv = _st.hist && _st.hist.length;
   if (!code) code = stEan(x);
-  var eg = egCod(x[0]); _vc.flat = [{ t: x[1], cod: code }].concat(eg ? [eg] : []);   // en grande se pasa del código del producto al de su EG gratis
+  var eg = egCod(x[0]); _vc.flat = [{ t: x[1], cod: code }].concat(eg ? [eg] : [], eg && egDesp(x) ? dpFlat() : []);   // en grande se pasa del código del producto al de su EG gratis
   var oc = stOtrosColores(x), alt = stAltLista(x, oc), dn = stDepNom(x[3]);
   // v5.71: todo el producto en una tarjeta; debajo, otros colores, alternativas (solo si está agotado, v5.32), complementos y relacionados
   box.innerHTML = '<div class="st-det sa st2-det">' +
@@ -5432,7 +5441,7 @@ function stRelacionados(x, oc, alt) {
 // el código de barras de la garantía y el del cupón. Mientras están abiertos se guardan en _st.cur.pl = { g: tipo, o: plan abierto o -1, y: dónde estaba
 // la ficha }, para encontrarlos igual al volver de otra pestaña, de un complemento o de los promocionales.
 function stVender(sku) {
-  var x = _st.idx && _st.idx[sku], k = x && ST_DEP_CAT[x[3]]; if (!k || !cats[k]) return;
+  var x = stDe(sku), k = x && ST_DEP_CAT[x[3]]; if (!k || !cats[k]) return;
   var chip = document.querySelector('#chipsRow .chip[data-cat="' + k + '"]');
   if (chip) applyCat(k, chip.getAttribute('data-lbl'), chip); else { catActual = k; autoCalc(); }   // Calcular queda en la categoría del producto
   if (!document.getElementById('plPan')) plPoner({ g: 0, o: -1, y: stPos().y });
@@ -5444,7 +5453,7 @@ function plPoner(p) {   // despliega los planes tal como dice p
   fu.insertAdjacentElement('afterend', o); plPinta();
 }
 function plPinta() {
-  var o = document.getElementById('plPan'), p = _st.cur.pl, x = _st.idx[_st.cur.sku], k = ST_DEP_CAT[x[3]], G = cats[k].grupos, g = G[p.g] || G[0], e = egCod(x[0]), np = prVig(k).length;
+  var o = document.getElementById('plPan'), p = _st.cur.pl, x = stDe(_st.cur.sku), k = ST_DEP_CAT[x[3]], G = cats[k].grupos, g = G[p.g] || G[0], e = egCod(x[0]), np = prVig(k).length;
   var m = /^HEWLETT/i.test(x[2]) ? 'HP' : x[2].replace(/\S+/g, function (w) { return w.length < 4 ? w : w.charAt(0) + w.slice(1).toLowerCase(); }), n = document.querySelector('#stRes .fu h3').textContent.trim();
   var hayCup = g.planes.some(function (q) { return q.d > 0; }), tc = g.tipo === 'Reemplazo' ? ' ree' : g.tipo === 'Daño Accidental' ? ' dan' : '';
   var cod = function (t, c, j) {
@@ -5479,7 +5488,7 @@ function plVer(i) {   // abre o cierra un plan sin que se mueva del sitio; si su
   var r = f().getBoundingClientRect(), d = Math.min(r.bottom - m.z, r.top - m.a); if (p.o === i && (d > 0 || r.top < m.a)) plBaja(m.b, d);
 }
 function plZoom(j) {   // los códigos del plan abierto, en grande; al cerrar, el QR del producto vuelve a abrir los suyos
-  var p = _st.cur.pl, g = cats[ST_DEP_CAT[_st.idx[_st.cur.sku][3]]].grupos[p.g], q = g.planes[p.o]; if (!q) return;
+  var p = _st.cur.pl, g = cats[ST_DEP_CAT[stDe(_st.cur.sku)[3]]].grupos[p.g], q = g.planes[p.o]; if (!q) return;
   if (!_vc.fic) _vc.fic = _vc.flat;
   _vc.flat = q.bc.map(function (c, i) { return { t: i ? c.titulo : 'EG ' + g.tipo + ' ' + q.l, cod: c.cod }; }); vcZoom(j);
 }
@@ -6206,8 +6215,8 @@ var SG_F = [['t', 'En tienda'], ['c', 'Solo en CD']];   // v6.43: En tienda es l
 var SG_MARCAS = 'SAMSUNG|APPLE|LENOVO|ASUS|HEWLETT PACKARD|LG|SONY|JBL|ACER|XIAOMI|MOTOROLA|HISENSE|TCL|HONOR|OPPO|HUAWEI|IMACO|OSTER|THOMAS|VOLKANO|NOTHING|HAVIT|HYUNDAI|TAURUS|GAMA|NINJA|SIEGEN|PHILIPS|ELECTROLUX|LOVEN|EPSON|INFINIX|SHARP|BABYLISS PRO|LIT|SLEVE MOBILE|SOLE|MABE|DOT|SHARK|INDURAMA|NINTENDO|LOGITECH|MICROSOFT|ECOTEK|ANKER|KASPERSKY|CANON|BROTHER|VOLKANO X|KITCHEN AID|BEZEL|MINT|MIDEA|CMF|REVLON|KUZLER|CAEMMUN|TARGUS|SANTA ESTELA|FUJIFILM|PRACTIKA|PROLINK|BELKIN|OURA RING|BOSE|DREAME|BOSCH|ROWENTA|KRUPS|NESPRESSO|SEGWAY|PLAYSEAT|THRUSTMASTER|WAP|MOZA|RAYBAN'.split('|');
 function sgMil(n) { return n.toLocaleString('en-US'); }
 function sgUd(n, a, b) { return sgMil(n) + ' ' + (n === 1 ? a : b); }
-function cdTag(x, n) {   // etiqueta CD de las tarjetas de Stock · n: unidades, si el producto solo está en el CD
-  var c = n || stCD(x);
+function cdTag(x) {   // etiqueta CD de las tarjetas de Stock
+  var c = stCD(x);
   return c === null ? '' : '<span class="cd-t' + (c ? '' : ' n') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M7.5 20v-7h9v7M7.5 16.5h9"/></svg>CD ' + sgMil(c) + '</span>';
 }
 function sgLee() {
@@ -6547,6 +6556,13 @@ function egDe(sku) {   // la EG gratis vigente de ese SKU, o null
   if (!_egM || _egM.h !== h) { _egM = { h: h, m: {} }; egfItems().forEach(function (x) { _egM.m[+x.sku] = x; }); }
   return _egM.m[+sku] || null;
 }
+function stDe(sku) {   // v6.52 · la fila del reporte; si es un equipo con EG gratis que no figura en la tienda, una con 0 unidades y lo que haya en el CD
+  var r = _st.idx && _st.idx[+sku], g = r || !_st.idx ? null : egDe(sku); if (!g) return r || null;
+  var M = _st.ext || (_st.ext = {}), x = M[+sku]; if (x) return x;
+  var y = egFila(g), c = (window.STOCK_CD && STOCK_CD.x || []).filter(function (i) { return i[0] === +sku; })[0];
+  x = M[+sku] = [+sku, g.modelo || g.corto, y[2], y[3], y[4], 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  x.cd = c ? c[5] : 0; x.ean = g.code; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + g.code).replace(/[^A-Z0-9]+/g, ' ') + ' '; return x;
+}
 function egCod(sku) { var g = egDe(sku), c = g && egfCodigoEG(g.cat, g.plan); return c ? { g: g, cod: c.cod, t: 'EG ' + g.plan + ' 1 año · gratis' } : null; }
 function egVig(k) {   // toda la campaña vigente: primero lo que más unidades tiene, luego lo que solo tiene la exhibición y al final lo que no hay en tienda
   var n = function (x) { var r = _st.idx && _st.idx[+x.sku]; return !r ? 0 : r[5] > 0 ? r[5] + 1 : r[6] > 0 ? 1 : 0; };
@@ -6644,8 +6660,7 @@ function hmImg(f) { return f ? '<span class="st7-ph"><img src="' + f.src + '"' +
 // v6.51: en los TV con EG gratis se ve el stock del CD con la misma etiqueta de la pestaña Stock, también si el TV ya no figura en tienda (antes decía "Revisa vía despacho")
 function egCD(x, h) {   // h: el precio, que va a la izquierda
   if (x.cat !== 'tv' || !_st.idx || !window.STOCK_CD) return h || '';
-  var r = _st.idx[+x.sku], c = r ? null : (STOCK_CD.x || []).filter(function (i) { return i[0] === +x.sku; })[0];
-  return '<span class="st7-pf">' + (h || '') + cdTag(r || [+x.sku], c && c[5]) + '</span>';
+  return '<span class="st7-pf">' + (h || '') + cdTag(stDe(x.sku)) + '</span>';
 }
 function egCarta(x) {   // v5.87: la misma fila de la lista de Stock
   var r = _st.idx && _st.idx[+x.sku], y = egFila(x), p = r ? stPrecio(r) : 0;
@@ -6658,11 +6673,11 @@ function prCarta(o) {
   return '<button type="button" class="st7-card" onclick="prVer(' + o[0] + ', _hm.pd)"><span class="st7-top">' + stMarcaHtml(['', '', m]) + (r ? stUds(r) : '') + '</span>' + hmImg(p.foto && !/^data:/.test(p.foto) ? { src: p.foto } : null) +
     '<b class="st7-nm">' + mcEsc(prNombre(p)) + '</b><span class="st7-ean">' + (prCond(p) || 'Con cualquier EG') + '</span><span class="st7-pr rs">' + prTxt(p, 'S/\u00a0') + prAnt(p, c, 'S/\u00a0') + '</span></button>';
 }
-function egVer(sku) {   // desde la lista de EG gratis: la ficha de Stock o, si no está en el reporte, sus códigos en una hoja
-  if (_st.idx && _st.idx[sku]) return hmFicha(sku);
+function egVer(sku) {   // desde la lista de EG gratis: la ficha de Stock o, si todavía no se puede ver el stock, sus códigos en una hoja
+  if (stDe(sku)) return hmFicha(sku);
   var x = egDe(sku), e = egCod(sku); if (!x) return;
   _vc.flat = [{ t: x.corto, cod: x.code }].concat(e ? [e] : []);
-  hoja(x.marca + ' ' + x.corto, (_st.idx ? '' : window.STOCK_CIF ? 'Para ver las unidades, ingresa la clave en la pestaña Stock. ' : 'No se pudo cargar el stock, revísalo en sistema. ') + (x.hasta ? 'EG gratis hasta el ' + stFecha(x.hasta) : ''), (_st.idx ? '<div class="hm-ss">' + stUds(egFila(x)) + egCD(x) + '</div>' : '') + '<div class="hm-r">' + hmBarra(x.code, 'vcZoom(0)') + (e ? hmEgB('vcZoom(1)') : '') + hmIr(x.code) + '</div>');
+  hoja(x.marca + ' ' + x.corto, (window.STOCK_CIF ? 'Para ver las unidades, ingresa la clave en la pestaña Stock. ' : 'No se pudo cargar el stock, revísalo en sistema. ') + (x.hasta ? 'EG gratis hasta el ' + stFecha(x.hasta) : ''), '<div class="hm-r">' + hmBarra(x.code, 'vcZoom(0)') + (e ? hmEgB('vcZoom(1)') : '') + hmIr(x.code) + '</div>');
 }
 // ── La misma ficha de Stock, sin salir de la lista de EG gratis ──
 function hmFicha(sku, o) {   // o: para volver al mismo punto desde los promocionales
@@ -6680,10 +6695,12 @@ function prVolver() {
   var o = _hm.pv; _hm.pv = null;
   if (!o || !o.sku) mcClose(); else if (o.t === 'stock') stRetomar(); else hmFicha(o.sku, { h: o.h, code: o.code, p: o.p, pl: o.pl });
 }
+function egDesp(x) { return !(x[5] > 1) && stCD(x) > 0; }   // v6.52 · con 0 o 1 en tienda y unidades en el CD se vende vía despacho: la ficha suma los códigos de envío
 function egPar(x, code) {   // v6.50 · equipos con EG gratis: el QR del producto y, a su derecha, el de su garantía con lo que cubre debajo
-  var e = egCod(x[0]), g = e.g, n = prVig(g.cat).length;
+  var e = egCod(x[0]), g = e.g, n = prVig(g.cat).length, dp = egDesp(x);
   return '<div class="f2q"><button type="button" class="q" aria-label="Ver el código del producto en grande" onclick="vcZoom(0)">' + qrSvg(code) + '<b>Producto</b></button>' +
-    '<button type="button" class="q g" aria-label="Ver el código de la Extra garantía gratis en grande" onclick="vcZoom(1)">' + qrSvg(e.cod) + '<b>' + mcEsc(g.plan) + '<br>1 año gratis</b><small>' + (!(x[5] > 0) && g.cat === 'tv' ? 'Revisa vía despacho' : g.hasta ? 'Hasta el ' + stFecha(g.hasta) : 'Extra garantía') + '</small></button></div>' +
+    '<button type="button" class="q g" aria-label="Ver el código de la Extra garantía gratis en grande" onclick="vcZoom(1)">' + qrSvg(e.cod) + '<b>' + mcEsc(g.plan) + '<br>1 año gratis</b><small>' + (!dp && !(x[5] > 0) && g.cat === 'tv' ? 'Revisa vía despacho' : g.hasta ? 'Hasta el ' + stFecha(g.hasta) : 'Extra garantía') + '</small></button></div>' +
+    (dp ? '<div class="dpq"><span class="h">' + DP_TRUCK + 'Despacho a domicilio</span>' + DP_ETQ.map(function (d, i) { return '<button type="button" aria-label="' + d.nom + ', S/ ' + d.pr + '. Ver código en grande" onclick="vcZoom(' + (i + 2) + ')">' + dpBarras(d.code) + '<b>Lima ' + d.cx.toLowerCase() + '</b><small>S/ ' + d.pr + '</small></button>'; }).join('') + '</div>' : '') +
     (n ? '<button type="button" class="lkp" onclick="prIr(\'' + g.cat + '\')">' + n + (n === 1 ? ' promocional' : ' promocionales') + ' de ' + mcEsc(hvCorto(g.cat)) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' : '');
 }
 function egTira(x) {   // franja de la ficha: el equipo incluye EG gratis; abre con su código a la vista (v5.85) y se puede cerrar
@@ -6769,7 +6786,8 @@ function dpEtq(e, i, xl) {   // la etiqueta; xl = versión grande de la ventana 
     '<span class="ln"><span>D179 - SERVICIOS</span><span>(TT)</span></span><span class="ln">L001341 - FLETES INTERNET</span>' +
     '<span class="sku">' + e.sku + '</span><span class="pr"><i>S/</i><b>' + e.pr + '</b></span><span class="oc">' + e.oc + '</span></' + tag + '>';
 }
-function dpZoom(i) { _vc.flat = DP_ETQ.map(function (e) { return { t: e.nom + ' · S/\u00a0' + e.pr, cod: e.code, h: dpEtq(e, -1, true) }; }); vcZoom(i); }
+function dpFlat() { return DP_ETQ.map(function (e) { return { t: e.nom + ' · S/\u00a0' + e.pr, cod: e.code, h: dpEtq(e, -1, true) }; }); }
+function dpZoom(i) { _vc.flat = dpFlat(); vcZoom(i); }
 // ═══ v5.87 · Calcular: la EG gratis en una repisa por departamento. Es toda la campaña, así que no espera al reporte; al tocar un departamento se abre su lista ═══
 var _egR = '';   // día con el que se pintó
 function egRepisa() {
@@ -7389,7 +7407,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '6.51';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '6.52';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
