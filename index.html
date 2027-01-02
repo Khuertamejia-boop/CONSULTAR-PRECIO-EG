@@ -1989,7 +1989,7 @@ body:has(.sg-b:not([hidden])) .share-toast{bottom:calc(88px + env(safe-area-inse
 
 <div class="hm-pie" id="pie">
   <button type="button" class="share-btn" onclick="abrirInstalar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalar como app</button>
-  <p>Versión 6.52. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
+  <p>Versión 6.53. Tasas de EG hasta el <span id="vigenciaTasas"></span>.</p>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span><b>Hay una versión nueva</b>Actualiza para ver los últimos cambios.</span><button type="button" onclick="updAplicar()">Actualizar</button></div>
 <div class="share-toast" id="shareToast">Enlace copiado</div>
@@ -2323,7 +2323,7 @@ function stCargar() {
       S.items = S.items.filter(function (x) { return !ST_EXCLUIR.test(x[2] + ' ' + x[1]); });   // v4.19.1: marcas que no se muestran en Stock
       _st.idx = {}; _st.dda = {};
       S.items.forEach(function (x) {
-        var e = stEan(x).slice(4); _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + (e.indexOf(x[0]) < 0 ? x[0] + ' ' : '') + e).replace(/[^A-Z0-9]+/g, ' ') + ' '; x.n += sbClaves(x.n);
+        var e = stEan(x).slice(4); _st.idx[x[0]] = x; x.n = ' ' + stNorm(x[1] + ' ' + x[2] + ' ' + x[4] + ' ' + (e.indexOf(x[0]) < 0 ? x[0] + ' ' : '') + e).replace(/[^A-Z0-9]+/g, ' ') + ' '; x.n += sbClaves(x.n) + sbDatos(x);
         var m = /^\s*2DA\s+(\d{6,8})/i.exec(x[1]); if (m) { x.dda = +m[1]; (_st.dda[x.dda] = _st.dda[x.dda] || []).push(x); }
       });
       if (typeof EAN_FIJO !== 'undefined') for (var ef in EAN_FIJO) if (_st.idx[ef]) _st.idx[+EAN_FIJO[ef].slice(4, 12)] = _st.idx[ef];   // v5.61: al escanear ese código también se encuentra
@@ -4663,7 +4663,7 @@ function stFiltros() { _st.fo = !_st.fo; stBuscar(_st.q || '', true); }
 // v5.36: cuadrícula por defecto para todos; quien prefiera la lista la elige y se recuerda en su celular
 function stVistaAct() { if (!_st.vista) { try { localStorage.removeItem('stVista'); _st.vista = localStorage.getItem('stVista2') || 'grid'; } catch (e) { _st.vista = 'grid'; } } return _st.vista; }
 function stVista(v) { _st.vista = v; try { localStorage.setItem('stVista2', v); } catch (e) {} stBuscar(_st.q || '', true); }
-function stOrden(v) { _st.ord = v; _st.lim = 40; stBuscar(_st.q || '', true); }
+function stOrden(v) { _st.ord = v; _st.obNo = stNorm(_st.q || '').trim(); _st.lim = 40; stBuscar(_st.q || '', true); }
 function stEnCat(x, c) { return !c || c.indexOf(x[3]) >= 0; }
 // v5.97 · Stock empieza por el área elegida en Calcular (_st.ar) y debajo siguen las demás, cada una con su nombre. No se oculta nada
 function stAreas(f) {   // ordena por área sin perder el orden que ya traía la lista · → { nombre del área: cuántos productos }
@@ -4733,10 +4733,11 @@ function stCatalogo(box, arr, tit) {
   // v4.25: filtros compactos Departamento + Marca (dos selectores en una fila) en lugar de la tarjeta y los botones de categoría
   // v5.37: si lo buscado no está en el departamento elegido pero sí en otro, muestra "Todo" (el filtro se conserva para la siguiente búsqueda)
   var ci = _st.cat || 0, otro = ci && stNorm(_st.q || '').trim() && arr.length && !arr.some(function (x) { return stEnCat(x, ST_CATS[ci][1]); }) ? ST_CATS[ci][0] : ''; if (otro) ci = 0;
-  var c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ord || 'rel', mrc = otro ? '' : _st.mrc || '';
+  var c = ST_CATS[ci][1], enDep = arr.filter(function (x) { return stEnCat(x, c); }), lim = _st.lim || 40, ord = _st.ob || _st.ord || 'rel', mrc = otro ? '' : _st.mrc || '';
   var f = mrc ? enDep.filter(function (x) { return x[2] === mrc; }) : enDep.slice();
   var n = function (k) { return k.toLocaleString('en-US'); }, pr = function (x) { var p = stPrecio(x); return p ? +p : NaN; };
-  if (ord === 'stock') f.sort(stMasStock);
+  if (_st.ob) ;   // v6.53 · ya viene en el orden de la búsqueda
+  else if (ord === 'stock') f.sort(stMasStock);
   else if (ord === 'pmin' || ord === 'pmax') f.sort(function (a, b) { var pa = pr(a), pb = pr(b); if (isNaN(pa)) return 1; if (isNaN(pb)) return -1; return ord === 'pmin' ? pa - pb : pb - pa; });
   else if (ord === 'az') f.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), 'es'); });
   var ar = _st.ar && !ci && !stNorm(_st.q || '').trim() ? stAreas(f) : null, ult = '', dib = function (de, a) {   // las tarjetas de esa tanda, con el nombre del área donde empieza cada una
@@ -4850,7 +4851,7 @@ function stFicha(on) { var m = document.getElementById('mcSheet'); if (m) m.clas
 function stBuscar(v, mas) {
   stFicha(0); _st.hist = []; _st.sg = '';
   _st.q = v; if (!mas) _st.lim = 40; var box = document.getElementById('stRes'); if (!box || !_st.idx) return;
-  var q = stNorm(v).trim(), dig = q.replace(/\D/g, '');
+  var q = stNorm(v).trim(), dig = q.replace(/\D/g, ''); _st.ob = ''; if (_st.obNo !== q) _st.obNo = '';
   if (!q) return stCatalogo(box, STOCK.items.filter(function (x) { return x[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }), 'Productos disponibles');
   if (/^\d{13}$/.test(q)) return stCodigo(q, true);
   if (/^\d{8}$/.test(q) && stExhib(q)) return stVer(stExhib(q), '', true, q);
@@ -4861,10 +4862,11 @@ function stBuscar(v, mas) {
   var bq = sbBuscar(q), res = bq.res;
   // v6.10: por cualquier parte del EAN. El SKU y el verificador ya van en x.n; aquí, el inicio (“2018372…”) o, desde 6 dígitos, un tramo que empieza en el prefijo
   if (/^\d{4,12}$/.test(q)) { var pe = STOCK.items.filter(function (x) { var i = stEan(x).indexOf(q); return (!i || i > 0 && q.length > 5) && res.indexOf(x) < 0; }); if (pe.length) { res = bq.fix ? pe : res.concat(pe); bq.fix = ''; } }   // v5.32: también por el inicio del EAN   // v4.85: sinónimos de tienda, pulgadas, plurales y errores de tipeo
-  res.sort(stMasStock);
+  res.sort(bq.cmp || stMasStock); _st.ob = bq.cmp && _st.obNo !== q ? bq.pm ? 'pmin' : 'rel' : '';
   if (!res.length) { box.innerHTML = '<p class="st-msg">No encontré “' + mcEsc(v) + '” en el stock de Electro.</p>'; return; }
   stCatalogo(box, res, 'Resultados');
   if (bq.fix) box.insertAdjacentHTML('afterbegin', '<p class="sb-fix">Mostrando resultados para <b>' + mcEsc(bq.fix.toLowerCase()) + '</b></p>');
+  else if (bq.av) box.insertAdjacentHTML('afterbegin', '<p class="sb-fix">' + bq.av + '</p>');
 }
 function stMasStock(a, b) {   // más unidades primero; v5.94: con 3 números (“365”), antes los que lo dicen en el nombre y luego los SKU que tienen esos números
   var q = (_st.q || '').trim(), n = /^\d{3}$/.test(q) ? ' ' + q + ' ' : ''; return (n ? (b.n.indexOf(n) >= 0) - (a.n.indexOf(n) >= 0) : 0) || b[5] - a[5];
@@ -4887,11 +4889,11 @@ var SB_GR = {
   ONDU: ['ONDULADOR', 'RIZADOR', 'ENRULADOR', 'MULTISTYLER'], AFEIT: ['AFEITADORA', 'RASURADORA', 'CORTADORA', 'CORTAPELO', 'TRIMMER'],
   MICRO: ['MICROONDAS'], HERV: ['HERVIDOR', 'TETERA'], ARROC: ['ARROCERA'], VENT: ['VENTILADOR', 'CLIMATIZ'],
   SOUND: ['SOUNDBAR', 'BARRA DE SONIDO', ' THEATER'], LAVA: ['LAVADORA', 'LAVASECA'], IPHONE: ['IPHONE'],
-  TECLADO: ['TECLADO', 'KEYBOARD', 'KYBD'], MOCHILA: ['MOCHILA', 'BACKPACK', 'BPACK'], WORD: [' WORD '], HUMID: [' HUMIDIFICADOR']
+  PANT: [' TELEVISOR', 'MONITOR'], TECLADO: ['TECLADO', 'KEYBOAR', 'KYBD'], MOCHILA: ['MOCHILA', 'BACKPACK', 'BPACK'], WORD: [' WORD '], HUMID: [' HUMIDIFICADOR']
 };
 var SB_PAL = (function () {
   var m = {}, g = {
-    TV: 'TV TELE TELES TELEVISOR TELEVISORES TELEVISION SMARTV', CEL: 'CELULAR CELULARES CEL CELU CELUS SMARTPHONE SMARTPHONES TELEFONO TELEFONOS MOVIL MOVILES',
+    TV: 'TV TELE TELES TELEVISOR TELEVISORES TELEVISION SMARTV', PANT: 'PANTALLA PANTALLAS', CEL: 'CELULAR CELULARES CEL CELU CELUS SMARTPHONE SMARTPHONES TELEFONO TELEFONOS MOVIL MOVILES',
     WATCH: 'SMARTWATCH SMARTWATCHES RELOJ RELOJES WATCH', GAMER: 'GAMER GAMERS GAMING', MAC: 'MAC MACBOOK MACBOOKS',
     FREIDORA: 'FREIDORA FREIDORAS AIRFRYER AIRFRYERS', ALEXA: 'ALEXA ECHO', FRIOBAR: 'FRIGOBAR FRIGOBARES FRIOBAR MINIBAR',
     REFRI: 'REFRI REFRIS REFRIGERADORA REFRIGERADORAS REFRIGERADOR REFRIGERADORES NEVERA NEVERAS HELADERA',
@@ -4924,6 +4926,23 @@ var SB_CLAVES = [
   [/ PICADOR | PROCESADORA? /, 'PICADORA PICATODO PROCESADORA'], [/ MINIPIMER /, 'MIXER INMERSION'], [/ HERVIDORES /, 'ELECTRICO'], [/ THERMOHERVIDOR /, 'TERMO HERVIDOR'],
   [/ VAPORIZADOR .*PLANCHAS /, 'VERTICAL VAPOR'], [/ TERMORADIADOR /, 'CALEFACTOR CALEFACCION ESTUFA RADIADOR'], [/ DESHUMEDEC/, 'DESHUMEDECEDOR DESHUMIDIFICADOR'], [/ AIR COOLER /, 'ENFRIADOR CLIMATIZADOR'],
   [/ CONGELADOR /, 'CONGELADORA FREEZER'], [/ ENCIMERAS /, 'COCINA EMPOTRABLE'], [/ SECADORAS /, 'SECROPA'],
+  // v6.53 · línea blanca
+  [/ (?:GT|VT|GB|GS)\d\d[A-Z]{3}| R[TBS]\d\d[A-Z]| RI (?:389|4\d\d|7\d\d)| ER[ST]\d\d[AF]\dP| ERBA\d| RM[NP]\d|REFRIGERADOR.* SIDE BY SIDE|SIDE BY SIDE .*REFRIGERADORES/, 'NO FROST NOFROST DOSPUERTAS'],
+  [/ ERS\d| GS\d\d[A-Z]| RS\d| RI 7\d\d| SIDE BY SIDE /, 'SIDE BY SIDE'], [/ GB\d\d[A-Z]| ERBA\d| RB\d\d[A-Z]/, 'BOTTOMFREEZER'],
+  [/ COCINAS | ENCIMERAS /, 'GAS HORNILLAS QUEMADORES'], [/ CAMPANA CONVENCIONAL /, 'CAMPANA EXTRACTORA'], [/ (?:SEM0|DV90[CF])\d?/, 'ELECTRICA'],
+  [/ W[FWD]\d\d.*LAVA(?:DORAS|SECAS) | WM\d\d.*LAVADORAS /, 'CARGA FRONTAL'], [/ W[AT]\d.*LAVA(?:DORAS|SECAS) | EWI[A-Z]\d| LRI \d| LMA\d/, 'CARGA SUPERIOR'],
+  // electrodomésticos
+  [/ EXTRACTOR .*PREPARACION /, 'JUGO JUGOS JUGUERA'], [/ PRENSADORA DE JUGO /, 'EXTRACTOR JUGUERA'], [/ CAFETERA .*CAFETERAS /, 'MAQUINA CAFE'], [/ HERVIDORES /, 'JARRA PAVA ELECTRICA'], [/ ARROCERAS /, 'ELECTRICA'],
+  [/ PLANCHAS /, 'ROPA'], [/ MH70| MG\d\dD/, 'GRILL DORADOR'],
+  // televisores: lo que dice el código del modelo
+  [/ (?:UHD|4K) .*TELEVISORES | (?:MRN|QN)\d\d| UN\d+[MU]\d| \d\dNU8| \d\dQNED| \d\dUA\d| OLED\d\d| \d\d(?:C6K|P\dK|P\dL|A400PRO) /, '4K UHD ULTRA'], [/ FHD .*TELEVISORES /, 'FULLHD'],
+  [/ UN\d+M\d0H| QN\d+QN\d| \d\dC6K | MINI ?LED |QLED MINI /, 'MINI LED MINILED'], [/ QN\d+QN\d/, 'NEO QLED'], [/ QN\d+Q8F| \d\dP7K | \d\dC6K /, 'QLED'], [/ QN\d+S\d/, 'OLED'], [/ MRN\d/, 'MICRO RGB'],
+  [/ GTV | \d\d(?:C6K|P\dK|P\dL|A400PRO) | HYUNDAI GOOGLE /, 'GOOGLE ANDROID'],
+  // audio, cómputo, telefonía y cuidado personal
+  [/ PARTYBOX | PARTY | ONE BODY /, 'FIESTA'], [/ ANC | NC | NOISE CANCELLING|CANCELACION|CH7[23]0N|C710N|ULT900N|1000XM|AIRPODS PRO|FREEBUDS (?:PRO|[67]I)|BUDS4 PRO|BUDS CORE| TOUR ONE | LIVE 780 | Q30 | H30I | SPACE ONE /, 'CANCELACION RUIDO'],
+  [/ EARPODS | HEADSET H111 | G335 | STINGER 2 | H390 | WIRED | M90 | G203 | G413 /, 'CNCBL'], [/ MECHANICAL /, 'MECANICO'], [/ PORTABLE /, 'PORTATIL'], [/ BACKPACK /, 'MOCHILA'], [/ POWERBANK | POWER BANK | BATERIA EXTERNA /, 'PORTATIL'],
+  [/ IMPRESORAS /, 'MULTIFUNCIONAL WIFI INALAMBRICA TANQUE ECOTANK'], [/ KB .*TABLETS |TECLADO INBOX|KEYBOARD COVER|BOOKCOVER KBD/, 'CNTCL'], [/ ACC .* P .*TABLETS |LAPIZ| PEN LITE /, 'CNLPZ'], [/ FLIP | MATE X\d /, 'PLEGABLE'], [/ NOTE 1\d PRO .*XIAOMI /, 'REDMI'],
+  [/ MULTISTYLER | COANDA |FLEXSTYLE/, 'AIRWRAP MOLDEADOR'],
   [/ CORTAPELO | CORTA PELO | CLIPPER | CORTADOR DE CABELLO | TRIMMER | MULTIGROOM | RECORTADORA? /, 'CORTADORA CORTAR CORTAPELO PELO CABELLO MAQUINA BARBERA PATILLERA']
 ];
 function sbClaves(n) { var s = ''; for (var i = 0; i < SB_CLAVES.length; i++) if (SB_CLAVES[i][0].test(n)) s += SB_CLAVES[i][1] + ' '; return s; }
@@ -4933,11 +4952,89 @@ var SB_FRASES = [[/ SMART ?TV /g, ' TV '], [/ AIR ?FRYERS? | FREIDORAS? DE AIRE 
   [/ BARRAS? DE SONIDO /g, ' SOUNDBAR '], [/ MAQUINAS? DE AFEITAR /g, ' AFEITADORA '], [/ PLAY ?(?:STATION ?)?5 /g, ' PS5 '], [/ PLAY ?(?:STATION ?)?4 /g, ' PS4 '],
   [/ (CARGADOR(?:ES)?|CUBO|ADAPTADOR|CABLES?|AUDIFONOS?) (?:DE |DEL |PARA )?(?:IPHONES?|IPADS?)(?: \d{2})?(?: PRO| MAX| PLUS| AIR)* /g, ' $1 APPLE '], [/ CARGADOR(?:ES)? PORTATIL(?:ES)? /g, ' POWERBANK '],
   [/ PLANCHAS? (?:A|AL|DE) VAPOR /g, ' PLANCHA VAPOR '], [/ (?:LICUADORA|BATIDORA) (?:DE )?INMERSION | LICUADORA DE MANO /g, ' MINIPIMER '], [/ SECADORAS? DE ROPA /g, ' SECROPA '],
-  [/ MUEBLES? (?:DE |PARA )?(?:EL |LA )?(?:TV|TELE|TELEVISOR(?:ES)?) /g, ' MUEBLE '], [/ AIR TAGS? /g, ' AIRTAG '], [/ IN EARS? /g, ' INEAR ']];
-var SB_STOP = { DE: 1, DEL: 1, LA: 1, LAS: 1, EL: 1, LOS: 1, CON: 1, PARA: 1, Y: 1, EN: 1, UN: 1, UNA: 1, POR: 1, PULGADAS: 1, PULGADA: 1, PULG: 1, PULGS: 1, INCH: 1 };
+  [/ MUEBLES? (?:DE |PARA )?(?:EL |LA )?(?:TV|TELE|TELEVISOR(?:ES)?) /g, ' MUEBLE '], [/ AIR TAGS? /g, ' AIRTAG '], [/ IN EARS? /g, ' INEAR '],
+  // v6.53
+  [/ (?:SIN ACEITE|DE AIRE) /g, ' '], [/ A GAS /g, ' GAS '], [/ LAVADORAS? (?:CON |Y )?SECADORAS? /g, ' LAVASECA '], [/ (?:DOS|2) PUERTAS? /g, ' DOSPUERTAS '], [/ BOTTOM (?:FREEZER|MOUNT) /g, ' BOTTOMFREEZER '], [/ HORNITOS? /g, ' HORNO '],
+  [/ AIRES? ACONDICIONADOS? /g, ' ACONDICIONADO '], [/ FULL HD /g, ' FULLHD '], [/ (?:GOOGLE|ANDROID) TV /g, ' GOOGLE TV '], [/ (\d{2,3}) (HZ|W|WATTS) /g, ' $1$2 '], [/ (S\d\d) FE /g, ' $1FE '], [/ 5 G /g, ' 5G '],
+  [/ (CARGADOR(?:ES)?|CABLES?|AUDIFONOS?|FUNDAS?|CASES?|MICAS?|SOPORTES?) (?:DE |PARA )?(?:CELULAR(?:ES)?|CEL|TELEFONOS?|MOVIL) /g, ' $1 '], [/ (MOCHILAS?|MOUSE|TECLADOS?|MALETIN(?:ES)?) (?:DE |PARA )?(?:LAPTOPS?|PC|COMPUTADORA) /g, ' $1 '],
+  [/ (LICUADORAS?|VENTILADOR(?:ES)?|PARLANTES?|MONITOR(?:ES)?|PROYECTOR(?:ES)?|PLANCHAS?|VAPORIZADOR(?:ES)?) PORTATIL(?:ES)? /g, ' $1 PORTATI '], [/ TINTA CONTINUA /g, ' TANQUE '], [/ (AUDIFONOS?|MOUSE|TECLADOS?) (?:CON |DE )?(?:CABLES?|ALAMBRICOS?) /g, ' $1 CNCBL '], [/ MICRO ?SD /g, ' MICROSD '], [/ (\d{1,2})GB (?:DE )?(?:MEMORIA )?RAM /g, ' RAM$1 '], [/ RAM (?:DE )?(\d{1,2})(?:GB)? /g, ' RAM$1 '],
+  [/ RYZEN (\d) | R([3579]) /g, ' RYZEN$1$2 '], [/ (?:INTEL )?(?:CORE )?ULTRA ([579]) /g, ' ULTRA$1 '], [/ (?:INTEL )?(?:CORE )?I([3579]) /g, ' COREI$1 '], [/ (?:INTEL )?CORE ([3579]) /g, ' CORE$1 ']];
+// v6.53 · colores: “rojo” también encuentra lo que el reporte escribe ROJO, Red o /R (misma familia de color que la ficha)
+var SB_COL = (function () {
+  var m = {}, g = { negro: 'NEGRO NEGRA', blanco: 'BLANCO BLANCA', gris: 'GRIS PLOMO PLOMA', plata: 'PLATA PLATEADO PLATEADA', azul: 'AZUL', celeste: 'CELESTE', rojo: 'ROJO ROJA', rosado: 'ROSADO ROSADA ROSA', morado: 'MORADO MORADA LILA VIOLETA LAVANDA',
+    verde: 'VERDE', naranja: 'NARANJA ANARANJADO', amarillo: 'AMARILLO AMARILLA', dorado: 'DORADO DORADA', marron: 'MARRON', militar: 'MILITAR CAMUFLADO' };
+  Object.keys(g).forEach(function (k) { g[k].split(' ').forEach(function (w) { m[w] = m[w + (/[AEIOU]$/.test(w) ? 'S' : 'ES')] = k; }); });
+  return m;
+})();
+var SB_LINEA = { TV: /^TELEV/, LAPTOP: /^LAPTOPS/, AUDIF: /^AUDIF/, CEL: /^CELUL/, TABLET: /^TABLETS/, PARL: /^(?:PARLANTES|ONE)/, REFRI: /^REFRIG/, LAVA: /^LAVA/, IMPR: /^IMPRES/, FREIDORA: /^OLLAS/, CONSOLA: /^CONSOLAS/ };
+var SB_BARATO = /^(?:BARAT[OA]S?|BARATIT[OA]S?|ECONOMIC[OA]S?)$/;
+// productos que Electro no tiene (o casi nunca): no se “corrigen” a otra palabra parecida ni se buscan dentro de otra (mica no es cerámica)
+var SB_EXACTA = / (?:MICAS?|PILAS?|BALANZAS?|TERMAS?|TINTAS?|TONER|ACONDICIONADO|ROUTER|SCOOTER|DRON(?:ES|E)?|XBOX|DYSON|LAVAVAJILLAS?|CONGELADORAS?|CHROMECAST|FOCOS?|SILLAS?|MEMORIAS?|MICROSD) /;
+// palabras que dicen qué producto es: con una de ellas, si otra palabra no existe en el stock, se muestra lo demás
+var SB_TIPO = / (?:ASPIRADORA|LICUADORA|BATIDORA|CAFETERA|PLANCHA|HORNO|COCINA|ENCIMERA|SECADORA|SECADOR|SECROPA|LAVASECA|CAMPANA|OLLA|SOPORTE|RACK|MOUSE|MONITOR|CABLE|JUEGO|SANDWICHERA|WAFLERA|EXTRACTOR|EXPRIMIDOR|TOSTADORA|PARRILLA|DEPILADORA|PROYECTOR|MINIPIMER|FUNDA|MUEBLE|MULTISTYLER|PICADORA|PROCESADOR|CAMARA|CORTADORA|RECORTADORA)E?S? /;
+// kilos (lavado), litros y hornillas cuando ni la descripción ni el código del modelo los dicen. Modelo nuevo: se agrega aquí
+var SB_LT = { GT32BPY: 317, GT33WPP: 334, VT38SPY: 374, GS44: 431, GB41BPP: 408, GB41WGT: 403, GB46TGT: 446, GS66BPM: 658, GS66SDP: 617, GS66SPM: 625, RT31DG: 301, RT35DG: 341, RT38DG: 384, RB33J3830: 321, RS27T5561: 685, 'RI-389': 246, 'RI-478': 417, 'RI-769': 428, 'RI-795': 529,
+  ERS45F: 419, ERS53F: 522, ERS65F: 611, ERT20A: 184, ERT34A: 315, ERBA29: 285, RMP415: 382, RMN415: 417, MH7032: 30, 'TH-AF132': 12 };
+var SB_HOR = { DUBAI: 5, F5EDG: 5, CMP3020: 6, CMP60: 4, EMP5120: 4, NX52T7322: 5, FLORENCIA: 4, IBIZA: 4, POMPEYA: 4 };
+function sbDat(x) {   // { k: kilos, l: [litros], h: hornillas }
+  if (x.dt) return x.dt;
+  var t = stNorm(x[1]), l = stNorm(x[4]), d = x.dt = { k: 0, l: [], h: 0 }, m, r;
+  if (x[3] === 'D136' && /LAVA|SECADORAS/.test(l)) {
+    m = t.match(/(\d{1,2})\s*KG/) || t.match(/\b(?:W[ADFW]|DV)\d\dF(\d\d)/) || t.match(/\bW[ADFMTW](\d\d)/) || t.match(/\b(?:EWI[A-Z]|LRI-?)(\d\d)/) || t.match(/\bSEM0(\d)0/);
+    d.k = m ? +m[1] : /\bDV90C/.test(t) ? 9 : (m = t.match(/\bLMA(\d)(\d)20/)) ? +(m[2] + m[1]) : 0;
+  } else if (/^D1(?:22|36)$/.test(x[3]) || /MOCHILA/.test(t)) {
+    if ((m = t.match(/(?:ARROCERA|HERVIDOR) (\d[.,]\d)(?!\s*L|\d)/))) d.l.push(parseFloat(m[1].replace(',', '.')));
+    r = /(\d+(?:[.,]\d+)?)\s*L(?:TS?|ITROS?|C)?(?![A-Z0-9])/g;
+    while ((m = r.exec(t))) d.l.push(parseFloat(m[1].replace(',', '.')));
+    if (!d.l.length) {
+      m = /MICROONDAS/.test(l) ? t.match(/\bM[SG](\d\d)(?:\d\d|DG)/) || t.match(/TH-(?:MW)?(\d\d)/) : /HORNOS ELEC/.test(l) ? t.match(/TH[- ](\d{2,3})/) : null;
+      if (m) d.l.push(+m[1]);
+      for (r in SB_LT) if (t.indexOf(r) >= 0) d.l.push(SB_LT[r]);
+    }
+    if (/COCINAS|ENCIMERAS/.test(l)) {
+      m = t.match(/(\d)\s*(?:HORNIL|HOR\b|QUEMAD|H\b|Q\b)/); if (m) d.h = +m[1];
+      for (r in SB_HOR) if (!d.h && t.indexOf(r) >= 0) d.h = SB_HOR[r];
+    }
+  }
+  return d;
+}
+function sbDatos(x) {   // memoria, procesador, potencia y serie del TV, escritos como los pide la gente
+  var t = ' ' + stNorm(x[1]) + ' ', l = stNorm(x[4]), o = [], m, r, v, ram = function (n) { o.push('RAM' + +n, +n + 'GB'); }, alm = function (n) { o.push(+n === 1 || +n === 1000 ? '1TB' : +n + 'GB'); };
+  if (l === 'CELULARES' || l === 'TABLETS') {
+    if ((m = t.match(/(\d{2,4})\s*\+\s*(\d{1,2})\(/))) { alm(m[1]); ram(m[2]); }
+    else if ((m = t.match(/\b(\d{1,2})G?B?\s*\+\s*(\d{2,4})/))) { ram(m[1]); alm(m[2]); }
+    else {
+      r = /\b(\d{1,4})\s*G(?:B|(?= R[AO]M))/g;
+      while ((v = r.exec(t))) if (+v[1] > 31) alm(v[1]); else ram(v[1]);
+      if ((m = t.match(/\bS10FE\S* (128|256|512)\b/))) alm(m[1]);
+    }
+  } else if (l === 'LAPTOPS') {
+    m = t.match(/\b0?(8|12|16|24|32|64)\s*(?:GB?\b|\/\s*(?:256|512|1T))/) || t.match(/DDR5X?\s*(8|12|16|24|32)\b/); if (m) ram(m[1]);
+    m = t.match(/\b(256|512)(?!\d)/) || t.match(/\b(1)\s*TB?/); if (m) alm(m[1]);
+    m = t.match(/RYZEN (\d)|\bR([3579])\b/); if (m) o.push('RYZEN' + (m[1] || m[2]));
+    m = t.match(/\bC?I([3579])\b/); if (m) o.push('COREI' + m[1]);
+    m = t.match(/\bCORE ?([3579])\b|\bC([3579])\b/); if (m) o.push('CORE' + (m[1] || m[2]));
+    m = t.match(/\bULTRA ([579])\b|\bU([579])\b|\bULT([579])\b/); if (m) o.push('ULTRA' + (m[1] || m[2] || m[3]));
+  } else if (l === 'TELEVISORES') {
+    m = t.match(/OLED\d\d([A-Z]\d)/) || t.match(/ \d\d(UR?\d|QD?\d)/); if (m) o.push(m[1]);
+  } else if ((m = t.match(/\b(\d{2,3}) W\b/))) o.push(m[1] + 'W');
+  return o.length ? o.join(' ') + ' ' : '';
+}
+function sbTxt(t) {   // la palabra tal como se muestra en los avisos
+  var u = { K: ' kg', L: ' litros', H: ' hornillas', R: '"' }[t.charAt(1)];
+  return t.charAt(0) === '#' ? t.slice(1) + '"' : t.charAt(0) === '@' ? t.slice(2).replace('P', '.') + u : t === 'SECPELO' ? 'secadora de pelo' : { SECROPA: 'secadora de ropa', CNCBL: 'con cable', CNTCL: 'teclado', CNLPZ: 'lápiz', DOSPUERTAS: 'dos puertas', BOTTOMFREEZER: 'bottom freezer', FULLHD: 'full hd', TANQUE: 'tinta continua', PORTATI: 'portátil' }[t] || t.toLowerCase();
+}
+var SB_STOP = { DE: 1, DEL: 1, LA: 1, LAS: 1, EL: 1, LOS: 1, CON: 1, PARA: 1, Y: 1, EN: 1, UN: 1, UNA: 1, POR: 1, PULGADAS: 1, PULGADA: 1, PULG: 1, PULGS: 1, INCH: 1, QUE: 1, MAS: 1, MUY: 1, TIENE: 1 };
 function sbPul(x) { if (x.pul === undefined) x.pul = stPulgadas(x); return x.pul; }
 function sbPrueba(t) {   // palabra → función(x) que dice si el producto la cumple
-  if (t.charAt(0) === '#') { var n = +t.slice(1); return function (x) { return sbPul(x) === n; }; }   // “65 pulgadas”: por las pulgadas del modelo
+  if (t.charAt(0) === '#') { var n = +t.slice(1); return n < 24 ? function (x) { return x[3] === 'D113' && x.n.indexOf(' ' + n) >= 0; } : function (x) { return sbPul(x) === n; }; }   // “65 pulgadas”: por las pulgadas del modelo
+  if (t.charAt(0) === '@') {   // v6.53 · “17 kg”, “300 litros”, “6 hornillas”
+    var c = t.charAt(1), v = sbNum(t);
+    return c === 'H' ? function (x) { return sbDat(x).h === v; } : c === 'R' ? function (x) { return sbCabe(x, v); } : function (x) { return sbLejos(x, c, v) <= (c === 'K' ? .5 : v >= 80 ? v * .1 : v >= 3 ? .5 : .05); };
+  }
+  if (/^(?:RAM\d+|\d+(?:GB|TB)|CORE\d)$/.test(t)) return function (x) { return x.n.indexOf(' ' + t + ' ') >= 0; };
+  if (SB_EXACTA.test(' ' + t + ' ')) { t = t.replace(/S$/, ''); return function (x) { return x.n.indexOf(' ' + t + ' ') >= 0 || x.n.indexOf(' ' + t + 'S ') >= 0; }; }
+  if (SB_COL[t]) { var fam = SB_COL[t], raiz = ' ' + t.replace(/S$/, ''); return function (x) { return x.n.indexOf(raiz) >= 0 || x[4] !== 'Juegos' && (x.col === undefined ? x.col = stColorDe(x) : x.col) === fam; }; }
   var g = SB_GR[SB_PAL[t]];
   if (g) return function (x) { for (var i = 0; i < g.length; i++) if (x.n.indexOf(g[i]) >= 0) return true; return false; };
   var alt = [t.length > 2 ? t : ' ' + t];
@@ -4946,12 +5043,28 @@ function sbPrueba(t) {   // palabra → función(x) que dice si el producto la c
   var pn = /^\d{2,3}$/.test(t) && +t >= 24 && +t <= 100 ? +t : 0;   // 55, 65, 75… también por pulgadas del modelo (UN65…, QN55…)
   return function (x) { for (var i = 0; i < alt.length; i++) if (x.n.indexOf(alt[i]) >= 0) return true; return pn ? sbPul(x) === pn : false; };
 }
+function sbNum(t) { return parseFloat(t.slice(2).replace('P', '.')); }
+function sbLejos(x, c, v) { var d = sbDat(x), a = c === 'K' ? (d.k ? [d.k] : []) : d.l; return a.length ? Math.min.apply(null, a.map(function (n) { return Math.abs(n - v); })) : Infinity; }   // qué tan lejos queda de lo pedido
+function sbCabe(x, n) { if (x.rg === undefined) { var m = x[3] === 'D171' && /RACK|SOPORTE/i.test(x[1]) && /(\d\d) A (\d\d)/.exec(x[1]); x.rg = m ? [+m[1], +m[2]] : 0; } return !!x.rg && n >= x.rg[0] && n <= x.rg[1]; }   // soporte “25 a 70”: sirve para un TV de 55
 function sbTokens(q) {
+  var dec = /ARROCER|FREIDOR|FRYER|HERVIDOR|OLLA|LICUADOR|TERMO/.test(q), med = function (c) { return function (m, n) { return ' @' + c + String(+n.replace(',', '.')).replace('.', 'P') + ' '; }; };
+  if (/LAVASEC/.test(q)) q = q.replace(/(\d{2})\s*(?:KG)?\s*[\/Y]\s*\d{1,2}\s*(?:KG)?(?!\S)/, '$1 KG');
+  // mientras escribe (“17 k”, “300 li”, “4 hor”) ya cuenta como la unidad
+  if (/LAVA|SECADORA/.test(q)) q = q.replace(/(\d)\s*K[A-Z]*(?![A-Z0-9])/g, '$1KG');
+  if (dec || /REFRI|FRI[GO]+BAR|HORNO|MICROO/.test(q)) q = q.replace(/(\d)\s*L(?:[IT][A-Z]*)?(?![A-Z0-9])/g, '$1L');
+  if (/COCINA|ENCIMERA/.test(q)) q = q.replace(/(\d)\s*(?:H(?:O[A-Z]*)?|Q(?:U[A-Z]*)?)(?![A-Z0-9])/g, '$1 HORNILLAS');
+  q = q.replace(/(\d+(?:[.,]\d+)?)\s*(?:KGS?|KILOS?|KILOGRAMOS?)(?![A-Z0-9])/g, med('K')).replace(/(\d+(?:[.,]\d+)?)(?:L|\s*(?:LITROS?|LTS?))(?![A-Z0-9])/g, med('L'))
+    .replace(/(\d)\s*(?:HORNILLAS?|QUEMADOR(?:ES)?)(?![A-Z0-9])/g, med('H')).replace(/(\d)\s*(?:GB|GIGAS?)(?![A-Z0-9])/g, '$1GB ').replace(/(\d)\s*(?:TB|TERAS?)(?![A-Z0-9])/g, '$1TB ');
+  if (dec) q = q.replace(/(\d+[.,]\d+)(?![A-Z0-9])/g, med('L'));
   var t = ' ' + q.replace(/(\d{2,3})\s*(?:PULGADAS?|PULGS?\.?|INCH|"|'')/g, ' #$1 ') + ' ';
-  t = t.replace(/[^A-Z0-9#]+/g, ' ');
+  t = t.replace(/[^A-Z0-9#@]+/g, ' ');
   t = ' ' + t.replace(/\s+/g, ' ').trim() + ' ';
   SB_FRASES.forEach(function (f) { t = t.replace(f[0], f[1]); t = t.replace(f[0], f[1]); });
   var tk = t.trim().split(' ').filter(Boolean), sin = tk.filter(function (w) { return !SB_STOP[w]; });
+  var hay = function (r) { return tk.some(function (w) { return r.test(w); }); }, u = hay(/^(?:LAVADORA|LAVASECA)S?$|^SECROPA$/) ? ['K', 6, 30] : hay(/^(?:REFRI|NEVERA)/) ? ['L', 100, 800] : hay(/^(?:FREIDORA|ARROCERA)S?$/) ? ['L', 2, 15] : null;
+  if (u) sin = sin.map(function (w) { return /^\d{1,3}$/.test(w) && +w >= u[1] && +w <= u[2] ? '@' + u[0] + w : w; });   // “lavadora 17” son kilos; “refri 300”, litros
+  if (hay(/^(?:RACK|SOPORTE)S?$/)) sin = sin.map(function (w) { var m = /^#?(\d{2,3})$/.exec(w); return m && m[1] > 23 && m[1] < 101 ? '@R' + m[1] : w; });   // “soporte tv 55”: el que sirve para un TV de 55
+  if (hay(/^(?:TABLET|IPAD)S?$/)) sin = sin.map(function (w) { return w === 'TECLADO' ? 'CNTCL' : w === 'LAPIZ' ? 'CNLPZ' : w; });
   return sin.length ? sin : tk;
 }
 function sbFiltrar(tk) { var fs = tk.map(sbPrueba); return STOCK.items.filter(function (x) { for (var i = 0; i < fs.length; i++) if (!fs[i](x)) return false; return true; }); }
@@ -4981,7 +5094,7 @@ function sbDist(a, b, max) {   // Damerau–Levenshtein (con letras cambiadas de
   return d[a.length][b.length];
 }
 function sbCorregir(t) {
-  if (t.length < 4 || !/^[A-Z]+$/.test(t) || SB_PAL[t]) return '';
+  if (t.length < 4 || !/^[A-Z]+$/.test(t) || SB_PAL[t] || SB_COL[t] || SB_EXACTA.test(' ' + t + ' ')) return '';
   var V = sbVoc(), max = t.length <= 5 ? 1 : 2, best = '', bd = 9, bf = 0;
   Object.keys(V).forEach(function (w) {
     var dd = sbDist(t, w, max);
@@ -4990,16 +5103,37 @@ function sbCorregir(t) {
   return best;
 }
 function sbBuscar(q) {
-  var tk = sbTokens(q), res = sbFiltrar(tk);
+  var tk = sbTokens(q), ba = tk.filter(function (w) { return !SB_BARATO.test(w); }), r = sbHallar(ba.length ? ba : tk);
+  if (ba.length && ba.length < tk.length && !r.cmp) {   // v6.53 · “tv barato”: solo el producto (sin soportes ni mochilas), lo que hay en tienda primero y del menor precio al mayor
+    var ln = ba.map(function (w) { return SB_LINEA[SB_PAL[w]]; }).filter(Boolean)[0], so = ln && r.res.filter(function (x) { return ln.test(stNorm(x[4])) && !/PROJECTOR|PHOTOGRAPHY|BOOK ?COVER|AIRFRYER|DEMO|EXHIBICION/i.test(x[1]); });
+    if (so && so.length) r.res = so;
+    r.pm = 1; r.cmp = function (a, b) { return (b[5] > 0) - (a[5] > 0) || (+stPrecio(a) || 1e9) - (+stPrecio(b) || 1e9); };
+  }
+  return r;
+}
+function sbCerca(tk) {   // v6.53 · no hay de 15 kg: se muestra lo más cercano (13, 14, 16…)
+  var i = tk.map(function (w) { return /^@[KL]/.test(w); }).indexOf(true); if (i < 0) return null;
+  var c = tk[i].charAt(1), v = sbNum(tk[i]), lej = function (x) { return sbLejos(x, c, v); }, rs = sbFiltrar(tk.filter(function (w, j) { return j !== i; })).filter(function (x) { return lej(x) < Infinity; });
+  if (!rs.length) return null;
+  var d = Math.min.apply(null, rs.map(lej)), tope = Math.max(d, c === 'K' ? 2 : v * .15) + .01;
+  if (d > v * .5) return null;
+  return { res: rs.filter(function (x) { return lej(x) <= tope; }), fix: '', av: 'No hay de <b>' + sbTxt(tk[i]) + '</b>. Lo más cercano:', cmp: function (a, b) { return (b[5] > 0) - (a[5] > 0) || lej(a) - lej(b) || b[5] - a[5]; } };
+}
+function sbSin(tk) {   // v6.53 · una palabra que no existe en el stock no deja la lista vacía si las demás dicen qué producto es
+  var no = tk.filter(function (w) { return !sbFiltrar([w]).length; }), si = tk.filter(function (w) { return no.indexOf(w) < 0; });
+  if (no.length !== 1 || !si.some(function (w) { return SB_PAL[w] && SB_PAL[w] !== 'GAMER' || SB_TIPO.test(' ' + w + ' '); })) return null;
+  var rs = sbFiltrar(si); return rs.length ? { res: rs, fix: '', av: 'No encontré <b>' + mcEsc(sbTxt(no[0])) + '</b>. Mostrando sin esa palabra:' } : null;
+}
+function sbHallar(tk) {
+  var res = sbFiltrar(tk);
   if (res.length) return { res: res, fix: '' };
   var cambio = false, tk2 = tk.map(function (t) {   // sin resultados: corrige solo las palabras que no aparecen en ningún producto
     if (sbFiltrar([t]).length) return t;
     var c = sbCorregir(t); if (c) { cambio = true; return c; }
     return t;
   });
-  if (!cambio) return { res: [], fix: '' };
-  res = sbFiltrar(tk2);
-  return { res: res, fix: res.length ? tk2.map(function (t) { return t.charAt(0) === '#' ? t.slice(1) + '"' : t === 'SECPELO' ? 'secadora de pelo' : t; }).join(' ') : '' };
+  res = cambio ? sbFiltrar(tk2) : [];
+  return res.length ? { res: res, fix: tk2.map(sbTxt).join(' ') } : sbCerca(tk) || sbSin(tk) || { res: [], fix: '' };
 }
 function stCodigo(c, tecleado) {
   stCargar().then(function () {
@@ -7407,7 +7541,7 @@ window.addEventListener('load', function(){
 });
 
 // ═══ App instalable y sin conexión (sw.js) ═══
-var APP_VERSION = '6.52';   // igual que el pie de página y que VERSION en sw.js
+var APP_VERSION = '6.53';   // igual que el pie de página y que VERSION en sw.js
 var _swReg = null, _instEv = null;
 function updMostrar() { var b = document.getElementById('updBar'); if (b) b.hidden = false; }
 // v3.84 · si llega una versión nueva y aún no tocaste la pantalla, se recarga sola; si ya la estabas usando, sale el aviso
